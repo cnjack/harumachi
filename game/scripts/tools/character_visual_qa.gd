@@ -605,7 +605,7 @@ func rendered_floor(at: Vector3) -> Dictionary:
 				furniture = true
 				break
 			if support_node.has_meta("model_id"):
-				furniture = str(support_node.get_meta("model_id")) != "P_bridge"
+				furniture = str(support_node.get_meta("model_id")) not in ["P_bridge","P_fishing_pier"]
 				break
 			support_node = support_node.get_parent()
 		if furniture: continue

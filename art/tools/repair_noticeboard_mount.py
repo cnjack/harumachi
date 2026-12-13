@@ -18,7 +18,7 @@ import struct
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "art/library/signage/source/P02_textured_predecessor.glb"
 TARGET = ROOT / "art/library/signage/P02.glb"
-MANIFEST = ROOT / "art/manifests/noticeboard_mount_20261024.json"
+MANIFEST = ROOT / "art/manifests/noticeboard_mount_20261213.json"
 # Godot/glTF metres: x is horizontal, y vertical, z points out of the board.
 PAPER = (.07, .65, .77, 1.59)
 INNER = (PAPER[0] - .004, PAPER[1] + .004, PAPER[2] - .004, PAPER[3] + .004)
@@ -131,22 +131,12 @@ def sample_front(triangles, x, y):
     return sorted(set(round(hit, 6) for hit in hits))
 
 
-def texture_vertex(triangles, x, y):
-    """Sample the original visible skin's UVs for the remeshed surface."""
-    candidates = []
-    for a, b, c in triangles:
-        if min(vertex[2] for vertex in (a, b, c)) <= .045:
-            continue
-        det = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1])
-        if abs(det) < 1e-12:
-            continue
-        u = ((b[1] - c[1]) * (x - c[0]) + (c[0] - b[0]) * (y - c[1])) / det
-        v = ((c[1] - a[1]) * (x - c[0]) + (a[0] - c[0]) * (y - c[1])) / det
-        if min(u, v, 1-u-v) >= -1e-7:
-            candidates.append(tuple(a[index] * u + b[index] * v + c[index] * (1-u-v) for index in range(8)))
-    assert candidates, (x, y)
-    visible = max(candidates, key=lambda vertex: vertex[2])
-    return (x, y, FRONT, 0., 0., 1., *visible[6:])
+def texture_vertex(x, y):
+    # Select the original group of community notices beside the landscape
+    # poster. Use one affine chart instead of interpolating across seams.
+    u = (x - INNER[0]) / (INNER[1] - INNER[0])
+    v = (y - INNER[2]) / (INNER[3] - INNER[2])
+    return (x, y, FRONT, 0., 0., 1., (119 + u * 76) / 1024, (368 + v * 115) / 1024)
 
 
 def write_glb(document, original_images, triangles, target):
@@ -247,9 +237,9 @@ def main():
     # Connect every cut boundary point to the same interior surface. Reusing
     # the complete boundary avoids gaps; removing the old inner triangles
     # prevents folded poster edges becoming overlapping coplanar geometry.
-    center = texture_vertex(before, (INNER[0]+INNER[1])*.5, (INNER[2]+INNER[3])*.5)
+    center = texture_vertex((INNER[0]+INNER[1])*.5, (INNER[2]+INNER[3])*.5)
     perimeter = sorted(boundary, key=lambda xy: math.atan2(xy[1]-center[1], xy[0]-center[0]))
-    rim = [texture_vertex(before, x, y) for x, y in perimeter]
+    rim = [texture_vertex(x, y) for x, y in perimeter]
     for index, vertex in enumerate(rim):
         after.append((center, vertex, rim[(index+1) % len(rim)]))
     front_before, front_after = surface_range(before), surface_range(after)
@@ -271,7 +261,7 @@ def main():
               "source": str(SOURCE.relative_to(ROOT)), "source_sha256": sha256(SOURCE.read_bytes()).hexdigest(),
               "authored": str(TARGET.relative_to(ROOT)), "authored_sha256": sha256(TARGET.read_bytes()).hexdigest(),
               "authoring_tool": str(Path(__file__).relative_to(ROOT)),
-              "repair": "Existing relief removed only beneath the notice, remeshed into a single planar support with sampled original UVs, and joined to a 20 mm transition. No added cover mesh.",
+              "repair": "Existing relief removed only beneath the notice, remeshed into a single planar support with one affine UV chart of the original cluster of notices, and joined to a 20 mm transition. No added cover mesh.",
               "paper_bounds_xy": PAPER, "flat_bounds_xy": INNER, "transition_bounds_xy": OUTER,
               "front_before_m": front_before, "front_after_m": front_after,
               "paper_gap_m": .003, "triangles_before": len(before), "triangles_after": len(after),

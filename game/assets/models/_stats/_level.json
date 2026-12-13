@@ -2189,10 +2189,10 @@
       -1.0
     ],
     "rect_fill": 0.979,
-    "source_sha256": "84bb95932579bff21d09a5a6852e446b1baed33725eb89b9b1708c5b54b3ba45",
+    "source_sha256": "4e076bc468af704d692ed42a40c1fe62b3bc537335ce9f55aa2f4bf2e30329db",
     "square_deg": 0.03,
     "tilt": 0.0,
-    "verts": 10801
+    "verts": 10807
   },
   "P03": {
     "base_frac": 0.642,
@@ -2435,6 +2435,19 @@
     "tilt": 3.57,
     "verts": 26262
   },
+  "P_fishing_pier": {
+    "base_frac": 0.93,
+    "normal": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "rect_fill": 0.899,
+    "source_sha256": "0f10df5856e672ace4b35df87c74e0ec15fb6592e9caccc168017297269391a6",
+    "square_deg": 0.0,
+    "tilt": 0.0,
+    "verts": 13530
+  },
   "P_gondola": {
     "base_frac": 0.965,
     "normal": [
@@ -2544,16 +2557,17 @@
     "verts": 960
   },
   "P_signpost": {
-    "base_frac": 0.05,
+    "base_frac": 0.049,
     "normal": [
       0.0,
       0.0,
       -1.0
     ],
-    "rect_fill": 0.559,
-    "square_deg": 25.3,
+    "rect_fill": 0.613,
+    "source_sha256": "3e4c86b0aa4377a8242865f6b28ce04f5ab11fff7d7696812ae7f2cd4137235a",
+    "square_deg": 25.76,
     "tilt": 0.0,
-    "verts": 36200
+    "verts": 9684
   },
   "P_store_sidepanel": {
     "base_frac": 0.846,
@@ -2628,16 +2642,17 @@
     "verts": 6638
   },
   "R09": {
-    "base_frac": 0.114,
+    "base_frac": 0.094,
     "normal": [
       0.0,
       0.0,
       -1.0
     ],
-    "rect_fill": 0.632,
-    "square_deg": -0.5,
+    "rect_fill": 0.665,
+    "source_sha256": "558f72a4899267ec2f07f240bd938d6db76ae64ab20ce71493a9f9418fed48a9",
+    "square_deg": -0.29,
     "tilt": 0.0,
-    "verts": 36200
+    "verts": 9672
   },
   "R10": {
     "base_frac": 1.0,

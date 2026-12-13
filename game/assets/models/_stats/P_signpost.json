@@ -1,21 +1,23 @@
 {
  "id": "P_signpost",
- "src": "raw/modular_props_20261015/ready/P_signpost.glb",
- "provider": "Local assembly of original Hyper3D modular sources, 2026-10-15",
+ "src": "../library/signage/P_signpost.glb",
+ "provider": "MS01 Hyper3D upright and locally modelled bevelled signs, 2026-12-13",
  "preserve_parts": true,
+ "preserve_source_materials": false,
  "origin_preserved": true,
- "tris": 26000,
+ "tris": 7160,
  "tex": 2048,
- "bytes": 1557292,
+ "bytes": 753920,
  "godot_size_m_xyz": [
-  1.54,
+  1.598,
   2.2005,
-  0.4914
+  0.5111
  ],
  "mesh_nodes": [
   "Arrow_0",
   "Arrow_1",
   "Arrow_2",
+  "Fasteners",
   "Post"
  ]
 }

@@ -40,6 +40,7 @@ uniform vec4 component_min[64];
 uniform vec4 component_max[64];
 // Project into the actual timber surface: no floating paper or emissive glyph.
 uniform bool engraving_enabled = false;
+uniform bool paint_fill = false;
 uniform sampler2D engraving_mask : filter_linear_mipmap, repeat_disable;
 uniform vec4 engraving_rect = vec4(0., .1, .5, .1);
 uniform mat4 engraving_transform;
@@ -196,7 +197,11 @@ void fragment() {
 			float lip = texture(engraving_mask, ink_uv + pixel * vec2(-1.2, -1.2)).r - texture(engraving_mask, ink_uv + pixel * vec2(1.2, 1.2)).r;
 			// Dark recessed fibres with an asymmetric bevel lip, lit by the same
 			// sun/room light as the underlying original atlas. Never a bright label.
-			colour *= 1. - cut * engraving_strength;
+			if (paint_fill) {
+				colour = mix(colour, vec3(.98,.82,.49), smoothstep(.08,.74,cut));
+			} else {
+				colour *= 1. - cut * engraving_strength;
+			}
 			colour += lip * vec3(.13, .095, .055) * engraving_strength;
 			vec2 slope = vec2(texture(engraving_mask, ink_uv + vec2(pixel.x, 0.)).r - texture(engraving_mask, ink_uv - vec2(pixel.x, 0.)).r, texture(engraving_mask, ink_uv + vec2(0., pixel.y)).r - texture(engraving_mask, ink_uv - vec2(0., pixel.y)).r);
 			NORMAL_MAP = normalize(vec3(-slope * .42, 1.)) * .5 + .5;

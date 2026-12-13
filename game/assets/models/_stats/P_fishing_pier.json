@@ -1,0 +1,26 @@
+{
+ "id": "P_fishing_pier",
+ "src": "../library/lakeside/P_fishing_pier.glb",
+ "provider": "Original Blender model, art/tools/lakeside_carpentry.py",
+ "preserve_parts": true,
+ "preserve_source_materials": false,
+ "origin_preserved": true,
+ "tris": 7044,
+ "tex": 1024,
+ "bytes": 618596,
+ "godot_size_m_xyz": [
+  3.036,
+  2.455,
+  9.6
+ ],
+ "mesh_nodes": [
+  "Caps_and_hemp",
+  "Deck_collision",
+  "Mooring",
+  "Mooring.001",
+  "NailHeads",
+  "Piles",
+  "Stringers",
+  "planks_Cedar"
+ ]
+}

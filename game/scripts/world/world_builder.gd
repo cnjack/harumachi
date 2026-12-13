@@ -114,6 +114,11 @@ func spawn(id: String, pos: Vector3, yaw_deg: float, collide: int = 1, parent: N
 	n.scale = Vector3.ONE * scale_f
 	(parent if parent else self).add_child(n)
 	stats.models += 1
+	# Size the 24 cm plaque before the timber finish caches the part transform.
+	if id == "MS14_event_board":
+		var plank := n.find_child("EventBoard", true, false) as Node3D
+		plank.scale.y = 1.35
+		plank.position.y = .96
 	for mi in find_meshes(n):
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 	SurfaceFinish.apply(n,id)
@@ -862,7 +867,7 @@ func _build_build_sign() -> void:
 		var face:=assembly.find_child("EventBoard",true,false) as Node3D
 		if face:face.set_meta("modular_source","MS04_wall_plaque")
 		for post: Node3D in assembly.find_children("Post_*","Node3D",true,false):post.set_meta("modular_source","MS01_signpost")
-		ModularProps.engrave(face,"晴町 小集市",Vector4(0,.12,.88,.12),true,.60)
+		ModularProps.engrave(face,"晴町 小集市",Vector4(0,.12,1.03,.178),true,.60)
 	var body := StaticBody3D.new()
 	body.collision_layer = L_SOLID
 	var cs := CollisionShape3D.new()
@@ -1633,6 +1638,7 @@ func _apply_look(minute: float, weather: String, force: bool = false) -> void:
 			PublicPlaceArt.window_weather(material,0.0,weather)
 			material.set_shader_parameter("view_tint",Vector3(ct.r,ct.g,ct.b)*1.04)
 		if farm and farm.water_mat:
+			farm.lakeside.sync_fish_reports(minute,weather,force)
 			farm.water_mat.set_shader_parameter("dusk_w",clampf(L.dusk,0,1))
 			farm.water_mat.set_shader_parameter("night_w",clampf(L.night,0,1))
 			farm.water_mat.set_shader_parameter("sun_direction",sun.global_basis.z.normalized())
@@ -1640,7 +1646,10 @@ func _apply_look(minute: float, weather: String, force: bool = false) -> void:
 			farm.water_mat.set_shader_parameter("lamp_amount",clampf(L.lamp/2.0,0.0,1.0))
 			farm.water_mat.set_shader_parameter("moonlight_amount",0.0 if weather=="rain" else (.45 if weather=="cloudy" else 1.0))
 			if moon:farm.water_mat.set_shader_parameter("moon_position",moon.global_position)
-			farm.water_mat.set_shader_parameter("tint", Color(1, 1, 1).lerp(Color(1.0, 0.82, 0.7), clampf(L.dusk, 0.0, 1.0) * 0.6).lerp(Color(0.28, 0.34, 0.5), clampf(L.night, 0.0, 1.0)))
+			farm.water_mat.set_shader_parameter("sky_drift", sky_mat.get_shader_parameter("drift"))
+			farm.water_mat.set_shader_parameter("sky_dusk_offset", sky_mat.get_shader_parameter("dusk_offset"))
+			farm.water_mat.set_shader_parameter("sky_night_offset", sky_mat.get_shader_parameter("night_offset"))
+			farm.water_mat.set_shader_parameter("cloud_cover", sky_mat.get_shader_parameter("cloud_cover"))
 		set_wind(weather)
 
 

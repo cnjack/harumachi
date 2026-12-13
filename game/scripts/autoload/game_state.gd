@@ -1391,6 +1391,8 @@ func sell_produce(iid: String, n: int, rate: float) -> int:
 	var sold: Dictionary = daily.get("sold_n", {})
 	sold[iid] = int(sold.get(iid, 0)) + n
 	daily["sold_n"] = sold
+	if fish_db.has(iid):
+		fishing["last_sale"] = {"id":iid,"day":day,"amount":n,"coins":pay}
 	earn(pay, "卖东西")
 	daily["sold"] = int(daily.get("sold", 0)) + n
 	flags["sold_total"] = int(flags.get("sold_total", 0)) + n
@@ -1636,6 +1638,19 @@ func spot_fish_pool(spot_id: String, at_hour: float = -1.0, in_weather: String =
 	var spec: Dictionary=LakesideLayout.SPOTS[spot_id]
 	return fish_pool(str(spec.habitat),at_hour,in_weather).filter(func(row: Dictionary):return str(row.id) in spec.species)
 
+## A report reads exactly the eligible pool. It never rolls a ticket or consumes bait.
+func spot_fish_hint(spot_id: String, at_hour: float = -1.0, in_weather: String = "") -> String:
+	var h := hour() if at_hour < 0.0 else at_hour
+	var sky := weather if in_weather.is_empty() else in_weather
+	if h*60.0 + 12.0 > DAY_END - 30.0: return "夜深了，明早再来"
+	var names: Array[String] = []
+	for row: Dictionary in spot_fish_pool(spot_id,h,sky):
+		var fish: Dictionary = fish_db[row.id]
+		var active := sky == "rain" and float(row.weight) > float(fish.weight)
+		names.append(str(fish.name) + ("（雨天活跃）" if active else ""))
+	return "水面安静，晚些再来" if names.is_empty() else "可能遇到" + "、".join(names)
+
+
 func begin_fishing(spot_id: String, roll: float = -1.0, size_roll: float = -1.0) -> Dictionary:
 	if not _fishing_ticket.is_empty():return {"error":"已经抛下了一竿"}
 	if not LakesideLayout.SPOTS.has(spot_id):return {"error":"这里没有钓点"}
@@ -1791,6 +1806,9 @@ func from_dict(d: Dictionary) -> bool:
 	var old_fishing: Dictionary = d.get("fishing",{}) if d.get("fishing",{}) is Dictionary else {}
 	fishing.casts = maxi(0,int(old_fishing.get("casts",0)))
 	fishing.landed = maxi(0,int(old_fishing.get("landed",0)))
+	var sale: Variant = old_fishing.get("last_sale")
+	if sale is Dictionary and fish_db.has(sale.get("id","")) and int(sale.get("amount",0))>0 and int(sale.get("coins",0))>0:
+		fishing["last_sale"] = {"id":str(sale.id),"day":int(sale.get("day",day)),"amount":int(sale.amount),"coins":int(sale.coins)}
 	for fish_id: String in fish_db:
 		if old_fishing.get("caught",{}) is Dictionary:
 			var amount := maxi(0,int(old_fishing.get("caught",{}).get(fish_id,0)))

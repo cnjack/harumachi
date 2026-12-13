@@ -207,7 +207,8 @@ func marker_target() -> Variant:
 			return _point("life_meal_table" if DailyLife.event("meal").get("cooked", false) else ("house_stove" if DailyLife.event("meal").get("parcel_claimed", false) else "life_pantry"))
 		if life_id == "tea":
 			return _point("life_tea")
-		return _point("life_bakery_card_in" if main.in_room and main.room_kind == "bakery" else "life_bakery_card")
+		if main.in_room and main.room_kind == "bakery": return _point("life_bakery_card_in")
+		return _point("bakery" if main.shopkeeper_present("bakery") else "life_bakery_card")
 	var request: Dictionary = G.request()
 	if G.flags.get("request_tracked", false) and not request.is_empty() and not request.get("done", false):
 		return _npc_head(str(request.who))
@@ -382,6 +383,7 @@ func interact(it: Interactable) -> void:
 	var personal_handled := false
 	if npc != null:
 		await CONVERSATION.introduce(self, it.id)
+		if it.id == "haru": await daily.recall_meal()
 		personal_handled = await CONVERSATION.personal_event(self, it.id)
 	var counter_shop: String = {"store_counter": "store", "bakery_counter": "bakery"}.get(it.id, "")
 	if counter_shop != "" and not main.shopkeeper_present(counter_shop):
@@ -1107,6 +1109,7 @@ func _i_board() -> void:
 	var lines := ["晴町社区公告"]
 	lines.append("· 周六傍晚：庭院小集市（%s）" % ("进行中！" if G.phase == "market" else "筹备中"))
 	lines.append("· 回收日：周二可燃、周五瓶罐")
+	lines.append("· 柳影河湾鱼讯　" + G.spot_fish_hint("fish_bend"))
 	lines.append("· 失物招领：黄色小雨伞一把（请到活动中心领取）")
 	lines.append_array(G.request_lines())
 	if G.qstate("Q01") == "done":

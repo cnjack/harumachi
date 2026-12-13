@@ -11,7 +11,7 @@ func prepare(world: WorldBuilder) -> void:
 	for mesh: MeshInstance3D in WorldBuilder.find_meshes(world):
 		if mesh.mesh == null: continue
 		var path: String = str(world.get_path_to(mesh))
-		if not (path.begins_with("S02/") or path.begins_with("Farm/Lakeside/P_bridge/") or path == "Farm/Lakeside/Connected_lake_and_river"): continue
+		if not (path.begins_with("S02/") or path.begins_with("Farm/P_bridge/") or path == "Farm/Lakeside/Connected_lake_and_river"): continue
 		var indices: Array[int] = []
 		if mesh.material_override != null: indices.append(-1)
 		if indices.is_empty():
@@ -51,7 +51,7 @@ func _candidate(original: Material, node_path: String) -> Material:
 	if original is ShaderMaterial:
 		var source: ShaderMaterial = original as ShaderMaterial
 		var path: String = source.shader.resource_path
-		if path.ends_with("furniture_wood.gdshader") and node_path.begins_with("Farm/Lakeside/P_bridge/"):
+		if path.ends_with("furniture_wood.gdshader") and node_path.begins_with("Farm/P_bridge/"):
 			var bridge_material: ShaderMaterial = source.duplicate() as ShaderMaterial
 			bridge_material.shader = _bridge_shader(path)
 			bridge_material.set_shader_parameter("roughness_base", .86)
@@ -64,7 +64,6 @@ func _candidate(original: Material, node_path: String) -> Material:
 		if path.ends_with("material_options/water.gdshader"):
 			water_source = source
 			water_candidate = source.duplicate() as ShaderMaterial
-			water_candidate.shader = _water_shader()
 			water_candidate.resource_name = "POC sky reflection and water absorption"
 			return water_candidate
 		if path.ends_with("public_facade_finish.gdshader") or path.ends_with("painted_finish.gdshader"):
@@ -145,38 +144,4 @@ func _bridge_shader(path: String) -> Shader:
 	var shader: Shader = Shader.new()
 	shader.code = code
 	shaders[path] = shader
-	return shader
-
-func _water_shader() -> Shader:
-	# Reuse the real shoreline, depth sampling, analytic waves, foam and light positions.
-	# This optical study evaluates reflected sky once, separately from diffuse scene light.
-	var code: String = FileAccess.get_file_as_string("res://shaders/lakeside_water_surface.gdshaderinc")
-	var changes: Dictionary = {
-		"varying vec2 p;":"uniform float sky_drift=0.;\nuniform float sky_dusk_offset=0.;\nuniform float sky_night_offset=0.;\nuniform float sky_vertical_scale=1.;\nuniform float cloud_cover=.28;\nuniform bool poc_sky=false;\n#include \"res://shaders/material_poc_water_reflection.gdshaderinc\"\nvarying vec2 p;",
-		# Godot SKY_COORDS uses atan(x,-z), whereas the inherited water UV uses
-		# atan(z,x)+PI: subtract a quarter turn before applying the POC panorama scale.
-		"vec3 sky=mix(":"sky_uv.y=clamp((poc_sky?.55:.5)+(sky_uv.y-.5)*sky_vertical_scale,0.,1.);\n if(poc_sky)sky_uv.x-=.25;\n sky_uv.x*=poc_sky?3.:1.;\n vec3 sky=mix(",
-		"vec2 slopes=ripple.xy+water_fine_slopes(p,t);":"vec2 slopes=ripple.xy*.65+water_fine_slopes(p,t)*.18;",
-		"texture(sky_day,sky_uv)":"texture(sky_day,sky_uv+vec2(sky_drift,0.))",
-		"texture(sky_dusk,sky_uv)":"texture(sky_dusk,sky_uv+vec2(sky_dusk_offset+sky_drift*(poc_sky?1.:.5),0.))",
-		"texture(sky_night,sky_uv)":"texture(sky_night,sky_uv+vec2(sky_night_offset+sky_drift*(poc_sky?1.:.25),0.))",
-		"col=mix(col,sky,.09+fresnel*.23);":"""
-	 sky=mix(sky,vec3(.20,.28,.38),smoothstep(.45,.96,cloud_cover)*.80);
-	 vec3 reflection_origin=(VIEW_MATRIX*vec4(world_position+normal*.06,1.)).xyz;
-	 vec3 reflection_ray=normalize((VIEW_MATRIX*vec4(reflected,0.)).xyz);
-	 vec4 scene_hit=poc_scene_reflection(reflection_origin,reflection_ray,PROJECTION_MATRIX,INV_PROJECTION_MATRIX,INV_VIEW_MATRIX,world_position.y);
-	 sky=mix(sky,scene_hit.rgb,scene_hit.a);
-	 col*=mix(1.0,.22,night_w);
-	 col=mix(col,sky,.16+fresnel*.72);
-""",
-		"col=mix(col,night_palette,night_w*.55);":"col=mix(col,night_palette,night_w*.12);",
-		"ALBEDO=col*surface_tint;":"ALBEDO=col;",
-		"EMISSION=col*mix(surface_tint*.075,vec3(.16),night_w)+sun_color*sun_glints*.42+":"EMISSION=col*.70+sun_color*sun_glints*.42+",
-		"ALPHA=clamp(mix(shallow_opacity,.98,smoothstep(.12,2.2,depth))+rain_amount*.035,0.0,1.0);":"ALPHA=clamp(mix(.65,.99,smoothstep(.08,1.1,depth))+rain_amount*.035,0.0,1.0);"
-	}
-	for token: String in changes:
-		assert(code.count(token) == 1, "POC water source changed: " + token)
-		code = code.replace(token, changes[token])
-	var shader: Shader = Shader.new()
-	shader.code = "shader_type spatial;\nrender_mode blend_mix,depth_draw_never,ambient_light_disabled,cull_disabled;\n" + code + "\nvoid light(){if(LIGHT_IS_DIRECTIONAL)DIFFUSE_LIGHT+=vec3(.30)*ATTENUATION;}\n"
 	return shader

@@ -143,7 +143,7 @@ static func make_activity_note(world: WorldBuilder, parent: Node3D, at: Vector3,
 	root.position = at
 	root.rotation.y = PI
 	var assembly: Node3D = ModularProps.part(world, root, "MS14_event_board", "SignAssembly", Vector3.ZERO)
-	assembly.scale = Vector3(.68, .76, .9)
+	assembly.scale = Vector3(.82, .76, .9)
 	var body: StaticBody3D = WorldBuilder.add_box_collider(assembly, .98, WorldBuilder.L_SOLID)
 	body.set_meta("model_part", true)
 	WorldBuilder.rest_on_terrain(root, .002, .004)
@@ -155,4 +155,4 @@ static func set_note_title(root: Node3D, context: String, index: int) -> void:
 	var title: String = NOTE_TITLES[context][index]
 	var face: Node3D = root.find_child("EventBoard", true, false) as Node3D
 	if face == null or str(face.get_meta("engraved_text", "")) == title: return
-	ModularProps.engrave(face, title, Vector4(0, .12, .94, .14), true, .80)
+	ModularProps.engrave(face, title, Vector4(0, .12, 1.03, .178), true, .80)

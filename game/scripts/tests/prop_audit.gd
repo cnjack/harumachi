@@ -295,7 +295,7 @@ static func run(root: Node3D, walls: Array = []) -> Array:
 			continue
 		# A bridge spans water: its centre is supported by end banks/piles, not floor.
 		# WORLD/LAKE check the actual walkable deck, abutments and bank connection.
-		if a.id=="P_bridge":continue
+		if a.id in ["P_bridge","P_fishing_pier"]:continue
 		var c := _centroid(a.low if a.low.size() >= 3 else a.body)
 		var q := PhysicsRayQueryParameters3D.create(Vector3(c.x, a.base + 1.5, c.y), Vector3(c.x, a.base - 1.5, c.y), WorldBuilder.L_GROUND)
 		var hit := space.intersect_ray(q)

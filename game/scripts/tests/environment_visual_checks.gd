@@ -771,7 +771,7 @@ func lake_path_matches(points: Array[Vector2]) -> Dictionary:
 func lake_bridge_matches() -> Dictionary:
 	var maximum: float = 0.0
 	var valid: bool = true
-	for bridge: Node3D in [main.world.farm.get_node("P_bridge"), main.world.farm.lakeside.get_node("P_bridge")]:
+	for bridge: Node3D in [main.world.farm.get_node("P_bridge"), main.world.farm.lakeside.get_node("P_fishing_pier")]:
 		for offset: float in [-3.3, 0.0, 3.3]:
 			var centre: Vector3 = bridge.global_position + Vector3(0, 0, offset)
 			var local: Vector2 = Vector2(centre.x - FarmBuilder.ORIGIN.x, centre.z - FarmBuilder.ORIGIN.z)

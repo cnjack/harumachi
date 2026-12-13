@@ -77,9 +77,22 @@ static func solid_dish(item_id: String) -> Node3D:
 	elif icon in ["bread_sunflower","bread_corn","bread_pumpkin"]:
 		part(root,"Bread","round",Vector3(.12,.07,.09),Vector3(0,.035,0),gold)
 		for index: int in 3: part(root,"Topping_%d"%index,"round",Vector3(.009,.006,.017),Vector3((index-1)*.025,.069,0),brown if icon=="bread_sunflower" else cream)
-	elif icon in ["dish_trout_rice","dish_eel_rice","dish_curry"]:
+	elif icon in ["dish_trout_rice","dish_eel_rice"]:
+		var trout := icon=="dish_trout_rice"
+		part(root,"Rice","round",Vector3(.125,.038,.105),Vector3(0,.019,0),Color("ffedc3"))
+		for piece: int in 3:
+			var x := (piece-1)*.025
+			var height := .038-.004*absf(x/.025)
+			var slice := part(root,"Fillet_%d"%piece,"round",Vector3(.031,.015,.063-.006*piece),Vector3(x,height,0),Color("e7834e") if trout else Color("a94e21"))
+			slice.rotation.y = .23
+			var sear := part(root,"Sear_%d"%piece,"round",Vector3(.003,.002,.037),slice.position+Vector3(0,.007,0),Color("a13f22") if trout else Color("70331d"))
+			sear.rotation.y = .23
+		for tip: int in 3:
+			var leaf := part(root,"Shiso_%d"%tip,"round",Vector3(.01,.006,.023),Vector3(-.01+.009*tip,.046,-.008),green)
+			leaf.rotation.y = (tip-1)*.85
+	elif icon=="dish_curry":
 		part(root,"Rice","round",Vector3(.12,.032,.10),Vector3(0,.016,0),cream)
-		part(root,"Topping","box",Vector3(.085,.022,.055),Vector3(.016,.04,0),brown if icon!="dish_curry" else gold)
+		part(root,"Topping","box",Vector3(.085,.022,.055),Vector3(.016,.04,0),gold)
 	elif icon in ["dish_grilled_ayu","dish_carp_kanroni","dish_butter_bass"]:
 		part(root,"Fish","round",Vector3(.12,.034,.045),Vector3(0,.017,0),gold if icon=="dish_butter_bass" else brown)
 		var tail: MeshInstance3D = part(root,"Tail","box",Vector3(.035,.014,.035),Vector3(-.059,.016,0),brown)

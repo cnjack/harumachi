@@ -283,15 +283,15 @@
       "tex": 1024
     },
     "R09": {
-      "src": "raw/modular_props_20261015/ready/R09.glb",
+      "src": "../library/signage/R09.glb",
       "preserve_parts": true,
       "preserve_origin": true,
       "level": false,
       "tex": 2048,
-      "provider": "Local assembly of original Hyper3D modular sources, 2026-10-15",
+      "provider": "MS01 Hyper3D upright and locally modelled bevelled signs, 2026-12-13",
       "source_assets": [
         "MS01_signpost",
-        "MS02_arrow_board"
+        "lakeside_polish/bridge_wood.png"
       ],
       "license": "Hyper3D account-generated assets; authorized game commercial use and public source repository"
     },
@@ -1601,16 +1601,25 @@
       "note": "Explicit 1M-triangle original, two reference views, de-lighted textures; retained original physical bounding box.; 2026-10-02 exact weld on untextured decimation copy; UV/colour rebake",
       "rebake": true
     },
+    "P_fishing_pier": {
+      "src": "../library/lakeside/P_fishing_pier.glb",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "tex": 1024,
+      "provider": "Original Blender model, art/tools/lakeside_carpentry.py",
+      "source_assets": ["lakeside_polish/bridge_wood.png"]
+    },
     "P_signpost": {
-      "src": "raw/modular_props_20261015/ready/P_signpost.glb",
+      "src": "../library/signage/P_signpost.glb",
       "preserve_parts": true,
       "preserve_origin": true,
       "level": false,
       "tex": 2048,
-      "provider": "Local assembly of original Hyper3D modular sources, 2026-10-15",
+      "provider": "MS01 Hyper3D upright and locally modelled bevelled signs, 2026-12-13",
       "source_assets": [
         "MS01_signpost",
-        "MS02_arrow_board"
+        "lakeside_polish/bridge_wood.png"
       ],
       "license": "Hyper3D account-generated assets; authorized game commercial use and public source repository"
     },

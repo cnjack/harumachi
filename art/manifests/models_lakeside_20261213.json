@@ -1,0 +1,45 @@
+{
+  "generator": "art/tools/lakeside_carpentry.py",
+  "inputs": {
+    "game/assets/textures/lakeside_polish/bridge_wood.png": "43aa5c48dd6bff69e86bd1be1d7c32973ee5d53d6d5d32a15218e85aebf08797",
+    "game/assets/models/MS01_signpost.glb": "3e251686ec55dc76252a607cde0f16cf0436595edf18e1a2a7d643f7b547a5e4"
+  },
+  "assets": {
+    "R09": {
+      "src": "art/library/signage/R09.glb",
+      "sha256": "b731d61d118e3c636ed5e953b5d5fe6eef830a936bcdcb68aac267249e08ddd9",
+      "parts": [
+        "Arrow_0",
+        "Arrow_1",
+        "Arrow_2",
+        "Fasteners",
+        "Post"
+      ]
+    },
+    "P_signpost": {
+      "src": "art/library/signage/P_signpost.glb",
+      "sha256": "ec3c59cdf9090de0d795c1f70c6dd74bf17557fa5c5cbcf65e7313dceddff3c2",
+      "parts": [
+        "Arrow_0",
+        "Arrow_1",
+        "Arrow_2",
+        "Fasteners",
+        "Post"
+      ]
+    },
+    "P_fishing_pier": {
+      "src": "art/library/lakeside/P_fishing_pier.glb",
+      "sha256": "ff5ad008da9f653e0ae7686d019056dd602437ec693cfa9cdb7b9388a2e7bb5a",
+      "parts": [
+        "Caps_and_hemp",
+        "Deck_collision",
+        "Mooring",
+        "Mooring.001",
+        "NailHeads",
+        "Piles",
+        "Stringers",
+        "planks_Cedar"
+      ]
+    }
+  }
+}

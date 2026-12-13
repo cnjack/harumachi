@@ -12,8 +12,7 @@ var _clock := 0.0
 var _skeleton: Skeleton3D
 var _hand_bone := -1
 var pose: FishingPose
-var fish_sprite: Sprite3D
-var _land_time:=0.0
+var _droplets: Array[MeshInstance3D] = []
 var _session: FishingSession
 var _reel_body: MeshInstance3D
 var _reel_axle: MeshInstance3D
@@ -60,13 +59,26 @@ func setup(who: Player,water: Vector3) -> void:
 	_line_material=StandardMaterial3D.new();_line_material.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
 	_line_material.albedo_color=Color(.84,.87,.76)
 	add_child(cord)
-	fish_sprite=Sprite3D.new();fish_sprite.billboard=BaseMaterial3D.BILLBOARD_ENABLED;fish_sprite.pixel_size=.0012;fish_sprite.visible=false;add_child(fish_sprite)
+	# Reuse a small set of droplets for the single splash at the instant of a bite.
+	var drop_mesh := SphereMesh.new()
+	drop_mesh.radius=.018
+	drop_mesh.height=.066
+	drop_mesh.radial_segments=6
+	drop_mesh.rings=3
+	for index: int in 8:
+		var drop := MeshInstance3D.new()
+		drop.name = "Spray_%d"%index
+		drop.mesh=drop_mesh
+		drop.material_override=white
+		drop.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		drop.hide()
+		add_child(drop)
+		_droplets.append(drop)
 	if is_instance_valid(pose):pose.modification_processed.connect(_sync_from_pose)
 
 func update_view(session: FishingSession,delta: float) -> void:
 	_session=session
 	_clock+=delta
-	if session.state==FishingSession.State.LANDED:_land_time+=delta
 	if is_instance_valid(pose):
 		pose.phase=_clock;pose.amount=0.0 if session.state in [FishingSession.State.LANDED,FishingSession.State.MISSED,FishingSession.State.CLOSED] else 1.0
 		pose.reel=1.0 if session.state==FishingSession.State.REEL else 0.0
@@ -92,13 +104,15 @@ func _sync_from_pose() -> void:
 	if _session != null and is_instance_valid(rod):_render_view(_session)
 
 func _render_view(session: FishingSession) -> void:
-	fish_sprite.visible=session.state==FishingSession.State.LANDED and _land_time<2.8
-	if session.state==FishingSession.State.LANDED:
-		fish_sprite.texture=UITheme.icon_texture(str(session.result.get("fish","fish")))
-		var k:=clampf(_land_time/.8,0,1)
-		fish_sprite.global_position=hook.lerp(player.global_position+Vector3(0,1.65,0),k)+Vector3(0,sin(k*PI)*1.6,0)
-		fish_sprite.rotation.z=sin(_clock*8)*.15
-	else:_land_time=0.0
+	var bite := session.state == FishingSession.State.BITE
+	var age := session.timer
+	for i: int in _droplets.size():
+		var drop := _droplets[i]
+		var speed := 2.0 + .28 * float(i%4)
+		var y := speed*age - 4.9*age*age
+		drop.visible = bite and y>0.
+		if drop.visible:
+			drop.global_position = hook + Vector3.UP*y + Vector3.RIGHT.rotated(Vector3.UP,i*TAU/8.)*age*(.62+.25*float(i%3))
 	var active := session.state in [FishingSession.State.CAST,FishingSession.State.WAIT,FishingSession.State.BITE,FishingSession.State.REEL]
 	bobber.visible=active;ring.visible=active;cord.visible=active
 	var forward := hook-player.global_position
@@ -126,12 +140,17 @@ func _render_view(session: FishingSession) -> void:
 	_rod_segment(_reel_arm,axle,crank)
 	_rod_segment(_reel_grip,crank-right*.025,crank+right*.025)
 	var float_pos := hook+Vector3(sin(_clock*1.1)*.04,.085+sin(_clock*2.5)*.023,0)
-	if session.state==FishingSession.State.BITE:float_pos.y-=.11+.025*sin(_clock*14)
-	if session.state==FishingSession.State.REEL:float_pos=hook.lerp(player.global_position+forward*.7,session.reel_progress*.75)+Vector3(0,.10,0)
+	if bite:float_pos.y-=.14+.045*sin(age*14.)
+	if session.state==FishingSession.State.REEL:
+		var near_water := player.global_position+forward*.7
+		near_water.y = hook.y
+		float_pos = hook.lerp(near_water,session.reel_progress*.75)
+		float_pos.y += .065 + .017*sin(_clock*4.)
 	if session.state==FishingSession.State.CAST:float_pos=tip.lerp(hook,clampf(session.timer/.65,0,1))+Vector3(0,sin(session.timer/.65*PI),0)
 	bobber.global_position=float_pos
 	ring.global_position=Vector3(float_pos.x,LakesideLayout.WATER_Y+.018,float_pos.z)
-	var wave := .75+fmod(_clock*(1.6 if session.state==FishingSession.State.BITE else .6),1.6)
+	ring.visible=active and session.state!=FishingSession.State.CAST
+	var wave := .52+fmod(age*2.8,2.2) if bite else .48+fmod(_clock*.46,1.02)
 	ring.scale=Vector3(wave,1,wave)
 	var line := ImmediateMesh.new()
 	line.surface_begin(Mesh.PRIMITIVE_LINE_STRIP,_line_material)

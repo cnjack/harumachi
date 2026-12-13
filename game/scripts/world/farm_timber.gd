@@ -6,6 +6,7 @@ const FENCE := Color("694c36")
 const IDS: Array[String] = ["F01_tool_shed", "F03_compost_bin", "F06_veggie_stand", "A12_bench", "A16_planter_box", "D01_wheelbarrow", "D02_rain_barrel", "D03_veg_crates", "D08_tool_rack", "D09_log_pile", "D12_flower_planter", "P_farm_gate", "P_signpost", "P_bridge", "MS03_garden_board", "N12_carrot_crate", "N13_empty_crate", "P_library_stool", "F08_soil_plot"]
 # The mixed vegetable atlas is already separated from real cedar crate boards.
 static func timber_surface(id: String, role: String) -> bool:
+	if id == "P_signpost" and role in ["Brass","Iron"]: return false
 	if id == "D03_veg_crates": return role == "Diversity_clean_cedar"
 	if id == "P_bridge": return role.to_lower().contains("wood") or role.begins_with("CedarAge_")
 	return id in IDS

@@ -69,6 +69,7 @@ func tick(delta: float) -> void:
 	wind_direction=Vector2(.8+.12*sin(elapsed*.09),.6).normalized()
 	RenderingServer.global_shader_parameter_set("wind_strength",wind_power)
 	RenderingServer.global_shader_parameter_set("wind_direction",wind_direction)
+	world.farm.water_mat.set_shader_parameter("cloud_cover",state.cloud_cover)
 	world.farm.water_mat.set_shader_parameter("rain_amount",state.rain)
 	world.farm.water_mat.set_shader_parameter("wave_strength",clampf(wind_power,.65,2.7))
 	_sky_timer-=delta

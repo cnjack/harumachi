@@ -6,6 +6,7 @@ var water_mat: ShaderMaterial
 var ground_mesh: MeshInstance3D
 var shore_bodies: Array[StaticBody3D] = []
 var _serial := 0
+var _fish_report_key := ""
 const MAX_REFLECTION_LAMPS := 8
 
 func build(world: WorldBuilder) -> void:
@@ -63,7 +64,7 @@ func _terrain() -> void:
 	distance_ground.name="Distant_grass_land"
 	var distance_plane:=PlaneMesh.new();distance_plane.size=Vector2(1000,1000)
 	distance_ground.mesh=distance_plane;distance_ground.material_override=material
-	distance_ground.position=Vector3(55,-1.4,20)
+	distance_ground.position=Vector3(55,-4.0,20) # Always below the deepest part of the lake.
 	distance_ground.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(distance_ground)
 	var body := StaticBody3D.new()
@@ -104,6 +105,7 @@ func _water() -> void:
 	water.mesh = st.commit()
 	water_mat = ShaderMaterial.new()
 	water_mat.shader = load("res://shaders/lakeside_water.gdshader")
+	water_mat.set_shader_parameter("scene_reflections",PerformanceMode.profile != "eco" and not OS.has_feature("web"))
 	water_mat.set_shader_parameter("shallow_opacity",.34)
 	water_mat.set_shader_parameter("rain_ring_radius",.145)
 	water_mat.set_shader_parameter("rain_ring_width",.008)
@@ -118,6 +120,22 @@ func _water() -> void:
 	water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(water)
 	_bind_water_lamps.call_deferred()
+
+func sync_fish_reports(minute: float, weather: String, force: bool) -> void:
+	var late := minute + 12.0 > GameState.DAY_END - 30.0
+	var key := "%d/%s/%s" % [floori(minute/60.),weather,late]
+	if not force and key == _fish_report_key: return
+	_fish_report_key = key
+	var sites := PackedVector4Array()
+	for id: String in LakesideLayout.SPOTS:
+		var cast: Vector2 = LakesideLayout.SPOTS[id]["float"]
+		var pool := GameState.spot_fish_pool(id,minute/60.,weather)
+		var activity := 0.0 if late or pool.is_empty() else 1.0
+		for fish: Dictionary in pool:
+			if not late and float(fish.weight) > float(GameState.fish_db[fish.id].weight): activity = 1.5
+		sites.append(Vector4(cast.x,cast.y,activity,sites.size()*2.03))
+	water_mat.set_shader_parameter("fish_sites",sites)
+
 
 func _bind_water_lamps() -> void:
 	# FarmBuilder creates its real lamps after this landscape. Bind them once;
@@ -251,15 +269,18 @@ func _paths_and_shores() -> void:
 	material.set_shader_parameter("path_tint",Color("b6a28b"))
 	for route: PackedVector2Array in LakesideLayout.walk_paths():
 		_ribbon(route,2.6,material,true)
+	var beach := material.duplicate() as ShaderMaterial
+	beach.set_shader_parameter("shore", true)
+	beach.set_shader_parameter("terrain_origin", Vector2(FarmBuilder.ORIGIN.x, FarmBuilder.ORIGIN.z))
 	var shore := LakesideLayout.lake_outline(120,.7)
 	shore.append(shore[0])
-	_ribbon(shore,1.7,material)
+	_ribbon(shore,1.7,beach)
 	for side in [-1.0,1.0]:
 		var bank := PackedVector2Array()
 		for i in 73:
 			var x := -66.0 + i*2.0
 			bank.append(Vector2(x,LakesideLayout.river_z(x)+side*(LakesideLayout.river_half(x)+.7)))
-		_ribbon(bank,.82,material)
+		_ribbon(bank,.82,beach)
 
 func _barrier(a: Vector2,b: Vector2) -> void:
 	var body := StaticBody3D.new()
@@ -306,20 +327,26 @@ func _barriers() -> void:
 			_barrier(a,b)
 
 func _deck() -> void:
-	# Reuse the hand-painted bridge asset as a small lakeside landing.
-	var bridge := wb.spawn("P_bridge",Vector3(94,0,41),0,0,self)
-	if bridge:
-		LakesideMaterials.decorate_bridge(bridge)
-		for mi in WorldBuilder.find_meshes(bridge):
-			if str(mi.name).begins_with("deck") or str(mi.get_parent().name).begins_with("deck"):
-				mi.visible=false
-				var body := StaticBody3D.new()
-				body.collision_layer=WorldBuilder.L_GROUND
-				body.set_meta("model_part","P_bridge")
-				var shape := CollisionShape3D.new()
-				shape.shape=mi.mesh.create_trimesh_shape()
-				body.add_child(shape)
-				mi.add_child(body)
+	var pier := wb.spawn("P_fishing_pier",Vector3(94,0,41),0,0,self)
+	if pier:
+		# The walking surface follows the plank tops but spans the narrow joints.
+		var deck := pier.get_node("Deck_collision") as MeshInstance3D
+		deck.visible = false
+		var body := StaticBody3D.new()
+		body.collision_layer = WorldBuilder.L_GROUND
+		body.collision_mask = 0
+		body.set_meta("model_part","P_fishing_pier")
+		var shape := CollisionShape3D.new()
+		shape.shape = deck.mesh.create_trimesh_shape()
+		body.add_child(shape)
+		deck.add_child(body)
+		for part: String in ["planks_Cedar","Piles","Stringers"]:
+			var timber := pier.get_node(part) as MeshInstance3D
+			var mat := ShaderMaterial.new()
+			mat.shader = preload("res://shaders/pier_cedar.gdshader")
+			mat.set_shader_parameter("cedar", (timber.mesh.surface_get_material(0) as StandardMaterial3D).albedo_texture)
+			mat.set_shader_parameter("waterline",LakesideLayout.WATER_Y)
+			timber.material_override = mat
 	_barrier(Vector2(93.0,35.9),Vector2(95.0,35.9))
 	_barrier(Vector2(93.0,35.9),Vector2(93.0,46.0))
 	_barrier(Vector2(95.0,35.9),Vector2(95.0,46.0))
@@ -327,17 +354,31 @@ func _deck() -> void:
 func _greenery() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed=1003
-	var trees := [Vector2(33,-18),Vector2(50,-25),Vector2(69,-26),Vector2(85,-25),Vector2(109,-29),Vector2(129,-23),Vector2(141,-13),Vector2(146,5),Vector2(147,32),Vector2(138,49),Vector2(122,58),Vector2(103,60),Vector2(83,57),Vector2(64,49),Vector2(47,44),Vector2(32,37),Vector2(39,9),Vector2(60,-1),Vector2(79,-6),Vector2(114,-3)]
-	for p: Vector2 in trees:
-		if LakesideLayout.water_distance(p)<2.5:continue
-		var tree := wb.spawn("T01_courtyard_tree",Vector3(p.x,LakesideLayout.height_at(p),p.y),rng.randf_range(-180,180),0,self,rng.randf_range(.9,1.25))
+	var trees := [Vector2(43,19),Vector2(54,17),Vector2(33,-18),Vector2(50,-25),Vector2(69,-26),Vector2(85,-25),Vector2(109,-29),Vector2(129,-23),Vector2(141,-13),Vector2(146,5),Vector2(147,32),Vector2(138,49),Vector2(122,58),Vector2(103,60),Vector2(83,57),Vector2(64,49),Vector2(47,44),Vector2(32,37),Vector2(39,9),Vector2(60,-1),Vector2(79,-6),Vector2(114,-3)]
+	var species := ["T02_summer_tree","T04_slender_cedar","T01_courtyard_tree","T07_summer_maple","T06_camphor"]
+	for index: int in trees.size():
+		var p: Vector2 = trees[index]
+		if LakesideLayout.water_distance(p)<2.5 or LakesideLayout.path_distance(p)<2.4:continue
+		var id: String = "T10_weeping_willow" if index < 2 else species[index%species.size()]
+		var tree := wb.spawn(id,Vector3(p.x,LakesideLayout.height_at(p),p.y),rng.randf_range(-180,180),0,self,rng.randf_range(.76,1.20))
 		if tree:
 			WorldBuilder.rest_on_terrain(tree,LakesideLayout.height_at(p))
 			wb._trunk_collider(tree,.35)
+	# Broken groups rooted directly on the sloping bank. Keep each cast unobstructed.
+	var inshore := LakesideLayout.lake_outline(96,.38)
+	for idx: int in [4, 6, 11, 12, 17, 24, 25, 27, 37, 38, 44, 53, 54, 58, 61, 65, 70, 74, 79, 85, 89, 93]:
+		var edge: Vector2 = inshore[idx]
+		var tangent := (inshore[idx+1]-inshore[idx-1]).normalized()
+		for offset: float in [-.47,.17,.94]:
+			var root := edge+tangent*offset+tangent.orthogonal()*rng.randf_range(-.3,.5)
+			if absf(root.x-94.)<2.4 or LakesideLayout.path_distance(root)<1.7: continue
+			if root.distance_to(LakesideLayout.SPOTS.fish_reeds.stand)<3.0: continue
+			if absf(LakesideLayout.water_distance(root))>1.4: continue
+			wb.spawn("D11_reeds",Vector3(root.x,_drawn_terrain_height(root)-.02,root.y),rng.randf_range(0,360),0,self,rng.randf_range(.62,1.23))
 	var outline := LakesideLayout.lake_outline(64,1.8)
 	for i in outline.size():
 		var p := outline[i]
-		if not ((i>=2 and i<=9) or (i>=23 and i<=30) or (i>=46 and i<=53)) or absf(p.x-94.0)<3.0 or LakesideLayout.path_distance(p)<1.8:continue
+		if not ((i>=2 and i<=9) or (i>=23 and i<=30) or (i>=46 and i<=53) or (i>=60 and i<=62)) or absf(p.x-94.0)<3.0 or LakesideLayout.path_distance(p)<1.8:continue
 		p += Vector2(rng.randf_range(-.35,.35),rng.randf_range(-.35,.35))
 		wb.spawn("D11_reeds",Vector3(p.x,LakesideLayout.height_at(p),p.y),rng.randf_range(0,360),0,self,rng.randf_range(.5,.8))
 	for p: Vector2 in [Vector2(67,14),Vector2(124,42),Vector2(129,4),Vector2(78,36),Vector2(40,31)]:
@@ -360,6 +401,9 @@ func _rest_places() -> void:
 		var ring := TorusMesh.new()
 		ring.inner_radius=.40;ring.outer_radius=.46;ring.rings=20;ring.ring_segments=6
 		marker.mesh=ring
+		marker.visibility_range_end = 10.0
+		marker.visibility_range_end_margin = 2.0
+		marker.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
 		var material := StandardMaterial3D.new()
 		material.albedo_color=Color(.80,.74,.43,.8)
 		material.roughness=1.0
@@ -445,5 +489,5 @@ func _meadow() -> void:
 	grass.name="Lakeside_meadow"
 	add_child(grass)
 	var height_fn := func(p:Vector2)->float:return LakesideLayout.height_at(p)
-	var keep_fn := func(p:Vector2)->bool:return LakesideLayout.water_distance(p)>2.0 and LakesideLayout.path_distance(p)>1.45 and not (absf(p.x-94.0)<2.0 and p.y>35.0 and p.y<49.0)
+	var keep_fn := func(p:Vector2)->bool:return LakesideLayout.water_distance(p)>1.23 and LakesideLayout.path_distance(p)>1.45 and not (absf(p.x-94.0)<2.0 and p.y>35.0 and p.y<49.0)
 	grass.lawn([[28,-34,142,62]],[[79.7,53.7,81.9,55.35]],"meadow",1.5,1003,0.0,height_fn,keep_fn)

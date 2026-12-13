@@ -880,12 +880,18 @@ func _life_detail(box: VBoxContainer, id: String) -> void:
 	for child in box.get_children():
 		child.queue_free()
 	box.add_child(UITheme.label(DailyLife.title(id), 34))
-	var description := UITheme.label("做完后的小物和聊天会留下来。" if DailyLife.done(id) else DailyLife.hint(id), 25)
+	var description := UITheme.label(DailyLife.memory(id) if DailyLife.done(id) else DailyLife.hint(id), 25)
 	description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	description.custom_minimum_size = Vector2(600, 0)
 	box.add_child(description)
-	box.add_child(UITheme.label("不必赶在今天，也可以先去忙自己的事。", 22, UITheme.INK_SOFT))
-	if not DailyLife.done(id):
+	if DailyLife.done(id):
+		var now: String = {"meal":"想再做饭团，可以去厨房看看米和盐。","tea":"做好鱼料理后，可以带到麦茶旁和春分着吃。","card":"下次路过面包店，看看推车上的纸牌。"}[id]
+		if id=="tea" and not DailyLife.recollection("haru").is_empty(): now="春在菜圃时，可以再去和她聊聊。"
+		var follow := UITheme.label(now,22,UITheme.INK_SOFT)
+		follow.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+		box.add_child(follow)
+	else:
+		box.add_child(UITheme.label("不必赶在今天，也可以先去忙自己的事。", 22, UITheme.INK_SOFT))
 		var track := Button.new()
 		track.text = "去看看 · 设为追踪"
 		track.custom_minimum_size = Vector2(260, 54)

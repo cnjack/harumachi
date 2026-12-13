@@ -11,6 +11,15 @@ const SIZES := {
  "MS13_picture_frame":Vector3(.65,.50,.05),
 }
 static var masks: Dictionary = {}
+const ARROW_SHADER := preload("res://shaders/direction_board.gdshader")
+const ACCENTS := [Color("9b4539"),Color("365c7a"),Color("285c49"),Color("266079"),Color("994631")]
+
+static func _destination(text: String) -> int:
+ if text == "商店街":return 0
+ if text in ["住宅支巷","回晴町"]:return 1
+ if text.contains("农园") or text.contains("菜地"):return 2
+ if text == "公交站":return 4
+ return 3
 
 static func part(wb: WorldBuilder,parent: Node3D,id: String,label: String,at: Vector3,size: Vector3=Vector3.ZERO,yaw: float=0.) -> Node3D:
  var node: Node3D=wb.spawn(id,at,yaw,0,parent)
@@ -38,6 +47,7 @@ static func engrave(root: Node3D,text: String,rect: Vector4,two_sided: bool=fals
    ink.set_shader_parameter("engraving_transform",Projection(root.global_transform.affine_inverse()*mesh.global_transform))
    ink.set_shader_parameter("engraving_two_sided",two_sided)
    ink.set_shader_parameter("engraving_strength",strength)
+   ink.set_shader_parameter("paint_fill",root.name == &"EventBoard")
    mesh.material_override=null;mesh.set_surface_override_material(surface,ink);changed+=1
  root.set_meta("engraved_text",text);root.set_meta("engraving_rect",rect)
  root.set_meta("engraving_two_sided",two_sided);root.set_meta("engraved_surfaces",changed)
@@ -46,10 +56,28 @@ static func directions(root: Node3D,captions: Array[String]) -> void:
  var post:=root.find_child("Post",true,false) as Node3D
  if post:post.set_meta("modular_source","MS01_signpost")
  for index: int in mini(3,captions.size()):
-  var arrow:=root.find_child("Arrow_%d"%index,true,false) as Node3D
-  if arrow:
-   arrow.set_meta("modular_source","MS02_arrow_board")
-   engrave(arrow,captions[index],Vector4(.12,.13,.46,.14),true)
+  var arrow:=root.find_child("Arrow_%d"%index,true,false) as MeshInstance3D
+  if not arrow:continue
+  var text:=captions[index]
+  var role:=_destination(text)
+  var ink:=ShaderMaterial.new()
+  ink.shader=ARROW_SHADER
+  ink.set_shader_parameter("letters",load("res://assets/textures/engraving/"+text.md5_text()+".png"))
+  ink.set_shader_parameter("accent",ACCENTS[role])
+  ink.set_shader_parameter("number",role)
+  ink.set_shader_parameter("facing",signf(arrow.basis.z.z))
+  # Two-part destinations fill almost the full mask. Leave space at the pin and stripe.
+  var paired:=text.contains("·")
+  var rear:=Vector4(.128,0,.435,.15) if paired else Vector4(.136,0,.536,.171)
+  ink.set_shader_parameter("front_caption",Vector4(.070,0,.535,.157) if paired else Vector4(.070,0,.630,.171))
+  ink.set_shader_parameter("back_caption",rear)
+  arrow.material_override=null
+  arrow.set_surface_override_material(0,ink)
+  arrow.set_meta("engraved_text",text)
+  # The back caption occupies the narrower area clear of the upright.
+  arrow.set_meta("engraving_rect",rear)
+  arrow.set_meta("engraving_two_sided",true)
+  arrow.set_meta("engraved_surfaces",1)
  root.set_meta("supported_direction_count",mini(3,captions.size()))
  root.set_meta("modular_signpost",true)
 

@@ -647,7 +647,12 @@ func start_fishing(spot_id:String) -> void:
 	var direction:=water-player.global_position
 	rig.yaw=rad_to_deg(atan2(-direction.x,-direction.z))+22.0;rig.pitch=25.0;rig.dist=7.4;rig.snap()
 	var view:=FishingView.new();view.name="Fishing_view";add_child(view);view.setup(player,water)
+	var marker := world.farm.lakeside.get_node("Fishing_marker_"+spot_id) as MeshInstance3D
+	marker.hide()
+	world.farm.water_mat.set_shader_parameter("angling",true)
 	await ui.open_fishing(spot_id,view)
+	world.farm.water_mat.set_shader_parameter("angling",false)
+	marker.show()
 	rig.yaw=old_view.x;rig.pitch=old_view.y;rig.dist=old_view.z;rig.snap()
 
 func _start_audio() -> void:

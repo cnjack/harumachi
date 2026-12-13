@@ -12,7 +12,7 @@ func prepare(world: WorldBuilder) -> void:
 		assert(mesh.transform.is_equal_approx(Transform3D.IDENTITY), "Candidate must retain the source coordinate system")
 		candidates[str(mesh.name)] = mesh.mesh
 	for mesh: MeshInstance3D in WorldBuilder.find_meshes(world):
-		if not str(world.get_path_to(mesh)).begins_with("Farm/Lakeside/P_bridge/"): continue
+		if not str(world.get_path_to(mesh)).begins_with("Farm/P_bridge/"): continue
 		assert(candidates.has(str(mesh.name)))
 		var candidate: Mesh = candidates[str(mesh.name)] as Mesh
 		var source: Mesh = mesh.mesh

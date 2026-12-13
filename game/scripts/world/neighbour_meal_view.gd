@@ -120,9 +120,9 @@ func layout_reason() -> String:
 	if not spot_clear(left) or not spot_clear(right):return "这里伸出了桌面，或挡住取茶。把碗移回空面。"
 	return ""
 
-func play_eat(actor: Node3D,iid: String) -> String:
+func play_eat(actor: Node3D,iid: String,shared_dish: bool=false) -> String:
 	if not MealModels.can_display(iid): return "这份先收着，还没有摆上桌。"
-	var at: Vector3=spare_meal_surface()
+	var at: Vector3=spare_meal_surface(shared_dish)
 	var entry: Dictionary=NeighbourMeals.current()
 	acting_portion=-1
 	if not entry.is_empty() and iid in [NeighbourMeals.gift_id(entry),NeighbourMeals.rice_id(entry)]:
@@ -130,25 +130,46 @@ func play_eat(actor: Node3D,iid: String) -> String:
 		at=bowl_at(acting_portion)
 	if not at.is_finite():return "杯边还没留好碗的位置，先把小菜收着。"
 	action_running=true;sync_state()
-	var action:=LivingAction.new();s.main.add_child(action);action.surface_at=at;action.duration=.08 if s.ui.instant else 1.8;action.setup(actor,"eat",iid)
+	var action:=LivingAction.new();s.main.add_child(action);action.surface_at=at;action.duration=.08 if s.ui.instant else 1.8;action.allow_cancel=shared_dish;action.setup(actor,"eat",iid)
 	if action.meal_food==null:
 		action.queue_free();action_running=false;acting_portion=-1;sync_state()
 		return "这份先收着，还没有摆上桌。"
 	last_meal_surface=action.surface_at
 	var camera: Camera3D=null;var original: Camera3D=s.get_viewport().get_camera_3d()
 	if not s.ui.instant:
-		camera=Camera3D.new();s.main.add_child(camera);camera.global_position=at+Vector3(.8,1.3,1.7);camera.look_at(at);camera.fov=40;camera.make_current();s.ui.dlg.hide()
+		camera=Camera3D.new()
+		s.main.add_child(camera)
+		if shared_dish:
+			s.npcs.haru.face(at)
+			s.player.face_towards(at)
+			var people := (actor.global_position + s.player.global_position)*.5
+			var focus := at.lerp(people,.55)
+			focus.y = at.y + .19
+			camera.global_position = at + Vector3(-1.32,1.11,1.91)
+			camera.look_at(focus)
+			camera.fov=37.
+		else:
+			camera.global_position=at+Vector3(.8,1.3,1.7)
+			camera.look_at(at)
+			camera.fov=40
+		camera.make_current()
+		s.ui.dlg.hide()
 	while not action.finished: await s.get_tree().process_frame
+	var cancelled := action.cancelled
 	action.queue_free();action_running=false;acting_portion=-1
 	if is_instance_valid(camera):
 		if is_instance_valid(original): original.make_current()
 		camera.queue_free();s.ui.dialogue_begin()
-	sync_state();return ""
+	sync_state()
+	return "这份先收好，下次再分。" if cancelled else ""
 
-func spare_meal_surface() -> Vector3:
+func spare_meal_surface(shared_dish: bool=false) -> Vector3:
 	var entry: Dictionary=NeighbourMeals.current();var at: Vector3=surface()
 	if not at.is_finite():return Vector3.INF
-	for offset: Vector3 in [Vector3(-.6,0,.2),Vector3(.6,0,.2),Vector3(-.6,0,-.05),Vector3(.6,0,-.05)]:
+	var positions: Array[Vector3] = [Vector3(-.6,0,.2),Vector3(.6,0,.2),Vector3(-.6,0,-.05),Vector3(.6,0,-.05)]
+	# Start on the near corner between the two people, outside the tray and any reserved bowls.
+	if shared_dish: positions.push_front(Vector3(.62,0,-.25))
+	for offset: Vector3 in positions:
 		var candidate: Vector3=at+offset
 		if not spot_clear(candidate):continue
 		var clear: bool=true

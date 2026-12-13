@@ -1,5 +1,11 @@
 # 模型、工程与交付流程
 
+## 镜波湖、木牌与邻里分食（2026-12-13）
+
+`art/tools/lakeside_carpentry.py` 使用原 MS01 立柱和手绘桥木，生成两种路牌和独立钓台。`art/tools/repair_noticeboard_mount.py` 从原始公告栏重建贴合面。重新导出后跑 `level_check.py` 和带 `art/models/model_quality_contracts.json` 的 `model_audit.py`，更新测量报告后再做 Godot 导入。
+
+`--only=lake-life` 共 30 项。原生检查分别用 `--lake-demo` 和 `--daily-life-demo --qa-fish-share --qa-bakery-sample`。后者用固定位置和渔获复现分食，保留真实选择、动作、存读档与隔天对话。完整命令、截图和性能范围见[实机与回归记录](LAKE_LIFE_20261213.md)。
+
 ## 实时神经预览测量（2026-10-26）
 
 `tools/neural_rendering_poc/live_game.gd` 与外部应用 `--live-trial` 同时运行；`run_live.py` 串行采集两场景原生、捕获、512/768 与 30/60 捕获配置，`analyze_live.py` 区分游戏、处理、预览和覆盖窗口。源帧 ID 与非零 Metal 呈现时间配对；零时间戳不以 GPU 完成代替。录屏另跑，不与计时重叠，结果不能称为输入到光子。使用隔离存档、静音和现有显示器，结束后发送 quit 并核对存档摘要。见[方法与覆盖兼容性限制](NEURAL_RENDERING_LIVE_20261026.md)及[工具命令](../../tools/neural_rendering_poc/README.md)。
@@ -14,7 +20,7 @@
 
 ## 跑步、农场与捞金鱼对照（2026-10-25）
 
-当前完整回归 2861 项，解压包完整演示 211 项通过。`--only=farm-fish-feedback` 共 16 项，覆盖实际农场材质、旧桥装饰后的最终颜色、城镇隔离、道路和小游戏游动。新增断言先在旧版本失败，再验证新版本；现有材质检查同时识别新木材着色器，仍核对原纹理、木件分区和重复覆盖。
+该批次完整回归 2861 项，解压包完整演示 211 项通过。`--only=farm-fish-feedback` 共 16 项，覆盖实际农场材质、旧桥装饰后的最终颜色、城镇隔离、道路和小游戏游动。新增断言先在旧版本失败，再验证新版本；现有材质检查同时识别新木材着色器，仍核对原纹理、木件分区和重复覆盖。
 
 `author_crossbody_running_style.py --compact` 只接受明确的 revision3 源，只改 run 六条旋转曲线。导出后同步游戏、素材库、`model_audit.measure()` 和静止 `level_check.py` 实测，不复制旧摘要。最终源为 `art/models/character_run_compact_20261025/exports/`，清单为 `art/manifests/character_run_compact_20261025.json`。原衣物认证保留历史范围，新源失配时继续完整辅助，不补签旧证明。
 
@@ -396,7 +402,7 @@ Godot 这边是 `Audio` 自动加载（`game/scripts/autoload/audio.gd`）：
 
 - **测试入口（2026-10-24）**：F5 用于普通试玩；F6 误开 `tests.tscn` 会回到标题。测试必须同时提供 `--run-tests` / `--only=…` / `--out=…` / `--test-db=…` 中的显式参数，以及真正独立的存档目录。例如 `HARUMACHI_SAVE_DIR="$(mktemp -d /tmp/harumachi-tests.XXXXXX)" timeout 240 ./tools/godot --headless --audio-driver Dummy --path game res://scenes/tests.tscn -- --only=dialogue-ui --out=/tmp/dialogue-ui.json`。对话专项现为 24 项，座位专项 27 项；完整回归未在本轮重跑。入口负例和复现见 [INTERACTION_ENTRY_20261024.md](INTERACTION_ENTRY_20261024.md)，独立检查为 `python3 tools/check_test_entry.py`。
 
-- 自动测试：`res://scenes/tests.tscn`，当前 2861 项独占完整功能回归通过、退出 0，见[跑步、农场与捞金鱼](RUN_FARM_FISH_20261025.md)。独立 `HARUMACHI_SAVE_DIR`、超时和 SCRIPT/SHADER ERROR 检查必须同时使用，全量不与其他 Godot 并发。原 5mm 衣面、12cm 模板及 8ms 求解门槛不变。dummy renderer 与主动制造的保存失败日志已分类，不能称为严格零 ERROR；最终数量以 JSON 报告为准。
+- 自动测试：`res://scenes/tests.tscn`，当前 2891 项独占完整功能回归通过、退出 0，见[实机与回归记录](LAKE_LIFE_20261213.md)。独立 `HARUMACHI_SAVE_DIR`、超时和 SCRIPT/SHADER ERROR 检查必须同时使用，全量不与其他 Godot 并发。原 5mm 衣面、12cm 模板及 8ms 求解门槛不变。dummy renderer 与主动制造的保存失败日志已分类，不能称为严格零 ERROR；最终数量以 JSON 报告为准。
 - 卡顿检查要让时钟实际推进，记录逐帧耗时，不能只看平均FPS。工具`evidence/desktop_stutter_20261007/perf_probe.gd`的`--fixed`模式在真实起床卧室和商店街记录480帧，截图回读放在计时之后；使用固定引擎、置顶原生窗口和独立存档。运动清晰度检查在固定镜头距离下核对人物与镜头的渲染插值位置，镜头避障另跑`--only=camera-body`。桌面缓存用晚会专项检查移动、旋转后的实际食物支撑；方法与结果见[卡顿修复](DESKTOP_STUTTER_20261008.md)。
 - 自动演示：普通标题入口`--autoplay`沿实际碰撞路径、Story交互、摆放控制器、料理面板、灯笼输入、日历赴约和拍照完成新夏季至Q15，检查控制与保存恢复。本轮解压包205项通过，最终报告及关键截图在本轮证据目录。自动对白与阶段暂停明确记录，不作为自然四小时；`--showcase`是节日展示夹具。打印的AP mark/frame用于录像剪辑。
 - 录制时游戏窗口不能被别的窗口完全挡住：macOS 会停止给被挡住的窗口画帧，演示就停在原地。本会话按用户要求只使用现有显示器，不创建或启动虚拟屏幕；实测屏幕编号与 Godot 像素坐标后设置 `--screen`、`-t --position`，并在测试进程使用 `--audio-driver Dummy`。以下历史命令中的机位须按当前可见屏幕调整。

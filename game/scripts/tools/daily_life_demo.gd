@@ -6,6 +6,7 @@ var folder := ""
 var failures: Array[String] = []
 var shots: Array[String] = []
 var seen_actions: Array[String] = []
+var share_stage := ""
 var _qa_bakery_sample_captures: Array[Dictionary] = []
 const DAILY_QA_CAPTURE = preload("res://scripts/tools/activity_visual_capture.gd")
 var _daily_qa_capture_ms: int = 0
@@ -16,6 +17,7 @@ func _ready() -> void:
 		if arg.begins_with("--evidence="): folder = arg.substr(11)
 	if folder == "": folder = "/tmp/harumachi-daily-demo"
 	DirAccess.make_dir_recursive_absolute(folder)
+	while not main.loading_ready: await get_tree().process_frame
 	await frames(25)
 	GameState.new_game()
 	GameState.clock_paused = true
@@ -59,17 +61,52 @@ func _ready() -> void:
 	await use_point("life_tea", [1, 1])
 	check("tea rest does not accept planting", DailyLife.done("tea") and GameState.qstate("Q03") == "locked" and GameState.crop_stage == 0)
 	await shot("05_tea_result")
+	var sharing := "--qa-fish-share" in OS.get_cmdline_user_args()
+	if sharing: await share_trout()
 	GameState.advance_day()
 	GameState.minute = 12.0 * 60
 	main.update_npcs(true)
 	main.story.daily.view.sync_state()
+	if sharing:
+		share_stage = "return_"
+		await use_point("life_tea", ["今天只聊麦茶"])
+		share_stage = ""
+		check("next-day visit acknowledges the actual shared meal once", DailyLife.state().get("shared_fish",{}).get("recalled",false))
+		await frames(15)
+		await tap(KEY_J)
+		await frames(12)
+		var inspected := false
+		for button: Button in main.ui.modal_layer.find_children("*","Button",true,false):
+			if button.is_visible_in_tree() and "春的麦茶" in button.text:
+				await click(button.get_global_rect().get_center())
+				await frames(8)
+				await shot("05_return_journal")
+				for label: Label in main.ui.modal_layer.find_children("*","Label",true,false):
+					if label.is_visible_in_tree() and "虹鳟炊饭" in label.text: inspected=true
+				break
+		check("J shows the dish that was actually shared",inspected)
+		await tap(KEY_ESCAPE)
+		await frames(8)
 	var bakery_sample: bool = "--qa-bakery-sample" in OS.get_cmdline_user_args()
 	if bakery_sample:
 		# Re-observe the actual third-day meal rather than reusing first-home-meal
 		# screenshots. Ordinary demos retain the original paper-helping choice.
 		seen_actions.erase("eat")
 		seen_actions.erase("eat_empty")
-	await use_point("life_bakery_card", [1 if bakery_sample else 0])
+	main.ui.refresh_hud()
+	await frames(20)
+	if main.shopkeeper_present("bakery"):
+		await use_point("life_bakery_card", [])
+		check("the outdoor card directs the player inside without completing the scene",not DailyLife.done("card") and "正门" in DailyLife.hint("card"))
+		await use_point("bakery", [])
+		await frames(15)
+		check("E enters the shop with Ren present",main.in_room and main.room_kind=="bakery" and main.npcs.ren.is_visible_in_tree())
+		await shot("06_bakery_entry")
+		await use_point("life_bakery_card_in", [1 if bakery_sample else 0])
+		await shot("06_inside_result")
+		if main.in_room: await main.exit_interior()
+	else:
+		await use_point("life_bakery_card", [1 if bakery_sample else 0])
 	if bakery_sample:
 		check("native bakery tasting eats the reserved sample and records tasting without helping the paper", DailyLife.event("card").get("tasted", false) and not DailyLife.event("card").get("helped_sign", false) and not GameState.has("life_bread_sample"))
 		check("the real bakery eating action was photographed before and after eating", _qa_bakery_sample_captures.size() == 2)
@@ -85,17 +122,47 @@ func _ready() -> void:
 	check("meal table cut and supported tea pause rendered", seen_actions.has("eat") and seen_actions.has("eat_empty") and seen_actions.has("sip"))
 	var file := FileAccess.open(folder.path_join("native-demo.json"), FileAccess.WRITE)
 	var report: Dictionary = {"engine": Engine.get_version_info().string, "passed": failures.is_empty(), "failures": failures, "shots": shots, "input": "E / numeric choices / mouse cook / J / Escape", "scope": "fixture-positioned three-day sample; not human fun evidence", "facts": facts}
+	if sharing: report.fish_share = "Deterministic afternoon catch and kitchen fixture. Real tea choices, table action, SQLite reload, next-day dialogue and journal."
 	if bakery_sample: report.bakery_sample = {"scope": "Real third-day life_bakery_card E interaction and tasting choice; actual LivingAction surfaces captured without moving the meal.", "captures": _qa_bakery_sample_captures}
 	file.store_string(JSON.stringify(report, "  "))
 	Audio.silence()
 	get_tree().quit(0 if failures.is_empty() else 1)
+
+func share_trout() -> void:
+	# The timed cast itself is covered by --lake-demo. Isolate the kitchen and
+	# return visit with a deterministic legal selection at the afternoon bend.
+	GameState.minute=16.*60.
+	GameState.borrow_fishing_kit()
+	var ticket:=GameState.begin_fishing("fish_bend",.99,.5)
+	if not ticket.has("ticket"):
+		failures.append("no afternoon ticket")
+		return
+	var catch_result:=GameState.land_fish(ticket.ticket,.75)
+	GameState.add_item("rice",1,true)
+	GameState.add_item("soy_sauce",1,true)
+	var why:=GameState.craft("trout_rice")
+	check("trout caught and cooked with rice and soy",catch_result.get("fish","")=="fish_trout" and why.is_empty() and GameState.count("trout_rice")==1)
+	main.update_npcs(true)
+	await frames(10)
+	share_stage="share_"
+	seen_actions.erase("eat")
+	seen_actions.erase("eat_empty")
+	await use_point("life_tea",["和春分一份鱼料理","和春分一份虹鳟炊饭"])
+	share_stage=""
+	check("the shared bowl empties and the single portion is gone",seen_actions.has("eat_empty") and GameState.count("trout_rice")==0 and DailyLife.state().get("shared_fish",{}).get("who","")=="haru")
+	GameState.save_game()
+	GameState.flags.erase("daily_life")
+	check("SQLite retains the shared dish",GameState.load_game() and DailyLife.state().get("shared_fish",{}).get("item","")=="trout_rice")
+	GameState.clock_paused=true
+
 
 func check(label: String, ok: bool) -> void:
 	print(("PASS " if ok else "FAIL ") + label)
 	if not ok: failures.append(label)
 
 func frames(n: int) -> void:
-	for _index in n: await get_tree().physics_frame
+	# Catch-up physics steps can all occur before one rendered input dispatch.
+	for _index in n: await get_tree().process_frame
 
 func tap(key: Key) -> void:
 	var event := InputEventKey.new()
@@ -142,7 +209,7 @@ func use_point(id: String, picks: Array) -> void:
 	main.player.face_towards(point.global_position)
 	main.rig.snap()
 	await frames(10)
-	if main.player.target != point and main.npcs.has(id):
+	if main.player.target != point:
 		# The fixture tests a valid E approach, not a forced target pointer through another point.
 		for alternative: Vector3 in [Vector3.RIGHT, Vector3.LEFT, Vector3.FORWARD]:
 			main.player.global_position = Vector3(point.global_position.x, .1, point.global_position.z) + alternative * 1.15
@@ -185,8 +252,8 @@ func use_point(id: String, picks: Array) -> void:
 				var observation: String="observe_%s_%s_%d" % [observer,WorkshopProject.state().mount,int(float(WorkshopProject.state().height)*100)]
 				if not seen_actions.has(observation): seen_actions.append(observation);await shot(observation)
 			if not captured:
-				await frames(22)
-				await shot("dialogue_" + id)
+				await frames(48)
+				await shot(share_stage + "dialogue_" + id)
 				captured = true
 			if main.ui.dlg_choices.visible:
 				await frames(4)
@@ -229,7 +296,7 @@ func shot_action(action: LivingAction, label: String) -> void:
 	# frame. Hold only its presentation clock until that exact state is captured.
 	var was_processing: bool = action.is_processing()
 	action.set_process(false)
-	await shot(label)
+	await shot(share_stage + label)
 	if is_instance_valid(action): action.set_process(was_processing)
 	else: failures.append("action disappeared during screenshot " + label)
 

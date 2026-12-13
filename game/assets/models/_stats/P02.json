@@ -3,10 +3,11 @@
  "src": "../library/signage/P02.glb",
  "provider": "Hunyuan 3.1 with local planar notice mount",
  "preserve_parts": true,
+ "preserve_source_materials": false,
  "origin_preserved": true,
  "tris": 8222,
  "tex": 1024,
- "bytes": 596860,
+ "bytes": 597052,
  "godot_size_m_xyz": [
   2.7185,
   2.3008,

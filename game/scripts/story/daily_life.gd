@@ -119,7 +119,66 @@ static func hint(id: String, house_room: String = "") -> String:
 		return "看看厨房碗柜上的食材便笺；也可以先安顿。"
 	if id == "tea":
 		return "春在菜圃时，去育苗台旁的麦茶托盘看看。"
-	return "莲有空时，看看面包推车旁的小纸牌；改天也行。"
+	return preload("res://scripts/world/shopkeeper_presence.gd").bakery_hint()
+
+
+# Only the participant who finished a real portion gets a recollection.
+# Use ordinary food IDs. Event batches, raw fish and held portions never qualify.
+const FISH_DISHES := {
+	"trout_rice": "那碗虹鳟炊饭，米粒里也有鱼的鲜味。我把锅底那一口留到最后才吃。",
+	"grilled_ayu": "你带来的盐烤香鱼，鱼皮烤得脆脆的，和麦茶真搭。",
+	"crucian_soup": "还记得那碗鲫鱼味噌汤吗？喝完身上暖和了，我才去给花浇水。",
+	"carp_kanroni": "那条鲤鱼炖得真入味。下回我也试着放一点糖。",
+	"butter_bass": "你煎的湖鲈真香，连小桌边都留着黄油味。",
+	"eel_rice": "上回那碗鳗鱼饭，酱汁渗到饭底了。那几口最香。"
+}
+
+
+static func can_share(iid: String) -> bool:
+	var last: Dictionary = state().get("shared_fish", {})
+	return done("tea") and (last.is_empty() or last.get("recalled",false)) and FISH_DISHES.has(iid) and GameState.unreserved_count(iid)>0
+
+
+static func share_catch(iid: String, table: StoryNeighbourMeals) -> String:
+	if not table.at_table() or not can_share(iid):
+		return "这份先收好，等和春在小桌旁坐定再分。"
+	if not GameState.remove_item(iid,1):
+		return "手边已经没有这道菜了。"
+	state()["shared_fish"] = {"who":"haru","item":iid,"day":GameState.day,"recalled":false}
+	GameState.state_changed.emit()
+	GameState.save_game()
+	return ""
+
+
+static func recollection(who: String) -> String:
+	var last: Dictionary = state().get("shared_fish",{})
+	if last.get("who","") != who or last.get("recalled",true) or int(last.day) >= GameState.day: return ""
+	return str(FISH_DISHES.get(last.item,""))
+
+
+static func memory(id: String) -> String:
+	var e := event(id)
+	if not done(id): return ""
+	match id:
+		"meal":
+			var line := "回家做了两个饭团，趁热吃了一个，另一个包起来了。" if e.get("ate",false) else "回家做了两个饭团，把两份都包好了。"
+			if state().has("last_fish_dish"): line += "\n后来吃了自己做的" + GameState.item_name(state().last_fish_dish) + "。"
+			var sale: Dictionary = GameState.fishing.get("last_sale",{})
+			if not sale.is_empty(): line += "\n上次卖了 %d 条%s，收到 %d 生活币。" % [int(sale.amount),GameState.item_name(sale.id),int(sale.coins)]
+			return line
+		"tea":
+			var line := "在育苗台旁喝了杯%s麦茶，%s" % ["冰" if e.get("temperature",0)==0 else "常温","问春怎么帮忙种菜。" if e.get("help_intent",false) else "和春一起歇了一会儿。"]
+			var meal: Dictionary = state().get("shared_fish",{})
+			if not meal.is_empty():
+				line += "\n第 %d 天，和春分了一份%s。" % [int(meal.day),GameState.item_name(meal.item)]
+				if meal.recalled: line += "后来再见面，她还记得那一口。"
+			return line
+		"card":
+			if e.get("main_market",false): return "和街坊们一起，在庭院办了小集市。"
+			if e.get("helped_sign",false): return "帮莲扶正了试吃的小纸牌。他把字写大了。"
+			if e.get("tasted",false): return "尝了莲切的小份菠萝包，外面脆脆的。"
+			return "看了莲的小纸牌，站着聊了一会儿。"
+	return ""
 
 
 static func claim_meal() -> String:
@@ -247,6 +306,7 @@ static func eat_food(iid: String,together: bool=false) -> String:
 	if not edible(iid) or G.unreserved_count(iid) < 1:
 		return "这份已经预留，或者还没做好。先留着它。"
 	G.remove_item(iid, 1)
+	if FISH_DISHES.has(iid): state()["last_fish_dish"] = iid
 	SummerProjects.record_eaten(iid)
 	SummerGathering.record_eaten(iid)
 	FoodPurpose.record_eaten(iid,together)

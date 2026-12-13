@@ -29,7 +29,7 @@ static func places(region: String) -> Array[Dictionary]:
 		out.append({"id":"toolshed","name":"田中的工具屋","icon":"hall","at":Vector2(-8.7,-6.2),"info":"侧门进工作屋；原种子铺仍在正门"})
 		for spot_id: String in LakesideLayout.SPOTS:
 			var spec: Dictionary=LakesideLayout.SPOTS[spot_id]
-			out.append({"id":spot_id,"name":spec.name,"icon":"fish","at":spec.stand,"info":"晴川钓点" if spec.habitat=="river" else "镜波湖钓点"})
+			out.append({"id":spot_id,"name":spec.name,"icon":"fish","at":spec.stand,"info":GameState.spot_fish_hint(spot_id)})
 	for place: Dictionary in out:place["region"]=region
 	return out
 

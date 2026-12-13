@@ -1,21 +1,23 @@
 {
  "id": "R09",
- "src": "raw/modular_props_20261015/ready/R09.glb",
- "provider": "Local assembly of original Hyper3D modular sources, 2026-10-15",
+ "src": "../library/signage/R09.glb",
+ "provider": "MS01 Hyper3D upright and locally modelled bevelled signs, 2026-12-13",
  "preserve_parts": true,
+ "preserve_source_materials": false,
  "origin_preserved": true,
- "tris": 26000,
+ "tris": 7160,
  "tex": 2048,
- "bytes": 1557280,
+ "bytes": 753548,
  "godot_size_m_xyz": [
-  1.54,
+  1.598,
   2.2005,
-  0.2055
+  0.2297
  ],
  "mesh_nodes": [
   "Arrow_0",
   "Arrow_1",
   "Arrow_2",
+  "Fasteners",
   "Post"
  ]
 }

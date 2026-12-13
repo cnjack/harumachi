@@ -2,7 +2,7 @@
 uniform sampler2D reflected_scene:hint_screen_texture,repeat_disable,filter_linear_mipmap;
 uniform bool scene_reflections=true;
 
-vec3 poc_view_depth(vec2 uv,mat4 inverse_projection){
+vec3 lake_view_depth(vec2 uv,mat4 inverse_projection){
  float depth_value=textureLod(scene_depth,uv,0.).r;
  #if CURRENT_RENDERER == RENDERER_COMPATIBILITY
  vec3 ndc=vec3(uv*2.-1.,depth_value*2.-1.);
@@ -13,7 +13,7 @@ vec3 poc_view_depth(vec2 uv,mat4 inverse_projection){
  return result.xyz/result.w;
 }
 
-vec4 poc_scene_reflection(vec3 origin,vec3 direction,mat4 projection,mat4 inverse_projection,mat4 inverse_view,float water_y){
+vec4 lake_scene_reflection(vec3 origin,vec3 direction,mat4 projection,mat4 inverse_projection,mat4 inverse_view,float water_y){
  if(!scene_reflections)return vec4(0);
  float travel=.22;
  float previous=0.;
@@ -24,7 +24,7 @@ vec4 poc_scene_reflection(vec3 origin,vec3 direction,mat4 projection,mat4 invers
   vec4 clip=projection*vec4(point,1.);
   vec2 uv=clip.xy/clip.w*.5+.5;
   if(any(lessThan(uv,vec2(.002)))||any(greaterThan(uv,vec2(.998))))break;
-  vec3 surface=poc_view_depth(uv,inverse_projection);
+  vec3 surface=lake_view_depth(uv,inverse_projection);
   float difference=surface.z-point.z;
   if(difference>0.){
    float low=previous,high=travel;
@@ -33,13 +33,13 @@ vec4 poc_scene_reflection(vec3 origin,vec3 direction,mat4 projection,mat4 invers
     vec3 probe=origin+direction*middle;
     vec4 probe_clip=projection*vec4(probe,1.);
     vec2 probe_uv=probe_clip.xy/probe_clip.w*.5+.5;
-    float gap=poc_view_depth(probe_uv,inverse_projection).z-probe.z;
+    float gap=lake_view_depth(probe_uv,inverse_projection).z-probe.z;
     if(gap>0.)high=middle;else low=middle;
    }
    point=origin+direction*high;
    clip=projection*vec4(point,1.);
    uv=clip.xy/clip.w*.5+.5;
-   surface=poc_view_depth(uv,inverse_projection);
+   surface=lake_view_depth(uv,inverse_projection);
    vec3 real_surface=(inverse_view*vec4(surface,1.)).xyz;
    float thickness=.16+high*.014;
    float gap=surface.z-point.z;

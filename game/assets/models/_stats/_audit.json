@@ -2453,7 +2453,7 @@
     "CH_aoi": {
       "id": "CH_aoi",
       "sha256": "ec8504eb16c06ce378b1c08c951beb5727773f2670967978c836f7e0e7edeeda",
-      "source_mtime": 1792898221.028847,
+      "source_mtime": 1792921537.8266761,
       "triangles": 92351,
       "bounds_godot": {
         "min": [
@@ -2504,7 +2504,7 @@
     "CH_haru": {
       "id": "CH_haru",
       "sha256": "ded7df758780201e0757885173912e844b204b794f4c7627fd912ee4ded8fed1",
-      "source_mtime": 1792898219.888723,
+      "source_mtime": 1792921537.8299751,
       "triangles": 89683,
       "bounds_godot": {
         "min": [
@@ -2555,7 +2555,7 @@
     "CH_kazuko": {
       "id": "CH_kazuko",
       "sha256": "dc3be276155cc85514442d32d6bfbdace421ae1bc48a7fa7d9936f5170a13491",
-      "source_mtime": 1792898223.407763,
+      "source_mtime": 1792921537.8454893,
       "triangles": 97948,
       "bounds_godot": {
         "min": [
@@ -2606,7 +2606,7 @@
     "CH_mio": {
       "id": "CH_mio",
       "sha256": "a7a0dc058569505f06a0ddc9227e203079f7215596cf9181a9df72e14689978c",
-      "source_mtime": 1792898217.353081,
+      "source_mtime": 1792921537.8746758,
       "triangles": 96748,
       "bounds_godot": {
         "min": [
@@ -2661,7 +2661,7 @@
     "CH_ren": {
       "id": "CH_ren",
       "sha256": "480c39953fe09ac800fa5c0d8402a43296372e72ac569ceeea37ae45c7230e3f",
-      "source_mtime": 1792898218.64062,
+      "source_mtime": 1792921537.882319,
       "triangles": 94957,
       "bounds_godot": {
         "min": [
@@ -2712,7 +2712,7 @@
     "CH_sora": {
       "id": "CH_sora",
       "sha256": "22f967a720acbefb144918446d269e65db05c0f56ff20586a5dfd7fc1c71f3a1",
-      "source_mtime": 1792898168.564337,
+      "source_mtime": 1792921537.8868735,
       "triangles": 94032,
       "bounds_godot": {
         "min": [
@@ -2767,7 +2767,7 @@
     "CH_tanaka": {
       "id": "CH_tanaka",
       "sha256": "2405cc1af4bc8b84f98d380713cb2bc8940ea3e30afa0dc4b815380983deb167",
-      "source_mtime": 1792899351.079583,
+      "source_mtime": 1792921537.8937213,
       "triangles": 89902,
       "bounds_godot": {
         "min": [
@@ -9540,8 +9540,8 @@
     },
     "P02": {
       "id": "P02",
-      "sha256": "84bb95932579bff21d09a5a6852e446b1baed33725eb89b9b1708c5b54b3ba45",
-      "source_mtime": 1792822108.067028,
+      "sha256": "4e076bc468af704d692ed42a40c1fe62b3bc537335ce9f55aa2f4bf2e30329db",
+      "source_mtime": 1797145002.1780403,
       "triangles": 8222,
       "bounds_godot": {
         "min": [
@@ -9573,17 +9573,17 @@
         "boundary_edge_fraction": 0.0037
       },
       "uv_density_px_m": {
-        "p10": 139.39,
-        "median": 153.1
+        "p10": 136.71,
+        "median": 153.0
       },
       "material_density_px_m": {
         "M_P02": {
-          "p10": 139.39,
-          "median": 153.1
+          "p10": 136.71,
+          "median": 153.0
         }
       },
       "node_density_px_m": {
-        "P02": 153.1
+        "P02": 153.0
       },
       "untextured_area_fraction": 0.0,
       "inherited_pbr_maps": 0,
@@ -10698,6 +10698,59 @@
       "inherited_pbr_maps": 0,
       "metallic_max": 0
     },
+    "P_fishing_pier": {
+      "id": "P_fishing_pier",
+      "sha256": "0f10df5856e672ace4b35df87c74e0ec15fb6592e9caccc168017297269391a6",
+      "source_mtime": 1797144334.2046676,
+      "triangles": 7044,
+      "bounds_godot": {
+        "min": [
+          -1.5180000066757202,
+          -1.850000023841858,
+          -4.800000190734863
+        ],
+        "max": [
+          1.5180000066757202,
+          0.6050000190734863,
+          4.800000190734863
+        ]
+      },
+      "size_m": [
+        3.0360000133514404,
+        2.4550000429153442,
+        9.600000381469727
+      ],
+      "surface_area_m2": 149.193,
+      "albedo_image_sizes": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "topology": {
+        "components": 180,
+        "largest_component_area_fraction": 0.2888,
+        "boundary_edge_fraction": 0.003
+      },
+      "uv_density_px_m": {
+        "p10": 679.01,
+        "median": 679.11
+      },
+      "material_density_px_m": {
+        "Cedar": {
+          "p10": 679.01,
+          "median": 679.11
+        }
+      },
+      "node_density_px_m": {
+        "Piles": 679.11,
+        "planks_Cedar": 679.11,
+        "Stringers": 679.11
+      },
+      "untextured_area_fraction": 0.3233,
+      "inherited_pbr_maps": 0,
+      "metallic_max": 0
+    },
     "P_gondola": {
       "id": "P_gondola",
       "sha256": "b1db7c29dde10fc1227060028095e5bf839e08d08db68a3fc0e6293c11bb2d81",
@@ -11119,54 +11172,50 @@
     },
     "P_signpost": {
       "id": "P_signpost",
-      "sha256": "269bddba419ce35ce5f84350eaa4d8c1e763c52bae66880bca321c2842c736e8",
-      "source_mtime": 1792038617.1837234,
-      "triangles": 26000,
+      "sha256": "3e4c86b0aa4377a8242865f6b28ce04f5ab11fff7d7696812ae7f2cd4137235a",
+      "source_mtime": 1797144334.2938697,
+      "triangles": 7160,
       "bounds_godot": {
         "min": [
-          -0.770011454263229,
+          -0.8060000259161548,
           -7.4763370321306866e-06,
-          -0.14216586330860567
+          -0.2262936896861995
         ],
         "max": [
-          0.7700114548206329,
+          0.792000025510788,
           2.200500726699829,
-          0.3492489892508803
+          0.28480839131850016
         ]
       },
       "size_m": [
-        1.540022909083862,
+        1.5980000514269428,
         2.2005082030368612,
-        0.491414852559486
+        0.5111020810046997
       ],
-      "surface_area_m2": 2.651,
+      "surface_area_m2": 3.189,
       "albedo_image_sizes": [
+        [
+          1254,
+          1254
+        ],
         [
           2048,
           2048
         ]
       ],
       "topology": {
-        "components": 485,
-        "largest_component_area_fraction": 0.4444,
-        "boundary_edge_fraction": 0.5276
+        "components": 63,
+        "largest_component_area_fraction": 0.3693,
+        "boundary_edge_fraction": 0.446
       },
       "uv_density_px_m": {
-        "p10": 1263.41,
-        "median": 2001.89
+        "p10": 831.65,
+        "median": 831.65
       },
       "material_density_px_m": {
-        "Hyper3D_OriginalAtlas_MS02_arrow_board": {
-          "p10": 1951.88,
-          "median": 2194.71
-        },
-        "Hyper3D_OriginalAtlas_MS02_arrow_board.001": {
-          "p10": 1951.88,
-          "median": 2194.71
-        },
-        "Hyper3D_OriginalAtlas_MS02_arrow_board.002": {
-          "p10": 1951.88,
-          "median": 2194.71
+        "Cedar": {
+          "p10": 760.77,
+          "median": 831.65
         },
         "Hyper3D_OriginalAtlas_MS01_signpost": {
           "p10": 1155.13,
@@ -11174,12 +11223,12 @@
         }
       },
       "node_density_px_m": {
-        "Arrow_0": 2194.71,
-        "Arrow_1": 2194.71,
-        "Arrow_2": 2194.71,
+        "Arrow_0": 831.65,
+        "Arrow_1": 831.65,
+        "Arrow_2": 831.65,
         "Post": 1379.43
       },
-      "untextured_area_fraction": 0.0,
+      "untextured_area_fraction": 0.0075,
       "inherited_pbr_maps": 0,
       "metallic_max": 0
     },
@@ -11499,54 +11548,50 @@
     },
     "R09": {
       "id": "R09",
-      "sha256": "6fec8133d9e57d1183c06f1f2c8bbf9df8ba3fdbe70c08109743bba6192d5751",
-      "source_mtime": 1792038616.8554986,
-      "triangles": 26000,
+      "sha256": "558f72a4899267ec2f07f240bd938d6db76ae64ab20ce71493a9f9418fed48a9",
+      "source_mtime": 1797144334.073839,
+      "triangles": 7160,
       "bounds_godot": {
         "min": [
-          -0.770011454263229,
+          -0.7920000273466663,
           -7.4763370321306866e-06,
           -0.08068795502185822
         ],
         "max": [
-          0.7700114548206329,
+          0.8060000240802765,
           2.200500726699829,
-          0.12484479149210835
+          0.14900000133290567
         ]
       },
       "size_m": [
-        1.540022909083862,
+        1.5980000514269428,
         2.2005082030368612,
-        0.20553274651396658
+        0.22968795635476388
       ],
-      "surface_area_m2": 2.651,
+      "surface_area_m2": 3.189,
       "albedo_image_sizes": [
+        [
+          1254,
+          1254
+        ],
         [
           2048,
           2048
         ]
       ],
       "topology": {
-        "components": 486,
-        "largest_component_area_fraction": 0.4444,
-        "boundary_edge_fraction": 0.5277
+        "components": 63,
+        "largest_component_area_fraction": 0.3693,
+        "boundary_edge_fraction": 0.446
       },
       "uv_density_px_m": {
-        "p10": 1263.41,
-        "median": 2001.89
+        "p10": 831.65,
+        "median": 831.65
       },
       "material_density_px_m": {
-        "Hyper3D_OriginalAtlas_MS02_arrow_board": {
-          "p10": 1951.88,
-          "median": 2194.71
-        },
-        "Hyper3D_OriginalAtlas_MS02_arrow_board.001": {
-          "p10": 1951.88,
-          "median": 2194.71
-        },
-        "Hyper3D_OriginalAtlas_MS02_arrow_board.002": {
-          "p10": 1951.88,
-          "median": 2194.71
+        "Cedar": {
+          "p10": 760.77,
+          "median": 831.65
         },
         "Hyper3D_OriginalAtlas_MS01_signpost": {
           "p10": 1155.13,
@@ -11554,12 +11599,12 @@
         }
       },
       "node_density_px_m": {
-        "Arrow_0": 2194.71,
-        "Arrow_1": 2194.71,
-        "Arrow_2": 2194.71,
+        "Arrow_0": 831.65,
+        "Arrow_1": 831.65,
+        "Arrow_2": 831.65,
         "Post": 1379.43
       },
-      "untextured_area_fraction": 0.0,
+      "untextured_area_fraction": 0.0075,
       "inherited_pbr_maps": 0,
       "metallic_max": 0
     },
