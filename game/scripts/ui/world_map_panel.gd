@@ -12,14 +12,14 @@ func setup(game_ui: GameUI) -> void:
 	ui=game_ui
 	add_theme_constant_override("separation",14)
 	var header:=HBoxContainer.new()
-	header.add_child(UITheme.icon("map",44));header.add_child(UITheme.label("晴町漫游图",34))
+	header.add_child(UITheme.icon("map",44));header.add_child(UITheme.label("榕湾漫游图",34))
 	var spacer:=Control.new();spacer.size_flags_horizontal=Control.SIZE_EXPAND_FILL;header.add_child(spacer)
 	header.add_child(UITheme.label("选择一个想去的地方",21,UITheme.INK_SOFT));add_child(header)
 	var tabs:=HBoxContainer.new();tabs.add_theme_constant_override("separation",10);add_child(tabs)
 	var group:=ButtonGroup.new()
 	for region: String in ["town","farm"]:
 		var button:=Button.new();button.name="Region_"+region
-		button.text="晴町街巷" if region=="town" else "农园 · 晴川 · 镜波湖"
+		button.text="榕湾街巷" if region=="town" else "农园 · 榕湾河 · 镜波湖"
 		button.icon=UITheme.icon_texture("home" if region=="town" else "fish")
 		button.expand_icon=true;button.add_theme_constant_override("icon_max_width",30)
 		button.custom_minimum_size=Vector2(275,48);button.toggle_mode=true;button.button_group=group

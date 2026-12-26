@@ -16,7 +16,7 @@ const PATHS := [
 	[Vector2(94, 48), Vector2(94, 45)],
 ]
 const SPOTS := {
-	"fish_river": {"species": ["fish_crucian", "fish_ayu"], "name": "晴川浅滩", "habitat": "river", "stand": Vector2(10.0, 12.0), "float": Vector2(10.8, 16.2)},
+	"fish_river": {"species": ["fish_crucian", "fish_ayu"], "name": "榕湾河浅滩", "habitat": "river", "stand": Vector2(10.0, 12.0), "float": Vector2(10.8, 16.2)},
 	"fish_bend": {"species": ["fish_trout", "fish_ayu", "fish_eel"], "name": "柳影河湾", "habitat": "river", "stand": Vector2(48.0, 19.4), "float": Vector2(50.0, 24.8)},
 	"fish_pier": {"species": ["fish_carp", "fish_bass"], "name": "镜波湖栈桥", "habitat": "lake", "stand": Vector2(94.0, 37.7), "float": Vector2(94.5, 32.5)},
 	"fish_reeds": {"species": ["fish_crucian", "fish_bass", "fish_eel"], "name": "芦苇东岸", "habitat": "lake", "stand": Vector2(136.8, 17.0), "float": Vector2(129.0, 17.5)},

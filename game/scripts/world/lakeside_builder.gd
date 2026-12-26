@@ -393,7 +393,7 @@ func _rest_places() -> void:
 	if direction:
 		LakesideMaterials.decorate_bridge(direction)
 		ClearSignage.signpost_text(direction,["镜波湖","沿河步道","钓鱼 · 木桥"])
-	_label("晴町  ←",Vector3(72,2.2,-15.3),0)
+	_label("榕湾  ←",Vector3(72,2.2,-15.3),0)
 	for id: String in LakesideLayout.SPOTS:
 		var p: Vector2=LakesideLayout.SPOTS[id].stand
 		var marker := MeshInstance3D.new()

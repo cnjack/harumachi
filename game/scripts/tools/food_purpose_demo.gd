@@ -29,7 +29,7 @@ func _ready() -> void:
 	await use_point("gathering_paper",[5,2,1,0])
 	check("self choice takes one existing plate portion into the bag",int(SummerGathering.current().remaining)==2 and GameState.count(SummerGathering.leftover_id("festival"))==1)
 	await table_shot("02_one_self_kept_two_left")
-	await use_point("gathering_paper",[0,"请春"])
+	await use_point("gathering_paper",[0,"请春婆婆"])
 	var unit: Dictionary=FoodPurpose.owned(SummerGathering.current(),"haru")
 	check("two actual walks put the same received serving on the supported tea corner",unit.state=="placed" and not unit.use.path.is_empty() and not unit.use.eaten and not unit.use.drank and int(SummerGathering.current().remaining)==1)
 	if not failures.is_empty():

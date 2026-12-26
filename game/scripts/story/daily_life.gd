@@ -3,7 +3,7 @@ extends RefCounted
 ## Persisted life-event facts. The player starts an event; mornings never play one.
 const IDS := ["meal", "tea", "card"]
 const DAYS := {"meal": 0, "tea": 1, "card": 2}
-const TITLES := {"meal": "第一顿自己的饭", "tea": "春的麦茶", "card": "莲的小纸牌"}
+const TITLES := {"meal": "第一顿自己的饭", "tea": "春婆婆的麦茶", "card": "阿松的小纸牌"}
 
 
 static func initialize(fresh: bool = false) -> void:
@@ -111,14 +111,14 @@ static func hint(id: String, house_room: String = "") -> String:
 		if house_room == "living":
 			return "从客厅的门到走廊，左转进厨房。"
 		if house_room in ["hall", "genkan"]:
-			return "沿走廊向左，穿过暖帘就是厨房。"
+			return "沿走廊向左，穿过织花门帘就是厨房。"
 		if event(id).get("cooked", false):
 			return "去厨房饭桌，吃一份或把饭团收好。"
 		if event(id).get("parcel_claimed", false):
 			return "在厨房灶台做「自家的饭团」，然后回饭桌。"
 		return "看看厨房碗柜上的食材便笺；也可以先安顿。"
 	if id == "tea":
-		return "春在菜圃时，去育苗台旁的麦茶托盘看看。"
+		return "春婆婆在菜圃时，去育苗台旁的麦茶托盘看看。"
 	return preload("res://scripts/world/shopkeeper_presence.gd").bakery_hint()
 
 
@@ -127,7 +127,7 @@ static func hint(id: String, house_room: String = "") -> String:
 const FISH_DISHES := {
 	"trout_rice": "那碗虹鳟炊饭，米粒里也有鱼的鲜味。我把锅底那一口留到最后才吃。",
 	"grilled_ayu": "你带来的盐烤香鱼，鱼皮烤得脆脆的，和麦茶真搭。",
-	"crucian_soup": "还记得那碗鲫鱼味噌汤吗？喝完身上暖和了，我才去给花浇水。",
+	"crucian_soup": "还记得那碗鲫鱼豆酱汤吗？喝完身上暖和了，我才去给花浇水。",
 	"carp_kanroni": "那条鲤鱼炖得真入味。下回我也试着放一点糖。",
 	"butter_bass": "你煎的湖鲈真香，连小桌边都留着黄油味。",
 	"eel_rice": "上回那碗鳗鱼饭，酱汁渗到饭底了。那几口最香。"
@@ -141,7 +141,7 @@ static func can_share(iid: String) -> bool:
 
 static func share_catch(iid: String, table: StoryNeighbourMeals) -> String:
 	if not table.at_table() or not can_share(iid):
-		return "这份先收好，等和春在小桌旁坐定再分。"
+		return "这份先收好，等和春婆婆在小桌旁坐定再分。"
 	if not GameState.remove_item(iid,1):
 		return "手边已经没有这道菜了。"
 	state()["shared_fish"] = {"who":"haru","item":iid,"day":GameState.day,"recalled":false}
@@ -167,7 +167,7 @@ static func memory(id: String) -> String:
 			if not sale.is_empty(): line += "\n上次卖了 %d 条%s，收到 %d 生活币。" % [int(sale.amount),GameState.item_name(sale.id),int(sale.coins)]
 			return line
 		"tea":
-			var line := "在育苗台旁喝了杯%s麦茶，%s" % ["冰" if e.get("temperature",0)==0 else "常温","问春怎么帮忙种菜。" if e.get("help_intent",false) else "和春一起歇了一会儿。"]
+			var line := "在育苗台旁喝了杯%s麦茶，%s" % ["冰" if e.get("temperature",0)==0 else "常温","问春婆婆怎么帮忙种菜。" if e.get("help_intent",false) else "和春婆婆一起歇了一会儿。"]
 			var meal: Dictionary = state().get("shared_fish",{})
 			if not meal.is_empty():
 				line += "\n第 %d 天，和春分了一份%s。" % [int(meal.day),GameState.item_name(meal.item)]
@@ -175,9 +175,9 @@ static func memory(id: String) -> String:
 			return line
 		"card":
 			if e.get("main_market",false): return "和街坊们一起，在庭院办了小集市。"
-			if e.get("helped_sign",false): return "帮莲扶正了试吃的小纸牌。他把字写大了。"
-			if e.get("tasted",false): return "尝了莲切的小份菠萝包，外面脆脆的。"
-			return "看了莲的小纸牌，站着聊了一会儿。"
+			if e.get("helped_sign",false): return "帮阿松扶正了试吃的小纸牌。他把字写大了。"
+			if e.get("tasted",false): return "尝了阿松切的小份菠萝包，外面脆脆的。"
+			return "看了阿松的小纸牌，站着聊了一会儿。"
 	return ""
 
 
@@ -236,7 +236,7 @@ static func finish_tea(temperature: int, help_intent: bool) -> String:
 	if done("tea"):
 		return ""
 	if str(event("tea").state) != "in_progress" or temperature not in [0, 1]:
-		return "春有空的时候，再一起喝一杯。"
+		return "春婆婆有空的时候，再一起喝一杯。"
 	event("tea").temperature = temperature
 	event("tea").drank = true
 	event("tea").help_intent = help_intent
@@ -253,7 +253,7 @@ static func claim_tasting() -> String:
 	var G := GameState
 	var e: Dictionary = event("card")
 	if str(e.state) != "in_progress":
-		return "先和莲聊聊这张纸牌。"
+		return "先和阿松聊聊这张纸牌。"
 	if not e.get("sample_claimed", false):
 		e.sample_claimed = true
 		G.add_item("life_bread_sample", 1, true)
@@ -270,7 +270,7 @@ static func finish_card(choice: int) -> String:
 		return "下次路过，纸牌还在这儿。"
 	if choice == 1:
 		if not G.has("life_bread_sample"):
-			return "试吃的那一小份，莲还没拿出来。"
+			return "试吃的那一小份，阿松还没拿出来。"
 		G.remove_item("life_bread_sample", 1)
 		e.tasted = true
 	else:

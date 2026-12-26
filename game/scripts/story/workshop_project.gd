@@ -29,10 +29,10 @@ static func _remember_use(p: Dictionary) -> void:
 static func start(mode: String, purpose: String, pattern: String) -> String:
 	var G := GameState
 	var p: Dictionary = state()
-	if G.qstate("Q11") != "done": return "先把账本带给春和澪，弄清今年要用什么。"
+	if G.qstate("Q11") != "done": return "先把账本带给春婆婆和玉香，弄清今年要用什么。"
 	if p.phase != "invitation": return "这一盏开工了。材料已经领过，去工作台接着做。"
 	if mode not in ["hand", "plan"] or purpose not in ["meeting", "guide"] or pattern not in ["leaf", "wave"]: return "先选好这一盏的用途和纸面。"
-	if not G.can_add_bundle({"washi": 1, "bamboo_strip": 1}): return "背包先留出一张和纸和一份竹篾的位置。"
+	if not G.can_add_bundle({"washi": 1, "bamboo_strip": 1}): return "背包先留出一张棉纸和一份竹篾的位置。"
 	if not p.materials_received:
 		G.add_item("washi", 1, true)
 		G.add_item("bamboo_strip", 1, true)
@@ -58,7 +58,7 @@ static func start(mode: String, purpose: String, pattern: String) -> String:
 static func _consume_materials() -> String:
 	var p: Dictionary = state()
 	if p.materials_committed: return ""
-	if GameState.unreserved_count("washi") + held("washi") < 1 or GameState.unreserved_count("bamboo_strip") + held("bamboo_strip") < 1: return "这一盏的和纸与竹篾先带回来，接头还留着。"
+	if GameState.unreserved_count("washi") + held("washi") < 1 or GameState.unreserved_count("bamboo_strip") + held("bamboo_strip") < 1: return "这一盏的棉纸与竹篾先带回来，接头还留着。"
 	GameState.remove_item("washi", 1)
 	GameState.remove_item("bamboo_strip", 1)
 	p.materials_committed = true
@@ -135,7 +135,7 @@ static func retain() -> String:
 static func begin_site() -> String:
 	var p: Dictionary = state()
 	if p.phase != "retained": return "先把工作间试好的这一盏收好，再带到现场。"
-	if SummerGathering.context() == "": return "夏祭现场，或和澪明确重约后，再把这一盏挂出来。"
+	if SummerGathering.context() == "": return "夜市现场，或和玉香明确重约后，再把这一盏挂出来。"
 	p.site_preview = true
 	p.stored = false
 	_commit()
@@ -145,7 +145,7 @@ static func install(result: Dictionary) -> String:
 	var p: Dictionary = state()
 	if p.phase != "retained": return "先在工作间试挂，保留能用的方案。"
 	var context: String = SummerGathering.context()
-	if context == "": return "这一盏先收好，夏祭或明确重约后再挂到现场。"
+	if context == "": return "这一盏先收好，夜市或明确重约后再挂到现场。"
 	if not result.get("lit", false) or not result.get("clear", false) or not result.get("readable", false): return "现场的走道和来路与工作间不同，先调好高度与朝向。"
 	if str(result.get("revision", "")) != revision(): return "刚调整过，再检查这个位置。"
 	p.installed = result.duplicate(true)

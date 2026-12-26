@@ -26,17 +26,17 @@ static func _room(id: String,title: String,index: int,size: Vector2,owners: Arra
 
 static func _specs() -> Dictionary:
 	var out: Dictionary={}
-	out.home_haru=_room("home_haru","春与小葵的家",0,Vector2(10,8),["haru","aoi"],"private",Vector3(21.55,.1,17.205))
-	out.home_mio=_room("home_mio","澪的家",1,Vector2(7,7),["mio"],"private",Vector3(19.8,.1,27.9))
-	out.home_tanaka=_room("home_tanaka","田中的家",2,Vector2(8,7),["tanaka"],"private",Vector3(24.75,.1,44.205))
-	out.home_ren=_room("home_ren","莲的店后住处",3,Vector2(7,8),["ren"],"private",Vector3(79.175,.05,397.0),"town","bakery")
-	out.home_kazuko=_room("home_kazuko","和子的店后住处",4,Vector2(8,7),["kazuko"],"private",Vector3(49.725,.05,397.0),"town","store")
-	out.toolshed=_room("toolshed","田中的工具屋",5,Vector2(7,7),["tanaka"],"work",Vector3(691.3,.1,-6.2),"farm")
-	out.photo_room=_room("photo_room","澪的照片侧室",6,Vector2(5.8,8),["mio"],"work",Vector3(110,.05,396.4),"town","workroom")
-	out.florist=_room("florist","千代花坊",7,Vector2(8,8),[],"public",Vector3(-12,.1,-13.4))
-	out.zakka=_room("zakka","小町杂货铺",8,Vector2(7,10),[],"public",Vector3(0,.1,-13.4))
-	out.post=_room("post","晴町邮局",9,Vector2(9,7),[],"public",Vector3(12.5,.1,-14.9))
-	out.library=_room("library","晴町小阅览室",10,Vector2(8,8),[],"public",Vector3(-35,.1,-6.2))
+	out.home_haru=_room("home_haru","春婆婆与豆豆的家",0,Vector2(10,8),["haru","aoi"],"private",Vector3(21.55,.1,17.205))
+	out.home_mio=_room("home_mio","玉香的家",1,Vector2(7,7),["mio"],"private",Vector3(19.8,.1,27.9))
+	out.home_tanaka=_room("home_tanaka","岩伯的家",2,Vector2(8,7),["tanaka"],"private",Vector3(24.75,.1,44.205))
+	out.home_ren=_room("home_ren","阿松的店后住处",3,Vector2(7,8),["ren"],"private",Vector3(79.175,.05,397.0),"town","bakery")
+	out.home_kazuko=_room("home_kazuko","兰姨的店后住处",4,Vector2(8,7),["kazuko"],"private",Vector3(49.725,.05,397.0),"town","store")
+	out.toolshed=_room("toolshed","岩伯的工具屋",5,Vector2(7,7),["tanaka"],"work",Vector3(691.3,.1,-6.2),"farm")
+	out.photo_room=_room("photo_room","玉香的照片侧室",6,Vector2(5.8,8),["mio"],"work",Vector3(110,.05,396.4),"town","workroom")
+	out.florist=_room("florist","缅桂花坊",7,Vector2(8,8),[],"public",Vector3(-12,.1,-13.4))
+	out.zakka=_room("zakka","竹街杂货铺",8,Vector2(7,10),[],"public",Vector3(0,.1,-13.4))
+	out.post=_room("post","榕湾邮局",9,Vector2(9,7),[],"public",Vector3(12.5,.1,-14.9))
+	out.library=_room("library","榕湾小阅览室",10,Vector2(8,8),[],"public",Vector3(-35,.1,-6.2))
 	for private_id: String in ["home_haru","home_mio","home_tanaka","home_ren","home_kazuko"]:
 		out[private_id].open={"home_haru":10.0,"home_mio":18.0,"home_tanaka":17.0,"home_ren":16.0,"home_kazuko":16.0}[private_id]
 		out[private_id].close=20.0 if private_id in ["home_haru","home_ren","home_kazuko"] else 21.0
@@ -125,9 +125,9 @@ static func build_doors(world: WorldBuilder) -> void:
 		if assigned!="":title=str(SPECS[assigned].name)+" · 先约后访"
 		elif model=="H02":title="普通公寓 · 无来访约定"
 		elif at.distance_to(Vector3(-35,0,-3))<.05:
-			title="晴町小阅览室 · 09–20时";building.set_meta("public_room","library")
+			title="榕湾小阅览室 · 09–20时";building.set_meta("public_room","library")
 		# Visiting rules are shown when interacting with the actual door.
-		building.set_meta("door_visit_status","invitation" if assigned!="" else ("public" if title.begins_with("晴町小") else "background"))
+		building.set_meta("door_visit_status","invitation" if assigned!="" else ("public" if title.begins_with("榕湾小") else "background"))
 
 static func _bind_mio_door(added: Node,owned_proxy: StaticBody3D) -> void:
 	if added is Interactable and added.id=="visit_home_mio_door":

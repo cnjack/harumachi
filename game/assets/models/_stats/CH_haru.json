@@ -1,10 +1,10 @@
 {
  "id": "CH_haru",
- "src": "character_run_compact_20261025/exports/CH_haru.glb",
+ "src": "raw/rongwan/exports/CH_haru.glb",
  "provider": "Hyper3D Rodin / welded anatomical character pipeline",
  "preserve_rigged_character": true,
  "tris": 89683,
- "bytes": 8520316,
+ "bytes": 9133476,
  "bones": 54,
  "animations": [
   "idle",
@@ -20,6 +20,6 @@
   "dance",
   "reference"
  ],
- "sha256": "ded7df758780201e0757885173912e844b204b794f4c7627fd912ee4ded8fed1",
+ "sha256": "c0afe5acb71ef8b53e4650a575207f154158a1cbe9f8a9cea40d919fcf73e344",
  "character_pipeline": "characters-apose-20261004"
 }

@@ -118,7 +118,7 @@ func save_picture() -> void:
 	if folder=="Harumachi":folder=ProjectSettings.globalize_path("user://photos")
 	var error:=DirAccess.make_dir_recursive_absolute(folder)
 	var stamp:=Time.get_datetime_string_from_system().replace(":","-")
-	last_path=folder.path_join("晴町_"+stamp+"_"+str(Time.get_ticks_msec())+".png")
+	last_path=folder.path_join("榕湾_"+stamp+"_"+str(Time.get_ticks_msec())+".png")
 	if error==OK and pixels!=null:error=pixels.save_png(last_path)
 	tools.visible=shown;_saving=false
 	if error==OK:

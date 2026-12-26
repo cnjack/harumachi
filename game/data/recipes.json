@@ -15,7 +15,7 @@
     }
   },
   "miso_soup": {
-    "name": "小松菜味噌汤",
+    "name": "青菜豆酱汤",
     "station": "kitchen",
     "inputs": {
       "komatsuna": 2,
@@ -45,7 +45,7 @@
     }
   },
   "pickles": {
-    "name": "浅渍黄瓜",
+    "name": "酸黄瓜",
     "station": "kitchen",
     "inputs": {
       "cucumber": 2,
@@ -60,7 +60,7 @@
     }
   },
   "kinpira": {
-    "name": "金平胡萝卜",
+    "name": "炒胡萝卜丝",
     "station": "kitchen",
     "inputs": {
       "carrot": 2,
@@ -90,7 +90,7 @@
     }
   },
   "korokke": {
-    "name": "土豆可乐饼",
+    "name": "土豆土豆饼",
     "station": "kitchen",
     "inputs": {
       "potato": 3,
@@ -106,7 +106,7 @@
     }
   },
   "nasu_dengaku": {
-    "name": "味噌烤茄子",
+    "name": "豆酱烤茄子",
     "station": "kitchen",
     "inputs": {
       "eggplant": 2,
@@ -136,7 +136,7 @@
     }
   },
   "tempura": {
-    "name": "蔬菜天妇罗",
+    "name": "脆炸菜叶",
     "station": "kitchen",
     "inputs": {
       "eggplant": 1,
@@ -222,7 +222,7 @@
     }
   },
   "dango": {
-    "name": "月见团子",
+    "name": "糯米粑粑",
     "station": "kitchen",
     "inputs": {
       "rice": 2,
@@ -401,7 +401,7 @@
     }
   },
   "crucian_soup": {
-    "name": "鲫鱼味噌汤",
+    "name": "鲫鱼豆酱汤",
     "station": "kitchen",
     "inputs": {
       "fish_crucian": 1,
@@ -464,7 +464,7 @@
     }
   },
   "eel_rice": {
-    "name": "蒲烧鳗鱼饭",
+    "name": "炭烤鳗鱼饭",
     "station": "kitchen",
     "inputs": {
       "fish_eel": 1,

@@ -1,0 +1,225 @@
+{
+  "date": "2026-12-27",
+  "basis": "8e28788",
+  "units": "metres, Y-up, front +Z",
+  "assets": {
+    "CH_aoi": {
+      "file": "game/assets/models/CH_aoi.glb",
+      "sha256": "b0730169d9fb3a6b25b4441d497a6bf6534a4fc84cde698171d42958277c4f31",
+      "triangles": 92351,
+      "dimensions_m": [
+        0.9738,
+        1.3,
+        0.3219
+      ],
+      "tool": "tailor.py",
+      "source": "8e28788:game/assets/models/CH_aoi.glb",
+      "origin": "https://hyper3d.ai/workspace/rodin/76e516db-ac2e-4aef-9573-7bfd6517db34"
+    },
+    "CH_haru": {
+      "file": "game/assets/models/CH_haru.glb",
+      "sha256": "c0afe5acb71ef8b53e4650a575207f154158a1cbe9f8a9cea40d919fcf73e344",
+      "triangles": 89683,
+      "dimensions_m": [
+        1.0293,
+        1.52,
+        0.3668
+      ],
+      "tool": "tailor.py",
+      "source": "8e28788:game/assets/models/CH_haru.glb",
+      "origin": "https://hyper3d.ai/workspace/rodin/abb0fdaf-2fec-430a-b6d6-2e9daf32cc00"
+    },
+    "CH_kazuko": {
+      "file": "game/assets/models/CH_kazuko.glb",
+      "sha256": "a745803bf399ea3b0e43032b4945a9df404757629df770ff44aee2622b66ad4b",
+      "triangles": 97948,
+      "dimensions_m": [
+        1.1534,
+        1.56,
+        0.3973
+      ],
+      "tool": "tailor.py",
+      "source": "8e28788:game/assets/models/CH_kazuko.glb",
+      "origin": "https://hyper3d.ai/workspace/rodin/02faef2e-028f-43e0-933d-47541dcc167b"
+    },
+    "CH_mio": {
+      "file": "game/assets/models/CH_mio.glb",
+      "sha256": "48d7eb504f1a776a78ec1966f86e0d5b963d6493d63d12b1545de46b4934292e",
+      "triangles": 97428,
+      "dimensions_m": [
+        0.9684,
+        1.58,
+        0.3971
+      ],
+      "tool": "tailor.py",
+      "source": "8e28788:game/assets/models/CH_mio.glb",
+      "origin": "https://hyper3d.ai/workspace/rodin/0d52126c-8342-42af-9b32-2d470fdbc48b"
+    },
+    "CH_ren": {
+      "file": "game/assets/models/CH_ren.glb",
+      "sha256": "99496e3490d223edf9d300458f8f2f0bd28bf6514b2187c78a0d0915bdde1623",
+      "triangles": 94957,
+      "dimensions_m": [
+        1.2937,
+        1.76,
+        0.364
+      ],
+      "tool": "tailor.py",
+      "source": "8e28788:game/assets/models/CH_ren.glb",
+      "origin": "https://hyper3d.ai/workspace/rodin/8fde314d-f354-4843-89b6-9f7dfb15c243"
+    },
+    "CH_sora": {
+      "file": "game/assets/models/CH_sora.glb",
+      "sha256": "e533bcf55298541395cfb904d7a45229fa8336327b0d82c775d65c89c97de147",
+      "triangles": 94032,
+      "dimensions_m": [
+        1.1297,
+        1.62,
+        0.3215
+      ],
+      "tool": "tailor.py",
+      "source": "8e28788:game/assets/models/CH_sora.glb",
+      "origin": "https://hyper3d.ai/workspace/rodin/027128d0-b34b-44b3-938a-bbf48f96ba58"
+    },
+    "CH_tanaka": {
+      "file": "game/assets/models/CH_tanaka.glb",
+      "sha256": "6cdccb3f814670642d5bf672cba5ddac7418fbd071cdd1dfe28e05e56a89c47b",
+      "triangles": 89902,
+      "dimensions_m": [
+        1.2415,
+        1.6,
+        0.4385
+      ],
+      "tool": "tailor.py",
+      "source": "8e28788:game/assets/models/CH_tanaka.glb",
+      "origin": "https://hyper3d.ai/workspace/rodin/1772f045-fe8c-45c6-8f33-4fe89dfc5143"
+    },
+    "Y01_banyan": {
+      "file": "game/assets/models/Y01_banyan.glb",
+      "sha256": "7e68aa355011e0be80b486d874da1244cd2bbc5c8761fd1212363da964529b04",
+      "triangles": 172534,
+      "dimensions_m": [
+        18.3423,
+        9.3523,
+        16.648
+      ],
+      "tool": "banyan.py",
+      "rodin": {
+        "args": {
+          "prompt": "A single sculpted ancient banyan fig tree trunk basal buttress, an old Ficus in humid subtropical Yunnan, China. Just one massive upright fluted cylindrical bole, long vertical interweaving muscular woody aerial roots grown into one solid trunk, asymmetric spreading flat buttress roots at its foot, deep shadowed narrow hollows between the ridges. Width at ground about 80 percent height. Bole narrows gradually upwards and ends with a thick solid fork. Organic warm grey taupe bark with rusty tan ridges and patches of sage green moss around the base. Clean hand-painted stylized anime adventure game asset. No canopy, no leafy branches, no soil, no plinth, no scenery, no objects attached.",
+          "geometry_file_format": "glb",
+          "mesh_mode": "Raw",
+          "quality_override": 26000
+        },
+        "generation_id": "afdd0624-0a83-4575-8097-89f64bec2da8",
+        "status": "completed",
+        "display_url": "https://hyper3d.ai/workspace/rodin/afdd0624-0a83-4575-8097-89f64bec2da8"
+      },
+      "raw_sha256": "57ca4a84cfa838f2f09560bbc9b774fa8649fead461b3eec02a62c2841ea1ea4",
+      "assembly_on": "T05_old_shade_tree",
+      "camera_tool": "camera.py",
+      "camera_sha256": "2759807e78c6ceef54798e4f9111d7a2e1310b1d5a6799fdbca350e584be9655",
+      "footprint_sha256": "5a0e04c1de8e78ce7114c0bef6be42faa5322eaa536e6deef2ef4b7e7e38263f"
+    },
+    "Y02_banana": {
+      "file": "game/assets/models/Y02_banana.glb",
+      "sha256": "77928de874e4e17286421076d220696d51fcdd7f752f6585a715b11c9c6fea29",
+      "triangles": 10500,
+      "dimensions_m": [
+        2.7547,
+        3.1736,
+        3.3406
+      ],
+      "tool": "banyan.py",
+      "rodin": {
+        "args": {
+          "prompt": "An isolated young tropical banana plant clump as one stylized 3D game prop, a mature fruiting banana pseudostem and a smaller offshoot. Asymmetrical open fan of about ten broad long arcing leaves with natural split edges and elegant prominent yellow-green midribs, green bunch of bananas under a leaf, hanging small dark wine-red banana blossom. Strong lush emerald and lime foliage, warm ochre old sheaths. Crisp colorful hand-painted matte stylized animation background asset for a summer village in southern Yunnan. Natural life-size proportions about 3 metres tall. All leaves attached. Bare base, no pot or ground or scenery.",
+          "geometry_file_format": "glb",
+          "mesh_mode": "Raw",
+          "quality_override": 10500
+        },
+        "generation_id": "1d69043a-d90f-43ef-93df-b654e306ed0c",
+        "status": "completed",
+        "display_url": "https://hyper3d.ai/workspace/rodin/1d69043a-d90f-43ef-93df-b654e306ed0c"
+      },
+      "raw_sha256": "ee0187886b1612a9c2fcd2b8b6456ef7fa3d4ff5f8902a655d10f665604e23fb"
+    },
+    "Y03_stilt_home": {
+      "file": "game/assets/models/Y03_stilt_home.glb",
+      "sha256": "1454bcee4667108f2b75936d2eeed2fce7ccf739638799afb34f1157086dbfc3",
+      "triangles": 23938,
+      "dimensions_m": [
+        7.484,
+        7.278,
+        9.304
+      ],
+      "tool": "houses.py"
+    },
+    "Y04_postbox": {
+      "file": "game/assets/models/Y04_postbox.glb",
+      "sha256": "94dd04a06e1b26aed0cddfde4957f277f6e3224ba167632319bdb0f37c95aab4",
+      "triangles": 504,
+      "dimensions_m": [
+        0.599,
+        1.475,
+        0.6809
+      ],
+      "tool": "houses.py"
+    },
+    "Y05_shelter": {
+      "file": "game/assets/models/Y05_shelter.glb",
+      "sha256": "84eb2e6167582c12772960ce7ab3bc44d2880fffa1c464dc51b6a90f3e3dc156",
+      "triangles": 4594,
+      "dimensions_m": [
+        2.7169,
+        2.9314,
+        1.9249
+      ],
+      "tool": "houses.py"
+    },
+    "Y06_market_stage": {
+      "file": "game/assets/models/Y06_market_stage.glb",
+      "sha256": "dfaba8e3a56ff14943416bf345e85d66f549fae132a80a5e047bf50f14c38018",
+      "triangles": 21282,
+      "dimensions_m": [
+        3.9392,
+        4.3331,
+        4.1196
+      ],
+      "tool": "houses.py"
+    },
+    "Y07_basket_lamp": {
+      "file": "game/assets/models/Y07_basket_lamp.glb",
+      "sha256": "64ce29cc254943891c312aaa0a68cb56f9a788da5895ca19ce082f04633e258f",
+      "triangles": 708,
+      "dimensions_m": [
+        0.2899,
+        0.5056,
+        0.277
+      ],
+      "tool": "houses.py"
+    },
+    "Y08_sunflower": {
+      "file": "game/assets/models/Y08_sunflower.glb",
+      "sha256": "020ede86e3f1b823a9c65e6c4607e702c17dbe2b34c528ac74147809f93342a0",
+      "triangles": 1366,
+      "dimensions_m": [
+        0.2975,
+        0.6242,
+        0.1028
+      ],
+      "tool": "houses.py"
+    },
+    "Y09_path_lamp": {
+      "file": "game/assets/models/Y09_path_lamp.glb",
+      "sha256": "1e4929568caa0c38c2f24c1144e6782d58c9c2b06e179eadbb38856aa06d556b",
+      "triangles": 4412,
+      "dimensions_m": [
+        0.4872,
+        1.274,
+        0.4757
+      ],
+      "tool": "houses.py"
+    }
+  }
+}

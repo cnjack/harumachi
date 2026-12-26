@@ -11,9 +11,9 @@ static func appointments() -> Array[Dictionary]:
 		var day: int = G.next_market_day(G.weekday() == G.SATURDAY and G.minute >= G.MARKET_CLOSE)
 		out.append({"id":"market", "title":"首次集市", "day":day, "minute":G.MARKET_OPEN})
 	if G.qstate("Q05") == "done" and G.flags.get("summer_invitation",{}).get("presented",false) and G.qstate("Q14") != "done" and G.day <= 17:
-		if G.day < 17 or G.minute < 22 * 60: out.append({"id":"summer", "title":"晴町夏祭", "day":17, "minute":int(float(G.festival("natsumatsuri").start) * 60)})
+		if G.day < 17 or G.minute < 22 * 60: out.append({"id":"summer", "title":"榕下夜市", "day":17, "minute":int(float(G.festival("natsumatsuri").start) * 60)})
 	if G.at_step("Q15", "watch_hanabi") and G.day <= 24:
-		if G.day < 24 or G.minute < 21 * 60: out.append({"id":"hanabi", "title":"晴川花火", "day":24, "minute":int(float(G.festival("hanabi").start) * 60)})
+		if G.day < 24 or G.minute < 21 * 60: out.append({"id":"hanabi", "title":"榕湾河烟花", "day":24, "minute":int(float(G.festival("hanabi").start) * 60)})
 	return out
 
 static func appointment(id: String) -> Dictionary:

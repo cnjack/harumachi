@@ -1,10 +1,10 @@
 {
  "id": "CH_kazuko",
- "src": "character_run_compact_20261025/exports/CH_kazuko.glb",
+ "src": "raw/rongwan/exports/CH_kazuko.glb",
  "provider": "Hyper3D Rodin / welded anatomical character pipeline",
  "preserve_rigged_character": true,
  "tris": 97948,
- "bytes": 44392020,
+ "bytes": 45078756,
  "bones": 54,
  "animations": [
   "idle",
@@ -20,6 +20,6 @@
   "dance",
   "reference"
  ],
- "sha256": "dc3be276155cc85514442d32d6bfbdace421ae1bc48a7fa7d9936f5170a13491",
+ "sha256": "a745803bf399ea3b0e43032b4945a9df404757629df770ff44aee2622b66ad4b",
  "character_pipeline": "characters-apose-20261004"
 }

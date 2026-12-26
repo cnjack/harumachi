@@ -4,7 +4,7 @@ extends RefCounted
 const TRIAL_POINT := Vector3(9.0, 0, 14.0)
 const HOME_FOR := {"haru":"home_haru","aoi":"home_haru","mio":"home_mio","tanaka":"home_tanaka","ren":"home_ren","kazuko":"home_kazuko"}
 const SCHEMES := {
-	"near": {"name":"坐近一些，看小葵示范", "at":Vector2(-4.5,23.5), "rot":2},
+	"near": {"name":"坐近一些，看豆豆示范", "at":Vector2(-4.5,23.5), "rot":2},
 	"path": {"name":"留宽通路，从东侧看", "at":Vector2(6.5,17.0), "rot":3}}
 
 static func state() -> Dictionary:
@@ -51,7 +51,7 @@ static func access_reason(room: String) -> String:
 	var spec: Dictionary=ResidentPlaces.SPECS.get(room,{})
 	if spec.is_empty():return "这里没有通向屋内的门。"
 	if not unlocked(room):
-		return {"home_haru":"先一起办过小集市。春会请你来家里看看图纸。","toolshed":"先在春家看过图纸，再带着尺寸来问田中。","photo_room":"一起试过观看的位置后，澪会请你来比较照片。","home_mio":"在照片角共同选好邀请，再接受澪的回访邀请。","home_tanaka":"一起量过工具屋的木件后，田中会请你来吃晚饭。","home_ren":"先和莲一起办一次小集市，他会请你到后场。","home_kazuko":"一起收过小集市后，和子阿姨会留后间的门。"}.get(room,"先得到主人的邀请，再来敲门。")
+		return {"home_haru":"先一起办过小集市。春婆婆会请你来家里看看图纸。","toolshed":"先在春婆婆家看过图纸，再带着尺寸来问岩伯。","photo_room":"一起试过观看的位置后，玉香会请你来比较照片。","home_mio":"在照片角共同选好邀请，再接受玉香的回访邀请。","home_tanaka":"一起量过工具屋的木件后，岩伯会请你来吃晚饭。","home_ren":"先和阿松一起办一次小集市，他会请你到后场。","home_kazuko":"一起收过小集市后，兰姨会留后间的门。"}.get(room,"先得到主人的邀请，再来敲门。")
 	var h: float=GameState.hour()
 	var opening: float=float(spec.get("open",8));var closing: float=float(spec.get("close",20))
 	if h<opening or h>=closing:return "%s：%02d:00—%02d:00可以来。主人这会儿在忙自己的事。"%[str(spec.name),int(opening),int(closing)]
@@ -70,7 +70,7 @@ static func see_blueprint() -> void:
 	p.blueprint_seen=true
 	if not p.measured:p.phase="blueprint"
 	track()
-	invite("toolshed","带春家的图纸去量现有木件")
+	invite("toolshed","带春婆婆家的图纸去量现有木件")
 	Progress.find("col_blueprint")
 	commit()
 
@@ -78,12 +78,12 @@ static func measure() -> bool:
 	if not state().blueprint_seen:return false
 	var p: Dictionary=state();p.measured=true
 	if p.trial.is_empty():p.phase="measured"
-	invite("home_tanaka","一起量过木件，来看看田中的晚饭")
+	invite("home_tanaka","一起量过木件，来看看岩伯的晚饭")
 	commit();return true
 
 static func arrange(day_offset: int=1) -> String:
 	var p: Dictionary=state()
-	if not p.measured:return "先和田中量过木件，再约春一起试坐。"
+	if not p.measured:return "先和岩伯量过木件，再约春婆婆一起试坐。"
 	if day_offset<1 or day_offset>7:return "约定从明天开始，最多约到七天后。"
 	if not date_free(GameState.day+day_offset):return "那天傍晚街坊要参加节日或周六集市，换一个明确有空的日子。"
 	if not p.promise.is_empty():p.promise_history.append(p.promise.duplicate(true))
@@ -116,7 +116,7 @@ static func promise_text() -> String:
 	var a: Dictionary=state().promise
 	if a.is_empty():return ""
 	match str(a.status):
-		"accepted":return "约定 · 第%d天17:00—20:00，庭院和春试坐；纸签可改约"%int(a.day)
+		"accepted":return "约定 · 第%d天17:00—20:00，庭院和春婆婆试坐；纸签可改约"%int(a.day)
 		"missed":return "这次没赶上。街坊先摆了简便座位；庭院纸签可约补试"
 		"cancelled":return "已取消这次试坐，材料留着；庭院纸签可重新约"
 	return ""
@@ -158,14 +158,14 @@ static func stop_point() -> Vector3:
 static func record_trial(result: Dictionary) -> String:
 	var p: Dictionary=state()
 	if not appointment_now():return "这次共同试坐不在约好的时段，可以在纸签改约。"
-	if bench().is_empty() or not result.get("arrived",false) or not result.get("seated",false) or not result.get("sight_clear",false):return "春还没走到并坐稳，或看不清小葵；先把路和观看处试好。"
+	if bench().is_empty() or not result.get("arrived",false) or not result.get("seated",false) or not result.get("sight_clear",false):return "春婆婆还没走到并坐稳，或看不清豆豆；先把路和观看处试好。"
 	if str(result.get("bench_anchor",""))!=JSON.stringify(LayoutValidity.anchor(bench())):return "椅子刚挪过，按现在的位置再试一次。"
 	if not LayoutValidity.path_clear(result.get("path",[])):return "这段路刚被挡住了，挪开障碍再试。"
 	p.trial=result.duplicate(true);p.trial["day"]=GameState.day;p.trial["scheme"]=p.scheme
 	p.trial["food_author"]="kazuko";p.trial["light_author"]="neighbours"
 	p.promise.status="kept";p.resident_setup=false
 	if not p.photo_compared:p.phase="photo"
-	invite("photo_room","澪想并排看旧图与今天真正试过的场地")
+	invite("photo_room","玉香想并排看旧图与今天真正试过的场地")
 	commit();return ""
 
 static func compare_photo() -> bool:
@@ -173,7 +173,7 @@ static func compare_photo() -> bool:
 	if state().trial.is_empty() or not state().photo_rendered or not FileAccess.file_exists(str(state().photo_path)):return false
 	if load_photo()==null:return false
 	state().photo_compared=true;state().phase="settled";track()
-	invite("home_mio","一起选好新的邀请后，澪邀请晚间回访")
+	invite("home_mio","一起选好新的邀请后，玉香邀请晚间回访")
 	commit();return true
 
 static func load_photo() -> Image:
@@ -196,14 +196,14 @@ static func tracked() -> bool:
 static func hud() -> Dictionary:
 	var p: Dictionary=state()
 	if p.phase=="quiet":return {}
-	var next: Array={"quiet":["一起办一次小集市，认识想留下来的人","opening_site"],"invited":["去支巷春家，看同一张图纸上的两种愿望","visit_home_haru_door"],"blueprint":["带图纸到农园工具屋，与田中量旧木件","visit_toolshed_door"],"measured":["在庭院纸签约一次试坐，挑靠近或通路宽的摆法","visit_trial"],"promised":[promise_text(),"visit_trial"],"photo":["去社区照片侧室，把今天的变化带给澪","visit_photo_room_door"],"settled":["到澪家选一张邀请，再去邮局寄出","visit_home_mio_door"]}.get(p.phase,["继续拜访认识的街坊","visit_home_haru_door"])
-	if p.phase=="invited" and (GameState.phase=="market" or GameState.hour()>=20):next[0]="明天10:00后去支巷春家看图纸；今晚可以先收摊、回家休息"
-	if p.phase=="photo" and (not p.photo_rendered or not FileAccess.file_exists(str(p.photo_path))):next=["试坐已经记下；回庭院纸签拍好现场照片，再去见澪","visit_trial"]
+	var next: Array={"quiet":["一起办一次小集市，认识想留下来的人","opening_site"],"invited":["去支巷春婆婆家，看同一张图纸上的两种愿望","visit_home_haru_door"],"blueprint":["带图纸到农园工具屋，与岩伯量旧木件","visit_toolshed_door"],"measured":["在庭院纸签约一次试坐，挑靠近或通路宽的摆法","visit_trial"],"promised":[promise_text(),"visit_trial"],"photo":["去社区照片侧室，把今天的变化带给玉香","visit_photo_room_door"],"settled":["到玉香家选一张邀请，再去邮局寄出","visit_home_mio_door"]}.get(p.phase,["继续拜访认识的街坊","visit_home_haru_door"])
+	if p.phase=="invited" and (GameState.phase=="market" or GameState.hour()>=20):next[0]="明天10:00后去支巷春婆婆家看图纸；今晚可以先收摊、回家休息"
+	if p.phase=="photo" and (not p.photo_rendered or not FileAccess.file_exists(str(p.photo_path))):next=["试坐已经记下；回庭院纸签拍好现场照片，再去见玉香","visit_trial"]
 	if p.phase=="settled":
 		if p.followups.has("letter_reply"):next=["回庭院拍一张白天的照片，给下次见面留一页","visit_trial"]
 		elif p.followups.has("letter_sent"):next=["第%d天回邮局取信；等待时可以拜访其他街坊"%(int(p.followups.letter_sent.day)+2),"visit_post_door"]
 		elif p.followups.has("invitation_written"):next=["邀请已经写好，到邮局核对地址并亲手寄出","visit_post_door"]
-	return {"title":"让春坐下，也让小葵被看见","text":str(next[0]),"target":str(next[1])}
+	return {"title":"让春婆婆坐下，也让豆豆被看见","text":str(next[0]),"target":str(next[1])}
 
 static func commit() -> void:
 	GameState.state_changed.emit()

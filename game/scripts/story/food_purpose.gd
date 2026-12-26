@@ -52,10 +52,10 @@ static func place(entry: Dictionary,who: String,result: Dictionary) -> String:
 	if unit.is_empty(): return "这份还在公共桌上，先去拿。"
 	if unit.purpose!="tea" or who!="haru": return "这份没说要配茶，先按说好的地方留着。"
 	if unit.state!="held": return "这一份已经放好，或已经吃完了。"
-	if not result.get("arrived",false) or not result.get("supported",false) or not result.get("present",false): return "春已拿着这份，还没放到杯边。先找个能放的地方。"
+	if not result.get("arrived",false) or not result.get("supported",false) or not result.get("present",false): return "春婆婆已拿着这份，还没放到杯边。先找个能放的地方。"
 	var standing: Dictionary=result.get("standing",{})
 	var at:=Vector3(float(standing.get("x",INF)),float(standing.get("y",INF)),float(standing.get("z",INF)))
-	if not at.is_finite() or at.distance_to(Vector3(14.6,0,16.1))>.7 or result.get("path",[]).is_empty(): return "还没走到杯边，饭菜先在春手里收着。"
+	if not at.is_finite() or at.distance_to(Vector3(14.6,0,16.1))>.7 or result.get("path",[]).is_empty(): return "还没走到杯边，饭菜先在春婆婆手里收着。"
 	unit.state="placed";unit.use={"placed_day":GameState.day,"place":"tea","position":result.position.duplicate(true),"path":result.path.duplicate(true),"observed_by":"player","eaten":false,"drank":false}
 	commit()
 	return ""

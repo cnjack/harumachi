@@ -55,7 +55,7 @@ static func phase() -> String:
 
 static func accept(role: String) -> String:
 	var G := GameState
-	if G.qstate("Q01") != "done": return "先看看澪的公告栏，了解这次集市。"
+	if G.qstate("Q01") != "done": return "先看看玉香的公告栏，了解这次集市。"
 	if role not in ["food", "host"]: return "先选一件自己想做的事。"
 	var p: Dictionary = opening()
 	if str(p.phase) != "invitation": return "已经留过这张合作纸签了，可以继续或改天再来。"
@@ -132,7 +132,7 @@ static func _register_data() -> void:
 	G.items_db[iid] = {"name": "%s · 试吃小份" % MENU_NAMES[menu], "icon": str(GameState.item(str(MENUS[menu])).get("icon", "onigiri")),
 		"key": true, "dish": true, "sell": 0, "desc": "一份面包切成三小份，够三个人各尝一点。"}
 	G.items_db[KIT] = {"name": "%s的试料" % MENU_NAMES[menu], "icon": str(G.item("flour").get("icon", "ing_flour")), "key": true, "sell": 0,
-		"desc": "莲装好的一包试料：" + _ingredient_text(ingredients(menu))}
+		"desc": "阿松装好的一包试料：" + _ingredient_text(ingredients(menu))}
 	recipe.name = "%s · 一份切三小份" % MENU_NAMES[menu]
 	recipe.output = {iid: 3}
 	recipe.unlock = {"story": true}
@@ -153,14 +153,14 @@ static func record_craft(rid: String) -> void:
 
 static func shop_prepares() -> String:
 	var p: Dictionary = opening()
-	if str(p.phase) != "trial" or str(p.role) != "host": return "这次由自己试做，去莲的烤箱看看。"
+	if str(p.phase) != "trial" or str(p.role) != "host": return "这次由自己试做，去阿松的烤箱看看。"
 	if str(p.source) == "own":
 		var inputs: Dictionary = ingredients(str(p.menu))
 		for iid: String in inputs:
 			if GameState.unreserved_count(iid) < int(inputs[iid]): return "还差：" + _ingredient_text(inputs)
 		for iid: String in inputs: GameState.remove_item(iid, int(inputs[iid]))
 	else:
-		if not p.kit_held or not GameState.has(KIT): return "先和莲领这一包试料。"
+		if not p.kit_held or not GameState.has(KIT): return "先和阿松领这一包试料。"
 		GameState.remove_item(KIT, 1)
 	var iid: String = _sample_id(int(p.next_batch))
 	GameState.add_item(iid, 3, true)
@@ -312,7 +312,7 @@ static func ready() -> bool:
 
 static func apply(source: String) -> String:
 	var p: Dictionary = opening()
-	if uses_cooperation_mainline() and GameState.phase != "market": return "先把方案告诉澪。集市开摊后，再摆这一篮，免得食物提前放凉。"
+	if uses_cooperation_mainline() and GameState.phase != "market": return "先把方案告诉玉香。集市开摊后，再摆这一篮，免得食物提前放凉。"
 	if not ready(): return "摆放有变化，先按现在的路线请人试走。"
 	if not p.service.is_empty(): return "这一篮已经摆好了，先招待来的人。"
 	if source not in ["own", "shop"]: return "选好这一篮食材由谁准备。"
@@ -405,13 +405,13 @@ static func finish() -> String:
 static func hint() -> String:
 	match phase():
 		"invitation", "plan": return "面包店柜台旁有合作纸签；可以试做，也可以帮忙安排取餐。"
-		"trial": return "和莲确认试料，再用店里的烤箱试做一份。" if str(opening().role) == "food" else "把试料交给莲，再去庭院看看取餐与歇脚的位置。"
-		"feedback": return "带着这一批的小份，请澪、春、和子中的两位尝尝；留下一份也能自己吃。"
+		"trial": return "和阿松确认试料，再用店里的烤箱试做一份。" if str(opening().role) == "food" else "把试料交给阿松，再去庭院看看取餐与歇脚的位置。"
+		"feedback": return "带着这一批的小份，请玉香、春婆婆、兰姨中的两位尝尝；留下一份也能自己吃。"
 		"decision": return "回面包店，保留或调整菜单，决定小份/整份和纸包/盘子。"
 		"site": return "在庭院合作纸签请人试走，摆放改过也可以重试。"
-		"ready": return "菜单和路线已试过。告诉澪、邀请街坊；开摊后在合作纸签摆出这一篮。"
+		"ready": return "菜单和路线已试过。告诉玉香、邀请街坊；开摊后在合作纸签摆出这一篮。"
 		"applied": return "到庭院摊边招待一位街坊，之后可以收好纸签。"
-	return "这次合作记下来了，夏祭时可以继续用这份经验。"
+	return "这次合作记下来了，夜市时可以继续用这份经验。"
 
 static func _commit() -> bool:
 	checks()
@@ -425,7 +425,7 @@ static func checks() -> void:
 	var G := GameState
 	if uses_cooperation_mainline() and G.qstate("Q01") == "done" and G.qstate("Q05") == "locked" and ready():
 		G.quests["Q05"] = {"state": "available", "step": 0}
-		G.toast.emit("菜单和取餐路线试好了，把方案告诉澪吧")
+		G.toast.emit("菜单和取餐路线试好了，把方案告诉玉香吧")
 		G.quest_changed.emit("Q05")
 
 static func market_used() -> bool:
@@ -449,7 +449,7 @@ static func notes() -> String:
 	for batch: Dictionary in p.batches:
 		var people: Array[String] = []
 		for who: String in batch.tasters: people.append(GameState.npc_display(who))
-		lines.append("第%d批：%s制作，%s；试吃：%s；自己吃过%d小份" % [int(batch.id), "空" if batch.maker == "player" else "莲", "自带食材" if batch.source == "own" else "店里试料", "、".join(people) if not people.is_empty() else "尚未递出", int(batch.self_eaten)])
+		lines.append("第%d批：%s制作，%s；试吃：%s；自己吃过%d小份" % [int(batch.id), "林川" if batch.maker == "player" else "阿松", "自带食材" if batch.source == "own" else "店里试料", "、".join(people) if not people.is_empty() else "尚未递出", int(batch.self_eaten)])
 		for feedback: Dictionary in batch.get("usage_feedback",[]):
 			lines.append("%s：%s，用%s尝过；%s" % [GameState.npc_display(str(feedback.who)),str(MENU_NAMES.get(str(feedback.menu),"面包")),"纸托" if feedback.presentation=="paper" else "餐盘",str(feedback.purpose)])
 		for feedback: Dictionary in batch.get("received_feedback",[]):
@@ -458,5 +458,5 @@ static func notes() -> String:
 	if not p.service.is_empty():
 		var served: Array[String] = []
 		for who: String in p.service.served: served.append(GameState.npc_display(who))
-		lines.append("现场：莲制作，%s；已递给%s；篮内%d份、打包%d份、自己吃过%d份" % ["自带食材" if p.service.source == "own" else "店里食材", "、".join(served) if not served.is_empty() else "尚无人领取", int(p.service.remaining), int(p.service.get("packed", 0)), int(p.service.get("self_eaten", 0))])
+		lines.append("现场：阿松制作，%s；已递给%s；篮内%d份、打包%d份、自己吃过%d份" % ["自带食材" if p.service.source == "own" else "店里食材", "、".join(served) if not served.is_empty() else "尚无人领取", int(p.service.remaining), int(p.service.get("packed", 0)), int(p.service.get("self_eaten", 0))])
 	return "\n".join(lines)

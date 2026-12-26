@@ -50,7 +50,9 @@ func _ready() -> void:
 	main.ui.instant = true
 	main.ui.auto_work_priority = true # this suite follows its declared work route; the topic-choice suite overrides it
 	await frames(10)
-	if OS.get_cmdline_user_args().has("--only=performance-mode"):
+	if OS.get_cmdline_user_args().has("--only=rongwan"):
+		await load("res://scripts/tests/rongwan_checks.gd").new(self).run()
+	elif OS.get_cmdline_user_args().has("--only=performance-mode"):
 		await load("res://scripts/tests/performance_mode_checks.gd").new(self).run()
 	elif OS.get_cmdline_user_args().has("--only=shopkeeper-presence"):
 		await load("res://scripts/tests/shopkeeper_presence_checks.gd").new(self).run()
@@ -315,6 +317,7 @@ func _ready() -> void:
 		await load("res://scripts/tests/scene_polish_checks.gd").new(self).run()
 		await load("res://scripts/tests/save_slot_checks.gd").new(self).run()
 		await load("res://scripts/tests/foliage_library_checks.gd").new(self).run()
+		await load("res://scripts/tests/rongwan_checks.gd").new(self).run()
 		await load("res://scripts/tests/hero_tree_checks.gd").new(self).run()
 		await load("res://scripts/tests/fun_contract_checks.gd").new(self).run()
 		await load("res://scripts/tests/daily_life_checks.gd").new(self).run()
@@ -433,7 +436,7 @@ func narrative_regressions() -> void:
 			entry = e
 		if str(e.id) == "ev_ren4":
 			reward = e.get("give", {})
-	check("NARR", "Mio's history agrees with the resident who stayed", not JSON.stringify(entry).contains("我回晴町"))
+	check("NARR", "Mio's history agrees with the resident who stayed", not JSON.stringify(entry).contains("我回榕湾"))
 	check("NARR", "Ren gives the sandwich described in his heart event", int(reward.get("veg_sandwich", 0)) == 1 and not reward.has("melon_pan"))
 	var festival_source := FileAccess.get_file_as_string("res://scripts/story/story_fest.gd")
 	check("NARR", "the first fireworks do not refer to a festival last year", not festival_source.contains("每年都在这里看烟花") and not festival_source.contains("比去年的大"))
@@ -1505,7 +1508,7 @@ func v05_checks() -> void:
 		"xp %d/%d cap %d potato %d focaccia %s can %d" % [G.farm_xp, int(snap.farm_xp), G.bag_cap, int(G.storage.get("potato", 0)), G.recipe_known("focaccia"), G.can_level])
 
 
-## v0.6: achievements, 晴町旧物, the picture book, chapter 3 (Q10–Q15), the town finishing what was
+## v0.6: achievements, 榕湾旧物, the picture book, chapter 3 (Q10–Q15), the town finishing what was
 ## left before the festival, and save v4.
 func v06_checks() -> void:
 	var W: WorldBuilder = main.world
@@ -1567,9 +1570,9 @@ func v06_checks() -> void:
 	check("LORE", "Mio recognises herself; the revival still waits for explicit consent", G.qstate("Q10") == "done" and G.qstate("Q11") == "available")
 	await use("mio", [0])
 	await use("center_door")
-	check("LORE", "健一's notebook is in the community centre storeroom", Progress.found("col_notebook") and G.at_step("Q11", "show_haru"))
+	check("LORE", "老梁's notebook is in the community centre storeroom", Progress.found("col_notebook") and G.at_step("Q11", "show_haru"))
 	await use("haru")
-	check("LORE", "Haru reads 健一's handwriting", G.at_step("Q11", "report_mio11"))
+	check("LORE", "Haru reads 老梁's handwriting", G.at_step("Q11", "report_mio11"))
 	await use("mio")
 	check("LORE", "Mio sets the festival for 7月20日; lanterns and the yagura open up", G.qstate("Q11") == "done" and G.qstate("Q12") == "available" and G.qstate("Q13") == "available")
 	await use("haru")
@@ -1593,7 +1596,7 @@ func v06_checks() -> void:
 	G.minute = 17.5 * 60.0
 	main.update_npcs(true)
 	await use("tanaka")
-	check("LORE", "in the evening he tells of 健一 and the last fireworks", G.at_step("Q13", "carry_wood"))
+	check("LORE", "in the evening he tells of 老梁 and the last fireworks", G.at_step("Q13", "carry_wood"))
 	for i in 3:
 		await use("farm_logs")
 	check("LORE", "six logs from the farm's woodpile", G.has("wood", 6) and G.at_step("Q13", "give_wood"))
@@ -1674,7 +1677,7 @@ func v06_checks() -> void:
 	var ks: NPC = main.npcs.kazuko
 	var store_sp := InteriorBuilder.spec_for("store")
 	check("SHOPIN", "the general store is a room: the door leads inside, Kazuko stands behind the counter",
-		main.in_room and main.room_kind == "store" and main.area_name() == "晴町商店" and not ks.home
+		main.in_room and main.room_kind == "store" and main.area_name() == "榕湾小卖部" and not ks.home
 		and ks.global_position.distance_to(store_sp.origin + store_sp.keeper) < 0.6,
 		"kazuko at %s" % ks.global_position)
 	check("SHOPIN", "the store is furnished and stocked", W.interiors.store.find_children("*", "MeshInstance3D", true, false).size() > 60)
@@ -2275,12 +2278,12 @@ func building_life_checks() -> void:
 	for item: Dictionary in main.world.building_life:
 		if item.id == "S01":
 			store_displays.assign(item.displays)
-		if item.id == "H01":
+		if item.id == "Y03_stilt_home":
 			home_lamps.assign(item.lamps)
 	for building in main.world.get_children():
 		if building is Node3D and int(building.get_meta("summer_cloth_surfaces", 0)) > 0:
 			cloth_ids.append(str(building.get_meta("model_id", "")))
-	check("PROPS", "summer cloth is active on the house, apartment and zakka", cloth_ids.has("H01") and cloth_ids.has("H02") and cloth_ids.has("S08"), str(cloth_ids))
+	check("PROPS", "summer cloth is active on the house, apartment and zakka", cloth_ids.has("Y03_stilt_home") and cloth_ids.has("H02") and cloth_ids.has("S08"), str(cloth_ids))
 	var old_day: int = GameState.day
 	GameState.day = 4
 	main.world.update_time(10.5 * 60.0, "sunny", true)
@@ -2533,7 +2536,7 @@ func storage_checks() -> void:
 	var readback := reopened.load_candidates()
 	check("SQLITE", "committed progress survives a new connection", first_write and second_write and int(readback[0].data.coins) == 13)
 	check("SQLITE", "snapshot transaction preserves the immediately previous save", readback.size() == 2 and int(readback[1].data.coins) == 12)
-	var quote := "晴町'; DROP TABLE snapshots; --"
+	var quote := "榕湾'; DROP TABLE snapshots; --"
 	check("SQLITE", "settings bindings preserve quotes and Unicode", store.save_settings({"name": quote, "vol_music": 0.47}) and str(store.load_settings().get("name", "")) == quote)
 	check("SQLITE", "settings writes preserve game progress", int(store.load_candidates()[0].data.coins) == 13)
 	var sql := SQLite.new()
@@ -2565,7 +2568,7 @@ func storage_checks() -> void:
 
 func loading_checks() -> void:
 	var prior: bool = G.clock_paused
-	Loading.begin("准备晴町")
+	Loading.begin("准备榕湾")
 	check("LOADING", "loading overlay is visible and prevents accidental input", Loading.root.visible and G.input_locked())
 	var viewport_size: Vector2 = Loading.get_viewport().get_visible_rect().size
 	check("LOADING", "loading covers the viewport and centres its feedback", Loading.root.size.is_equal_approx(viewport_size) and Loading.box.get_rect().get_center().distance_to(viewport_size / 2.0) < 1.0)

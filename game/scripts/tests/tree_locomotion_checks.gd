@@ -10,10 +10,19 @@ func camera_contract() -> void:
  var body: StaticBody3D=bark.get_node("BarkCameraCollision") as StaticBody3D
  var collision: CollisionShape3D=body.get_child(0) as CollisionShape3D
  var shape: ConcavePolygonShape3D=collision.shape as ConcavePolygonShape3D
- var count: int=shape.get_faces().size()/3
+ var fig: Node3D=hero.get_node("Y01_banyan")
+ var extra:=fig.get_node("FigCamera") as StaticBody3D
+ var support: ConcavePolygonShape3D=(extra.get_child(0) as CollisionShape3D).shape
+ var count: int=(shape.get_faces().size()+support.get_faces().size())/3
  var source_matches: bool=str(shape.get_meta("visual_bark_sha256",""))==FileAccess.get_sha256("res://assets/models/T05_old_shade_tree.glb")
+ source_matches=source_matches and extra.collision_layer==WorldBuilder.L_CAMERA and str(support.get_meta("visual_bark_sha256",""))==FileAccess.get_sha256("res://assets/models/Y01_banyan.glb")
  check("camera-only bark stays within measured sweep budget instead of visual170k faces",count>=1000 and count<=20000 and source_matches and body.collision_layer==WorldBuilder.L_CAMERA and (main.player.collision_mask&WorldBuilder.L_CAMERA)==0,"triangles=%d source=%s"%[count,source_matches])
- var tree:=TriangleMesh.new();tree.create_from_faces(bark.mesh.get_faces())
+ var rigid:=bark.mesh.get_faces()
+ for part in WorldBuilder.find_meshes(fig):
+  if str(part.name).begins_with("Buttress_") or part.name in ["Fig_Limbs","Fig_Basal"]:
+   var relative:=bark.global_transform.affine_inverse()*part.global_transform
+   rigid.append_array(relative*part.mesh.get_faces())
+ var tree:=TriangleMesh.new();tree.create_from_faces(rigid)
  var space: PhysicsDirectSpaceState3D=hero.get_world_3d().direct_space_state
  var samples:=0;var maximum:=0.0;var missing:=0
  for height: float in [2.4,3.1,4.2]:

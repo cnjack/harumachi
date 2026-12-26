@@ -1,0 +1,37 @@
+{
+  "font": "game/assets/fonts/LXGWWenKai-Medium.ttf",
+  "font_sha256": "d4bdeb38a39151d74d084cba5090f8cb7d20bf83eedb78c35939ae70b9f4e3f6",
+  "use": "Short titles engraved into both faces of MS14 activity boards; stored between activities.",
+  "assets": [
+    {
+      "title": "夜市准备",
+      "mask": "game/assets/textures/engraving/0b52f7336bafbefb9b27985fc7d2a070.png",
+      "sha256": "7ea3e2dcc9ad301b42c257b7bb9a28d421e0c5f2f2637a57147b3c806cf05869"
+    },
+    {
+      "title": "灯笼试挂",
+      "mask": "game/assets/textures/engraving/0e6e4c9f276a7b1aeadb7894845b91d4.png",
+      "sha256": "0a561639defb2189b439f71021a5be4b7ff3c0b21c64ac9363422eb5925f3232"
+    },
+    {
+      "title": "夜市入口",
+      "mask": "game/assets/textures/engraving/ba4d58be657ac6a069b8f378ea735027.png",
+      "sha256": "25a11239eeb771dc0f8b03f7b4b7509fcdfae0846c0dcac096ff8c01873e0495"
+    },
+    {
+      "title": "树下集合",
+      "mask": "game/assets/textures/engraving/17bf5e2bd5934e2a58417dc873bd1cbe.png",
+      "sha256": "6107ffcf4726785b7a00edcdbe020d1105be35ea838d5e566497c4698229a56b"
+    },
+    {
+      "title": "树下晚会",
+      "mask": "game/assets/textures/engraving/de9adae5ff03710994408733a6c30ff1.png",
+      "sha256": "eeed56ed24857185aafbc8ca4b67392bb8c237f4f864aca246536adcd41e32c5"
+    },
+    {
+      "title": "围坐聊天",
+      "mask": "game/assets/textures/engraving/b40eac7bc28edf516b9c845b2c73d4ce.png",
+      "sha256": "a4522352078f930dcfa5892f0600864040012b3c388465061d242bee3f666fa7"
+    }
+  ]
+}

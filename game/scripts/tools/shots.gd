@@ -2,6 +2,17 @@ extends Node
 ## Evidence camera: `-- --shots=<dir> [--views=a,b]` renders predefined views to PNG and quits.
 
 const VIEWS := {
+ "rongwan_old_home": {"player":Vector3(19.3,.1,5.9),"time":16.3,"camera_at":Vector3(13.2,3.25,8.6),"camera_focus":Vector3(26.4,3.19,5.4),"fov":40.0},
+ "rongwan_mail": {"player":Vector3(20,.1,2.8),"time":10.5,"camera_at":Vector3(20.63,1.32,.72),"camera_focus":Vector3(21.81,1.08,1.41),"fov":41.0},
+ "rongwan_path_lamp": {"farm":true,"player":Vector3(-6.36,.10,24),"time":19.8,"camera_at":Vector3(-3.65,1.25,23.5),"camera_focus":Vector3(-4.67,1.09,25.96),"fov":37.0},
+ "rongwan_banyan": {"player":Vector3(-1,.1,2),"time":16.05,"camera_at":Vector3(8.2,4.12,-10.8),"camera_focus":Vector3(4,4.65,7.4),"fov":41.5},
+ "rongwan_shelter": {"farm":true,"player":Vector3(-6.36,.10,24),"time":14.2,"camera_at":Vector3(-4.50,1.9,21.77),"camera_focus":Vector3(-6.6,1.31,26.2),"fov":41.0},
+ "rongwan_store": {"player":Vector3(-36,.1,-12),"time":11.5,"camera_at":Vector3(-36,2.6,-10.1),"camera_focus":Vector3(-36,2.42,-16.0)},
+ "rongwan_hall": {"player":Vector3(-23.2,.1,-10),"time":11.5,"camera_at":Vector3(-24.8,3.1,-10.4),"camera_focus":Vector3(-24.8,2.64,-4.5)},
+ "rongwan_post": {"player":Vector3(12.5,.1,-12),"time":11.5,"camera_at":Vector3(13.5,3.15,-10.5),"camera_focus":Vector3(13.5,2.87,-16.2)},
+ "rongwan_sunflowers": {"player":Vector3(-1,.1,2),"day":17,"time":17.5,"lifecycle_fixture":"opening","camera_at":Vector3(4,2.44,1.3),"camera_focus":Vector3(4,2.93,7),"fov":40.0},
+ "rongwan_market": {"player":Vector3(-2,.1,14),"day":17,"time":19.8,"lifecycle_fixture":"opening","camera_at":Vector3(1.8,2.15,11.9),"camera_focus":Vector3(-2.6,2.24,18.85)},
+ "rongwan_green": {"player":Vector3(5.9,.1,2.7),"time":15.5,"camera_at":Vector3(12,3.32,-5.1),"camera_focus":Vector3(4,3.54,7),"fov":45.0},
  "form_shared_sit": {"interior":"workroom","at":Vector3(-1.45,.05,3.15),"time":10.5,"seat_id":"public_shared_seat","show_actor":true,"inside_camera":Vector3(-1.0,1.6,4.4),"inside_focus":Vector3(-3.1,.85,2.7)},
  "form_cafe_0_sit": {"interior":"bakery","at":Vector3(-2.85,.05,3.4),"time":10.5,"seat_id":"public_cafe_0","show_actor":true,"inside_camera":Vector3(-4.8,1.7,4.0),"inside_focus":Vector3(-2.85,.85,2.55)},
  "truck_town_front": {"player":Vector3(32,.1,-9),"time":10.5,"camera_at":Vector3(38,2.1,-9.3),"camera_focus":Vector3(33.8,1,-12.85),"fov":43.0},

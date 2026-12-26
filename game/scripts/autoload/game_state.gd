@@ -62,22 +62,22 @@ const XP_TILL := 2
 const XP_SOW := 1
 const XP_WATER := 1
 const LEVEL_PERKS := {
-	2: ["番茄、黄瓜、土豆种子", "金平胡萝卜、萝卜炖菜配方", "可向田中爷爷扩租 4 块地"],
-	3: ["毛豆、洋葱、小麦种子", "土豆可乐饼配方", "商店的铜洒水壶（10 次）", "小院扩建"],
-	4: ["茄子、玉米种子", "味噌烤茄子、玉米浓汤配方", "可再扩租 4 块地"],
-	5: ["草莓苗（种子铺）", "蔬菜天妇罗、夏日咖喱配方", "旅行背包（40 格）"],
+	2: ["番茄、黄瓜、土豆种子", "炒胡萝卜丝、萝卜炖菜配方", "可向岩伯扩租 4 块地"],
+	3: ["毛豆、洋葱、小麦种子", "土豆土豆饼配方", "商店的铜洒水壶（10 次）", "小院扩建"],
+	4: ["茄子、玉米种子", "豆酱烤茄子、玉米浓汤配方", "可再扩租 4 块地"],
+	5: ["草莓苗（种子铺）", "脆炸菜叶、夏日咖喱配方", "旅行背包（40 格）"],
 	6: ["南瓜种子", "南瓜煮物配方", "温室扩建"],
 	7: ["西瓜种子", "西瓜切块配方", "金洒水壶（20 次）"],
 	8: ["收获时有 25% 的机会多收 1 个"],
 	9: ["堆肥让作物当晚多长 2 天"],
-	10: ["称号「晴町农人」", "作物卖价 +10%"],
+	10: ["称号「榕湾农人」", "作物卖价 +10%"],
 }
 ## Mini-games: id -> display name and where they are played.
 const MINIGAMES := {
 	"onigiri": {"name": "捏饭团", "place": "家 · 厨房"},
-	"puzzle": {"name": "晴町地图拼图", "place": "家 · 卧室书桌"},
+	"puzzle": {"name": "榕湾地图拼图", "place": "家 · 卧室书桌"},
 	"goldfish": {"name": "捞金鱼", "place": "庭院 · 金鱼池"},
-	"taiko": {"name": "祭典太鼓", "place": "庭院 · 小舞台"},
+	"taiko": {"name": "夜市鼓点", "place": "庭院 · 小舞台"},
 }
 
 var items_db: Dictionary = {}
@@ -129,7 +129,7 @@ var tracked_quest := ""
 var play_time := 0.0
 var load_on_enter := false
 var minigames: Dictionary = {}   # id -> {"best": int, "stars": int, "plays": int}
-# v0.6: achievements (id -> day unlocked), 晴町旧物 found (id -> day), picture book (crops grown, dishes made)
+# v0.6: achievements (id -> day unlocked), 榕湾旧物 found (id -> day), picture book (crops grown, dishes made)
 var achievements: Dictionary = {}
 var collection: Dictionary = {}
 var zukan: Dictionary = {"crops": {}, "dishes": {}}
@@ -338,7 +338,7 @@ func record_minigame(id: String, score: int, stars: int, outcome: Dictionary = {
 		lines.append("拼好的地图装进相框，挂在了卧室墙上")
 	if id == "goldfish" and int(outcome.get("caught", 0)) > 0 and not flags.get("goldfish_home", false):
 		flags["goldfish_home"] = true
-		lines.append("带回一尾小金鱼，养在缘侧的金鱼缸里")
+		lines.append("带回一尾小金鱼，养在檐廊的金鱼缸里")
 	state_changed.emit()
 	return {"coins": pay, "lines": lines, "new_best": new_best, "best": int(rec.best)}
 
@@ -535,7 +535,7 @@ func complete_quest(qid: String, player_completed: bool = true, save_now: bool =
 	if not SummerProjects.uses_cooperation_mainline() and qid in ["Q02", "Q03", "Q04"] and qstate("Q05") == "locked" \
 			and qstate("Q02") == "done" and qstate("Q03") == "done" and qstate("Q04") == "done":
 		quests["Q05"] = {"state": "available", "step": 0}
-		toast.emit("三枚邻里支持标记集齐了！去找澪吧")
+		toast.emit("三枚邻里支持标记集齐了！去找玉香吧")
 	if crop_stage == 2 and qid != "Q03":
 		set_crop(3)
 	_retrack()
@@ -574,14 +574,14 @@ func objective_text() -> String:
 func quest_step_text(qid: String) -> String:
 	var step := qstep_id(qid)
 	if qid == "Q05" and SummerProjects.uses_cooperation_mainline():
-		if step == "talk_plan": return "把已经试过的菜单与取餐方案告诉澪"
+		if step == "talk_plan": return "把已经试过的菜单与取餐方案告诉玉香"
 		if step == "chat" and not SummerProjects.market_used(): return "开摊后备好这一篮，招待一位来摊边的街坊，再和大家聊聊"
 	if qid == "Q14" and step in ["go_fest", "bon_odori14"] and (day > 17 or (day == 17 and hour() >= 22.0)):
-		return "夏祭已经散场，找澪另约一晚，补上金鱼与合影"
+		return "夜市已经散场，找玉香另约一晚，补上金鱼与合影"
 	if qid == "Q15" and step == "watch_hanabi" and (day > 24 or (day == 24 and hour() >= 21.0)):
-		return "去河边长椅听田中讲那晚的花火，继续这个夏天的故事"
+		return "去河边长椅听岩伯讲那晚的烟花，继续这个夏天的故事"
 	if qid == "Q16" and step == "bakery_supply":
-		return "第 %d 天周六傍晚，交给莲番茄 2、黄瓜 1；可去试吃纸签改约或取消" % int(flags.get("bakery_due_day", next_market_day()))
+		return "第 %d 天周六傍晚，交给阿松番茄 2、黄瓜 1；可去试吃纸签改约或取消" % int(flags.get("bakery_due_day", next_market_day()))
 	var steps: Array = quests_db[qid].steps
 	return quest_step_description(qid, mini(qstep(qid), steps.size() - 1))
 
@@ -593,7 +593,7 @@ func add_affinity(who: String, n: int) -> void:
 
 
 func npc_display(who: String) -> String:
-	return {"mio": "澪", "ren": "莲", "haru": "春", "tanaka": "田中爷爷", "aoi": "小葵", "kazuko": "和子阿姨"}.get(who, who)
+	return {"mio": "玉香", "ren": "阿松", "haru": "春婆婆", "tanaka": "岩伯", "aoi": "豆豆", "kazuko": "兰姨"}.get(who, who)
 
 
 static func hearts_text(n: int) -> String:
@@ -1068,7 +1068,7 @@ func is_market_time() -> bool:
 	return weekday() == SATURDAY and minute >= MARKET_OPEN and minute < MARKET_CLOSE
 
 
-## Deterministic per day. The first three days and every Saturday are sunny (晴町 lives up to its name).
+## Deterministic per day. The first three days and every Saturday are sunny (榕湾 lives up to its name).
 const FESTIVAL_DAYS := [4, 11, 17, 24, 43, 76]   # data/festivals.json (tests check they match)
 
 static func weather_for(d: int) -> String:
@@ -1134,7 +1134,7 @@ func advance_day(wake_at: float = WAKE_MIN) -> bool:
 				quests.Q05.step = i
 		for who in ["mio", "ren", "haru"]:
 			flags.erase("chat_" + who)
-		toast.emit("集市那天没来得及和大家聊完……澪说下周六再办一次")
+		toast.emit("集市那天没来得及和大家聊完……玉香说下周六再办一次")
 	if phase == "market":
 		phase = "prep"
 		phase_changed.emit(phase)
@@ -1413,7 +1413,7 @@ func expand_farm() -> String:
 	if cost < 0:
 		return "农园已经全部租下来了"
 	if level() < int(FARM_EXPAND_LV[farm_expansions]):
-		return "种植等级 %d 以后田中爷爷才肯再租给你" % int(FARM_EXPAND_LV[farm_expansions])
+		return "种植等级 %d 以后岩伯才肯再租给你" % int(FARM_EXPAND_LV[farm_expansions])
 	if coins < cost:
 		return "生活币不够（需要 %d）" % cost
 	spend(cost, "扩租农园")
@@ -1584,9 +1584,9 @@ func market_ready_reasons() -> Array:
 	if SummerProjects.uses_cooperation_mainline() and not SummerProjects.ready():
 		r.append("菜单或现在的取餐路线还没有试好")
 	if not invited("ren"):
-		r.append("还没邀请莲")
+		r.append("还没邀请阿松")
 	if not invited("haru"):
-		r.append("还没邀请春")
+		r.append("还没邀请春婆婆")
 	return r
 
 func start_market() -> bool:
@@ -1615,7 +1615,7 @@ func borrow_fishing_kit() -> String:
 	if not flags.get("fishing_kit_received",false):
 		add_item("fishing_bait",10,true)
 		flags["fishing_kit_received"]=true
-		toast.emit("借到晴川钓竿和 10 份鱼饵。第一次抛竿前会说明操作")
+		toast.emit("借到榕湾河钓竿和 10 份鱼饵。第一次抛竿前会说明操作")
 	state_changed.emit()
 	return ""
 
@@ -1794,7 +1794,7 @@ func from_dict(d: Dictionary) -> bool:
 	var lg = d.get("ledger", {})
 	if typeof(lg) == TYPE_DICTIONARY:
 		ledger = {"in": int(lg.get("in", 0)), "out": int(lg.get("out", 0))}
-	# v4: achievements, 晴町旧物, picture book
+	# v4: achievements, 榕湾旧物, picture book
 	achievements = _int_dict(d.get("achievements", {}))
 	collection = _int_dict(d.get("collection", {}))
 	var zk = d.get("zukan", {})
@@ -1913,12 +1913,12 @@ func reserved_count(iid: String) -> int:
 
 
 func reservation_note(iid: String) -> String:
-	if NeighbourMeals.held(iid)>0:return "和春这一顿留的一份饭团；在杯边一起吃"
+	if NeighbourMeals.held(iid)>0:return "和春婆婆这一顿留的一份饭团；在杯边一起吃"
 	if WorkshopProject.held(iid) > 0: return "留给这一盏代表灯笼；固定第一个接头时消耗一次"
 	if SummerProjects.held(iid) > 0: return "留给这一次合作的两位试吃者，剩下一小份可以自己吃"
 	if DailyLife.held(iid) > 0:
 		return "留给自己的第一顿饭，去饭桌决定怎么吃"
-	return "预留给莲，可去试吃纸签改约或取消"
+	return "预留给阿松，可去试吃纸签改约或取消"
 
 
 func unreserved_count(iid: String) -> int:
@@ -1930,7 +1930,7 @@ func bakery_deliver() -> String:
 		return "周六傍晚再交这一篮菜；取消过的订单可以用店里材料继续"
 	for iid in BAKERY_ORDER:
 		if count(iid) < int(BAKERY_ORDER[iid]):
-			return "还差材料：番茄 2、黄瓜 1。可改约，也可让莲用店里材料"
+			return "还差材料：番茄 2、黄瓜 1。可改约，也可让阿松用店里材料"
 	var pay := 0
 	for iid in BAKERY_ORDER:
 		pay += sale_value(iid, int(BAKERY_ORDER[iid]), MARKET_RATE)
@@ -1943,10 +1943,10 @@ func bakery_deliver() -> String:
 	daily["sold"] = int(daily.get("sold", 0)) + 3
 	flags["sold_total"] = int(flags.get("sold_total", 0)) + 3
 	flags["sold_market"] = int(flags.get("sold_market", 0)) + 3
-	earn(pay, "莲的供货订单")
+	earn(pay, "阿松的供货订单")
 	flags["bakery_supplies"] = int(flags.get("bakery_supplies", 0)) + 1
 	bakery_serve(true)
-	toast.emit("交给莲番茄 2、黄瓜 1，+%d 生活币" % pay)
+	toast.emit("交给阿松番茄 2、黄瓜 1，+%d 生活币" % pay)
 	return ""
 
 
@@ -2047,7 +2047,7 @@ func track_quest(qid: String) -> void:
 
 func quest_step_description(qid: String, index: int) -> String:
 	if SummerProjects.uses_cooperation_mainline():
-		if qid == "Q05": return ["把试过的菜单和取餐方案告诉澪", "保留试过的桌椅摆放", "当面邀请莲和春", "周六傍晚请澪开摊", "递一份给来摊边的街坊，再和三位邻居聊聊"][index]
-		if qid == "Q13": return ["从春那里拿图纸，看看今年场地的需要", "随时和田中确认搭台与场地分工", "摆好长椅与餐桌，留出入口，再请街坊来试试", "保留试过的方案，把结果告诉田中"][index]
-		if qid == "Q12": return ["到工作间选这一盏的用途与和纸", "领取一份社区竹篾，其余由街坊准备", "接牢样灯，点亮试挂，看看认不认得出、会不会碰头", "告诉澪这盏挂在哪儿，刚才试得怎么样"][index]
+		if qid == "Q05": return ["把试过的菜单和取餐方案告诉玉香", "保留试过的桌椅摆放", "当面邀请阿松和春婆婆", "周六傍晚请玉香开摊", "递一份给来摊边的街坊，再和三位邻居聊聊"][index]
+		if qid == "Q13": return ["从春婆婆那里拿图纸，看看今年场地的需要", "随时和岩伯确认搭台与场地分工", "摆好长椅与餐桌，留出入口，再请街坊来试试", "保留试过的方案，把结果告诉岩伯"][index]
+		if qid == "Q12": return ["到工作间选这一盏的用途与棉纸", "领取一份社区竹篾，其余由街坊准备", "接牢样灯，点亮试挂，看看认不认得出、会不会碰头", "告诉玉香这盏挂在哪儿，刚才试得怎么样"][index]
 	return str(quests_db[qid].steps[index].desc)

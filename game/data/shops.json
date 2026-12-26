@@ -1,12 +1,12 @@
 {
   "store": {
-    "name": "晴町商店",
-    "keeper": "和子阿姨",
+    "name": "榕湾小卖部",
+    "keeper": "兰姨",
     "banner": "ban_store",
     "open": 8,
     "close": 19,
     "closed_weekday": 2,
-    "line": "种子、调料、工具，晴町过日子的东西这里都有。周三休息哦。",
+    "line": "种子、调料、工具，榕湾过日子的东西这里都有。周三休息哦。",
     "stock": [
       "sushi_box",
       "bento",
@@ -52,8 +52,8 @@
     "rate": 1.0
   },
   "bakery": {
-    "name": "莲的面包店",
-    "keeper": "莲",
+    "name": "阿松的面包店",
+    "keeper": "阿松",
     "banner": "ban_bakery",
     "open": 7,
     "close": 18,
@@ -94,8 +94,8 @@
     "rate": 1.2
   },
   "florist": {
-    "name": "千代花坊",
-    "keeper": "千代",
+    "name": "缅桂花坊",
+    "keeper": "秀姨",
     "banner": "",
     "open": 9,
     "close": 18,
@@ -110,7 +110,7 @@
     "rate": 1.0
   },
   "zakka": {
-    "name": "杂货铺 · 小町",
+    "name": "杂货铺 · 竹街",
     "keeper": "阿健",
     "banner": "",
     "open": 9,
@@ -129,8 +129,8 @@
     "rate": 1.0
   },
   "shed": {
-    "name": "田中的种子铺",
-    "keeper": "田中爷爷",
+    "name": "岩伯的种子铺",
+    "keeper": "岩伯",
     "banner": "",
     "open": 6,
     "close": 17,
@@ -152,13 +152,13 @@
     "rate": 1.0
   },
   "yatai": {
-    "name": "夏祭摊位",
+    "name": "夜市摊位",
     "keeper": "摊主",
     "banner": "ban_natsumatsuri",
     "open": 17,
     "close": 22,
     "closed_weekday": -1,
-    "line": "苹果糖、仙女棒，夏祭就要这些！",
+    "line": "苹果糖、仙女棒，夜市就要这些！",
     "stock": [
       "candy_apple",
       "sparklers"
@@ -168,12 +168,12 @@
   },
   "lakeside": {
     "name": "湖畔补给处",
-    "keeper": "町内会",
+    "keeper": "村小组",
     "banner": "",
     "open": 6,
     "close": 24,
     "closed_weekday": -1,
-    "line": "鱼饵放在木箱里。今天的鲜鱼可以交给町内会，收购价和商店一样。",
+    "line": "鱼饵放在木箱里。今天的鲜鱼可以交给村小组，收购价和商店一样。",
     "stock": [
       "fishing_bait",
       "salt",

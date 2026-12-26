@@ -23,7 +23,7 @@ static func _at_counter(who: String, weekday: int, weather: String, at_hour: flo
 
 static func bakery_hint() -> String:
 	if working_room("ren") == "bakery":
-		return "莲在店里。从面包店正门进去，看看柜台旁的小纸牌。"
+		return "阿松在店里。从面包店正门进去，看看柜台旁的小纸牌。"
 	var shop := GameState.shop("bakery")
 	for ahead: int in 8:
 		var weekday := GameState.weekday(GameState.day+ahead)
@@ -34,8 +34,8 @@ static func bakery_hint() -> String:
 			if start >= float(shop.close) or (ahead == 0 and start <= GameState.hour()): continue
 			if _at_counter("ren",weekday,weather,start) == "bakery":
 				var day := "今天" if ahead == 0 else ("明天" if ahead == 1 else GameState.weekday_name(GameState.day+ahead))
-				return "莲这会儿不在柜台。%s %02d:%02d 后可以进面包店找他，也可以改天来。" % [day,int(start),roundi(fmod(start,1.)*60)]
-	return "等莲回到面包店，再去柜台看看小纸牌。"
+				return "阿松这会儿不在柜台。%s %02d:%02d 后可以进面包店找他，也可以改天来。" % [day,int(start),roundi(fmod(start,1.)*60)]
+	return "等阿松回到面包店，再去柜台看看小纸牌。"
 
 static func present(main: Node, kind: String) -> bool:
 	var who: String = "ren" if kind == "bakery" else "kazuko" if kind == "store" else ""

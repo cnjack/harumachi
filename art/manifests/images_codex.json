@@ -4420,6 +4420,684 @@
       "prompt": "art/manifests/prompts/material_shape_cedar_atlas_20261025.txt",
       "purpose": "Transparent cedar fan atlas for opt-in tree source candidates",
       "provider_output_name": "exec-12ba3a3e-fdff-4f8c-9c73-847e651512c7.png"
+    },
+    {
+      "file": "game/assets/ui/title_keyart.jpg",
+      "exists": true,
+      "series": "rongwan",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/yunnan/title_keyart.txt",
+      "prompt_key": "title_keyart",
+      "references": [],
+      "status": "in game",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "019d3a080dcd1f7137fa789ab2c6e682bab27d310efb2c9aefc3eb1537a4ffe2",
+      "source_sha256": "bdfcb7d694106dae6642b5f2e4bfd71046c6e5e566600a7b33fb5d1f3e73ce9c"
+    },
+    {
+      "file": "game/assets/ui/prologue/P1_bus.jpg",
+      "exists": true,
+      "series": "rongwan",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/yunnan/P1_bus.txt",
+      "prompt_key": "P1_bus",
+      "references": [
+        "title_keyart"
+      ],
+      "status": "in game",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "8f76f615438a230dfe3f1dc3970df7e08c4c11095e68512fd7e456d6d7060fb1",
+      "source_sha256": "703b61986628c9728d9a063a1333c18088cb71132946de6c23bcc2a310c705b0"
+    },
+    {
+      "file": "game/assets/ui/prologue/P2_street.jpg",
+      "exists": true,
+      "series": "rongwan",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/yunnan/P2_street.txt",
+      "prompt_key": "P2_street",
+      "references": [
+        "title_keyart"
+      ],
+      "status": "in game",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "dfc519cdbc6fd1b37b350de324b92bc894a595600275c47d3b5975bfbb1917cb",
+      "source_sha256": "a38776796e27164e871ab0d2c5d2a1f4bb4199c4f94dff259666aababfbd15ac"
+    },
+    {
+      "file": "game/assets/ui/prologue/P6_mailbox.jpg",
+      "exists": true,
+      "series": "rongwan",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/yunnan/P6_mailbox.txt",
+      "prompt_key": "P6_mailbox",
+      "references": [
+        "title_keyart"
+      ],
+      "status": "in game",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "83caae7b870017665dbb37bd663e361c501e5f4de89cfaaa6ddde7336ef6f2cd",
+      "source_sha256": "ff6d1cb9b0ada381c88f9f877ddb82ad5f93ae6552e425d6a4939587e9b65e95"
+    },
+    {
+      "file": "game/assets/ui/prologue/P7_stay.jpg",
+      "exists": true,
+      "series": "rongwan",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/yunnan/P7_stay.txt",
+      "prompt_key": "P7_stay",
+      "references": [
+        "title_keyart"
+      ],
+      "status": "in game",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "44b508287da66d37436106d11eebc745f2c49220e88c27a6e9b5c6c0107ffe20",
+      "source_sha256": "48962ebe8a66e296707d77eae566644e5fb5487cfc7b8fef978ac00130f46b18"
+    },
+    {
+      "file": "game/assets/ui/prologue/P3_tree.jpg",
+      "exists": true,
+      "series": "rongwan",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/yunnan/P3_tree.txt",
+      "prompt_key": "P3_tree",
+      "references": [
+        "title_keyart"
+      ],
+      "status": "in game",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "eef1392641d761304b77d52e7f77d0db5ff5f9a86befd3464d6b6dd2736d21f3",
+      "source_sha256": "4761cdabca57799d2b78a28510567461ef4a5990fb3236fe12299ef876350474"
+    },
+    {
+      "file": "game/assets/ui/prologue/P4_memory.jpg",
+      "exists": true,
+      "series": "rongwan",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/yunnan/P4_memory.txt",
+      "prompt_key": "P4_memory",
+      "references": [
+        "title_keyart"
+      ],
+      "status": "in game",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "fdb214112ba28979fed6cdcefd7f5e558f855329543b605f9002c6791be7f054",
+      "source_sha256": "22c2c1f076705af879011e6a1da10c43badfa0b217837172c92ecbae67310596"
+    },
+    {
+      "file": "game/assets/ui/prologue/P5_empty.jpg",
+      "exists": true,
+      "series": "rongwan",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/yunnan/P5_empty.txt",
+      "prompt_key": "P5_empty",
+      "references": [
+        "title_keyart"
+      ],
+      "status": "in game",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "512de19405f6902778d850916362bbe30b4416af20449b2944b6ad303c4e2040",
+      "source_sha256": "361dfdda156e3da57de24124811b7d9563322d5174b826d01f88e832ba171b0a"
+    },
+    {
+      "file": "game/assets/ui/portraits/mio_neutral.png",
+      "exists": true,
+      "series": "rongwan",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/yunnan/portrait_mio.txt",
+      "prompt_key": "portrait_mio",
+      "references": [
+        "8e28788:game/assets/ui/portraits/mio_neutral.png"
+      ],
+      "status": "in game",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "1edc3a278f0658045166fe165a677a82709e0fb498520bb2f41e624260de8ff6",
+      "source_sha256": "a7897cc1790c1982e680e0b416acbdd1be19a7656b46eeb1652cc8dcda10d868",
+      "tile_index": 0
+    },
+    {
+      "file": "game/assets/ui/portraits/mio_happy.png",
+      "exists": true,
+      "series": "rongwan",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/yunnan/portrait_mio.txt",
+      "prompt_key": "portrait_mio",
+      "references": [
+        "8e28788:game/assets/ui/portraits/mio_neutral.png"
+      ],
+      "status": "in game",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "9eb6e3347843f2bbe79f8dbab45fdf255ac71ea0b12aa3caaea8953c95f65643",
+      "source_sha256": "a7897cc1790c1982e680e0b416acbdd1be19a7656b46eeb1652cc8dcda10d868",
+      "tile_index": 1
+    },
+    {
+      "file": "game/assets/ui/portraits/sora_neutral.png",
+      "exists": true,
+      "series": "rongwan",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/yunnan/portrait_sora.txt",
+      "prompt_key": "portrait_sora",
+      "references": [
+        "8e28788:game/assets/ui/portraits/sora_neutral.png"
+      ],
+      "status": "in game",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "546c62e554d4ed71a7826dcfc5e52f4a5667eee55c9b3b4ab1c3be0e305b38ea",
+      "source_sha256": "5d316f0f89e84f42e2bfbfb7bbeb59d01c12a9a8425abee7b6756e33e67eb55d",
+      "tile_index": 0
+    },
+    {
+      "file": "game/assets/ui/portraits/sora_happy.png",
+      "exists": true,
+      "series": "rongwan",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/yunnan/portrait_sora.txt",
+      "prompt_key": "portrait_sora",
+      "references": [
+        "8e28788:game/assets/ui/portraits/sora_neutral.png"
+      ],
+      "status": "in game",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "02f1142fd3112994fe743357b789b14ef2469f649af48126a215c6dba8e3c9c0",
+      "source_sha256": "5d316f0f89e84f42e2bfbfb7bbeb59d01c12a9a8425abee7b6756e33e67eb55d",
+      "tile_index": 1
+    },
+    {
+      "file": "game/assets/ui/portraits/ren_neutral.png",
+      "exists": true,
+      "series": "rongwan",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/yunnan/portrait_ren.txt",
+      "prompt_key": "portrait_ren",
+      "references": [
+        "8e28788:game/assets/ui/portraits/ren_neutral.png"
+      ],
+      "status": "in game",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "e376b358fc139de7c7aed2ed92d06b773a1b4225ebcc98fe0ae97562cd09fd6d",
+      "source_sha256": "b84eb4a257eb02fd4c7bd3674a24951364cf7aac1d69164564155b8869b61a3a",
+      "tile_index": 0
+    },
+    {
+      "file": "game/assets/ui/portraits/ren_happy.png",
+      "exists": true,
+      "series": "rongwan",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/yunnan/portrait_ren.txt",
+      "prompt_key": "portrait_ren",
+      "references": [
+        "8e28788:game/assets/ui/portraits/ren_neutral.png"
+      ],
+      "status": "in game",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "173cb6e13732cd32a386f29187e6f3fafee4a04f5b8d2bbea01512fcba2c2165",
+      "source_sha256": "b84eb4a257eb02fd4c7bd3674a24951364cf7aac1d69164564155b8869b61a3a",
+      "tile_index": 1
+    },
+    {
+      "file": "game/assets/ui/portraits/haru_neutral.png",
+      "exists": true,
+      "series": "rongwan",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/yunnan/portrait_haru.txt",
+      "prompt_key": "portrait_haru",
+      "references": [
+        "8e28788:game/assets/ui/portraits/haru_neutral.png"
+      ],
+      "status": "in game",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "d788c3511eff8c36fcd30375e67bcaaeea808c24269d96f1b1e5a920118c2cff",
+      "source_sha256": "83b1b5f3b65b8b5fe9fdcc47c2db100252de7bc6c6c53895e0458ab95c6f2536",
+      "tile_index": 0
+    },
+    {
+      "file": "game/assets/ui/portraits/haru_happy.png",
+      "exists": true,
+      "series": "rongwan",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/yunnan/portrait_haru.txt",
+      "prompt_key": "portrait_haru",
+      "references": [
+        "8e28788:game/assets/ui/portraits/haru_neutral.png"
+      ],
+      "status": "in game",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "30aade2a779f3d2c2320bd66af9e534ee719e6524ffd430bdd43eb1e7f27acd9",
+      "source_sha256": "83b1b5f3b65b8b5fe9fdcc47c2db100252de7bc6c6c53895e0458ab95c6f2536",
+      "tile_index": 1
+    },
+    {
+      "file": "game/assets/ui/portraits/tanaka_neutral.png",
+      "exists": true,
+      "series": "rongwan",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/yunnan/portrait_tanaka.txt",
+      "prompt_key": "portrait_tanaka",
+      "references": [
+        "8e28788:game/assets/ui/portraits/tanaka_neutral.png"
+      ],
+      "status": "in game",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "4e9e7ffddf3a1fd2935e8f051ee1f0b24c6d3e3be27425618b1eb5d8cdda71f5",
+      "source_sha256": "c123125e141ece2c5f6ffd063421d7d4a2f7a36876254fcc1219399f887d96e4",
+      "tile_index": 0
+    },
+    {
+      "file": "game/assets/ui/portraits/tanaka_happy.png",
+      "exists": true,
+      "series": "rongwan",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/yunnan/portrait_tanaka.txt",
+      "prompt_key": "portrait_tanaka",
+      "references": [
+        "8e28788:game/assets/ui/portraits/tanaka_neutral.png"
+      ],
+      "status": "in game",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "82efac0fc768ac40d73d38ddce05a7399a987beea5f365348c641e217dbd76c3",
+      "source_sha256": "c123125e141ece2c5f6ffd063421d7d4a2f7a36876254fcc1219399f887d96e4",
+      "tile_index": 1
+    },
+    {
+      "file": "game/assets/ui/portraits/kazuko_neutral.png",
+      "exists": true,
+      "series": "rongwan",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/yunnan/portrait_kazuko.txt",
+      "prompt_key": "portrait_kazuko",
+      "references": [
+        "8e28788:game/assets/ui/portraits/kazuko_neutral.png"
+      ],
+      "status": "in game",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "4f1c61368e52827c7d8772a53b9ef16523a2b80f04ef738083e7116b56cc2393",
+      "source_sha256": "4094426cbae14b0c981ad61a7c54bab0577ae2132f17deff4eb327e42bbf8a6f",
+      "tile_index": 0
+    },
+    {
+      "file": "game/assets/ui/portraits/kazuko_happy.png",
+      "exists": true,
+      "series": "rongwan",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/yunnan/portrait_kazuko.txt",
+      "prompt_key": "portrait_kazuko",
+      "references": [
+        "8e28788:game/assets/ui/portraits/kazuko_neutral.png"
+      ],
+      "status": "in game",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "9d4bcf9af849c749a3e1f225d2af339ea0258f312ca80fca27b5e2174dbabc02",
+      "source_sha256": "4094426cbae14b0c981ad61a7c54bab0577ae2132f17deff4eb327e42bbf8a6f",
+      "tile_index": 1
+    },
+    {
+      "file": "game/assets/ui/portraits/aoi_neutral.png",
+      "exists": true,
+      "series": "rongwan",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/yunnan/portrait_aoi.txt",
+      "prompt_key": "portrait_aoi",
+      "references": [
+        "8e28788:game/assets/ui/portraits/aoi_neutral.png"
+      ],
+      "status": "in game",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "e27a05170aba5bfd0cd762060f65352fad71c71355bef9e0b8a4f4b26a2b6e9d",
+      "source_sha256": "8941ecabaeb4560d4be945a03083f29abbee4fb6627fae897ef54d7c20462495",
+      "tile_index": 0
+    },
+    {
+      "file": "game/assets/ui/portraits/aoi_happy.png",
+      "exists": true,
+      "series": "rongwan",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/yunnan/portrait_aoi.txt",
+      "prompt_key": "portrait_aoi",
+      "references": [
+        "8e28788:game/assets/ui/portraits/aoi_neutral.png"
+      ],
+      "status": "in game",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "f5270e7203061a25053fa895716c10ed0ef8c3d002ee2b588c72be8b1eb8e0a8",
+      "source_sha256": "8941ecabaeb4560d4be945a03083f29abbee4fb6627fae897ef54d7c20462495",
+      "tile_index": 1
+    },
+    {
+      "file": "game/assets/ui/banners/ban_natsumatsuri.jpg",
+      "exists": true,
+      "series": "rongwan",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/yunnan/nights.txt",
+      "prompt_key": "nights",
+      "references": [
+        "P4_memory",
+        "P2_street"
+      ],
+      "status": "in game",
+      "size": [
+        1200,
+        400
+      ],
+      "sha256": "facf8461abb007ee019cad7498aab26e9b0720f6f5bad28b30325675bdced48a",
+      "source_sha256": "fd78679aa1195ca6a2c883d2ba61a924873a65cb79d4ed98a4a8274030c4ce5c",
+      "tile_index": 0
+    },
+    {
+      "file": "game/assets/ui/banners/ban_tanabata.jpg",
+      "exists": true,
+      "series": "rongwan",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/yunnan/nights.txt",
+      "prompt_key": "nights",
+      "references": [
+        "P4_memory",
+        "P2_street"
+      ],
+      "status": "in game",
+      "size": [
+        1200,
+        400
+      ],
+      "sha256": "48eb7d187dd31281c3e2399cdf3bc6bf901955b9c0024d9449c1243a3d188dd5",
+      "source_sha256": "fd78679aa1195ca6a2c883d2ba61a924873a65cb79d4ed98a4a8274030c4ce5c",
+      "tile_index": 1
+    },
+    {
+      "file": "game/assets/ui/banners/ban_obon.jpg",
+      "exists": true,
+      "series": "rongwan",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/yunnan/nights.txt",
+      "prompt_key": "nights",
+      "references": [
+        "P4_memory",
+        "P2_street"
+      ],
+      "status": "in game",
+      "size": [
+        1200,
+        400
+      ],
+      "sha256": "2a29e5127318aa526f751e576d16ecd9297bc01401cbeb88c60a4d76059f4157",
+      "source_sha256": "fd78679aa1195ca6a2c883d2ba61a924873a65cb79d4ed98a4a8274030c4ce5c",
+      "tile_index": 2
+    },
+    {
+      "file": "game/assets/ui/collection/col_photo2011.jpg",
+      "exists": true,
+      "series": "rongwan",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/yunnan/keepsakes.txt",
+      "prompt_key": "keepsakes",
+      "references": [
+        "P4_memory",
+        "portrait_mio",
+        "portrait_sora"
+      ],
+      "status": "in game",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "38d6fa605517e133be416bbf811dafc092518f35ba7d427a2fc234f53922e5cb",
+      "source_sha256": "ffb35bd58c5a36720c82e17e48738a4db8ad80a03ce4555856da54c9d4485624",
+      "tile_index": 0
+    },
+    {
+      "file": "game/assets/ui/collection/col_photo_new.jpg",
+      "exists": true,
+      "series": "rongwan",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/yunnan/keepsakes.txt",
+      "prompt_key": "keepsakes",
+      "references": [
+        "P4_memory",
+        "portrait_mio",
+        "portrait_sora"
+      ],
+      "status": "in game",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "b7e6f54b776af5720270dcaa50e83282892d3621cfc2d9b9b41de0b3233b4171",
+      "source_sha256": "ffb35bd58c5a36720c82e17e48738a4db8ad80a03ce4555856da54c9d4485624",
+      "tile_index": 1
+    },
+    {
+      "file": "game/assets/ui/collection/col_notebook.jpg",
+      "exists": true,
+      "series": "rongwan",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/yunnan/keepsakes.txt",
+      "prompt_key": "keepsakes",
+      "references": [
+        "P4_memory",
+        "portrait_mio",
+        "portrait_sora"
+      ],
+      "status": "in game",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "3bbeca5d9aa4c17927c3bf6f390de70172a33c35a00915b59f2c9208b1683432",
+      "source_sha256": "ffb35bd58c5a36720c82e17e48738a4db8ad80a03ce4555856da54c9d4485624",
+      "tile_index": 2
+    },
+    {
+      "file": "game/assets/ui/collection/col_teruteru.jpg",
+      "exists": true,
+      "series": "rongwan",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/yunnan/keepsakes.txt",
+      "prompt_key": "keepsakes",
+      "references": [
+        "P4_memory",
+        "portrait_mio",
+        "portrait_sora"
+      ],
+      "status": "in game",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "6a76316634f9f4ad98ec5000b4e0f16559cd41867079d990a7fda14386c50290",
+      "source_sha256": "ffb35bd58c5a36720c82e17e48738a4db8ad80a03ce4555856da54c9d4485624",
+      "tile_index": 3
+    },
+    {
+      "file": "game/icon.png",
+      "exists": true,
+      "series": "rongwan",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/yunnan/icon_rongwan.txt",
+      "prompt_key": "icon_rongwan",
+      "references": [
+        "P6_mailbox"
+      ],
+      "status": "in game",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "f518d885de7b6bcc28ad86991e126c283496112f2b28612b43f1a505116ec4e4",
+      "source_sha256": "0b64f15aca5380be4fe65cb6dfe55e3055093be0859a2f2938d7bead7fb4700c"
+    },
+    {
+      "file": "game/harumachi.icon/Assets/Rongwan.png",
+      "exists": true,
+      "series": "rongwan",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/yunnan/icon_rongwan.txt",
+      "prompt_key": "icon_rongwan",
+      "references": [
+        "P6_mailbox"
+      ],
+      "status": "in game",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "0b64f15aca5380be4fe65cb6dfe55e3055093be0859a2f2938d7bead7fb4700c",
+      "source_sha256": "0b64f15aca5380be4fe65cb6dfe55e3055093be0859a2f2938d7bead7fb4700c"
+    },
+    {
+      "file": "game/assets/minigames/puzzle/map.png",
+      "exists": true,
+      "series": "rongwan",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/yunnan/puzzle_map.txt",
+      "prompt_key": "puzzle_map",
+      "references": [
+        "8e28788:game/assets/minigames/puzzle/map.png",
+        "views/rongwan_green",
+        "views/rongwan_old_home"
+      ],
+      "status": "in game",
+      "size": [
+        1024,
+        1024
+      ],
+      "sha256": "1084be55f0093e0acdbc2d7024a72fe77a0170c51c149d59f9e49712b6cfa865",
+      "source_sha256": "402ec590dff6b5f52d732bc3d5879a48d160cedf5f278c7433bc442a67ce7d5c"
+    },
+    {
+      "file": "game/assets/minigames/puzzle/icon.png",
+      "exists": true,
+      "series": "rongwan",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/yunnan/puzzle_icon.txt",
+      "prompt_key": "puzzle_icon",
+      "references": [
+        "8e28788:game/assets/minigames/puzzle/icon.png"
+      ],
+      "status": "in game",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "6bbc3633ba892b381f580dbd0757571d36968645ecb8c3d0c302f2d51da8684b",
+      "source_sha256": "81c015c1fac3fd0635715ff7b7ab5dc89dc6b5ce45b5b1c44a2c662ee748e1b1"
+    },
+    {
+      "file": "game/assets/ui/icons/teruteru.png",
+      "exists": true,
+      "series": "rongwan",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/yunnan/flower_icon.txt",
+      "prompt_key": "flower_icon",
+      "references": [
+        "game/assets/ui/collection/col_teruteru.jpg"
+      ],
+      "status": "in game",
+      "size": [
+        192,
+        192
+      ],
+      "sha256": "9b2f30f7824607c1bd0cb6715d266660f5192b687b7eab3bb880173782448f50",
+      "source_sha256": "cc874e7f68adcb792f04a6eafb82ecc17c0b8301047be565bfcafe5eaa906d24"
     }
   ]
 }

@@ -124,7 +124,7 @@ func sync_state() -> void:
 		food.add_child(base)
 		var bite: Node3D = MealModels.spawn(s.world,food,str(SummerProjects.MENUS[entry.menu]),.18 if entry.portion=="bite" else .23)
 		if bite != null: bite.position+=base.position+Vector3.UP*.009
-	note.text = "%s · 莲烤制\n%s · 还剩%d份\n散场把剩的包好" % [SummerProjects.MENU_NAMES[entry.menu],"夏祭" if entry.context == "festival" else "树下重约",int(entry.remaining)]
+	note.text = "%s · 阿松烤制\n%s · 还剩%d份\n散场把剩的包好" % [SummerProjects.MENU_NAMES[entry.menu],"夜市" if entry.context == "festival" else "树下重约",int(entry.remaining)]
 
 func portion(parent: Node3D,entry: Dictionary,unit: Dictionary,at: Vector3,prefix: String) -> void:
 	var root:=Node3D.new();root.name=prefix;parent.add_child(root);root.position=at;root.set_meta("unit_id",str(unit.id))
@@ -145,7 +145,7 @@ func portion(parent: Node3D,entry: Dictionary,unit: Dictionary,at: Vector3,prefi
 	elif unit.prep=="tray":
 		var juice:=MeshInstance3D.new();juice.name="JuiceOnPlate";var drop:=CylinderMesh.new();drop.top_radius=.08;drop.bottom_radius=.08;drop.height=.002;juice.mesh=drop;juice.material_override=LivingAction.matte(Color(.74,.32,.18));juice.position=Vector3(.07,.009,.035);root.add_child(juice)
 	if unit.target!="":
-		var tag:=Label3D.new();tag.name="NameTag";tag.font=note.font;tag.font_size=32;tag.pixel_size=.0016;tag.outline_size=0;tag.modulate=Color(.22,.31,.24);tag.text=GameState.npc_display(unit.target) if unit.target!="self" else "空";tag.rotation.x=-PI/2;tag.position=Vector3(0,.025,.085);root.add_child(tag)
+		var tag:=Label3D.new();tag.name="NameTag";tag.font=note.font;tag.font_size=32;tag.pixel_size=.0016;tag.outline_size=0;tag.modulate=Color(.22,.31,.24);tag.text=GameState.npc_display(unit.target) if unit.target!="self" else "林川";tag.rotation.x=-PI/2;tag.position=Vector3(0,.025,.085);root.add_child(tag)
 
 func tea_surface() -> Vector3:
 	var model: Node3D=s.world.get_node_or_null("P08")

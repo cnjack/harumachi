@@ -1,10 +1,10 @@
 {
  "id": "CH_ren",
- "src": "character_run_compact_20261025/exports/CH_ren.glb",
+ "src": "raw/rongwan/exports/CH_ren.glb",
  "provider": "Hyper3D Rodin / welded anatomical character pipeline",
  "preserve_rigged_character": true,
  "tris": 94957,
- "bytes": 19581444,
+ "bytes": 20231176,
  "bones": 54,
  "animations": [
   "idle",
@@ -20,6 +20,6 @@
   "dance",
   "reference"
  ],
- "sha256": "480c39953fe09ac800fa5c0d8402a43296372e72ac569ceeea37ae45c7230e3f",
+ "sha256": "99496e3490d223edf9d300458f8f2f0bd28bf6514b2187c78a0d0915bdde1623",
  "character_pipeline": "characters-apose-20261004"
 }

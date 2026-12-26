@@ -70,7 +70,7 @@
   "uncertified_production": {
     "asset": "res://assets/models/CH_ren.glb",
     "revision": 4,
-    "source_model_sha256": "480c39953fe09ac800fa5c0d8402a43296372e72ac569ceeea37ae45c7230e3f",
+    "source_model_sha256": "99496e3490d223edf9d300458f8f2f0bd28bf6514b2187c78a0d0915bdde1623",
     "expected_behavior": "No matching certificate. Real full/pose cache fallback, with the support enabled and no steady fast counter increment.",
     "document": "docs/game-design/RUN_FARM_FISH_20261025.md"
   },

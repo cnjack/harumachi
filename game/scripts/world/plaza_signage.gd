@@ -3,8 +3,8 @@ extends RefCounted
 const NOTICE_ARTWORK: Texture2D = preload("res://assets/ui/collection/col_poster.jpg")
 const NOTICE_ARTWORK_SIDE := .32
 const NOTE_TITLES := {
-	"preparing": ["夏祭准备", "灯笼试挂"],
-	"festival": ["夏祭入口", "树下集合"],
+	"preparing": ["夜市准备", "灯笼试挂"],
+	"festival": ["夜市入口", "树下集合"],
 	"reunion": ["树下晚会", "围坐聊天"],
 }
 
@@ -50,7 +50,7 @@ static func make_poster(world: WorldBuilder) -> Node3D:
 	var details := Node3D.new()
 	details.name = "PaperFixings"
 	root.add_child(details)
-	var heading: Label3D = ClearSignage.label("晴町告示", Vector3(0, .28, .002), 0, .070, Color(.21, .30, .25))
+	var heading: Label3D = ClearSignage.label("榕湾告示", Vector3(0, .28, .002), 0, .070, Color(.21, .30, .25))
 	heading.name = "PrintedHeading"
 	heading.shaded = true
 	details.add_child(heading)

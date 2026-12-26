@@ -37,7 +37,7 @@ func _ready() -> void:
 	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	shade.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	add_child(shade)
-	var title := UITheme.label("明年夏祭", 118, Color(1, 0.98, 0.92))
+	var title := UITheme.label("榕下等你", 118, Color(1, 0.98, 0.92))
 	title.name="TitleHeading"
 	title.add_theme_color_override("font_outline_color", Color(0.36, 0.22, 0.12, 0.9))
 	title.add_theme_constant_override("outline_size", 22)
@@ -46,7 +46,7 @@ func _ready() -> void:
 	var walking_cat: Control=MENU_CAT.new() as Control
 	walking_cat.name="MenuCat"
 	add_child(walking_cat)
-	var sub := UITheme.label("Harumachi: Next Summer · 晴町的这个夏天", 34, Color(1, 0.96, 0.88))
+	var sub := UITheme.label("云南 · 德宏　榕湾寨的夏天", 34, Color(1, 0.96, 0.88))
 	sub.add_theme_color_override("font_outline_color", Color(0.3, 0.2, 0.1, 0.85))
 	sub.add_theme_constant_override("outline_size", 10)
 	sub.position = Vector2(118, 280)
@@ -72,7 +72,7 @@ func _ready() -> void:
 	status.add_theme_constant_override("outline_size", 8)
 	status.position = Vector2(118, 800)
 	add_child(status)
-	var ver := UITheme.label("晴町的这个夏天 · 开发中", 20, Color(1, 1, 1, 0.85))
+	var ver := UITheme.label("榕湾寨　·　夏日篇", 20, Color(1, 1, 1, 0.85))
 	ver.add_theme_color_override("font_outline_color", Color(0.2, 0.12, 0.08, 0.8))
 	ver.add_theme_constant_override("outline_size", 6)
 	ver.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
@@ -82,6 +82,8 @@ func _ready() -> void:
 	panel_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(panel_layer)
 	first.call_deferred("grab_focus")
+	if preload("res://scripts/tools/arrival_review.gd").active():
+		await preload("res://scripts/tools/arrival_review.gd").capture(self,"title",1.15)
 	if "--autoplay" in OS.get_cmdline_user_args() or "--newgame" in OS.get_cmdline_user_args() or "--prologue-only" in OS.get_cmdline_user_args() or _direct_fixture():
 		get_tree().create_timer(1.5 if "--autoplay" in OS.get_cmdline_user_args() else 0.05).timeout.connect(_new_game)
 
@@ -129,7 +131,7 @@ func _slots(mode: String) -> void:
 		if mode=="new":_start_new(slot)
 		elif GameState.load_slot(slot):
 			GameState.clock_paused = false
-			GameState.load_on_enter=true;Loading.change_scene("res://scenes/main.tscn","回到晴町")
+			GameState.load_on_enter=true;Loading.change_scene("res://scenes/main.tscn","回到榕湾")
 		else:slots.status.text=GameState.last_error)
 
 

@@ -1,35 +1,5 @@
 {
  "lines": {
-  "mio/3a2ffa2744ba3f61d37fc131a1c9cc9b": {
-   "who": "mio",
-   "mood": "happy",
-   "text": "早上好！今天也要加油哦。……啊，我是说我自己。每天早上都要这么给自己打一下气。",
-   "file": "game/assets/audio/voice/mio/3a2ffa2744ba3f61d37fc131a1c9cc9b.ogg",
-   "seconds": 6.87,
-   "cer": 0.0,
-   "asr": "早上好，今天也要加油哦。啊，我是说我自己，每天早上都要这么给自己打一下气。",
-   "attempts": 1
-  },
-  "mio/c738b3e432d5dd96395555f477f87345": {
-   "who": "mio",
-   "mood": "neutral",
-   "text": "早上的公告栏最好看了，阳光正好照在海报上。我每天都第一个来把它擦一擦。",
-   "file": "game/assets/audio/voice/mio/c738b3e432d5dd96395555f477f87345.ogg",
-   "seconds": 6.56,
-   "cer": 0.0,
-   "asr": "早上的公告栏最好看了，阳光正好照在海报上。我每天都第一个来把它擦一擦。",
-   "attempts": 1
-  },
-  "mio/4c230d3eb332034d8812ee15dd4953a0": {
-   "who": "mio",
-   "mood": "neutral",
-   "text": "中午我常去千代阿姨的花店帮忙。她说我包花的手法越来越像样了。",
-   "file": "game/assets/audio/voice/mio/4c230d3eb332034d8812ee15dd4953a0.ogg",
-   "seconds": 6.47,
-   "cer": 0.071,
-   "asr": "中午我常去劝大阿姨的花店帮忙。她说：“我包花的手法越来越像样了。”",
-   "attempts": 1
-  },
   "mio/228d2d86e6da6caafc2edad1d6aaa53f": {
    "who": "mio",
    "mood": "happy",
@@ -150,18 +120,6 @@
    "asr": "这是二十年前的集市。你看，庭院里挤满了人。我骑在爸爸的肩膀上，手里拿着棉花糖。",
    "attempts": 1
   },
-  "ren/3a8dc10eb1449fab14e78e334c2c0b16": {
-   "who": "ren",
-   "mood": "neutral",
-   "text": "早上五点就起来揉面了。这个时间的晴町，只有面包和猫醒着。",
-   "file": "game/assets/audio/voice/ren/3a8dc10eb1449fab14e78e334c2c0b16.ogg",
-   "seconds": 5.67,
-   "cer": 0.04,
-   "asr": "早上五点就起来揉面了。这个时间的晴艇，只有面包和猫醒着。",
-   "attempts": 1,
-   "tts_text": "早上五点就起来揉面了。这个时间的晴挺，只有面包和猫醒着。",
-   "pause_ok": true
-  },
   "ren/56ad2d2d713b59c1c79a2aa8414433b6": {
    "who": "ren",
    "mood": "happy",
@@ -180,16 +138,6 @@
    "seconds": 5.6,
    "cer": 0.042,
    "asr": "欢迎光临。哦，是你啊，吓我一跳。中午人多，我都反射性的喊了。",
-   "attempts": 1
-  },
-  "ren/224a4208202faa3f2589d8de9b56d9a7": {
-   "who": "ren",
-   "mood": "neutral",
-   "text": "我在试做加了柚子皮的司康，第三次失败了。",
-   "file": "game/assets/audio/voice/ren/224a4208202faa3f2589d8de9b56d9a7.ogg",
-   "seconds": 4.07,
-   "cer": 0.111,
-   "asr": "我在试作加了柚子皮的《斯康》第三次失败了。",
    "attempts": 1
   },
   "ren/d5e03669a735bdec1f00f2376f834d70": {
@@ -252,18 +200,6 @@
    "asr": "周六要多烤两炉，集市上的人会来买，给你留一个。",
    "attempts": 1
   },
-  "ren/d57d419bc17ca96b4df2f3b52e2e2f8c": {
-   "who": "ren",
-   "mood": "neutral",
-   "text": "我小时候住在海边的小城，每年夏祭都跟着爷爷来晴町玩。",
-   "file": "game/assets/audio/voice/ren/d57d419bc17ca96b4df2f3b52e2e2f8c.ogg",
-   "seconds": 5.12,
-   "cer": 0.125,
-   "asr": "我小时候住在海边的小城，每年夏季都跟着爷爷来潜艇玩。",
-   "attempts": 1,
-   "tts_text": "我小时候住在海边的小城，每年夏祭都跟着爷爷来晴挺玩。",
-   "pause_ok": true
-  },
   "ren/75e1a5d1daca9d05ecd84efd1660d9e5": {
    "who": "ren",
    "mood": "neutral",
@@ -272,16 +208,6 @@
    "seconds": 6.72,
    "cer": 0.0,
    "asr": "那时候觉得这条街好长，走到头要一整个下午。",
-   "attempts": 1
-  },
-  "ren/ee435f0883a250088e18f698d7903e09": {
-   "who": "ren",
-   "mood": "neutral",
-   "text": "小葵每天来买一个奶油面包，然后偷偷分一半给猫。",
-   "file": "game/assets/audio/voice/ren/ee435f0883a250088e18f698d7903e09.ogg",
-   "seconds": 4.08,
-   "cer": 0.0,
-   "asr": "小葵每天来买一个奶油面包，然后偷偷分一半给猫。",
    "attempts": 1
   },
   "ren/af733ef01311c4a2eb01de0be21c56ff": {
@@ -303,18 +229,6 @@
    "cer": 0.0,
    "asr": "该回去睡了。明天四点半起床。晚安。",
    "attempts": 1
-  },
-  "ren/5a80c0dfc8bdffdbc840c4a420bd24e2": {
-   "who": "ren",
-   "mood": "neutral",
-   "text": "澪最近心情很好吧？她开心的时候会哼歌，整个庭院都听得见。",
-   "file": "game/assets/audio/voice/ren/5a80c0dfc8bdffdbc840c4a420bd24e2.ogg",
-   "seconds": 6.86,
-   "cer": 0.0,
-   "asr": "玲最近心情很好吧？她开心的时候会哼歌，整个庭院都听得见。",
-   "attempts": 1,
-   "tts_text": "玲最近心情很好吧？她开心的时候会哼歌，整个庭院都听得见。",
-   "pause_ok": true
   },
   "aoi/5469714b7dfaee9ace97705f11686152": {
    "who": "aoi",
@@ -376,26 +290,6 @@
    "asr": "开玩笑的啦！",
    "attempts": 1
   },
-  "aoi/5c488690827c58806fe51474e4c88fa4": {
-   "who": "aoi",
-   "mood": "neutral",
-   "text": "河里有小鱼！田中爷爷说不能下去抓，会被河童拉走的。",
-   "file": "game/assets/audio/voice/aoi/5c488690827c58806fe51474e4c88fa4.ogg",
-   "seconds": 4.55,
-   "cer": 0.0,
-   "asr": "河里有小鱼。田中爷爷说：“不能下去抓，会被河童拉走的。”",
-   "attempts": 1
-  },
-  "aoi/07a84bc49c07e5f78ca7c0a445a26f05": {
-   "who": "aoi",
-   "mood": "neutral",
-   "text": "……河童是真的吗？",
-   "file": "game/assets/audio/voice/aoi/07a84bc49c07e5f78ca7c0a445a26f05.ogg",
-   "seconds": 1.27,
-   "cer": 0.333,
-   "asr": "合同是真的吗？",
-   "attempts": 1
-  },
   "aoi/49b3432326a8a1ed3cf55cce7201f91a": {
    "who": "aoi",
    "mood": "happy",
@@ -445,28 +339,6 @@
    "cer": 0.0,
    "asr": "集市，集市，我要吃棉花糖。集市上有棉花糖吗？",
    "attempts": 1
-  },
-  "aoi/81ec7e59042c681e623fb995963ddec1": {
-   "who": "aoi",
-   "mood": "neutral",
-   "text": "我家在大阪，那边的楼好高，看不到这么大的天空。",
-   "file": "game/assets/audio/voice/aoi/81ec7e59042c681e623fb995963ddec1.ogg",
-   "seconds": 4.57,
-   "cer": 0.0,
-   "asr": "我家在大阪，那边的楼好高，看不到这么大的天空。",
-   "attempts": 1
-  },
-  "aoi/5ae9d3cd5da0373ecafa179470efb6df": {
-   "who": "aoi",
-   "mood": "happy",
-   "text": "你是我在晴町的第一个朋友！第二个是田中爷爷，第三个是那只橘猫。",
-   "file": "game/assets/audio/voice/aoi/5ae9d3cd5da0373ecafa179470efb6df.ogg",
-   "seconds": 5.38,
-   "cer": 0.036,
-   "asr": "你是我在晴艇的第一个朋友，第二个是田中爷爷，第三个是那只橘猫。",
-   "attempts": 1,
-   "tts_text": "你是我在晴挺的第一个朋友！第二个是田中爷爷，第三个是那只橘猫。",
-   "pause_ok": true
   },
   "aoi/2b069e207e6ddd29fd521d77df286f04": {
    "who": "aoi",
@@ -558,38 +430,6 @@
    "asr": "不过你看到了吧？看到了就算送给你了。",
    "attempts": 1
   },
-  "aoi/c90c33a2755e83b1defee9d85e3d8d52": {
-   "who": "aoi",
-   "mood": "neutral",
-   "text": "暑假结束，我就要回大阪了。",
-   "file": "game/assets/audio/voice/aoi/c90c33a2755e83b1defee9d85e3d8d52.ogg",
-   "seconds": 2.38,
-   "cer": 0.0,
-   "asr": "暑假结束，我就要回大阪了。",
-   "attempts": 1
-  },
-  "aoi/06cffe134630b4e0f0c867351581988f": {
-   "who": "aoi",
-   "mood": "neutral",
-   "text": "……明年夏天，你还在晴町吗？",
-   "file": "game/assets/audio/voice/aoi/06cffe134630b4e0f0c867351581988f.ogg",
-   "seconds": 2.16,
-   "cer": 0.1,
-   "asr": "明年夏天，你还在晴艇吗？",
-   "attempts": 1,
-   "tts_text": "……明年夏天，你还在晴挺吗？",
-   "pause_ok": true
-  },
-  "mio/c7c7736f72ee9856c52c474891369e38": {
-   "who": "mio",
-   "mood": "happy",
-   "text": "七夕的竹子是我和小葵一起去山上砍的！短册写好了吗？",
-   "file": "game/assets/audio/voice/mio/c7c7736f72ee9856c52c474891369e38.ogg",
-   "seconds": 4.55,
-   "cer": 0.0,
-   "asr": "七夕的竹子是我和小葵一起去山上砍的。短册写好了吗？",
-   "attempts": 1
-  },
   "mio/d07273eb7d22b3877b9ceb3f39aa8cac": {
    "who": "mio",
    "mood": "neutral",
@@ -610,26 +450,6 @@
    "asr": "今晚我烤了星星形状的饼干。织女和牛郎一年才见一次，得吃点甜的。",
    "attempts": 1
   },
-  "aoi/dd93cefbccd88004a680a430095b571c": {
-   "who": "aoi",
-   "mood": "happy",
-   "text": "我写了三张短册！一张给奶奶，一张给向日葵，还有一张……不告诉你！",
-   "file": "game/assets/audio/voice/aoi/dd93cefbccd88004a680a430095b571c.ogg",
-   "seconds": 5.63,
-   "cer": 0.0,
-   "asr": "我写了三张短册，一张给奶奶，一张给向日葵，还有一张不告诉你。",
-   "attempts": 1
-  },
-  "mio/b5c8d97f3589fd33df60eef9108f8a52": {
-   "who": "mio",
-   "mood": "happy",
-   "text": "品评会下午三点截止！田中爷爷的萝卜已经连赢三年了，大家都等着有人打败他。",
-   "file": "game/assets/audio/voice/mio/b5c8d97f3589fd33df60eef9108f8a52.ogg",
-   "seconds": 7.2,
-   "cer": 0.0,
-   "asr": "品评会下午三点截止。田中爷爷的萝卜已经连赢三年了，大家都等着有人打败他。",
-   "attempts": 1
-  },
   "aoi/eaf99e73ea90a4662bef00d9d456c180": {
    "who": "aoi",
    "mood": "neutral",
@@ -640,16 +460,6 @@
    "asr": "我的草莓好像太小了，但是很甜。评审会尝吗？",
    "attempts": 1
   },
-  "mio/282d7c38fabfd9f875411effbc6cd20f": {
-   "who": "mio",
-   "mood": "happy",
-   "text": "夏祭！！八点开始跳盆舞，你一定要来！",
-   "file": "game/assets/audio/voice/mio/282d7c38fabfd9f875411effbc6cd20f.ogg",
-   "seconds": 4.0,
-   "cer": 0.143,
-   "asr": "夏季，哼，八点开始跳盆舞，你一定要来。",
-   "attempts": 1
-  },
   "mio/a7f095176bbf4eec432429cf9d2b1cd8": {
    "who": "mio",
    "mood": "neutral",
@@ -658,26 +468,6 @@
    "seconds": 6.47,
    "cer": 0.0,
    "asr": "你的摊位也开着吧？料理今天能卖双倍价钱，大家都饿着肚子来的。",
-   "attempts": 1
-  },
-  "ren/0864af0a4f67d79119a23fa1d87db5d5": {
-   "who": "ren",
-   "mood": "happy",
-   "text": "今天卖的是咖喱面包和烤玉米！……玉米是田中爷爷那边的，我只负责刷酱油。",
-   "file": "game/assets/audio/voice/ren/0864af0a4f67d79119a23fa1d87db5d5.ogg",
-   "seconds": 7.74,
-   "cer": 0.0,
-   "asr": "今天卖的是咖喱面包和烤玉米。玉米是田中爷爷那边的，我只负责刷酱油。",
-   "attempts": 1
-  },
-  "mio/dcdb3164047037bad6e243a7c7091171": {
-   "who": "mio",
-   "mood": "neutral",
-   "text": "晴川的花火大会，是町里最大的日子。",
-   "file": "game/assets/audio/voice/mio/dcdb3164047037bad6e243a7c7091171.ogg",
-   "seconds": 2.95,
-   "cer": 0.067,
-   "asr": "晴川的花火大会是厅里最大的日子。",
    "attempts": 1
   },
   "mio/08fb879a2fffebbac832873b3684e570": {
@@ -810,16 +600,6 @@
    "asr": "我认了半天才认出你。小时候的眼力去哪儿了？",
    "attempts": 1
   },
-  "mio/23fc776562d3158ed07b43ba6cd6a130": {
-   "who": "mio",
-   "mood": "neutral",
-   "text": "社区中心的储物间，我把架子都翻过了。健一叔的账本会不会压在纸箱底下？",
-   "file": "game/assets/audio/voice/mio/23fc776562d3158ed07b43ba6cd6a130.ogg",
-   "seconds": 6.48,
-   "cer": 0.032,
-   "asr": "社区中心的储物间，我把架子都翻过了。剑一叔的账本会不会压在纸箱底下？",
-   "attempts": 1
-  },
   "mio/0f605fdf053b90d392130f8549030f4b": {
    "who": "mio",
    "mood": "happy",
@@ -828,16 +608,6 @@
    "seconds": 2.39,
    "cer": 0.0,
    "asr": "我再找一遍，省得漏了。",
-   "attempts": 1
-  },
-  "mio/3cf801e8bb946c6d186c3a1ba071a42b": {
-   "who": "mio",
-   "mood": "neutral",
-   "text": "账本上，灯笼和屋台挤在同一页。健一叔的字可真小。",
-   "file": "game/assets/audio/voice/mio/3cf801e8bb946c6d186c3a1ba071a42b.ogg",
-   "seconds": 5.91,
-   "cer": 0.143,
-   "asr": "账本上，灯笼和舞台挤在同一页，剪一书的字可真小。",
    "attempts": 1
   },
   "mio/be8126b8cca9d3ec3bc289fc595fe1c3": {
@@ -890,16 +660,6 @@
    "asr": "我去把绳结再系紧一点。",
    "attempts": 1
   },
-  "mio/35f3e419d645ec50203783e3ab423993": {
-   "who": "mio",
-   "mood": "neutral",
-   "text": "盆舞台要放在榉树旁边。那儿的地面，我和田中爷爷量过了。",
-   "file": "game/assets/audio/voice/mio/35f3e419d645ec50203783e3ab423993.ogg",
-   "seconds": 4.87,
-   "cer": 0.0,
-   "asr": "盆舞台要放在榉树旁边。那儿的地面，我和田中爷爷量过了。",
-   "attempts": 1
-  },
   "mio/e7dbe85213a613a651bd46fd3ce2b953": {
    "who": "mio",
    "mood": "happy",
@@ -950,16 +710,6 @@
    "asr": "爷爷嫌他歪，我小时候偏觉得他好看。",
    "attempts": 1
   },
-  "ren/b536e0001309e0f18e12085b38528a91": {
-   "who": "ren",
-   "mood": "neutral",
-   "text": "我翻开张那天的相册，想找找爷爷摆屋台的样子。",
-   "file": "game/assets/audio/voice/ren/b536e0001309e0f18e12085b38528a91.ogg",
-   "seconds": 4.0,
-   "cer": 0.05,
-   "asr": "我翻开张那天的相册，想找找爷爷摆乌台的样子。",
-   "attempts": 1
-  },
   "ren/d98eaca60ca36b522b7c2e2b04418f61": {
    "who": "ren",
    "mood": "happy",
@@ -968,16 +718,6 @@
    "seconds": 3.75,
    "cer": 0.0,
    "asr": "先找到了他把菠萝包烤焦的照片，这个我得留着。",
-   "attempts": 1
-  },
-  "ren/109eefc9847c543078054979fcdd2e1e": {
-   "who": "ren",
-   "mood": "happy",
-   "text": "账本里有屋台的位置？太好了，我先量量面包篮能摆几个。",
-   "file": "game/assets/audio/voice/ren/109eefc9847c543078054979fcdd2e1e.ogg",
-   "seconds": 5.68,
-   "cer": 0.043,
-   "asr": "账本里有舞台的位置，太好了！我先量量面包篮能摆几个。",
    "attempts": 1
   },
   "ren/27656b5c2ed23127d611e17b7ebbe765": {
@@ -1010,16 +750,6 @@
    "asr": "刚才差点拿去磨面包，还好吻着不对。",
    "attempts": 1
   },
-  "ren/07223b122ae3783f29d8d43075477d77": {
-   "who": "ren",
-   "mood": "neutral",
-   "text": "盆舞台搭起来，爷爷的屋台就有地方摆了。",
-   "file": "game/assets/audio/voice/ren/07223b122ae3783f29d8d43075477d77.ogg",
-   "seconds": 3.04,
-   "cer": 0.176,
-   "asr": "等舞台搭起来，爷爷的舞台就有地方摆啦。",
-   "attempts": 1
-  },
   "ren/a538fd1e8f43ba16c831d2bcd6ef474e": {
    "who": "ren",
    "mood": "happy",
@@ -1040,26 +770,6 @@
    "asr": "烤盘已经热了，今晚第一炉得比平时多做点。",
    "attempts": 1
   },
-  "ren/a2d7b438c4f1a06b0dde362df0b6b74b": {
-   "who": "ren",
-   "mood": "neutral",
-   "text": "爷爷当年也是这样，一边数面包一边听太鼓。",
-   "file": "game/assets/audio/voice/ren/a2d7b438c4f1a06b0dde362df0b6b74b.ogg",
-   "seconds": 3.59,
-   "cer": 0.0,
-   "asr": "爷爷当年也是这样，一边数面包，一边听太鼓。",
-   "attempts": 1
-  },
-  "aoi/ac02a09480e6368dca6c9c20f85b7b03": {
-   "who": "aoi",
-   "mood": "neutral",
-   "text": "和子阿姨说，以前星期六晚上，院子里连猫都没地方坐。",
-   "file": "game/assets/audio/voice/aoi/ac02a09480e6368dca6c9c20f85b7b03.ogg",
-   "seconds": 4.57,
-   "cer": 0.045,
-   "asr": "盒子阿姨说：“以前星期六晚上，院子里连猫都没地方坐。”",
-   "attempts": 1
-  },
   "aoi/5bc8dc3ba5debef506382361ba4b1415": {
    "who": "aoi",
    "mood": "happy",
@@ -1069,18 +779,6 @@
    "cer": 0.0,
    "asr": "猫也逛夜市吗？",
    "attempts": 1
-  },
-  "aoi/f10a4450f38461f73efe16395ede340b": {
-   "who": "aoi",
-   "mood": "neutral",
-   "text": "照片里那个拿小碗的女孩，是澪姐姐？",
-   "file": "game/assets/audio/voice/aoi/f10a4450f38461f73efe16395ede340b.ogg",
-   "seconds": 3.29,
-   "cer": 0.067,
-   "asr": "照片里那个拿小碗的女孩是林姐姐。",
-   "attempts": 1,
-   "tts_text": "照片里那个拿小碗的女孩，是玲姐姐？",
-   "pause_ok": true
   },
   "aoi/ce3b191d2c653c560bc0e05cd7d26747": {
    "who": "aoi",
@@ -1122,16 +820,6 @@
    "asr": "我壶的那盏有一点皱，挂高一点，是不是就看不出来了？",
    "attempts": 1
   },
-  "aoi/7b1244d38651a6a2db796096b863c97c": {
-   "who": "aoi",
-   "mood": "neutral",
-   "text": "奶奶说夏祭前要往榉树上挂晴天娃娃。",
-   "file": "game/assets/audio/voice/aoi/7b1244d38651a6a2db796096b863c97c.ogg",
-   "seconds": 3.33,
-   "cer": 0.062,
-   "asr": "奶奶说：“夏季前要往榉树上挂晴天娃娃。”",
-   "attempts": 1
-  },
   "aoi/0e7b241e60d69dfdfcbe8e99908d659b": {
    "who": "aoi",
    "mood": "happy",
@@ -1142,16 +830,6 @@
    "asr": "他们挂那么高，能看见云吗？",
    "attempts": 1
   },
-  "aoi/d833e8939ec5a5c5cf03e20266f0e644": {
-   "who": "aoi",
-   "mood": "neutral",
-   "text": "爷爷画的盆舞台图纸上有好多线。",
-   "file": "game/assets/audio/voice/aoi/d833e8939ec5a5c5cf03e20266f0e644.ogg",
-   "seconds": 2.7,
-   "cer": 0.0,
-   "asr": "爷爷画的盆舞台图纸上有好多线。",
-   "attempts": 1
-  },
   "aoi/868e4843054a7ac23f7f71a10d7f3829": {
    "who": "aoi",
    "mood": "happy",
@@ -1160,16 +838,6 @@
    "seconds": 2.2,
    "cer": 0.0,
    "asr": "哪一条是上去跳舞的路呀？",
-   "attempts": 1
-  },
-  "aoi/9e112a74266c970e3019816afb58b66b": {
-   "who": "aoi",
-   "mood": "happy",
-   "text": "我把晴天娃娃挂到榉树上啦！",
-   "file": "game/assets/audio/voice/aoi/9e112a74266c970e3019816afb58b66b.ogg",
-   "seconds": 2.5,
-   "cer": 0.083,
-   "asr": "我把晴天娃娃挂到榉树上了。",
    "attempts": 1
   },
   "kazuko/7305ab411a39b91516bf834a34797270": {
@@ -1252,16 +920,6 @@
    "asr": "我妈看了笑半天，还是让我继续写。",
    "attempts": 1
   },
-  "kazuko/8bc6a59a6bb8fcbdbfc301bdd2e2f9c1": {
-   "who": "kazuko",
-   "mood": "neutral",
-   "text": "土曜夜市一开，店里的木凳就被人搬到庭院去。",
-   "file": "game/assets/audio/voice/kazuko/8bc6a59a6bb8fcbdbfc301bdd2e2f9c1.ogg",
-   "seconds": 4.31,
-   "cer": 0.158,
-   "asr": "土窑宴事一开，店里的木凳就被人搬到庭院去。",
-   "attempts": 1
-  },
   "kazuko/f0f30762e300533d447e26ba354f5246": {
    "who": "kazuko",
    "mood": "happy",
@@ -1274,16 +932,6 @@
    "tts_text": null,
    "pause_ok": true
   },
-  "kazuko/781cc0bddd1dbc060f974256ac77666e": {
-   "who": "kazuko",
-   "mood": "happy",
-   "text": "要找健一的账本？他当年买灯笼纸，最爱在这儿一页页核数。",
-   "file": "game/assets/audio/voice/kazuko/781cc0bddd1dbc060f974256ac77666e.ogg",
-   "seconds": 5.27,
-   "cer": 0.042,
-   "asr": "要找剑一的账本，他当年买灯笼纸，最爱在这儿一页页核数。",
-   "attempts": 1
-  },
   "kazuko/6645a58047f79376853dcbe5d6bb0e07": {
    "who": "kazuko",
    "mood": "neutral",
@@ -1292,16 +940,6 @@
    "seconds": 2.87,
    "cer": 0.0,
    "asr": "我嫌他慢，数完又跟着数一遍。",
-   "attempts": 1
-  },
-  "kazuko/f88421ae73959ca982f03688dc3e8758": {
-   "who": "kazuko",
-   "mood": "neutral",
-   "text": "盆舞台搭好了，我这儿的旧扇子也该翻出来了。",
-   "file": "game/assets/audio/voice/kazuko/f88421ae73959ca982f03688dc3e8758.ogg",
-   "seconds": 4.87,
-   "cer": 0.053,
-   "asr": "盆舞台当好了，我这儿的旧扇子也该翻出来了。",
    "attempts": 1
   },
   "kazuko/1173617c27315beea021e4540e37fa6e": {
@@ -1334,16 +972,6 @@
    "asr": "等会儿，我拿个干净纸袋给你装好。",
    "attempts": 1
   },
-  "kazuko/3347b70dea568a86edd18c754511b193": {
-   "who": "kazuko",
-   "mood": "happy",
-   "text": "哎哟，盆舞台真立起来了！我把店门口的货箱挪开，让大家好走。",
-   "file": "game/assets/audio/voice/kazuko/3347b70dea568a86edd18c754511b193.ogg",
-   "seconds": 7.35,
-   "cer": 0.04,
-   "asr": "哎呦，盆舞台真立起来了！我把店门口的货箱挪开，让大家好走。",
-   "attempts": 1
-  },
   "kazuko/4d875469b20085f7ae50c2727057ff96": {
    "who": "kazuko",
    "mood": "happy",
@@ -1374,28 +1002,6 @@
    "asr": "品评会只收作物哦。去农园摘一份你最得意的来吧，下午三点前都可以。",
    "attempts": 1
   },
-  "mio/2e5a7a9f10534f59303c279ad6ef6ec9": {
-   "who": "mio",
-   "mood": "happy",
-   "text": "欢迎参加晴町蔬菜品评会！交一份作物，评分看作物本身和种植的功夫。",
-   "file": "game/assets/audio/voice/mio/2e5a7a9f10534f59303c279ad6ef6ec9.ogg",
-   "seconds": 6.32,
-   "cer": 0.034,
-   "asr": "欢迎参加“晴艇蔬菜品评会”，交一份作物，评分看作物本身和种植的功夫。",
-   "attempts": 3,
-   "tts_text": "欢迎参加晴挺蔬菜品评会！交一份作物，评分看作物本身和种植的功夫。",
-   "pause_ok": true
-  },
-  "mio/772d969dc8974b77ec0471af8dc5604c": {
-   "who": "mio",
-   "mood": "happy",
-   "text": "盆舞八点开始！先去摊位逛逛吧，捞金鱼和太鼓也可以玩。",
-   "file": "game/assets/audio/voice/mio/772d969dc8974b77ec0471af8dc5604c.ogg",
-   "seconds": 4.64,
-   "cer": 0.174,
-   "asr": "腾午八点开始，先去摊位逛逛吧。捞金鱼和泰古也可以玩。",
-   "attempts": 1
-  },
   "mio/0c7653b1c0cd1cc6f49caa1c2c61e976": {
    "who": "mio",
    "mood": "happy",
@@ -1414,16 +1020,6 @@
    "seconds": 2.61,
    "cer": 0.083,
    "asr": "跳的好开心，明年也要一起跳。",
-   "attempts": 1
-  },
-  "mio/2e5ecfeca6f93e38083260e1f87df74e": {
-   "who": "mio",
-   "mood": "neutral",
-   "text": "嗯？一张旧照片……2011 年的夏祭？",
-   "file": "game/assets/audio/voice/mio/2e5ecfeca6f93e38083260e1f87df74e.ogg",
-   "seconds": 3.6,
-   "cer": 0.357,
-   "asr": "嗯，一张旧照片，二零一一年的夏季。",
    "attempts": 1
   },
   "mio/3a5f4011567ce2ef02f69fe52316dc12": {
@@ -1446,70 +1042,6 @@
    "asr": "我想起来了，捞金鱼的时候，你把网弄破了，还非说是金鱼太重。",
    "attempts": 1
   },
-  "mio/e1688db28c4df120f0785316ebe8768a": {
-   "who": "mio",
-   "mood": "neutral",
-   "text": "我们约好了，明年夏祭还要一起来。可是那之后，晴町再也没有办过夏祭。",
-   "file": "game/assets/audio/voice/mio/e1688db28c4df120f0785316ebe8768a.ogg",
-   "seconds": 6.48,
-   "cer": 0.103,
-   "asr": "我们约好了，明年夏季还要一起来。可是那之后，晴艇再也没有办过夏季。",
-   "attempts": 1,
-   "tts_text": "我们约好了，明年夏祭还要一起来。可是那之后，晴挺再也没有办过夏祭。",
-   "pause_ok": true
-  },
-  "mio/4e725317cd536459642377d2366d4b58": {
-   "who": "mio",
-   "mood": "neutral",
-   "text": "灯笼、盆舞台、屋台、花火……清单还挺长。",
-   "file": "game/assets/audio/voice/mio/4e725317cd536459642377d2366d4b58.ogg",
-   "seconds": 5.03,
-   "cer": 0.071,
-   "asr": "灯笼、盆舞台、舞台、花火，清单还挺长。",
-   "attempts": 1
-  },
-  "mio/76f03d5788f034cc0c14c01aa0ad7018": {
-   "who": "mio",
-   "mood": "happy",
-   "text": "不过还来得及。夏祭就定在 7 月 20 日，星期六！",
-   "file": "game/assets/audio/voice/mio/76f03d5788f034cc0c14c01aa0ad7018.ogg",
-   "seconds": 4.31,
-   "cer": 0.211,
-   "asr": "不过还来得及，夏季就定在七月二十日星期六。",
-   "attempts": 1
-  },
-  "mio/091c243962f9fdf5af4d3e031fa43c64": {
-   "who": "mio",
-   "mood": "neutral",
-   "text": "灯笼可以请春婆婆教。盆舞台……得有人会搭才行。",
-   "file": "game/assets/audio/voice/mio/091c243962f9fdf5af4d3e031fa43c64.ogg",
-   "seconds": 4.94,
-   "cer": 0.053,
-   "asr": "灯笼可以请春婆婆教，腾舞台得有人会搭才行。",
-   "attempts": 1
-  },
-  "mio/6e17da8eb20844907ee6839b84dec2f4": {
-   "who": "mio",
-   "mood": "happy",
-   "text": "五盏！还是手糊的……夏祭那晚，就把它们挂在庭院最显眼的地方。",
-   "file": "game/assets/audio/voice/mio/6e17da8eb20844907ee6839b84dec2f4.ogg",
-   "seconds": 6.4,
-   "cer": 0.08,
-   "asr": "五盏还是手壶的。夏季那晚，就把它们挂在庭院最显眼的地方。",
-   "attempts": 1
-  },
-  "ren/e30d81943631572e33d235908922ea61": {
-   "who": "ren",
-   "mood": "happy",
-   "text": "你在收集晴町的老东西？等等，我这儿有一张——",
-   "file": "game/assets/audio/voice/ren/e30d81943631572e33d235908922ea61.ogg",
-   "seconds": 4.15,
-   "cer": 0.111,
-   "asr": "你在收集潜艇的老东西？等等，我这儿有一张。",
-   "attempts": 1,
-   "tts_text": "你在收集晴挺的老东西？等等，我这儿有一张——",
-   "pause_ok": true
-  },
   "ren/1706007ce598257412bacb5f58830893": {
    "who": "ren",
    "mood": "neutral",
@@ -1528,36 +1060,6 @@
    "seconds": 6.56,
    "cer": 0.0,
    "asr": "我偷偷改过一次，被奶奶骂了一顿，所以现在还是这个味道。",
-   "attempts": 1
-  },
-  "aoi/e379b2989d5b550b0c4df11aab529ae8": {
-   "who": "aoi",
-   "mood": "happy",
-   "text": "给你！我做的晴天娃娃。",
-   "file": "game/assets/audio/voice/aoi/e379b2989d5b550b0c4df11aab529ae8.ogg",
-   "seconds": 1.85,
-   "cer": 0.0,
-   "asr": "给你我做的晴天娃娃。",
-   "attempts": 1
-  },
-  "aoi/3219b917906be1d13bb5313a93593a2f": {
-   "who": "aoi",
-   "mood": "neutral",
-   "text": "奶奶说，夏祭前一天挂在榉树上，第二天一定是晴天。你帮我挂高一点好不好？",
-   "file": "game/assets/audio/voice/aoi/3219b917906be1d13bb5313a93593a2f.ogg",
-   "seconds": 6.25,
-   "cer": 0.032,
-   "asr": "奶奶说：“夏季前一天挂在榉树上，第二天一定是晴天。”你帮我挂高一点，好不好？",
-   "attempts": 1
-  },
-  "kazuko/999778863cc5b2a5315a73ad06406882": {
-   "who": "kazuko",
-   "mood": "happy",
-   "text": "哎呀，是新搬来的那家孩子吧！我是和子，这家店开了四十年啦。",
-   "file": "game/assets/audio/voice/kazuko/999778863cc5b2a5315a73ad06406882.ogg",
-   "seconds": 6.72,
-   "cer": 0.08,
-   "asr": "哎呀，是新搬来的那家孩子吧？我是何子，这家店开了四十年了。",
    "attempts": 1
   },
   "kazuko/256150b54c0617ba3a60818f928e9992": {
@@ -1609,40 +1111,6 @@
    "cer": 0.0,
    "asr": "要休息一下吗？",
    "attempts": 1
-  },
-  "mio/5c9a99b1281771fbbf97e1f8aa650065": {
-   "who": "mio",
-   "mood": "happy",
-   "text": "啊，你就是今天搬来三丁目的新邻居吧？我是澪，负责社区活动的联络。",
-   "file": "game/assets/audio/voice/mio/5c9a99b1281771fbbf97e1f8aa650065.ogg",
-   "seconds": 5.92,
-   "cer": 0.0,
-   "asr": "啊，你就是今天搬来三丁目的新邻居吧？我是玲，负责社区活动的联络。",
-   "attempts": 1,
-   "tts_text": "啊，你就是今天搬来三丁目的新邻居吧？我是玲，负责社区活动的联络。",
-   "pause_ok": true
-  },
-  "mio/54130c7bd3835bbe14da7ac58ac8ac9a": {
-   "who": "mio",
-   "mood": "neutral",
-   "text": "先回家放下行李吧！支巷里那栋奶油色的两层小楼，钥匙我放在门口的信箱里啦。",
-   "file": "game/assets/audio/voice/mio/54130c7bd3835bbe14da7ac58ac8ac9a.ogg",
-   "seconds": 6.96,
-   "cer": 0.03,
-   "asr": "先回家放下行李吧。知巷里那栋奶油色的两层小楼，钥匙我放在门口的信箱里啦。",
-   "attempts": 1
-  },
-  "mio/899cb6444118927100c8ff1008bcd75b": {
-   "who": "mio",
-   "mood": "happy",
-   "text": "行李放好啦？欢迎来到晴町！",
-   "file": "game/assets/audio/voice/mio/899cb6444118927100c8ff1008bcd75b.ogg",
-   "seconds": 2.95,
-   "cer": 0.182,
-   "asr": "行李放好啦！欢迎来到蜻蜓。",
-   "attempts": 1,
-   "tts_text": "行李放好啦？欢迎来到晴挺！",
-   "pause_ok": true
   },
   "mio/ca1120976f96aa3fcb8823c0fa713378": {
    "who": "mio",
@@ -1713,30 +1181,6 @@
    "cer": 0.0,
    "asr": "嗯，不着急，准备好了再来找我。",
    "attempts": 1
-  },
-  "mio/163e508279ff14ce6c1a445d1da211d9": {
-   "who": "mio",
-   "mood": "happy",
-   "text": "那……晴町周末小集市，开始啦！",
-   "file": "game/assets/audio/voice/mio/163e508279ff14ce6c1a445d1da211d9.ogg",
-   "seconds": 4.4,
-   "cer": 0.182,
-   "asr": "那请听周末小集市，开始啦。",
-   "attempts": 1,
-   "tts_text": "那……晴挺周末小集市，开始啦！",
-   "pause_ok": true
-  },
-  "ren/2be2d47ff802caed3750b5d7fcdb24d2": {
-   "who": "ren",
-   "mood": "happy",
-   "text": "欢迎光临～啊，你就是澪说的新邻居？我是莲，这家面包店是我爷爷开的。",
-   "file": "game/assets/audio/voice/ren/2be2d47ff802caed3750b5d7fcdb24d2.ogg",
-   "seconds": 6.96,
-   "cer": 0.138,
-   "asr": "欢迎光临啊！你就是林叔的新邻居。我是连，这家面包店是我爷爷开的。",
-   "attempts": 1,
-   "tts_text": "欢迎光临～啊，你就是玲说的新邻居？我是莲，这家面包店是我爷爷开的。",
-   "pause_ok": true
   },
   "ren/020cc7aac54d0677c518e42c98e480da": {
    "who": "ren",
@@ -1818,16 +1262,6 @@
    "asr": "好，关店后我就过去。",
    "attempts": 1
   },
-  "ren/7439903347c49804cf6e62a5e8091184": {
-   "who": "ren",
-   "mood": "happy",
-   "text": "欢迎光临～是新面孔呢！我是莲。刚出炉的菠萝包，下次一定来尝尝。",
-   "file": "game/assets/audio/voice/ren/7439903347c49804cf6e62a5e8091184.ogg",
-   "seconds": 6.32,
-   "cer": 0.074,
-   "asr": "欢迎光临，是新面孔呢。我是连，刚出炉的菠萝包，下次一定来尝尝。",
-   "attempts": 1
-  },
   "ren/f853dac502e754e31eae8df22ca12805": {
    "who": "ren",
    "mood": "neutral",
@@ -1837,30 +1271,6 @@
    "cer": 0.0,
    "asr": "大家会喜欢那篮面包吗？啊，集市还没开始，我就开始紧张了。",
    "attempts": 1
-  },
-  "ren/dc7b9b70ee57a3ce896772e942ec2e27": {
-   "who": "ren",
-   "mood": "neutral",
-   "text": "澪说你在帮忙准备集市？辛苦啦。",
-   "file": "game/assets/audio/voice/ren/dc7b9b70ee57a3ce896772e942ec2e27.ogg",
-   "seconds": 4.06,
-   "cer": 0.154,
-   "asr": "零说：“你在帮忙准备集市，辛苦了。”",
-   "attempts": 1,
-   "tts_text": "玲说你在帮忙准备集市？辛苦啦。",
-   "pause_ok": true
-  },
-  "aoi/77f0e648fa9cac4fcb6058f6df64e2ea": {
-   "who": "aoi",
-   "mood": "happy",
-   "text": "你就是新搬来的邻居？我叫小葵！是春奶奶的孙女，暑假来晴町住！",
-   "file": "game/assets/audio/voice/aoi/77f0e648fa9cac4fcb6058f6df64e2ea.ogg",
-   "seconds": 5.26,
-   "cer": 0.038,
-   "asr": "你就是新搬来的邻居，我叫小葵，是春奶奶的孙女。暑假来，请挺住。",
-   "attempts": 1,
-   "tts_text": "你就是新搬来的邻居？我叫小葵！是春奶奶的孙女，暑假来晴挺住！",
-   "pause_ok": true
   },
   "aoi/7d42d1a30deec2e9a18cfbe1707cd746": {
    "who": "aoi",
@@ -1932,16 +1342,6 @@
    "asr": "你看，大家真的都来了。",
    "attempts": 1
   },
-  "ren/46d6faaf2b6ef2cc2867d9ec0d009802": {
-   "who": "ren",
-   "mood": "happy",
-   "text": "灯笼一亮……好像回到了老家的夏祭。谢谢你挂上它。",
-   "file": "game/assets/audio/voice/ren/46d6faaf2b6ef2cc2867d9ec0d009802.ogg",
-   "seconds": 4.56,
-   "cer": 0.05,
-   "asr": "灯笼一亮，好像回到了老家的夏季。谢谢你挂上它。",
-   "attempts": 1
-  },
   "ren/bc4faaccf9ba6489f879709daac63d86": {
    "who": "ren",
    "mood": "happy",
@@ -1992,26 +1392,6 @@
    "asr": "明天下雨的话，菜就不用浇水了。",
    "attempts": 1
   },
-  "sora/88ad76af28121bbf39a1b2e690ac6ff2": {
-   "who": "sora",
-   "mood": "happy",
-   "text": "被炉虽然没通电，钻进去还是暖暖的……",
-   "file": "game/assets/audio/voice/sora/88ad76af28121bbf39a1b2e690ac6ff2.ogg",
-   "seconds": 5.74,
-   "cer": 0.2,
-   "asr": "嘿嘿嘿，被炉虽然没通电，钻进去还是暖暖的。",
-   "attempts": 1
-  },
-  "sora/33b1c51906331fdcfaecae94f976cef7": {
-   "who": "sora",
-   "mood": "happy",
-   "text": "原来这只猫是附近的常客……以后就叫你“小团子”吧。",
-   "file": "game/assets/audio/voice/sora/33b1c51906331fdcfaecae94f976cef7.ogg",
-   "seconds": 5.36,
-   "cer": 0.0,
-   "asr": "原来这只猫是附近的常客，以后就叫你小团子吧。",
-   "attempts": 1
-  },
   "sora/dc090f6cb047f44b66ac7a1509235274": {
    "who": "sora",
    "mood": "neutral",
@@ -2021,150 +1401,6 @@
    "cer": 0.0,
    "asr": "给家里打了个电话。",
    "attempts": 2
-  },
-  "sora/3c51b8241cbf0bb6ca95b3d11b309230": {
-   "who": "sora",
-   "mood": "happy",
-   "text": "嗯，都安顿好了。邻居们都很好，下次寄晴町的菠萝包给你们。",
-   "file": "game/assets/audio/voice/sora/3c51b8241cbf0bb6ca95b3d11b309230.ogg",
-   "seconds": 7.6,
-   "cer": 0.083,
-   "asr": "都安顿好了，邻居们都很好。下次寄情挺的菠萝包给你们。",
-   "attempts": 1,
-   "tts_text": "嗯，都安顿好了。邻居们都很好，下次寄晴挺的菠萝包给你们。",
-   "pause_ok": true
-  },
-  "sora/67b3be41cc4334b0246f73435ad0b7ee": {
-   "who": "sora",
-   "mood": "neutral",
-   "text": "……树底下碰头。拿去问问澪吧，她什么都记得。",
-   "file": "game/assets/audio/voice/sora/67b3be41cc4334b0246f73435ad0b7ee.ogg",
-   "seconds": 4.88,
-   "cer": 0.176,
-   "asr": "树底下碰头，拿去问问林爸，他什么都记得。",
-   "attempts": 1,
-   "tts_text": "……树底下碰头。拿去问问玲吧，她什么都记得。",
-   "pause_ok": true
-  },
-  "mio/ab41d941ce1e1e95bdc75d816f345103": {
-   "who": "mio",
-   "mood": "neutral",
-   "text": "谢谢你。有你搭把手，庭院好久没这么热闹了。下次办秋祭吧？",
-   "file": "game/assets/audio/voice/mio/ab41d941ce1e1e95bdc75d816f345103.ogg",
-   "seconds": 6.47,
-   "cer": 0.083,
-   "asr": "谢谢你，有你大把手。庭院好久没这么热闹了，下次办秋季吧。",
-   "attempts": 1,
-   "tts_text": null,
-   "pause_ok": true
-  },
-  "sora/71b67eb9cb16e8b1f7d5fd1025088419": {
-   "who": "sora",
-   "mood": "neutral",
-   "text": "奶奶走的那个春天，我辞掉了城里的工作。巴士沿着晴川，一直开进山谷。",
-   "file": "game/assets/audio/voice/sora/71b67eb9cb16e8b1f7d5fd1025088419.ogg",
-   "seconds": 6.88,
-   "cer": 0.0,
-   "asr": "奶奶走的那个春天，我辞掉了城里的工作。巴士沿着晴川一直开进山谷。",
-   "attempts": 1,
-   "tts_text": null,
-   "pause_ok": true
-  },
-  "sora/bdf4943f585e40d2529478f1f5a6f803": {
-   "who": "sora",
-   "mood": "neutral",
-   "text": "庭院中央的老榉树还在。小时候，我们总约在树底下碰头。",
-   "file": "game/assets/audio/voice/sora/bdf4943f585e40d2529478f1f5a6f803.ogg",
-   "seconds": 6.24,
-   "cer": 0.0,
-   "asr": "庭院中央的老榉树还在。小时候，我们总约在树底下碰头。",
-   "attempts": 1,
-   "tts_text": null,
-   "pause_ok": true
-  },
-  "sora/ed3994c392b47c1fc452bf8cba60c68d": {
-   "who": "sora",
-   "mood": "neutral",
-   "text": "可是那之后，晴町再也没有办过夏祭。",
-   "file": "game/assets/audio/voice/sora/ed3994c392b47c1fc452bf8cba60c68d.ogg",
-   "seconds": 4.15,
-   "cer": 0.133,
-   "asr": "可是那之后，晴蜓再也没有办过夏季。",
-   "attempts": 1,
-   "tts_text": "可是那之后，晴挺再也没有办过夏祭。",
-   "pause_ok": true
-  },
-  "sora/80287df653598a2d68299b6d08a0ee37": {
-   "who": "sora",
-   "mood": "neutral",
-   "text": "奶奶的房子还在。信箱里，好像有人给我留了一封信。",
-   "file": "game/assets/audio/voice/sora/80287df653598a2d68299b6d08a0ee37.ogg",
-   "seconds": 5.36,
-   "cer": 0.0,
-   "asr": "奶奶的房子还在，信箱里好像有人给我留了一封信。",
-   "attempts": 1,
-   "tts_text": null,
-   "pause_ok": true
-  },
-  "sora/853be948850b18c8de4036a514fe8fa3": {
-   "who": "sora",
-   "mood": "neutral",
-   "text": "十岁那年夏天，我在这里捞金鱼，纸网一下就破了。有个女孩和我约好——明年夏祭，还要一起来。",
-   "file": "game/assets/audio/voice/sora/853be948850b18c8de4036a514fe8fa3.ogg",
-   "seconds": 9.76,
-   "cer": 0.027,
-   "asr": "十岁那年夏天，我在这里捞金鱼，纸网一下就破了。有个女孩和我约好，明年夏季还要一起来。",
-   "attempts": 1,
-   "tts_text": null,
-   "pause_ok": true
-  },
-  "sora/bfce05b85e2f7ff84ecff63505767efe": {
-   "who": "sora",
-   "mood": "neutral",
-   "text": "这个夏天，我打算在这儿住下来。",
-   "file": "game/assets/audio/voice/sora/bfce05b85e2f7ff84ecff63505767efe.ogg",
-   "seconds": 3.92,
-   "cer": 0.0,
-   "asr": "这个夏天，我打算在这儿住下来。",
-   "attempts": 1,
-   "tts_text": null,
-   "pause_ok": true
-  },
-  "sora/0afc90582850c468c70a4ec44eca8f96": {
-   "who": "sora",
-   "mood": "neutral",
-   "text": "下了车，晴町还是记忆里的样子。只是商店街的卷帘门，拉下了好几扇。",
-   "file": "game/assets/audio/voice/sora/0afc90582850c468c70a4ec44eca8f96.ogg",
-   "seconds": 7.12,
-   "cer": 0.036,
-   "asr": "下了车，晴艇还是记忆里的样子，只是商店街的卷帘门拉下了好几扇。",
-   "attempts": 1,
-   "tts_text": "下了车，晴挺还是记忆里的样子。只是商店街的卷帘门，拉下了好几扇。",
-   "pause_ok": true
-  },
-  "mio/b74f8567acfbf73aa662ef44d230bbfe": {
-   "who": "mio",
-   "mood": "happy",
-   "text": "我一直留在晴町，想让这里再变成照片里的样子。……现在，好像真的做到了一点点。",
-   "file": "game/assets/audio/voice/mio/b74f8567acfbf73aa662ef44d230bbfe.ogg",
-   "seconds": 8.0,
-   "cer": 0.031,
-   "asr": "我一直留在晴天，想让这里再变成照片里的样子。现在好像真的做到了一点点。",
-   "attempts": 1,
-   "tts_text": "我一直留在晴挺，想让这里再变成照片里的样子。……现在，好像真的做到了一点点。",
-   "pause_ok": true
-  },
-  "mio/9ee48f795cbbcb6af942d6e139f00bba": {
-   "who": "mio",
-   "mood": "happy",
-   "text": "上次的三明治，莲说改成小份了。你那张试吃纸签真管用。",
-   "file": "game/assets/audio/voice/mio/9ee48f795cbbcb6af942d6e139f00bba.ogg",
-   "seconds": 5.92,
-   "cer": 0.13,
-   "asr": "上次的三明治连说改成小份了。你那张是赤纸签，真管用。",
-   "attempts": 1,
-   "tts_text": null,
-   "pause_ok": true
   },
   "mio/aac145461380b9f5af96d134df1d1a27": {
    "who": "mio",
@@ -2306,30 +1542,6 @@
    "seconds": 5.28,
    "cer": 0.0,
    "asr": "三明治不在手上，没事，烤箱还借你。做一份再来，时间够。",
-   "attempts": 1,
-   "tts_text": null,
-   "pause_ok": true
-  },
-  "ren/c290652b9f4d81272c00a3df2d7ef948": {
-   "who": "ren",
-   "mood": "happy",
-   "text": "切成三小份。澪、春婆婆、和子阿姨，找两个人就好。剩下一份你吃。",
-   "file": "game/assets/audio/voice/ren/c290652b9f4d81272c00a3df2d7ef948.ogg",
-   "seconds": 7.2,
-   "cer": 0.04,
-   "asr": "切成三小份。零，春婆婆和子阿姨，找两个人就好，剩下一份你吃。",
-   "attempts": 1,
-   "tts_text": "切成三小份。玲、春婆婆、和子阿姨，找两个人就好。剩下一份你吃。",
-   "pause_ok": true
-  },
-  "ren/cf9d7c7b61c09d64475a4ed5cbda943b": {
-   "who": "ren",
-   "mood": "neutral",
-   "text": "和子阿姨多半会说好吃。得再找个肯说实话的。",
-   "file": "game/assets/audio/voice/ren/cf9d7c7b61c09d64475a4ed5cbda943b.ogg",
-   "seconds": 4.8,
-   "cer": 0.053,
-   "asr": "何子阿姨多半会说好吃，得再找个肯说实话的。",
    "attempts": 1,
    "tts_text": null,
    "pause_ok": true
@@ -2478,18 +1690,6 @@
    "tts_text": null,
    "pause_ok": true
   },
-  "kazuko/6b00adaf65f06676a1bc2282ad2a229f": {
-   "who": "kazuko",
-   "mood": "happy",
-   "text": "好吃！……等等，别光记好吃。让莲少放一点汁，纸袋就不会湿。",
-   "file": "game/assets/audio/voice/kazuko/6b00adaf65f06676a1bc2282ad2a229f.ogg",
-   "seconds": 5.6,
-   "cer": 0.045,
-   "asr": "好吃。等等，别光记好吃，让脸少放一点汁，纸袋就不会湿。",
-   "attempts": 1,
-   "tts_text": null,
-   "pause_ok": true
-  },
   "ren/cdd82ab7acd09eb53faf706203875949": {
    "who": "ren",
    "mood": "neutral",
@@ -2574,18 +1774,6 @@
    "tts_text": null,
    "pause_ok": true
   },
-  "mio/665fd4787eba7033c6af0e3db24c294e": {
-   "who": "mio",
-   "mood": "neutral",
-   "text": "夏祭那晚，有些事还没来得及一起做。今晚去树下看看？金鱼摊的水槽还在。",
-   "file": "game/assets/audio/voice/mio/665fd4787eba7033c6af0e3db24c294e.ogg",
-   "seconds": 6.24,
-   "cer": 0.067,
-   "asr": "夏季那晚有些事还没来得及一起做，今晚去树下看看金鱼滩的水槽还在。",
-   "attempts": 1,
-   "tts_text": null,
-   "pause_ok": true
-  },
   "mio/db044d5096ffa1aebc2971589f6ae6d0": {
    "who": "mio",
    "mood": "happy",
@@ -2594,42 +1782,6 @@
    "seconds": 3.84,
    "cer": 0.0,
    "asr": "好，这次慢慢来。什么时候想去了，就找我。",
-   "attempts": 1,
-   "tts_text": null,
-   "pause_ok": true
-  },
-  "mio/c589dad8f6789a391c8c113ddcf94b4b": {
-   "who": "mio",
-   "mood": "neutral",
-   "text": "盆舞下次再学。今天，先把金鱼和照片补上。",
-   "file": "game/assets/audio/voice/mio/c589dad8f6789a391c8c113ddcf94b4b.ogg",
-   "seconds": 4.31,
-   "cer": 0.059,
-   "asr": "盘舞，下次再学。今天先把金鱼和照片补上。",
-   "attempts": 1,
-   "tts_text": null,
-   "pause_ok": true
-  },
-  "mio/f110d7cbe95b9fab11064b58d45d7d19": {
-   "who": "mio",
-   "mood": "neutral",
-   "text": "今年的夏祭，大家先办了一次。你没赶上的话，咱们另约一晚。",
-   "file": "game/assets/audio/voice/mio/f110d7cbe95b9fab11064b58d45d7d19.ogg",
-   "seconds": 5.04,
-   "cer": 0.042,
-   "asr": "今年的夏季，大家先办了一次。你没赶上的话，咱们另约一晚。",
-   "attempts": 1,
-   "tts_text": null,
-   "pause_ok": true
-  },
-  "mio/fe37df4d10bef632a0659312bc5150cc": {
-   "who": "mio",
-   "mood": "happy",
-   "text": "那我给你留一张网。到时候，树下见。",
-   "file": "game/assets/audio/voice/mio/fe37df4d10bef632a0659312bc5150cc.ogg",
-   "seconds": 3.44,
-   "cer": 0.0,
-   "asr": "那我给你留一张网，到时候树下见。",
    "attempts": 1,
    "tts_text": null,
    "pause_ok": true
@@ -2730,18 +1882,6 @@
    "tts_text": null,
    "pause_ok": true
   },
-  "aoi/7c7026c9c63bfe67df649fa5779d64ae": {
-   "who": "aoi",
-   "mood": "happy",
-   "text": "我就知道！田中爷爷是怕我掉下去。",
-   "file": "game/assets/audio/voice/aoi/7c7026c9c63bfe67df649fa5779d64ae.ogg",
-   "seconds": 2.87,
-   "cer": 0.0,
-   "asr": "我就知道，田中爷爷是怕我掉下去。",
-   "attempts": 1,
-   "tts_text": null,
-   "pause_ok": true
-  },
   "aoi/c1e4b9aad6fed0c31633357e7d88b167": {
    "who": "aoi",
    "mood": "happy",
@@ -2752,18 +1892,6 @@
    "asr": "嗯，我写好就让奶奶帮我寄，你也要回信哦。",
    "attempts": 1,
    "tts_text": null,
-   "pause_ok": true
-  },
-  "mio/295612f4ccbfa5d243d0f05e83ced40e": {
-   "who": "mio",
-   "mood": "neutral",
-   "text": "商店街西头的「晴町商店」卖种子和调料，和子阿姨人很好，就是周三休息。",
-   "file": "game/assets/audio/voice/mio/295612f4ccbfa5d243d0f05e83ced40e.ogg",
-   "seconds": 6.15,
-   "cer": 0.069,
-   "asr": "商店街西头的晴艇商店卖种子和调料。贺子阿姨人很好，就是周三休息。",
-   "attempts": 1,
-   "tts_text": "商店街西头的「晴挺商店」卖种子和调料，和子阿姨人很好，就是周三休息。",
    "pause_ok": true
   },
   "mio/ac9e75362fb8a11f3777d69ff234cfca": {
@@ -2898,18 +2026,6 @@
    "tts_text": null,
    "pause_ok": true
   },
-  "ren/3e556fb6f208f56d7dcc127a9c5e7883": {
-   "who": "ren",
-   "mood": "happy",
-   "text": "我是莲，旁边这家面包店的。今天切了一小份试吃，坐着也能尝。",
-   "file": "game/assets/audio/voice/ren/3e556fb6f208f56d7dcc127a9c5e7883.ogg",
-   "seconds": 5.57,
-   "cer": 0.04,
-   "asr": "我是连，旁边这家面包店的。今天切了一小份试吃，坐着也能尝。",
-   "attempts": 1,
-   "tts_text": null,
-   "pause_ok": true
-  },
   "ren/1ab36e6088c2429e56e758a520141b22": {
    "who": "ren",
    "mood": "neutral",
@@ -3028,18 +2144,6 @@
    "asr": "离傍晚开摊还有一会儿，先理一下这张纸牌。小份试吃，不用买一整个，才知道味道。",
    "attempts": 1,
    "tts_text": null,
-   "pause_ok": true
-  },
-  "sora/81bf42cd3556b858b1e1fa81266b74d5": {
-   "who": "sora",
-   "mood": "neutral",
-   "text": "这是十岁那年的夏祭。背面写着“空和澪”……会是公告栏边的澪吗？拿去问问她。",
-   "file": "game/assets/audio/voice/sora/81bf42cd3556b858b1e1fa81266b74d5.ogg",
-   "seconds": 10.48,
-   "cer": 0.133,
-   "asr": "这是十岁那年的夏季，背面写着“空和灵”。会是公告栏边的灵吗？拿去问问他。",
-   "attempts": 1,
-   "tts_text": "这是十岁那年的夏祭。背面写着“空和玲”……会是公告栏边的玲吗？拿去问问她。",
    "pause_ok": true
   },
   "mio/a835efb66be2b3a40df8aa77fa082e69": {
@@ -3170,18 +2274,6 @@
    "seconds": 7.12,
    "cer": 0.04,
    "asr": "哈，这一包米料已经做成两份了。先去饭桌收好，练习等会儿再来。",
-   "attempts": 1,
-   "tts_text": null,
-   "pause_ok": true
-  },
-  "aoi/af772eac8861bc5cbb351959cfcf3494": {
-   "who": "aoi",
-   "mood": "happy",
-   "text": "夏祭的灯笼我画了好多。下次要画上盆舞台。",
-   "file": "game/assets/audio/voice/aoi/af772eac8861bc5cbb351959cfcf3494.ogg",
-   "seconds": 3.68,
-   "cer": 0.056,
-   "asr": "夏季的灯笼，我画了好多。下次要画上盆舞台。",
    "attempts": 1,
    "tts_text": null,
    "pause_ok": true
@@ -3342,42 +2434,6 @@
    "tts_text": null,
    "pause_ok": true
   },
-  "mio/60fbe3105fbb607d97c03b86aef2c483": {
-   "who": "mio",
-   "mood": "happy",
-   "text": "你就是三丁目的新邻居吧？我是澪，负责社区活动的联络。钥匙合用吗？",
-   "file": "game/assets/audio/voice/mio/60fbe3105fbb607d97c03b86aef2c483.ogg",
-   "seconds": 6.46,
-   "cer": 0.143,
-   "asr": "你就是三丁目的新邻居吧？我是零，负责社区活动的联络。要什何用吗？",
-   "attempts": 1,
-   "tts_text": "你就是三丁目的新邻居吧？我是玲，负责社区活动的联络。钥匙合用吗？",
-   "pause_ok": true
-  },
-  "mio/03173f290c3356bd6ce6d72f5d1694fe": {
-   "who": "mio",
-   "mood": "neutral",
-   "text": "信箱里的便笺是我写的。这里有事就往公告栏留张纸，我每天都会来看。",
-   "file": "game/assets/audio/voice/mio/03173f290c3356bd6ce6d72f5d1694fe.ogg",
-   "seconds": 6.4,
-   "cer": 0.0,
-   "asr": "信箱里的便笺是我写的。这里有事就往公告栏留张纸，我每天都会来看。",
-   "attempts": 1,
-   "tts_text": null,
-   "pause_ok": true
-  },
-  "ren/caf6d876bfa079c56c61a9a9147b9d6f": {
-   "who": "ren",
-   "mood": "happy",
-   "text": "我是莲，街北边那家面包店是我的。你闻着香味来，通常就能找着。",
-   "file": "game/assets/audio/voice/ren/caf6d876bfa079c56c61a9a9147b9d6f.ogg",
-   "seconds": 5.82,
-   "cer": 0.038,
-   "asr": "我是连。街北边那家面包店是我的。你闻着香味来，通常就能找着。",
-   "attempts": 1,
-   "tts_text": null,
-   "pause_ok": true
-  },
   "ren/18729165a251e1bc1c2d6a97f2e21a13": {
    "who": "ren",
    "mood": "neutral",
@@ -3474,18 +2530,6 @@
    "tts_text": null,
    "pause_ok": true
   },
-  "aoi/c277c1fd7c2a0884173d9f40e4359b6d": {
-   "who": "aoi",
-   "mood": "neutral",
-   "text": "春奶奶说，不能看见苗就浇水。我还以为多一点总是好的。",
-   "file": "game/assets/audio/voice/aoi/c277c1fd7c2a0884173d9f40e4359b6d.ogg",
-   "seconds": 4.82,
-   "cer": 0.0,
-   "asr": "春奶奶说：“不能看见苗就浇水。”我还以为多一点总是好的。",
-   "attempts": 1,
-   "tts_text": null,
-   "pause_ok": true
-  },
   "aoi/7f6329ddf4825fc638ed935ee523850d": {
    "who": "aoi",
    "mood": "happy",
@@ -3510,18 +2554,6 @@
    "tts_text": null,
    "pause_ok": true
   },
-  "mio/37ba133691ae5e22ce5ad3651beae217": {
-   "who": "mio",
-   "mood": "happy",
-   "text": "集市一散，和子阿姨就来问下次哪天办。我连桌子都还没收呢。",
-   "file": "game/assets/audio/voice/mio/37ba133691ae5e22ce5ad3651beae217.ogg",
-   "seconds": 5.11,
-   "cer": 0.04,
-   "asr": "集市一散，何子阿姨就来问：“下次哪天办？”我连桌子都还没收呢。",
-   "attempts": 1,
-   "tts_text": null,
-   "pause_ok": true
-  },
   "mio/8aa6385ff68164a4161d1f6e58a250b9": {
    "who": "mio",
    "mood": "neutral",
@@ -3534,42 +2566,6 @@
    "tts_text": null,
    "pause_ok": true
   },
-  "mio/c329e6e2ffd79b95fd721570d1472aed": {
-   "who": "mio",
-   "mood": "happy",
-   "text": "夏祭热闹，赏月安静。你更喜欢哪个？",
-   "file": "game/assets/audio/voice/mio/c329e6e2ffd79b95fd721570d1472aed.ogg",
-   "seconds": 3.51,
-   "cer": 0.071,
-   "asr": "夏季热闹，赏月安静。你更喜欢哪个？",
-   "attempts": 1,
-   "tts_text": null,
-   "pause_ok": true
-  },
-  "mio/b60a0df7d82d00ef653e2ea79093e1f7": {
-   "who": "mio",
-   "mood": "happy",
-   "text": "那就先记捞金鱼。太鼓也很热闹，我去问问谁愿意打。",
-   "file": "game/assets/audio/voice/mio/b60a0df7d82d00ef653e2ea79093e1f7.ogg",
-   "seconds": 4.31,
-   "cer": 0.095,
-   "asr": "那就先去捞金鱼，太古也很热闹，我去问问谁愿意打。",
-   "attempts": 1,
-   "tts_text": null,
-   "pause_ok": true
-  },
-  "mio/880cdae1fec92dac64115bef462e5a94": {
-   "who": "mio",
-   "mood": "happy",
-   "text": "那我记下了。等月亮出来，带点团子坐着吃，应该不错。",
-   "file": "game/assets/audio/voice/mio/880cdae1fec92dac64115bef462e5a94.ogg",
-   "seconds": 5.51,
-   "cer": 0.0,
-   "asr": "那我记下了。等月亮出来，带点团子，坐着吃，应该不错。",
-   "attempts": 1,
-   "tts_text": null,
-   "pause_ok": true
-  },
   "mio/9e744751174d536f617ad0726beb91a0": {
    "who": "mio",
    "mood": "happy",
@@ -3578,42 +2574,6 @@
    "seconds": 2.56,
    "cer": 0.0,
    "asr": "周六啦，傍晚庭院要忙起来了。",
-   "attempts": 1,
-   "tts_text": null,
-   "pause_ok": true
-  },
-  "mio/269d3e9c856d95ca1f1e4eb5c2a35e7e": {
-   "who": "mio",
-   "mood": "neutral",
-   "text": "以前办夏祭，大家会先挂晴天娃娃。我到现在还留着这个习惯。",
-   "file": "game/assets/audio/voice/mio/269d3e9c856d95ca1f1e4eb5c2a35e7e.ogg",
-   "seconds": 5.35,
-   "cer": 0.04,
-   "asr": "以前办夏季，大家会先挂晴天娃娃，我到现在还留着这个习惯。",
-   "attempts": 1,
-   "tts_text": null,
-   "pause_ok": true
-  },
-  "mio/3dc70d787b46a6de4afa27eca9c9567b": {
-   "who": "mio",
-   "mood": "happy",
-   "text": "去农园呀？田中爷爷话少。找不到哪块地，直接问他就行。",
-   "file": "game/assets/audio/voice/mio/3dc70d787b46a6de4afa27eca9c9567b.ogg",
-   "seconds": 6.4,
-   "cer": 0.0,
-   "asr": "去农园呀！田中爷爷话少，找不到哪块地，直接问他就行。",
-   "attempts": 1,
-   "tts_text": null,
-   "pause_ok": true
-  },
-  "mio/92dbb558b9836bc759e8508bc0a444ab": {
-   "who": "mio",
-   "mood": "happy",
-   "text": "小葵一来，春婆婆的茶杯都闲不住。刚坐下就又被她拉去看花了。",
-   "file": "game/assets/audio/voice/mio/92dbb558b9836bc759e8508bc0a444ab.ogg",
-   "seconds": 6.4,
-   "cer": 0.077,
-   "asr": "小柯一来，春婆婆的茶杯都闲不住，刚坐下就又被他拉去看花了。",
    "attempts": 1,
    "tts_text": null,
    "pause_ok": true
@@ -3676,18 +2636,6 @@
    "asr": "今天的吐司烤深了一点，光顾着看云，忘了看烤箱。别笑啊！",
    "attempts": 1,
    "tts_text": null,
-   "pause_ok": true
-  },
-  "ren/21009dbf3de426d2b49623a5ba5ce9f5": {
-   "who": "ren",
-   "mood": "happy",
-   "text": "黄瓜夹面包应该不错。我想试一款晴町蔬菜面包，先做个小的。",
-   "file": "game/assets/audio/voice/ren/21009dbf3de426d2b49623a5ba5ce9f5.ogg",
-   "seconds": 6.32,
-   "cer": 0.12,
-   "asr": "黄瓜夹面包应该不错。我想是一款潜艇蔬菜面包，先做个小的。",
-   "attempts": 1,
-   "tts_text": "黄瓜夹面包应该不错。我想试一款晴挺蔬菜面包，先做个小的。",
    "pause_ok": true
   },
   "ren/dfb7452235cf4073a15540fe939210a7": {
@@ -3762,18 +2710,6 @@
    "tts_text": null,
    "pause_ok": true
   },
-  "ren/2e82d0fb8ed5aaebc845e580460f6e4f": {
-   "who": "ren",
-   "mood": "happy",
-   "text": "评完告诉我谁赢了。我想看看，什么样的菜能赢田中爷爷。",
-   "file": "game/assets/audio/voice/ren/2e82d0fb8ed5aaebc845e580460f6e4f.ogg",
-   "seconds": 4.88,
-   "cer": 0.087,
-   "asr": "平王告诉我谁赢了，我想看看什么样的菜能赢田中爷爷。",
-   "attempts": 1,
-   "tts_text": null,
-   "pause_ok": true
-  },
   "aoi/d3f8d2472a2574ae7b5a547d514c575a": {
    "who": "aoi",
    "mood": "happy",
@@ -3806,30 +2742,6 @@
    "seconds": 5.68,
    "cer": 0.0,
    "asr": "水槽边的灯也拍进去了。下次找照片，应该一眼就能认出来。",
-   "attempts": 1,
-   "tts_text": null,
-   "pause_ok": true
-  },
-  "ren/977747e6d42f19e54b30c4cfac018618": {
-   "who": "ren",
-   "mood": "happy",
-   "text": "夏祭那一篮，大家说还想尝。下回得多带几个纸袋。",
-   "file": "game/assets/audio/voice/ren/977747e6d42f19e54b30c4cfac018618.ogg",
-   "seconds": 6.06,
-   "cer": 0.2,
-   "asr": "夏季来一篮，大家说还想尝，呵呵，下回得多带几个纸袋。",
-   "attempts": 1,
-   "tts_text": null,
-   "pause_ok": true
-  },
-  "ren/ae61ce8c7886f0c59ce971bcfd9251fb": {
-   "who": "ren",
-   "mood": "neutral",
-   "text": "花火大会我也想带点面包去。看着河水吃，跟店里不一样。",
-   "file": "game/assets/audio/voice/ren/ae61ce8c7886f0c59ce971bcfd9251fb.ogg",
-   "seconds": 4.96,
-   "cer": 0.043,
-   "asr": "发火大会，我也想带点面包去，看着河水吃，跟店里不一样。",
    "attempts": 1,
    "tts_text": null,
    "pause_ok": true
@@ -3870,18 +2782,6 @@
    "tts_text": null,
    "pause_ok": true
   },
-  "kazuko/dc571f8b94cbd2e803f16c31b7d33272": {
-   "who": "kazuko",
-   "mood": "happy",
-   "text": "那发花火，我在店门口看见啦！忙着关门，差点漏了。",
-   "file": "game/assets/audio/voice/kazuko/dc571f8b94cbd2e803f16c31b7d33272.ogg",
-   "seconds": 5.59,
-   "cer": 0.05,
-   "asr": "那发花火，我在店门口看见了，忙着关门，差点漏了。",
-   "attempts": 1,
-   "tts_text": null,
-   "pause_ok": true
-  },
   "kazuko/1f7100d024784f027ab2f59a55ebf5f8": {
    "who": "kazuko",
    "mood": "neutral",
@@ -3890,18 +2790,6 @@
    "seconds": 1.98,
    "cer": 0.0,
    "asr": "明年得早点把卷帘门拉下来。",
-   "attempts": 1,
-   "tts_text": null,
-   "pause_ok": true
-  },
-  "kazuko/ce1b505f35149cc3fa79d755b36195ca": {
-   "who": "kazuko",
-   "mood": "happy",
-   "text": "莲后来把番茄沥了水，纸袋没湿。我就说，吃之前得先拿得住嘛。",
-   "file": "game/assets/audio/voice/kazuko/ce1b505f35149cc3fa79d755b36195ca.ogg",
-   "seconds": 7.11,
-   "cer": 0.04,
-   "asr": "连后来把番茄沥了水，纸袋没湿，我就说：“吃之前得先拿得住嘛。”",
    "attempts": 1,
    "tts_text": null,
    "pause_ok": true
@@ -3990,30 +2878,6 @@
    "tts_text": null,
    "pause_ok": true
   },
-  "mio/0d8d4deaba28c46501ee65f91975c65d": {
-   "who": "mio",
-   "mood": "neutral",
-   "text": "健一爷爷走了以后，町内会散了。灯笼收进仓库，再没人拿出来。",
-   "file": "game/assets/audio/voice/mio/0d8d4deaba28c46501ee65f91975c65d.ogg",
-   "seconds": 5.12,
-   "cer": 0.12,
-   "asr": "建议爷爷走了以后，厅内会散了。灯笼收进仓库，再没人拿出来。",
-   "attempts": 1,
-   "tts_text": null,
-   "pause_ok": true
-  },
-  "mio/0631efd071734f59a58374471e2a700d": {
-   "who": "mio",
-   "mood": "happy",
-   "text": "这盏从路口看得见，走过去也不碰头吧？我记下来。到夏祭再看看挂哪儿。",
-   "file": "game/assets/audio/voice/mio/0631efd071734f59a58374471e2a700d.ogg",
-   "seconds": 6.07,
-   "cer": 0.069,
-   "asr": "这盏从路口看得见，走过去也不碰头吧。我记下来，到下集再看看挂哪儿。",
-   "attempts": 1,
-   "tts_text": null,
-   "pause_ok": true
-  },
   "mio/cede597fff3581c0c6f3f2eb7dc8dd52": {
    "who": "mio",
    "mood": "neutral",
@@ -4074,42 +2938,6 @@
    "tts_text": null,
    "pause_ok": true
   },
-  "mio/3a2a43bcd714d372e3c76b70b36d6e49": {
-   "who": "mio",
-   "mood": "neutral",
-   "text": "町内会给摊主留了这份谢礼，你收着。下次还来吗？",
-   "file": "game/assets/audio/voice/mio/3a2a43bcd714d372e3c76b70b36d6e49.ogg",
-   "seconds": 5.58,
-   "cer": 0.1,
-   "asr": "丁奈会给摊主留了这份谢礼，你收着。下次还来吗？",
-   "attempts": 1,
-   "tts_text": null,
-   "pause_ok": true
-  },
-  "mio/9107c299add1b9e98fe4425dfe666372": {
-   "who": "mio",
-   "mood": "neutral",
-   "text": "以前傍晚，这几张长椅总坐满。我现在擦完，常常还是空着。",
-   "file": "game/assets/audio/voice/mio/9107c299add1b9e98fe4425dfe666372.ogg",
-   "seconds": 7.27,
-   "cer": 0.0,
-   "asr": "以前傍晚，这几张长椅总坐满。我现在擦完，常常还是空着。",
-   "attempts": 1,
-   "tts_text": null,
-   "pause_ok": true
-  },
-  "mio/30253be170dc7f1466534dd832360dc1": {
-   "who": "mio",
-   "mood": "happy",
-   "text": "我想周末办个小集市。带点吃的过来，坐坐也行。",
-   "file": "game/assets/audio/voice/mio/30253be170dc7f1466534dd832360dc1.ogg",
-   "seconds": 4.72,
-   "cer": 0.0,
-   "asr": "我想周末办个小集市，带点吃的过来，坐坐也行。",
-   "attempts": 1,
-   "tts_text": null,
-   "pause_ok": true
-  },
   "mio/a8a38687d4b7a0936c51943cd784077d": {
    "who": "mio",
    "mood": "neutral",
@@ -4130,18 +2958,6 @@
    "seconds": 4.47,
    "cer": 0.045,
    "asr": "菜单和取餐的位置是好了，跟我说说，我把分工写下来。",
-   "attempts": 1,
-   "tts_text": null,
-   "pause_ok": true
-  },
-  "mio/f8c75e501e74919f3655e22191efe8d7": {
-   "who": "mio",
-   "mood": "neutral",
-   "text": "桌椅就留在刚才试的位置吧。开摊后你招待，莲来烤，我去叫大家。",
-   "file": "game/assets/audio/voice/mio/f8c75e501e74919f3655e22191efe8d7.ogg",
-   "seconds": 5.92,
-   "cer": 0.077,
-   "asr": "桌椅就留在刚才师的位置吧。开摊后你招待连来烤，我去叫大家。",
    "attempts": 1,
    "tts_text": null,
    "pause_ok": true
@@ -4170,18 +2986,6 @@
    "tts_text": null,
    "pause_ok": true
   },
-  "mio/8bac4b820e5a61192feed5146e427cc0": {
-   "who": "mio",
-   "mood": "happy",
-   "text": "再去问问莲和春愿不愿意来。约好周六傍晚，在庭院碰头。",
-   "file": "game/assets/audio/voice/mio/8bac4b820e5a61192feed5146e427cc0.ogg",
-   "seconds": 5.6,
-   "cer": 0.13,
-   "asr": "再去问问联合春苑，不愿意来。约好周六傍晚在庭院碰头。",
-   "attempts": 1,
-   "tts_text": null,
-   "pause_ok": true
-  },
   "mio/2d2873b36e4c13731f127269751a61b4": {
    "who": "mio",
    "mood": "neutral",
@@ -4203,18 +3007,6 @@
    "cer": 0.0,
    "asr": "花店和杂货铺还有装饰。这次的钱只够挑两种，你看看喜欢什么。",
    "attempts": 1,
-   "tts_text": null,
-   "pause_ok": true
-  },
-  "mio/5fbb64b91cf5c5b7193a7df0a86e8c11": {
-   "who": "mio",
-   "mood": "neutral",
-   "text": "活动标牌在主街南边的社区中心，门口挂着木牌。",
-   "file": "game/assets/audio/voice/mio/5fbb64b91cf5c5b7193a7df0a86e8c11.ogg",
-   "seconds": 4.48,
-   "cer": 0.0,
-   "asr": "活动标牌在主街南边的社区中心门口挂着木牌。",
-   "attempts": 2,
    "tts_text": null,
    "pause_ok": true
   },
@@ -4274,18 +3066,6 @@
    "seconds": 4.96,
    "cer": 0.0,
    "asr": "下次你也带点菜来卖。这里每份的价钱比无人菜摊高一半。",
-   "attempts": 1,
-   "tts_text": null,
-   "pause_ok": true
-  },
-  "mio/2a936b6f47bc5bc298591d22579daa02": {
-   "who": "mio",
-   "mood": "happy",
-   "text": "第一次先试卖五份。卖完来找我，町内会留了谢礼。",
-   "file": "game/assets/audio/voice/mio/2a936b6f47bc5bc298591d22579daa02.ogg",
-   "seconds": 4.47,
-   "cer": 0.1,
-   "asr": "第一次，先是卖五份，卖完来找我，厅内会留了谢礼。",
    "attempts": 1,
    "tts_text": null,
    "pause_ok": true
@@ -4396,18 +3176,6 @@
    "asr": "里面的烤箱建泥，这份配方不用买卡，烤好切成三小份就行。",
    "attempts": 1,
    "tts_text": null,
-   "pause_ok": true
-  },
-  "ren/41b0a01170a94720c566e8719ecd602e": {
-   "who": "ren",
-   "mood": "neutral",
-   "text": "找澪、春婆婆、和子阿姨，问两个人就行。带着走和坐着吃，兴许想法不一样。",
-   "file": "game/assets/audio/voice/ren/41b0a01170a94720c566e8719ecd602e.ogg",
-   "seconds": 8.23,
-   "cer": 0.034,
-   "asr": "找林春婆婆和子阿姨，问两个人就行。带着走和坐着吃，兴许想法不一样。",
-   "attempts": 1,
-   "tts_text": "找玲、春婆婆、和子阿姨，问两个人就行。带着走和坐着吃，兴许想法不一样。",
    "pause_ok": true
   },
   "ren/f822157ebbc7ee82d9a074746a0c2a9f": {
@@ -4614,54 +3382,6 @@
    "tts_text": null,
    "pause_ok": true
   },
-  "mio/54aa11d6176d72da48080f68a48a1d76": {
-   "who": "mio",
-   "mood": "surprised",
-   "text": "背面是我的字，空和澪。原来你就是那年一起捞金鱼的空。",
-   "file": "game/assets/audio/voice/mio/54aa11d6176d72da48080f68a48a1d76.ogg",
-   "seconds": 6.23,
-   "cer": 0.043,
-   "asr": "背面是我的字：空和零。原来你就是那年一起捞金鱼的空。",
-   "attempts": 1,
-   "tts_text": "背面是我的字，空和玲。原来你就是那年一起捞金鱼的空。",
-   "pause_ok": true
-  },
-  "mio/99f977fa9d6852d1e31ecffc58a6ed70": {
-   "who": "mio",
-   "mood": "neutral",
-   "text": "先不急着把整场夏祭搬回来。树下还空着，我们先请今天的邻居坐一会儿，看看他们需要什么。",
-   "file": "game/assets/audio/voice/mio/99f977fa9d6852d1e31ecffc58a6ed70.ogg",
-   "seconds": 8.08,
-   "cer": 0.053,
-   "asr": "先不急着把整场下机搬回来，树下还空着。我们先请今天的邻居坐一会儿，看看他们需要什么。",
-   "attempts": 1,
-   "tts_text": null,
-   "pause_ok": true
-  },
-  "mio/2b3e3b9a31d957348473ad8a7057b3ef": {
-   "who": "mio",
-   "mood": "neutral",
-   "text": "上次的小集市办成了。要一起试着复办今年的夏祭吗？先翻健一爷爷的账本，哪些照旧、哪些改，听过大家的需要再决定。",
-   "file": "game/assets/audio/voice/mio/2b3e3b9a31d957348473ad8a7057b3ef.ogg",
-   "seconds": 11.44,
-   "cer": 0.062,
-   "asr": "上次的小集市办成了，要一起试着复办今年的夏季吗？掀翻建一爷爷的账本，哪些照旧，哪些改。听过大家的，需要再决定。",
-   "attempts": 1,
-   "tts_text": null,
-   "pause_ok": true
-  },
-  "mio/29c8ae2c49b81b6da2212c86d480152d": {
-   "who": "mio",
-   "mood": "happy",
-   "text": "好。春刚邀请你去家里看图纸。等你想继续时，再来找我，账本不会跑掉。",
-   "file": "game/assets/audio/voice/mio/29c8ae2c49b81b6da2212c86d480152d.ogg",
-   "seconds": 6.64,
-   "cer": 0.0,
-   "asr": "好，春刚邀请你去家里看图纸。等你想继续时再来找我。账本不会跑掉。",
-   "attempts": 1,
-   "tts_text": null,
-   "pause_ok": true
-  },
   "aoi/b590fa26034689f4f50af17696e56c69": {
    "who": "aoi",
    "mood": "happy",
@@ -4746,18 +3466,6 @@
    "tts_text": null,
    "pause_ok": true
   },
-  "ren/b99b693b8c495f45e8c5e54a4ec1dd2e": {
-   "who": "ren",
-   "mood": "neutral",
-   "text": "我以为要想个更厉害的配方。可和子阿姨说，好吃归好吃，拿盘子就没法看店了。",
-   "file": "game/assets/audio/voice/ren/b99b693b8c495f45e8c5e54a4ec1dd2e.ogg",
-   "seconds": 9.51,
-   "cer": 0.0,
-   "asr": "我以为要想个更厉害的配方，可和子阿姨说：“好吃归好吃，拿盘子就没法看店了。”",
-   "attempts": 1,
-   "tts_text": null,
-   "pause_ok": true
-  },
   "ren/4e3f570a8f119d54ed94fc227b138e0b": {
    "who": "ren",
    "mood": "happy",
@@ -4782,30 +3490,6 @@
    "tts_text": null,
    "pause_ok": true
   },
-  "kazuko/983b653828acd6d912c65e72192ee842": {
-   "who": "kazuko",
-   "mood": "neutral",
-   "text": "价签背面不是欠账，是轮班。春替我顾过摊，我才有空去看女儿跳舞。",
-   "file": "game/assets/audio/voice/kazuko/983b653828acd6d912c65e72192ee842.ogg",
-   "seconds": 6.64,
-   "cer": 0.074,
-   "asr": "价钱背面不是欠账，是轮班。春替我雇过摊，我才有空去看女儿跳舞。",
-   "attempts": 1,
-   "tts_text": null,
-   "pause_ok": true
-  },
-  "kazuko/8e06ae3e55312e28a3433a6fb5f22fe8": {
-   "who": "kazuko",
-   "mood": "happy",
-   "text": "今年也别让谁一直看摊。你选座位，我给春带小份的，免得她端着盘子走远。",
-   "file": "game/assets/audio/voice/kazuko/8e06ae3e55312e28a3433a6fb5f22fe8.ogg",
-   "seconds": 9.04,
-   "cer": 0.033,
-   "asr": "今年也别让谁一直看摊。你选座位，我给春带小份的，免得他端着盘子走远。",
-   "attempts": 1,
-   "tts_text": null,
-   "pause_ok": true
-  },
   "kazuko/56ebcb9e41da5025865b87a8c7a74d3c": {
    "who": "kazuko",
    "mood": "happy",
@@ -4814,18 +3498,6 @@
    "seconds": 7.11,
    "cer": 0.0,
    "asr": "借东西写在小册子里，归还就划掉。你留的那一格已经写上今年的轮班了。",
-   "attempts": 1,
-   "tts_text": null,
-   "pause_ok": true
-  },
-  "mio/a9c06dbe959e0d078ecb8f358e7a3bfb": {
-   "who": "mio",
-   "mood": "neutral",
-   "text": "先让一小篮东西真的递到人手里，再看看坐下方不方便。莲店里的合作纸签会记着我们试到哪一步。",
-   "file": "game/assets/audio/voice/mio/a9c06dbe959e0d078ecb8f358e7a3bfb.ogg",
-   "seconds": 7.84,
-   "cer": 0.049,
-   "asr": "先让一小篮东西真的递到人手里，再看看坐下方不方便。连店里的合作纸签会记着我们事到哪一步。",
    "attempts": 1,
    "tts_text": null,
    "pause_ok": true
@@ -4854,14 +3526,1454 @@
    "tts_text": null,
    "pause_ok": true
   },
-  "mio/673ef268b38ff9ba8bb679d9dd8327fa": {
+  "mio/27ca358d3f9b62c8fb168a709e500b5e": {
    "who": "mio",
    "mood": "happy",
-   "text": "旧照片人人都站着。春坐下以后，小葵还是看得见。没有照旧，也没有少了谁。",
-   "file": "game/assets/audio/voice/mio/673ef268b38ff9ba8bb679d9dd8327fa.ogg",
-   "seconds": 8.08,
+   "text": "早！过桥慢点。昨夜下了雨，木板上铺了一层榕树叶，我还没来得及扫。",
+   "file": "game/assets/audio/voice/mio/27ca358d3f9b62c8fb168a709e500b5e.ogg",
+   "seconds": 7.36,
+   "cer": 0.037,
+   "asr": "扫，过桥慢点。昨夜下了雨，木板上铺了一层榕树叶，我还没来得及扫。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "mio/f287ed621709848d9ee649ce6406698e": {
+   "who": "mio",
+   "mood": "neutral",
+   "text": "我妈织傣锦，剩下的线头都归我。这朵小白花是我自己绕的，远看像真的吧？",
+   "file": "game/assets/audio/voice/mio/f287ed621709848d9ee649ce6406698e.ogg",
+   "seconds": 7.84,
+   "cer": 0.067,
+   "asr": "我妈织逮紧，剩下的线头都归我。这朵小白花是我自己绕的，远看像真的吧。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "mio/541e9e6c302596dedd66e1a6ce36e83e": {
+   "who": "mio",
+   "mood": "neutral",
+   "text": "中午我要去缅桂花坊搭把手。秀姨说我包花的手法越来越像样了。",
+   "file": "game/assets/audio/voice/mio/541e9e6c302596dedd66e1a6ce36e83e.ogg",
+   "seconds": 5.83,
+   "cer": 0.037,
+   "asr": "中午要去缅桂花坊搭把手。秀姨说：“我包花的手法越来越像样了。”",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "mio/dfbb07361521fbb6a76c6e3edb16b7bf": {
+   "who": "mio",
+   "mood": "happy",
+   "text": "集市一散，兰姨就来问下次哪天办。我连桌子都还没收呢。",
+   "file": "game/assets/audio/voice/mio/dfbb07361521fbb6a76c6e3edb16b7bf.ogg",
+   "seconds": 4.56,
    "cer": 0.0,
-   "asr": "旧照片，人人都站着。春坐下以后，小葵还是看得见。没有照旧，也没有少了谁。",
+   "asr": "集市一散，兰姨就来问：“下次哪天办？”我连桌子都还没收呢。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "mio/6a53b490b52aab7c00a01059d28a041b": {
+   "who": "mio",
+   "mood": "happy",
+   "text": "夜市热闹，赏月安静。你更喜欢哪个？",
+   "file": "game/assets/audio/voice/mio/6a53b490b52aab7c00a01059d28a041b.ogg",
+   "seconds": 2.86,
+   "cer": 0.0,
+   "asr": "夜市热闹，赏月安静。你更喜欢哪个？",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "mio/2757489ba6094465394f955aaf25c463": {
+   "who": "mio",
+   "mood": "happy",
+   "text": "那就先记捞金鱼。大鼓也很热闹，我去问问谁愿意打。",
+   "file": "game/assets/audio/voice/mio/2757489ba6094465394f955aaf25c463.ogg",
+   "seconds": 4.14,
+   "cer": 0.048,
+   "asr": "那就先去捞金鱼，大鼓也很热闹。我去问问谁愿意打。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "mio/29b9871c851434e8d0ed9971c524605d": {
+   "who": "mio",
+   "mood": "happy",
+   "text": "那我记下了。等月亮出来，带点糯米粑粑坐着吃，应该不错。",
+   "file": "game/assets/audio/voice/mio/29b9871c851434e8d0ed9971c524605d.ogg",
+   "seconds": 4.55,
+   "cer": 0.043,
+   "asr": "那我记下了。等月亮出来，带点糯米粑粑做着吃，应该不错。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "mio/3810530c33dee9adef366744ccf2e222": {
+   "who": "mio",
+   "mood": "neutral",
+   "text": "小时候每逢夜市，我都要缝个小布偶。缝歪的几个，奶奶也替我收着。",
+   "file": "game/assets/audio/voice/mio/3810530c33dee9adef366744ccf2e222.ogg",
+   "seconds": 6.64,
+   "cer": 0.0,
+   "asr": "小时候，每逢夜市，我都要缝个小布偶。缝歪的几个，奶奶也替我收着。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "mio/91eb9ecfacc242cacb480dd27d3ef16a": {
+   "who": "mio",
+   "mood": "happy",
+   "text": "去农园呀？岩伯话少。找不到哪块地，直接问他就行。",
+   "file": "game/assets/audio/voice/mio/91eb9ecfacc242cacb480dd27d3ef16a.ogg",
+   "seconds": 5.6,
+   "cer": 0.1,
+   "asr": "去农园呀。严博话少，找不到哪块地，直接问他就行。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "mio/26fb4c4b8776fe084ca8044b4659ac06": {
+   "who": "mio",
+   "mood": "happy",
+   "text": "豆豆一来，春婆婆的茶杯都闲不住。刚坐下就又被她拉去看花了。",
+   "file": "game/assets/audio/voice/mio/26fb4c4b8776fe084ca8044b4659ac06.ogg",
+   "seconds": 5.59,
+   "cer": 0.077,
+   "asr": "豆豆一来，撑婆婆的茶杯都闲不住，刚坐下就又被他拉去看花了。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "mio/dfd4d535efa4a3d5bf22ddba4668b0b9": {
+   "who": "mio",
+   "mood": "happy",
+   "text": "我一直留在榕湾，想让这里再变成照片里的样子。……现在，好像真的做到了一点点。",
+   "file": "game/assets/audio/voice/mio/dfd4d535efa4a3d5bf22ddba4668b0b9.ogg",
+   "seconds": 6.79,
+   "cer": 0.031,
+   "asr": "我一直留在荣湾，想让这里再变成照片里的样子。现在好像真的做到了一点点。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "ren/39ce8a20cfedc805b9c46a96f073bcba": {
+   "who": "ren",
+   "mood": "neutral",
+   "text": "早上五点就起来揉面了。这个时间的榕湾，只有面包和猫醒着。",
+   "file": "game/assets/audio/voice/ren/39ce8a20cfedc805b9c46a96f073bcba.ogg",
+   "seconds": 5.59,
+   "cer": 0.04,
+   "asr": "早上五点就起来揉面了。这个时间的融湾，只有面包和猫醒着。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "ren/5a0300f847446b71f430aa5ebb2f5f5e": {
+   "who": "ren",
+   "mood": "neutral",
+   "text": "我在试做芭蕉面包。昨天搁多了，切开一看，中间全是芭蕉。",
+   "file": "game/assets/audio/voice/ren/5a0300f847446b71f430aa5ebb2f5f5e.ogg",
+   "seconds": 6.23,
+   "cer": 0.087,
+   "asr": "我再试做芭蕉面包。昨天割多了，切开一看，中间全是芭蕉。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "ren/023bc80acd888d608e2b95cf9c47f2fd": {
+   "who": "ren",
+   "mood": "happy",
+   "text": "黄瓜夹面包应该不错。我想试一款榕湾蔬菜面包，先做个小的。",
+   "file": "game/assets/audio/voice/ren/023bc80acd888d608e2b95cf9c47f2fd.ogg",
+   "seconds": 5.52,
+   "cer": 0.12,
+   "asr": "黄瓜夹面包应该不错。我想是一款融弯蔬菜面包，先做个小的。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "ren/a266281f761c930da16af1e56e0ecce5": {
+   "who": "ren",
+   "mood": "neutral",
+   "text": "小时候我住在芒市。一放暑假，爷爷就来接我，带我回来摆夜摊。",
+   "file": "game/assets/audio/voice/ren/a266281f761c930da16af1e56e0ecce5.ogg",
+   "seconds": 5.52,
+   "cer": 0.0,
+   "asr": "小时候，我住在芒市。一放暑假，爷爷就来接我，带我回来摆夜摊。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "ren/802919c728e0a3cb8727dd694e4cf73c": {
+   "who": "ren",
+   "mood": "neutral",
+   "text": "豆豆每天来买一个奶油面包，然后偷偷分一半给猫。",
+   "file": "game/assets/audio/voice/ren/802919c728e0a3cb8727dd694e4cf73c.ogg",
+   "seconds": 4.37,
+   "cer": 0.0,
+   "asr": "豆豆每天来买一个奶油面包，然后偷偷分一半给猫。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "ren/ebdaf140ee0448c208721d72772c3930": {
+   "who": "ren",
+   "mood": "neutral",
+   "text": "玉香最近心情很好吧？她开心的时候会哼歌，整个庭院都听得见。",
+   "file": "game/assets/audio/voice/ren/ebdaf140ee0448c208721d72772c3930.ogg",
+   "seconds": 5.51,
+   "cer": 0.038,
+   "asr": "玉香最近心情很好吧？他开心的时候会哼歌，整个庭院都听得见。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "mio/e44303be802ba3560156812b06861ab5": {
+   "who": "mio",
+   "mood": "happy",
+   "text": "许愿夜的竹子是我和豆豆一起去山上砍的！心愿笺写好了吗？",
+   "file": "game/assets/audio/voice/mio/e44303be802ba3560156812b06861ab5.ogg",
+   "seconds": 5.36,
+   "cer": 0.04,
+   "asr": "许愿叶的竹子是我和豆豆一起去山上砍的。心愿笺写好了吗？",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "mio/e88cd59e0d1d0759eb7382e6323355ca": {
+   "who": "mio",
+   "mood": "happy",
+   "text": "品评会下午三点截止！岩伯的萝卜已经连赢三年了，大家都等着有人打败他。",
+   "file": "game/assets/audio/voice/mio/e88cd59e0d1d0759eb7382e6323355ca.ogg",
+   "seconds": 6.15,
+   "cer": 0.065,
+   "asr": "品评会下午三点截止。严博的萝卜已经连赢三年了，大家都等着有人打败他。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "ren/73a5b4f0820897bd1d7547a60a83f3f1": {
+   "who": "ren",
+   "mood": "happy",
+   "text": "评完告诉我谁赢了。我想看看，什么样的菜能赢岩伯。",
+   "file": "game/assets/audio/voice/ren/73a5b4f0820897bd1d7547a60a83f3f1.ogg",
+   "seconds": 8.64,
+   "cer": 0.095,
+   "asr": "评完，告诉我谁赢了。我想看看什么样的菜能赢盐博。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "mio/41ab079626d7e6b3bbc327b050eb04d9": {
+   "who": "mio",
+   "mood": "happy",
+   "text": "夜市！！八点开始跳围圈舞，你一定要来！",
+   "file": "game/assets/audio/voice/mio/41ab079626d7e6b3bbc327b050eb04d9.ogg",
+   "seconds": 3.36,
+   "cer": 0.133,
+   "asr": "也是，八点开始跳围圈舞，你一定要来。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "ren/b84a64fb09b44d8530ad16cf08a52154": {
+   "who": "ren",
+   "mood": "happy",
+   "text": "今天卖的是咖喱面包和烤玉米！……玉米是岩伯那边的，我只负责刷酱油。",
+   "file": "game/assets/audio/voice/ren/b84a64fb09b44d8530ad16cf08a52154.ogg",
+   "seconds": 6.64,
+   "cer": 0.071,
+   "asr": "今天卖的是咖喱面包和烤玉米。玉米是盐博那边的，我只负责刷酱油。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "mio/324c26e80bde6b5bf026ce970a8528cc": {
+   "who": "mio",
+   "mood": "neutral",
+   "text": "榕湾河的烟花夜，是寨子里最大的日子。",
+   "file": "game/assets/audio/voice/mio/324c26e80bde6b5bf026ce970a8528cc.ogg",
+   "seconds": 3.27,
+   "cer": 0.062,
+   "asr": "荣湾河的烟花夜是寨子里最大的日子。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "mio/19a3c4595a098b1eef8d8c671a10766c": {
+   "who": "mio",
+   "mood": "neutral",
+   "text": "老街西头的「榕湾小卖部」卖种子和调料，兰姨人很好，就是周三休息。",
+   "file": "game/assets/audio/voice/mio/19a3c4595a098b1eef8d8c671a10766c.ogg",
+   "seconds": 7.51,
+   "cer": 0.074,
+   "asr": "老街西头的荣湾小卖部卖种子和调料。蓝姨人很好，就是周三休息。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "mio/998dcf0c0c9872adca47843824e1a3da": {
+   "who": "mio",
+   "mood": "neutral",
+   "text": "村活动室的储物间，我把架子都翻过了。梁叔的账本会不会压在纸箱底下？",
+   "file": "game/assets/audio/voice/mio/998dcf0c0c9872adca47843824e1a3da.ogg",
+   "seconds": 7.04,
+   "cer": 0.0,
+   "asr": "村活动室的储物间，我把架子都翻过了。梁叔的账本会不会压在纸箱底下？",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "mio/d67e220ea13285c20c6637807c449412": {
+   "who": "mio",
+   "mood": "neutral",
+   "text": "账本上，灯笼和小吃摊挤在同一页。梁叔的字可真小。",
+   "file": "game/assets/audio/voice/mio/d67e220ea13285c20c6637807c449412.ogg",
+   "seconds": 5.35,
+   "cer": 0.0,
+   "asr": "账本上，灯笼和小吃摊挤在同一页，梁叔的字可真小。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "mio/1076b439351a287e2e16773176de60f6": {
+   "who": "mio",
+   "mood": "neutral",
+   "text": "木舞台要放在榕树旁边。那儿的地面，我和岩伯量过了。",
+   "file": "game/assets/audio/voice/mio/1076b439351a287e2e16773176de60f6.ogg",
+   "seconds": 4.39,
+   "cer": 0.091,
+   "asr": "木舞台要放在榕树旁边。那儿的地面，我和严博量过了。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "ren/0d212e47ffbef950f4b404e3a7e6d313": {
+   "who": "ren",
+   "mood": "neutral",
+   "text": "我翻开张那天的相册，想找找爷爷摆小吃摊的样子。",
+   "file": "game/assets/audio/voice/ren/0d212e47ffbef950f4b404e3a7e6d313.ogg",
+   "seconds": 4.31,
+   "cer": 0.0,
+   "asr": "我翻开张那天的相册，想找找爷爷摆小吃摊的样子。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "ren/9fd87f36ce12344e6266d83d402b91d3": {
+   "who": "ren",
+   "mood": "happy",
+   "text": "账本里有小吃摊的位置？太好了，我先量量面包篮能摆几个。",
+   "file": "game/assets/audio/voice/ren/9fd87f36ce12344e6266d83d402b91d3.ogg",
+   "seconds": 5.35,
+   "cer": 0.0,
+   "asr": "账本里有小吃摊的位置，太好了。我先量量面包篮能摆几个。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "ren/04b88d0ed7d66ba3903401531adaa45a": {
+   "who": "ren",
+   "mood": "neutral",
+   "text": "木舞台搭起来，爷爷的小吃摊就有地方摆了。",
+   "file": "game/assets/audio/voice/ren/04b88d0ed7d66ba3903401531adaa45a.ogg",
+   "seconds": 3.91,
+   "cer": 0.056,
+   "asr": "木台搭起来，爷爷的小吃摊就有地方摆了。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "ren/e1e558565a4f39cff5b8c9316b08365a": {
+   "who": "ren",
+   "mood": "neutral",
+   "text": "爷爷当年也是这样，一边数面包一边听大鼓。",
+   "file": "game/assets/audio/voice/ren/e1e558565a4f39cff5b8c9316b08365a.ogg",
+   "seconds": 3.43,
+   "cer": 0.0,
+   "asr": "爷爷当年也是这样，一边数面包，一边听大鼓。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "ren/03ffb4b39ab31e8f032df0209c2cf617": {
+   "who": "ren",
+   "mood": "happy",
+   "text": "夜市那一篮，大家说还想尝。下回得多带几个纸袋。",
+   "file": "game/assets/audio/voice/ren/03ffb4b39ab31e8f032df0209c2cf617.ogg",
+   "seconds": 5.51,
+   "cer": 0.05,
+   "asr": "夜市那一栏，大家说还想尝，下回得多带几个纸袋。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "ren/b48072b2542c7876dae8c8016849d128": {
+   "who": "ren",
+   "mood": "neutral",
+   "text": "烟花夜我也想带点面包去。看着河水吃，跟店里不一样。",
+   "file": "game/assets/audio/voice/ren/b48072b2542c7876dae8c8016849d128.ogg",
+   "seconds": 4.62,
+   "cer": 0.0,
+   "asr": "烟花夜，我也想带点面包去，看着河水吃，跟店里不一样。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "kazuko/fd1fc1abef95423f412b23cee1767f0f": {
+   "who": "kazuko",
+   "mood": "neutral",
+   "text": "周六夜市一开，店里的木凳就被人搬到庭院去。",
+   "file": "game/assets/audio/voice/kazuko/fd1fc1abef95423f412b23cee1767f0f.ogg",
+   "seconds": 4.0,
+   "cer": 0.053,
+   "asr": "周六夜市一开啊，店里的木凳就被人搬到庭院去。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "kazuko/fc7534b4cfc4f0de228ec467212549f8": {
+   "who": "kazuko",
+   "mood": "happy",
+   "text": "要找老梁的账本？他当年买灯笼纸，最爱在这儿一页页核数。",
+   "file": "game/assets/audio/voice/kazuko/fc7534b4cfc4f0de228ec467212549f8.ogg",
+   "seconds": 5.51,
+   "cer": 0.0,
+   "asr": "要找老梁的账本。他当年买灯笼纸，最爱在这儿一页页核数。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "kazuko/b5db86f243cbe7963e3c59478a8354d5": {
+   "who": "kazuko",
+   "mood": "neutral",
+   "text": "木舞台搭好了，我这儿的旧扇子也该翻出来了。",
+   "file": "game/assets/audio/voice/kazuko/b5db86f243cbe7963e3c59478a8354d5.ogg",
+   "seconds": 4.08,
+   "cer": 0.053,
+   "asr": "舞台搭好了，我这儿的旧扇子也该翻出来了。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "kazuko/52201c07d6e100aca185ae7c113ba117": {
+   "who": "kazuko",
+   "mood": "happy",
+   "text": "哎哟，木舞台真立起来了！我把店门口的货箱挪开，让大家好走。",
+   "file": "game/assets/audio/voice/kazuko/52201c07d6e100aca185ae7c113ba117.ogg",
+   "seconds": 6.71,
+   "cer": 0.08,
+   "asr": "哎呦，木台真立起来了！我把店门口的货箱挪开，让大家好走。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "kazuko/42e71fae0ac37e15fc3b2332d5c88335": {
+   "who": "kazuko",
+   "mood": "happy",
+   "text": "那发烟花，我在店门口看见啦！忙着关门，差点漏了。",
+   "file": "game/assets/audio/voice/kazuko/42e71fae0ac37e15fc3b2332d5c88335.ogg",
+   "seconds": 5.75,
+   "cer": 0.05,
+   "asr": "那发烟花，我在店门口看见了，忙着关门，差点漏了。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "mio/ba876924b900a6dee2756ced4d1e98cf": {
+   "who": "mio",
+   "mood": "happy",
+   "text": "上次的三明治，阿松说改成小份了。你那张试吃纸签真管用。",
+   "file": "game/assets/audio/voice/mio/ba876924b900a6dee2756ced4d1e98cf.ogg",
+   "seconds": 4.48,
+   "cer": 0.083,
+   "asr": "上次的三明治，阿松说改成小份了。你那张是支纸签，真管用。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "kazuko/66e4e8bd0447ea0c86aaf523828d2a4c": {
+   "who": "kazuko",
+   "mood": "happy",
+   "text": "阿松后来把番茄沥了水，纸袋没湿。我就说，吃之前得先拿得住嘛。",
+   "file": "game/assets/audio/voice/kazuko/66e4e8bd0447ea0c86aaf523828d2a4c.ogg",
+   "seconds": 6.48,
+   "cer": 0.0,
+   "asr": "阿松后来把番茄沥了水，纸袋没湿。我就说：“吃之前得先拿得住嘛。”",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "mio/27724eeddbb4bd8d19fbcca5404a9954": {
+   "who": "mio",
+   "mood": "happy",
+   "text": "欢迎参加榕湾蔬菜品评会！交一份作物，评分看作物本身和种植的功夫。",
+   "file": "game/assets/audio/voice/mio/27724eeddbb4bd8d19fbcca5404a9954.ogg",
+   "seconds": 6.48,
+   "cer": 0.034,
+   "asr": "欢迎参加榕湾蔬菜品评会。教一份作物，评分看作物本身和种植的功夫。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "mio/283add0ee6d2cfde7105c1baddd1c076": {
+   "who": "mio",
+   "mood": "happy",
+   "text": "围圈舞八点开始！先去摊位逛逛吧，捞金鱼和大鼓也可以玩。",
+   "file": "game/assets/audio/voice/mio/283add0ee6d2cfde7105c1baddd1c076.ogg",
+   "seconds": 4.79,
+   "cer": 0.0,
+   "asr": "围圈舞八点开始，先去摊位逛逛吧。捞金鱼和大鼓也可以玩。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "ren/38481de7bebcad0ee2033d183960ebc9": {
+   "who": "ren",
+   "mood": "happy",
+   "text": "我是阿松，旁边这家面包店的。今天切了一小份试吃，坐着也能尝。",
+   "file": "game/assets/audio/voice/ren/38481de7bebcad0ee2033d183960ebc9.ogg",
+   "seconds": 5.26,
+   "cer": 0.0,
+   "asr": "我是阿松，旁边这家面包店的。今天切了一小份试吃，坐着也能尝。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "ren/375d874a5d244ddb9beec2fa905fdbf8": {
+   "who": "ren",
+   "mood": "happy",
+   "text": "切成三小份。玉香、春婆婆、兰姨，找两个人就好。剩下一份你吃。",
+   "file": "game/assets/audio/voice/ren/375d874a5d244ddb9beec2fa905fdbf8.ogg",
+   "seconds": 6.64,
+   "cer": 0.0,
+   "asr": "切成三小份。玉香、春婆婆、兰姨，找两个人就好，剩下一份你吃。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "ren/367afcc6f5a4e6dde99d5decc0514fb0": {
+   "who": "ren",
+   "mood": "neutral",
+   "text": "兰姨多半会说好吃。得再找个肯说实话的。",
+   "file": "game/assets/audio/voice/ren/367afcc6f5a4e6dde99d5decc0514fb0.ogg",
+   "seconds": 3.91,
+   "cer": 0.118,
+   "asr": "玩意多半会说好吃，得再找个肯说实话的。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "kazuko/f39301b8b1094ef773092fd40fa235c3": {
+   "who": "kazuko",
+   "mood": "happy",
+   "text": "好吃！……等等，别光记好吃。让阿松少放一点汁，纸袋就不会湿。",
+   "file": "game/assets/audio/voice/kazuko/f39301b8b1094ef773092fd40fa235c3.ogg",
+   "seconds": 6.88,
+   "cer": 0.0,
+   "asr": "好吃，等等，别光记好吃，让阿松少放一点汁，纸袋就不会湿。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "mio/3fd0fd97860717c4365833df6f03cef9": {
+   "who": "mio",
+   "mood": "neutral",
+   "text": "夜市那晚，有些事还没来得及一起做。今晚去树下看看？金鱼摊的水槽还在。",
+   "file": "game/assets/audio/voice/mio/3fd0fd97860717c4365833df6f03cef9.ogg",
+   "seconds": 7.2,
+   "cer": 0.033,
+   "asr": "夜市那晚，有些事还没来得及一起做。今晚去树下看看，金鱼滩的水槽还在。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "mio/1a3d5af6451b7290515d36d52ff007ee": {
+   "who": "mio",
+   "mood": "neutral",
+   "text": "围圈舞下次再学。今天，先把金鱼和照片补上。",
+   "file": "game/assets/audio/voice/mio/1a3d5af6451b7290515d36d52ff007ee.ogg",
+   "seconds": 5.03,
+   "cer": 0.0,
+   "asr": "围圈舞，下次再学。今天先把金鱼和照片补上。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "sora/cff8968e23e8839dd1932841d62ab847": {
+   "who": "sora",
+   "mood": "neutral",
+   "text": "这是十岁那年的夜市。背面写着“林川和玉香”……公告栏边的玉香，会是她吗？",
+   "file": "game/assets/audio/voice/sora/cff8968e23e8839dd1932841d62ab847.ogg",
+   "seconds": 10.88,
+   "cer": 0.069,
+   "asr": "它是十岁那年的夜市，背面写着“林川和玉香”。公告栏边的玉香会是他吗？",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "sora/1ece98650c61efcea2f24cdb3473b453": {
+   "who": "sora",
+   "mood": "neutral",
+   "text": "……最矮的那绺根。我得回树下看看。",
+   "file": "game/assets/audio/voice/sora/1ece98650c61efcea2f24cdb3473b453.ogg",
+   "seconds": 5.52,
+   "cer": 0.077,
+   "asr": "最矮的那柳根，我得回树下看看。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "mio/6232fbca3297e2f58a999ed27f1e35d9": {
+   "who": "mio",
+   "mood": "neutral",
+   "text": "嗯？一张旧照片……2011 年的夜市？",
+   "file": "game/assets/audio/voice/mio/6232fbca3297e2f58a999ed27f1e35d9.ogg",
+   "seconds": 3.68,
+   "cer": 0.286,
+   "asr": "嗯，一张旧照片，二零一一年的夜市。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "mio/469fcd6eeecdfa99e5076f8c9341a372": {
+   "who": "mio",
+   "mood": "surprised",
+   "text": "背面是我的字，林川和玉香。原来你就是那年一起捞金鱼的林川。",
+   "file": "game/assets/audio/voice/mio/469fcd6eeecdfa99e5076f8c9341a372.ogg",
+   "seconds": 5.19,
+   "cer": 0.0,
+   "asr": "背面是我的字：林川和玉香。原来你就是那年一起捞金鱼的林川。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "mio/97bf9be81e31681d148220bd99d8e10b": {
+   "who": "mio",
+   "mood": "neutral",
+   "text": "你还答应我，明年夜市再来。我带了两张网，结果那年连摊子都没摆。",
+   "file": "game/assets/audio/voice/mio/97bf9be81e31681d148220bd99d8e10b.ogg",
+   "seconds": 5.91,
+   "cer": 0.0,
+   "asr": "你还答应我明年夜市再来。我带了两张网，结果那年连摊子都没摆。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "mio/edb6ca11a74fef97aff3c4644c0d3bcd": {
+   "who": "mio",
+   "mood": "neutral",
+   "text": "梁爷爷走后，管桌子的人去城里带孙子，管灯的人又去了外地。钥匙传了几家，谁都没再开那间库房。",
+   "file": "game/assets/audio/voice/mio/edb6ca11a74fef97aff3c4644c0d3bcd.ogg",
+   "seconds": 9.12,
+   "cer": 0.075,
+   "asr": "杨爷爷走后，管桌子的人去城里带孙子，管灯的人又去了外地。要是传了几家，谁都没再开那间库房。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "mio/aceabf6ac8887e93d3fa01e0c9092072": {
+   "who": "mio",
+   "mood": "neutral",
+   "text": "先不急着把整场夜市搬回来。树下还空着，我们先请今天的邻居坐一会儿，看看他们需要什么。",
+   "file": "game/assets/audio/voice/mio/aceabf6ac8887e93d3fa01e0c9092072.ogg",
+   "seconds": 7.52,
+   "cer": 0.0,
+   "asr": "先不急着把整场夜市搬回来，树下还空着。我们先请今天的邻居坐一会儿，看看他们需要什么。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "mio/c543d294082904f06464db024dc8192f": {
+   "who": "mio",
+   "mood": "neutral",
+   "text": "上次的小集市办成了。要一起试着复办今年的夜市吗？先翻梁爷爷的账本，哪些照旧、哪些改，听过大家的需要再决定。",
+   "file": "game/assets/audio/voice/mio/c543d294082904f06464db024dc8192f.ogg",
+   "seconds": 10.0,
+   "cer": 0.043,
+   "asr": "上次的小鸡事办成了，要一起试着复办今年的夜市吗？先翻梁爷爷的账本，哪些照旧，哪些改，听过大家的需要再决定。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "mio/0387975d0993c494a8be7f8543cf1abe": {
+   "who": "mio",
+   "mood": "happy",
+   "text": "好。春婆婆刚邀请你去家里看图纸。等你想继续时，再来找我，账本不会跑掉。",
+   "file": "game/assets/audio/voice/mio/0387975d0993c494a8be7f8543cf1abe.ogg",
+   "seconds": 9.44,
+   "cer": 0.0,
+   "asr": "好，春婆婆刚邀请你去家里看图纸。等你想继续时，再来找我。账本不会跑掉。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "mio/ef6a05960a712f7c6f287d19f8b43bab": {
+   "who": "mio",
+   "mood": "neutral",
+   "text": "灯笼、木舞台、小吃摊、烟花……清单还挺长。",
+   "file": "game/assets/audio/voice/mio/ef6a05960a712f7c6f287d19f8b43bab.ogg",
+   "seconds": 4.31,
+   "cer": 0.0,
+   "asr": "灯笼、木舞台、小吃摊、烟花，清单还挺长。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "mio/436dc11d38e35de208eb0e387c412f48": {
+   "who": "mio",
+   "mood": "neutral",
+   "text": "今年的夜市，大家先办了一次。你没赶上的话，咱们另约一晚。",
+   "file": "game/assets/audio/voice/mio/436dc11d38e35de208eb0e387c412f48.ogg",
+   "seconds": 4.64,
+   "cer": 0.0,
+   "asr": "今年的夜市大家先办了一次，你没赶上的话，咱们另约一晚。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "mio/4e72fdcadcfff89d13b6f4935e447f3f": {
+   "who": "mio",
+   "mood": "happy",
+   "text": "不过还来得及。夜市就定在 7 月 20 日，星期六！",
+   "file": "game/assets/audio/voice/mio/4e72fdcadcfff89d13b6f4935e447f3f.ogg",
+   "seconds": 6.07,
+   "cer": 0.158,
+   "asr": "不过还来得及，夜市就定在七月二十日，星期六。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "mio/a11e9db4ba0551e9a0120833d527e6be": {
+   "who": "mio",
+   "mood": "neutral",
+   "text": "灯笼可以请春婆婆教。木舞台……得有人会搭才行。",
+   "file": "game/assets/audio/voice/mio/a11e9db4ba0551e9a0120833d527e6be.ogg",
+   "seconds": 5.42,
+   "cer": 0.053,
+   "asr": "灯笼可以请春婆婆教，木台得有人会搭才行。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "mio/6b7e1bc948f26d9747d3a34c7050444a": {
+   "who": "mio",
+   "mood": "happy",
+   "text": "这盏从路口看得见，走过去也不碰头吧？我记下来。到夜市再看看挂哪儿。",
+   "file": "game/assets/audio/voice/mio/6b7e1bc948f26d9747d3a34c7050444a.ogg",
+   "seconds": 5.67,
+   "cer": 0.0,
+   "asr": "这盏从路口看得见，走过去也不碰头吧。我记下来，到夜市再看看挂哪儿。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "mio/fd999a611302802e72381e533555b9a4": {
+   "who": "mio",
+   "mood": "happy",
+   "text": "五盏！还是手糊的……夜市那晚，就把它们挂在庭院最显眼的地方。",
+   "file": "game/assets/audio/voice/mio/fd999a611302802e72381e533555b9a4.ogg",
+   "seconds": 5.84,
+   "cer": 0.04,
+   "asr": "五盏还是手壶的。夜市那晚就把它们挂在庭院最显眼的地方。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "mio/bb6d951eccab506cc6cc033b40d32642": {
+   "who": "mio",
+   "mood": "happy",
+   "text": "那我给你留一张网。老榕树最弯的那根底下，认得吧？",
+   "file": "game/assets/audio/voice/mio/bb6d951eccab506cc6cc033b40d32642.ogg",
+   "seconds": 4.79,
+   "cer": 0.048,
+   "asr": "那我给你留一张网，老榕树最弯的那根底下，认的吧。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "sora/53b4e46efa80d86b23dd7846d92037b5": {
+   "who": "sora",
+   "mood": "happy",
+   "text": "认得。奶奶信里提过的那根，已经扎进土里了。",
+   "file": "game/assets/audio/voice/sora/53b4e46efa80d86b23dd7846d92037b5.ogg",
+   "seconds": 5.6,
+   "cer": 0.0,
+   "asr": "认得奶奶信里提过的那根，已经扎进土里了。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "sora/a04117b018c91457a2a878ac9ae6b0f5": {
+   "who": "sora",
+   "mood": "neutral",
+   "text": "奶奶，挨着了。它都能撑住一根大树枝了。",
+   "file": "game/assets/audio/voice/sora/a04117b018c91457a2a878ac9ae6b0f5.ogg",
+   "seconds": 6.8,
+   "cer": 0.125,
+   "asr": "啊，奶奶，挨着了，她都能撑住一根大树枝了。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "ren/2236bdf8cdd0aa326300e0bdb1ab5968": {
+   "who": "ren",
+   "mood": "happy",
+   "text": "你在收集榕湾的老东西？等等，我这儿有一张——",
+   "file": "game/assets/audio/voice/ren/2236bdf8cdd0aa326300e0bdb1ab5968.ogg",
+   "seconds": 4.47,
+   "cer": 0.056,
+   "asr": "你在收集荣湾的老东西？等等，我这儿有一张。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "mio/e2c170615378049e76d7c041eb2c4e31": {
+   "who": "mio",
+   "mood": "happy",
+   "text": "旧照片人人都站着。春婆婆坐下以后，豆豆还是看得见。没有照旧，也没有少了谁。",
+   "file": "game/assets/audio/voice/mio/e2c170615378049e76d7c041eb2c4e31.ogg",
+   "seconds": 7.27,
+   "cer": 0.0,
+   "asr": "旧照片，人人都站着。春婆婆坐下以后，豆豆还是看得见。没有照旧，也没有少了谁。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "ren/0cae9770812aa7485daab1af4fb7f2ee": {
+   "who": "ren",
+   "mood": "neutral",
+   "text": "我以为要想个更厉害的配方。可兰姨说，好吃归好吃，拿盘子就没法看店了。",
+   "file": "game/assets/audio/voice/ren/0cae9770812aa7485daab1af4fb7f2ee.ogg",
+   "seconds": 7.83,
+   "cer": 0.0,
+   "asr": "我以为要想个更厉害的配方，可兰姨说：“好吃归好吃，拿盘子就没法看店了。”",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "kazuko/00e5147b8396c5929b0851078fcd82ab": {
+   "who": "kazuko",
+   "mood": "neutral",
+   "text": "价签背面不是欠账，是轮班。春婆婆替我顾过摊，我才有空去看女儿跳舞。",
+   "file": "game/assets/audio/voice/kazuko/00e5147b8396c5929b0851078fcd82ab.ogg",
+   "seconds": 6.87,
+   "cer": 0.0,
+   "asr": "价签背面不是欠账，是轮班。春婆婆替我顾过摊，我才有空去看女儿跳舞。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "kazuko/7311295df2552cb4f179a17c30aef480": {
+   "who": "kazuko",
+   "mood": "happy",
+   "text": "今年也别让谁一直看摊。你选座位，我给春婆婆带小份的，免得她端着盘子走远。",
+   "file": "game/assets/audio/voice/kazuko/7311295df2552cb4f179a17c30aef480.ogg",
+   "seconds": 9.27,
+   "cer": 0.062,
+   "asr": "今年也别让谁一直看摊。你选座位，我给春婆婆带小份的，免得她端着盘子走远。呵呵。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "mio/49563cec1bc2d45e722b4e85a27a6f7d": {
+   "who": "mio",
+   "mood": "happy",
+   "text": "老屋那把锁还好开吗？我叫玉香，就住在榕树院边上。",
+   "file": "game/assets/audio/voice/mio/49563cec1bc2d45e722b4e85a27a6f7d.ogg",
+   "seconds": 4.63,
+   "cer": 0.095,
+   "asr": "老屋那把锁还好开吗？我叫玉香，就住在荣书院边上。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "mio/5486719207213f9d796db520723d0295": {
+   "who": "mio",
+   "mood": "neutral",
+   "text": "便笺是我写的。寨里谁家缺人搭把手，就在这块板上留张纸。下雨记得塞进玻璃后头。",
+   "file": "game/assets/audio/voice/mio/5486719207213f9d796db520723d0295.ogg",
+   "seconds": 9.2,
+   "cer": 0.059,
+   "asr": "边笺是我写的。这里谁家缺人搭把手，就在这块板上留张纸。下雨记得塞进玻璃后头。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "ren/4a1628e1f591a900836e38852db98223": {
+   "who": "ren",
+   "mood": "happy",
+   "text": "我叫阿松。街北边那家面包店是我的。要是闻见烤香蕉的味道，你就快到了。",
+   "file": "game/assets/audio/voice/ren/4a1628e1f591a900836e38852db98223.ogg",
+   "seconds": 5.99,
+   "cer": 0.0,
+   "asr": "我叫阿松。街北边那家面包店是我的。要是闻见烤香蕉的味道，你就快到了。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "kazuko/8f21c855005be48cd050f1cbb639c03d": {
+   "who": "kazuko",
+   "mood": "happy",
+   "text": "你喊我兰姨就成。我这小铺子开了四十年了，连门口那丛芭蕉都换了好几茬。",
+   "file": "game/assets/audio/voice/kazuko/8f21c855005be48cd050f1cbb639c03d.ogg",
+   "seconds": 7.58,
+   "cer": 0.032,
+   "asr": "你喊我蓝姨就成。我这小铺子开了四十年了，连门口那丛芭蕉都换了好几茬。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "mio/266a1c67c0065228745b40dabf0b1747": {
+   "who": "mio",
+   "mood": "neutral",
+   "text": "村小组给摊主留了这份谢礼，你收着。下次还来吗？",
+   "file": "game/assets/audio/voice/mio/266a1c67c0065228745b40dabf0b1747.ogg",
+   "seconds": 3.76,
+   "cer": 0.0,
+   "asr": "村小组给摊主留了这份谢礼，你收着。下次还来吗？",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "mio/c907d1ac9ecfc47f667e44e7617f3dcd": {
+   "who": "mio",
+   "mood": "happy",
+   "text": "你是来开那栋老屋的吧？我叫玉香，寨子里办集市，归我跑腿。",
+   "file": "game/assets/audio/voice/mio/c907d1ac9ecfc47f667e44e7617f3dcd.ogg",
+   "seconds": 6.07,
+   "cer": 0.0,
+   "asr": "你是来开那栋老屋的吧？我叫玉香。寨子里办集市，归我跑腿。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "mio/08b43364a9b0f6611c633887145beb82": {
+   "who": "mio",
+   "mood": "neutral",
+   "text": "顺着主街往东，再拐进支巷。那栋檐下晾着织带的木楼，钥匙在门口的信箱里。",
+   "file": "game/assets/audio/voice/mio/08b43364a9b0f6611c633887145beb82.ogg",
+   "seconds": 7.04,
+   "cer": 0.0,
+   "asr": "顺着主街往东，再拐进支巷。那栋檐下晾着织带的木楼，钥匙在门口的信箱里。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "mio/9bf4e0295105e41a2b89f5b60093817d": {
+   "who": "mio",
+   "mood": "happy",
+   "text": "安顿好了？来，坐这头，板凳那头还湿着。",
+   "file": "game/assets/audio/voice/mio/9bf4e0295105e41a2b89f5b60093817d.ogg",
+   "seconds": 4.78,
+   "cer": 0.067,
+   "asr": "安顿好啦，来坐这头。板凳那头还湿着。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "mio/2e1691df0a8c03f43f1c32fe6b254e1d": {
+   "who": "mio",
+   "mood": "neutral",
+   "text": "从前收了工，大家都来榕树下剥豆子。现在我一口气能把这排凳子擦完，没人挡我。",
+   "file": "game/assets/audio/voice/mio/2e1691df0a8c03f43f1c32fe6b254e1d.ogg",
+   "seconds": 7.2,
+   "cer": 0.0,
+   "asr": "从前收了工，大家都来榕树下剥豆子。现在我一口气能把这排凳子擦完，没人挡我。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "mio/23076f5c77073ec3c4065549c841d360": {
+   "who": "mio",
+   "mood": "happy",
+   "text": "我想周末把竹桌搬出来，办个小集市。带点吃的来，坐坐也好。",
+   "file": "game/assets/audio/voice/mio/23076f5c77073ec3c4065549c841d360.ogg",
+   "seconds": 5.03,
+   "cer": 0.042,
+   "asr": "我想周末把桌搬出来办个小集市，带点吃的来，坐坐也好。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "mio/bd63bc9ac8b05212ce1a6136fc777d36": {
+   "who": "mio",
+   "mood": "neutral",
+   "text": "桌椅就留在刚才试的位置吧。开摊后你招待，阿松来烤，我去叫大家。",
+   "file": "game/assets/audio/voice/mio/bd63bc9ac8b05212ce1a6136fc777d36.ogg",
+   "seconds": 6.72,
+   "cer": 0.074,
+   "asr": "桌椅就留在刚才室的位置吧。开汤后你招待，阿松来烤，我去叫大家。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "mio/ef9a759be29f90b2e0cc63bcc077e381": {
+   "who": "mio",
+   "mood": "happy",
+   "text": "再去问问阿松和春婆婆愿不愿意来。约好周六傍晚，在庭院碰头。",
+   "file": "game/assets/audio/voice/mio/ef9a759be29f90b2e0cc63bcc077e381.ogg",
+   "seconds": 5.28,
+   "cer": 0.0,
+   "asr": "再去问问阿松和春婆婆愿不愿意来，约好周六傍晚在庭院碰头。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "mio/f5c9e2d5c58b6c586373e0853c0a9a2b": {
+   "who": "mio",
+   "mood": "neutral",
+   "text": "活动标牌在主街南边的村活动室，门口挂着木牌。",
+   "file": "game/assets/audio/voice/mio/f5c9e2d5c58b6c586373e0853c0a9a2b.ogg",
+   "seconds": 3.84,
+   "cer": 0.0,
+   "asr": "活动标牌在主街南边的村活动室门口挂着木牌。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "mio/603fc4262d8f7abef7071256310e4f1e": {
+   "who": "mio",
+   "mood": "happy",
+   "text": "那……榕湾周末小集市，开始啦！",
+   "file": "game/assets/audio/voice/mio/603fc4262d8f7abef7071256310e4f1e.ogg",
+   "seconds": 3.28,
+   "cer": 0.091,
+   "asr": "那荣湾周末小集市开始啦！",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "mio/8fbb87707858c7f73fdd18bc3af4dc62": {
+   "who": "mio",
+   "mood": "happy",
+   "text": "第一次先试卖五份。卖完来找我，村小组留了谢礼。",
+   "file": "game/assets/audio/voice/mio/8fbb87707858c7f73fdd18bc3af4dc62.ogg",
+   "seconds": 4.55,
+   "cer": 0.05,
+   "asr": "第一次，先是卖五份，卖完来找我。村小组留了谢礼。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "mio/cfed9d84175d2861ecee53383cf5e6db": {
+   "who": "mio",
+   "mood": "neutral",
+   "text": "先让一小篮东西真的递到人手里，再看看坐下方不方便。阿松店里的合作纸签会记着我们试到哪一步。",
+   "file": "game/assets/audio/voice/mio/cfed9d84175d2861ecee53383cf5e6db.ogg",
+   "seconds": 8.64,
+   "cer": 0.071,
+   "asr": "先让易小兰东西真的递到人手里，再看看坐下方不方便。阿松店里的合作纸签会记着我们是到哪一步。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "ren/6b4243412016482cf53ce948e8278bc0": {
+   "who": "ren",
+   "mood": "happy",
+   "text": "欢迎光临～啊，你就是玉香说的新邻居？我是阿松，这家面包店是我爷爷开的。",
+   "file": "game/assets/audio/voice/ren/6b4243412016482cf53ce948e8278bc0.ogg",
+   "seconds": 7.2,
+   "cer": 0.032,
+   "asr": "欢迎光临。啊，你就是玉香说的新邻居。我是阿松，这家面包店是我爷爷开的。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "ren/3eafe65b4d2d70bca97079a0792f5b28": {
+   "who": "ren",
+   "mood": "happy",
+   "text": "欢迎光临～是新面孔呢！我是阿松。刚出炉的菠萝包，下次一定来尝尝。",
+   "file": "game/assets/audio/voice/ren/3eafe65b4d2d70bca97079a0792f5b28.ogg",
+   "seconds": 5.52,
+   "cer": 0.036,
+   "asr": "欢迎光临，是新面孔呢。我是阿松，刚出炉的菠萝包，下次一定来尝尝。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "ren/ed4fc31380b337c6cd340261642cc9ee": {
+   "who": "ren",
+   "mood": "neutral",
+   "text": "玉香说你在帮忙准备集市？辛苦啦。",
+   "file": "game/assets/audio/voice/ren/ed4fc31380b337c6cd340261642cc9ee.ogg",
+   "seconds": 2.63,
+   "cer": 0.071,
+   "asr": "玉香说：“你在帮忙准备集市，辛苦了。”",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "mio/bb4c88fad4ea382a2e83f48ed29f7823": {
+   "who": "mio",
+   "mood": "neutral",
+   "text": "谢谢你。有你搭把手，庭院好久没这么热闹了。下次办秋收集市吧？",
+   "file": "game/assets/audio/voice/mio/bb4c88fad4ea382a2e83f48ed29f7823.ogg",
+   "seconds": 6.24,
+   "cer": 0.115,
+   "asr": "谢谢你，有你大把手。庭院好久没这么热闹了，下次半秋收集诗吧。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "ren/08446420eff3d6348021fcb69477c543": {
+   "who": "ren",
+   "mood": "happy",
+   "text": "灯笼一亮……好像回到了老家的夜市。谢谢你挂上它。",
+   "file": "game/assets/audio/voice/ren/08446420eff3d6348021fcb69477c543.ogg",
+   "seconds": 4.24,
+   "cer": 0.0,
+   "asr": "灯笼一亮，好像回到了老家的夜市。谢谢你挂上它。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "sora/621b4df926bed86cc2fb036143b5f0c0": {
+   "who": "sora",
+   "mood": "happy",
+   "text": "原来这只猫是附近的常客……以后就叫你“小糯米粑粑”吧。",
+   "file": "game/assets/audio/voice/sora/621b4df926bed86cc2fb036143b5f0c0.ogg",
+   "seconds": 6.7,
+   "cer": 0.091,
+   "asr": "原来这只猫是附近的常客，以后就叫你小糯米爸爸吧。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "sora/74ca84f8a4343aa104fd903b3e1724a4": {
+   "who": "sora",
+   "mood": "happy",
+   "text": "嗯，都安顿好了。邻居们都很好，下次寄榕湾的菠萝包给你们。",
+   "file": "game/assets/audio/voice/sora/74ca84f8a4343aa104fd903b3e1724a4.ogg",
+   "seconds": 8.0,
+   "cer": 0.083,
+   "asr": "都安顿好了，邻居们都很好。下次寄融湾的菠萝包给你们。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "ren/88ebc3bcdf4d0630457b946e57136374": {
+   "who": "ren",
+   "mood": "neutral",
+   "text": "找玉香、春婆婆、兰姨，问两个人就行。带着走和坐着吃，兴许想法不一样。",
+   "file": "game/assets/audio/voice/ren/88ebc3bcdf4d0630457b946e57136374.ogg",
+   "seconds": 7.82,
+   "cer": 0.0,
+   "asr": "找玉香、春婆婆、兰姨，问两个人就行。带着走和坐着吃，兴许想法不一样。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "sora/1bc2fd3cc695884712a6b6de626acd1a": {
+   "who": "sora",
+   "mood": "neutral",
+   "text": "奶奶走后，我辞了昆明的工作。七月，我在德宏换上了回寨子的班车。",
+   "file": "game/assets/audio/voice/sora/1bc2fd3cc695884712a6b6de626acd1a.ogg",
+   "seconds": 9.84,
+   "cer": 0.0,
+   "asr": "奶奶走后，我辞了昆明的工作。七月，我在德宏换上了回寨子的班车。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "sora/772ba4e017a005be9c6cd223967b7206": {
+   "who": "sora",
+   "mood": "neutral",
+   "text": "榕湾寨，奶奶长大的傣寨。雨刚停，收雨棚的阿姨问我，来找哪一家？",
+   "file": "game/assets/audio/voice/sora/772ba4e017a005be9c6cd223967b7206.ogg",
+   "seconds": 9.28,
+   "cer": 0.038,
+   "asr": "荣湾寨，奶奶长大的傣寨。雨刚停，收雨棚的阿姨问我：“来找哪一家？”",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "sora/8efb7b0deeaaffb9542733f3f69f4c6f": {
+   "who": "sora",
+   "mood": "neutral",
+   "text": "我指了指巷子里那栋老屋。门口的信箱没合严，露出一个信封角。",
+   "file": "game/assets/audio/voice/sora/8efb7b0deeaaffb9542733f3f69f4c6f.ogg",
+   "seconds": 8.72,
+   "cer": 0.0,
+   "asr": "我指了指巷子里那栋老屋，门口的信箱没合严，露出一个信封角。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "sora/4b2c873971e7c31f0e9fd15f4f95a51f": {
+   "who": "sora",
+   "mood": "neutral",
+   "text": "我还记得，推开那扇窗，就能看见大榕树。这个夏天，我想住下来。",
+   "file": "game/assets/audio/voice/sora/4b2c873971e7c31f0e9fd15f4f95a51f.ogg",
+   "seconds": 11.35,
+   "cer": 0.0,
+   "asr": "我还记得推开那扇窗，就能看见大榕树。这个夏天，我想住下来。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "sora/073a1bb4544352206a5337c0b6f534cb": {
+   "who": "sora",
+   "mood": "neutral",
+   "text": "大榕树又多了几根柱子。小时候，我们就约在最弯的那根底下碰头。",
+   "file": "game/assets/audio/voice/sora/073a1bb4544352206a5337c0b6f534cb.ogg",
+   "seconds": 6.7,
+   "cer": 0.0,
+   "asr": "大榕树又多了几根柱子。小时候，我们就约在最弯的那根底下碰头。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "sora/98ba49b20172aaf7bd1354b170b18456": {
+   "who": "sora",
+   "mood": "neutral",
+   "text": "十岁那年，纸网才碰到水就破了。她笑着说，明年我教你，还是在这棵树下见。",
+   "file": "game/assets/audio/voice/sora/98ba49b20172aaf7bd1354b170b18456.ogg",
+   "seconds": 13.12,
+   "cer": 0.033,
+   "asr": "十岁那年，纸网才碰到水就破了。他笑着说：“明年我教你，还是在这棵树下见。”",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "sora/b5c20c51b0d26da0887ca589afc1b47d": {
+   "who": "sora",
+   "mood": "neutral",
+   "text": "第二年，摆摊的桌子没再搬出来。我们盼着的夜市，就这样一停十五年。",
+   "file": "game/assets/audio/voice/sora/b5c20c51b0d26da0887ca589afc1b47d.ogg",
+   "seconds": 9.51,
+   "cer": 0.0,
+   "asr": "第二年，摆摊的桌子没再搬出来。我们盼着的夜市就这样一停十五年。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "aoi/0eb41588eee3471e64d1f55299cc6ae9": {
+   "who": "aoi",
+   "mood": "neutral",
+   "text": "水沟里有小鱼！岩伯说，昨晚下了雨，河边的石头滑，让我站在桥上看。",
+   "file": "game/assets/audio/voice/aoi/0eb41588eee3471e64d1f55299cc6ae9.ogg",
+   "seconds": 6.27,
+   "cer": 0.074,
+   "asr": "水沟里有小鱼。严博说：“昨晚下了雨，河边的石头滑，让我站在桥上看。”",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "aoi/f50c2373ffd2e000d18fa97e948d6cd5": {
+   "who": "aoi",
+   "mood": "neutral",
+   "text": "……那小鱼会游到寨子里来吗？",
+   "file": "game/assets/audio/voice/aoi/f50c2373ffd2e000d18fa97e948d6cd5.ogg",
+   "seconds": 1.84,
+   "cer": 0.0,
+   "asr": "那小鱼会游到寨子里来吗？",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "aoi/ab1a3cf5cd111a65b02967552f02f9dc": {
+   "who": "aoi",
+   "mood": "happy",
+   "text": "我就知道！岩伯是怕我掉下去。",
+   "file": "game/assets/audio/voice/aoi/ab1a3cf5cd111a65b02967552f02f9dc.ogg",
+   "seconds": 2.42,
+   "cer": 0.167,
+   "asr": "我就知道，严博是怕我掉下去。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "aoi/697ce0f76c24e7aef41d5aabb05ce9c6": {
+   "who": "aoi",
+   "mood": "happy",
+   "text": "你是我在榕湾的第一个朋友！第二个是岩伯，第三个是那只橘猫。",
+   "file": "game/assets/audio/voice/aoi/697ce0f76c24e7aef41d5aabb05ce9c6.ogg",
+   "seconds": 5.03,
+   "cer": 0.115,
+   "asr": "你是我在融湾的第一个朋友，第二个是严博，第三个是那只橘猫。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "aoi/3abfed797121da78eb72f4f44c01edee": {
+   "who": "aoi",
+   "mood": "neutral",
+   "text": "……明年夏天，你还在榕湾吗？",
+   "file": "game/assets/audio/voice/aoi/3abfed797121da78eb72f4f44c01edee.ogg",
+   "seconds": 2.0,
+   "cer": 0.1,
+   "asr": "明年夏天，你还在龙湾吗？",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "aoi/e34959babd3ea817c347128902e459e2": {
+   "who": "aoi",
+   "mood": "happy",
+   "text": "我写了三张心愿笺！一张给奶奶，一张给向日葵，还有一张……不告诉你！",
+   "file": "game/assets/audio/voice/aoi/e34959babd3ea817c347128902e459e2.ogg",
+   "seconds": 5.7,
+   "cer": 0.037,
+   "asr": "我写了三张心愿笺：一张给奶奶，一张给向日葵，还有一张，我告诉你。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "aoi/7906b6eec6695418355f26582137af6d": {
+   "who": "aoi",
+   "mood": "neutral",
+   "text": "兰姨说，以前星期六晚上，院子里连猫都没地方坐。",
+   "file": "game/assets/audio/voice/aoi/7906b6eec6695418355f26582137af6d.ogg",
+   "seconds": 4.0,
+   "cer": 0.0,
+   "asr": "兰姨说：“以前星期六晚上，院子里连猫都没地方坐。”",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "aoi/1a6a260955f3debd793475d4a133c3df": {
+   "who": "aoi",
+   "mood": "neutral",
+   "text": "照片里那个拿小碗的女孩，是玉香姐姐？",
+   "file": "game/assets/audio/voice/aoi/1a6a260955f3debd793475d4a133c3df.ogg",
+   "seconds": 3.19,
+   "cer": 0.0,
+   "asr": "照片里那个拿小碗的女孩是玉香姐姐。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "aoi/5f2041474ce250f233ed80b22fb3ff61": {
+   "who": "aoi",
+   "mood": "neutral",
+   "text": "我拿奶奶做衣服剩下的黄布，缝了一朵太阳花。",
+   "file": "game/assets/audio/voice/aoi/5f2041474ce250f233ed80b22fb3ff61.ogg",
+   "seconds": 3.64,
+   "cer": 0.0,
+   "asr": "我拿奶奶做衣服，剩下的黄布缝了一朵太阳花。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "aoi/4eb0f68d4cd9272be5fe47840aa8583a": {
+   "who": "aoi",
+   "mood": "neutral",
+   "text": "爷爷画的木舞台图纸上有好多线。",
+   "file": "game/assets/audio/voice/aoi/4eb0f68d4cd9272be5fe47840aa8583a.ogg",
+   "seconds": 3.13,
+   "cer": 0.0,
+   "asr": "爷爷画的木舞台图纸上有好多线。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "aoi/09f70d960442144c5c265841ea4040a0": {
+   "who": "aoi",
+   "mood": "happy",
+   "text": "我把太阳花布偶挂到榕树上啦！",
+   "file": "game/assets/audio/voice/aoi/09f70d960442144c5c265841ea4040a0.ogg",
+   "seconds": 2.33,
+   "cer": 0.077,
+   "asr": "我把太阳花布偶挂到榕树上了。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "aoi/4f5bbf710c8970b0086c858aea01b92a": {
+   "who": "aoi",
+   "mood": "happy",
+   "text": "夜市的灯笼我画了好多。下次要画上木舞台。",
+   "file": "game/assets/audio/voice/aoi/4f5bbf710c8970b0086c858aea01b92a.ogg",
+   "seconds": 3.79,
+   "cer": 0.056,
+   "asr": "夜市的灯笼，我画了好多。下次要画上梦舞台。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "aoi/fc51a419964f1863f0daeff2338dc731": {
+   "who": "aoi",
+   "mood": "happy",
+   "text": "给你！我做的太阳花布偶。",
+   "file": "game/assets/audio/voice/aoi/fc51a419964f1863f0daeff2338dc731.ogg",
+   "seconds": 2.13,
+   "cer": 0.0,
+   "asr": "给你我做的太阳花布偶。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "aoi/128ee1c70b7ce0c9a50b5c2898f2624e": {
+   "who": "aoi",
+   "mood": "neutral",
+   "text": "我想把它挂在榕树上。明天大家来赶夜市，一抬头就看得见！你帮我挂高一点好不好？",
+   "file": "game/assets/audio/voice/aoi/128ee1c70b7ce0c9a50b5c2898f2624e.ogg",
+   "seconds": 6.42,
+   "cer": 0.0,
+   "asr": "我想把它挂在榕树上。明天大家来赶夜市，一抬头就看得见。你帮我挂高一点，好不好？",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "aoi/516f1c7a09a4d023de4fd2ec2aceb0f1": {
+   "who": "aoi",
+   "mood": "happy",
+   "text": "你就是新搬来的邻居？我叫豆豆！是春婆婆的孙女，暑假来榕湾住！",
+   "file": "game/assets/audio/voice/aoi/516f1c7a09a4d023de4fd2ec2aceb0f1.ogg",
+   "seconds": 4.86,
+   "cer": 0.077,
+   "asr": "你就是新搬来的邻居，我叫豆豆，是春婆婆的孙女，暑假来荣安住。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "aoi/dde267ae7cde57fe142fd5dafbc174a1": {
+   "who": "aoi",
+   "mood": "neutral",
+   "text": "春婆婆说，不能看见苗就浇水。我还以为多一点总是好的。",
+   "file": "game/assets/audio/voice/aoi/dde267ae7cde57fe142fd5dafbc174a1.ogg",
+   "seconds": 5.05,
+   "cer": 0.0,
+   "asr": "春婆婆说：“不能看见苗就浇水。”我还以为多一点总是好的。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "aoi/9aa50057279bfe7da0df4f569ab57dd0": {
+   "who": "aoi",
+   "mood": "neutral",
+   "text": "我家在昆明，那边的楼好高，看不到这么大的天空。",
+   "file": "game/assets/audio/voice/aoi/9aa50057279bfe7da0df4f569ab57dd0.ogg",
+   "seconds": 4.43,
+   "cer": 0.0,
+   "asr": "我家在昆明，那边的楼好高，看不到这么大的天空。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "aoi/e62f758a1e7d26c8c762d400490e3b0a": {
+   "who": "aoi",
+   "mood": "neutral",
+   "text": "暑假结束，我就要回昆明了。",
+   "file": "game/assets/audio/voice/aoi/e62f758a1e7d26c8c762d400490e3b0a.ogg",
+   "seconds": 2.38,
+   "cer": 0.0,
+   "asr": "暑假结束，我就要回昆明了。",
+   "attempts": 1,
+   "tts_text": null,
+   "pause_ok": true
+  },
+  "sora/b3c4605947dfa708bd55b88656a6f9e7": {
+   "who": "sora",
+   "mood": "happy",
+   "text": "竹席还是这么凉快。小时候，我常趴在这儿听奶奶讲故事。",
+   "file": "game/assets/audio/voice/sora/b3c4605947dfa708bd55b88656a6f9e7.ogg",
+   "seconds": 4.87,
+   "cer": 0.043,
+   "asr": "主席还是这么凉快。小时候，我常趴在这儿听奶奶讲故事。",
    "attempts": 1,
    "tts_text": null,
    "pause_ok": true

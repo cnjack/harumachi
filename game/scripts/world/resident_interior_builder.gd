@@ -70,7 +70,7 @@ static func _story_object(room: InteriorBuilder,marker: Node3D,key: String) -> v
 		if key=="oldtags":
 			for index: int in 3:
 				var tag:=Node3D.new();tag.name="SavedTag_%d"%index;tag.position=Vector3(-.18+index*.18,.006,.02);tag.rotation.x=-PI*.5;marker.add_child(tag)
-				ClearSignage.paper_tag(tag,"Price",["小豆\n一合","麦茶\n量り売り","貸出\n返却済"][index],Vector3.ZERO,Vector2(.15,.22),0,.035)
+				ClearSignage.paper_tag(tag,"Price",["小豆\n半斤","麦茶\n散装","借出\n已归还"][index],Vector3.ZERO,Vector2(.15,.22),0,.035)
 		if key=="maptrace":
 			for index: int in 4:PublicPlaceArt.box(marker,"TracedRoad_%d"%index,Vector3(.09,.004,.012),Vector3(-.19+index*.12,.004,.06 if index<2 else -.02),PublicPlaceArt.matte(Color(.72,.30,.22)))
 		return

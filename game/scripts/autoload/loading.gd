@@ -62,7 +62,7 @@ func begin(text: String, entire_screen: bool = true) -> void:
 	GameState.clock_paused = true
 	GameState.lock_input("loading")
 	caption.text = text
-	detail.text = "请稍候，晴町正在准备中。" if entire_screen else ""
+	detail.text = "请稍候，榕湾正在准备中。" if entire_screen else ""
 	bar.hide()
 	background.visible = entire_screen
 	root.show()
@@ -84,7 +84,7 @@ func finish() -> void:
 	active = false
 
 
-func change_scene(path: String, text: String = "准备晴町") -> void:
+func change_scene(path: String, text: String = "准备榕湾") -> void:
 	if scene_busy:
 		return
 	scene_busy = true
@@ -100,7 +100,7 @@ func change_scene(path: String, text: String = "准备晴町") -> void:
 				models.append(model_file)
 		for i in models.size():
 			WorldBuilder.model_scene(models[i].trim_suffix(".glb"))
-			progress("准备晴町的街景", 0.7 * float(i + 1) / float(models.size()))
+			progress("准备榕湾的街景", 0.7 * float(i + 1) / float(models.size()))
 			if i % 2 == 0:
 				await get_tree().process_frame
 	var error := get_tree().change_scene_to_file(path)

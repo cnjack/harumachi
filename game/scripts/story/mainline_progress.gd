@@ -1,6 +1,6 @@
 class_name MainlineProgress
 extends RefCounted
-const DIRECTION_OPTIONS := ["留在晴町，先照料一块小菜地", "和街坊商量，再一起开一次摊", "以后再回来，把这个家好好留着", "先不决定，慢慢想一想"]
+const DIRECTION_OPTIONS := ["留在榕湾，先照料一块小菜地", "和街坊商量，再一起开一次摊", "以后再回来，把这个家好好留着", "先不决定，慢慢想一想"]
 const DIRECTION_NOTES := ["先照料一块小菜地，够自己吃，也能分一点。", "下次开摊前，先问问街坊想吃什么、怎样拿着方便。", "以后再回来。钥匙和这个夏天的记忆，好好留着。", "今年先记到这里。下一步，我再慢慢想。"]
 const DIRECTION_CAPTIONS := ["种点菜","再开摊","再回来","慢慢想"]
 ## `ended` is the legacy first-weekend milestone, never the end of summer.
@@ -34,10 +34,10 @@ static func accept_revival() -> bool:
 	return true
 
 static func season_goal() -> String:
-	if GameState.qstate("Q15") == "done": return "夏祭之后 · 下一次相约"
-	if GameState.qstate("Q11") in ["active", "done"]: return "今年夏祭 · 做给今天的人"
+	if GameState.qstate("Q15") == "done": return "夜市之后 · 下一次相约"
+	if GameState.qstate("Q11") in ["active", "done"]: return "今年夜市 · 做给今天的人"
 	if GameState.qstate("Q10") == "done": return "旧约定 · 先让树下有人坐"
-	return "回到晴町 · 找回树下的约定"
+	return "回到榕湾 · 找回树下的约定"
 
 ## Select exactly one player-tracked action. A commitment remains visible without taking it over.
 static func objective(house_room: String = "") -> Dictionary:
@@ -71,7 +71,7 @@ static func objective(house_room: String = "") -> Dictionary:
 		result.text = str(visit.title) + "：" + str(visit.text)
 		result.source = "visits"
 	elif G.qstate("Q11") == "available" and can_offer_revival():
-		result.text = "找澪商量是否复办夏祭；接下后一起翻旧账本"
+		result.text = "找玉香商量是否复办夜市；接下后一起翻旧账本"
 	else:
 		result.text = G.objective_text()
 	var promise: String = ResidentVisits.promise_text()

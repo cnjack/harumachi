@@ -39,7 +39,7 @@ func _sync_saved_state() -> void:
 func _save_from_browser(_arguments: Array) -> void:
 	if not _last_available or Loading.active:
 		return
-	Loading.begin("保存晴町的进度", false)
+	Loading.begin("保存榕湾的进度", false)
 	await get_tree().process_frame
 	var ok := GameState.save_game()
 	Loading.finish()

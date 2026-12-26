@@ -92,7 +92,7 @@ func trial() -> void:
 	trial_camera=Camera3D.new();trial_camera.fov=56;add_child(trial_camera)
 	trial_camera.global_position=start+Vector3(3.5,3.2,-4.5);trial_camera.look_at(start+Vector3.UP*.9);trial_camera.make_current()
 	await s.ui.fade_in(.2)
-	await s.say("haru","neutral","先别照着照片挤满。我走过去看看，小葵，你站到前边去。")
+	await s.say("haru","neutral","先别照着照片挤满。我走过去看看，豆豆，你站到前边去。")
 	trace=[LayoutValidity.position(start)];walking=actor
 	s.ui.dlg.hide()
 	var arrived: bool=true
@@ -133,7 +133,7 @@ func trial() -> void:
 		child.set_pose("dance")
 		await get_tree().create_timer(.01 if s.ui.instant else 1.1).timeout
 		await capture_photo()
-		await s.say("narrator","","和子准备了小份餐食，照明由街坊照看。你选的这一张椅子留在场地里。去社区照片侧室，把今天给澪看看。")
+		await s.say("narrator","","兰姨准备了小份餐食，照明由街坊照看。你选的这一张椅子留在场地里。去社区照片侧室，把今天给玉香看看。")
 	else:await s.say("narrator","",why)
 	await s.ui.fade_out(.15)
 	if is_instance_valid(seated_pose):seated_pose.queue_free()
@@ -218,14 +218,14 @@ func show_photo(compare: bool=false) -> void:
 	var images:=HBoxContainer.new();images.add_theme_constant_override("separation",20);column.add_child(images)
 	if compare:
 		var old_column:=VBoxContainer.new();images.add_child(old_column)
-		old_column.add_child(UITheme.label("2011 · 那年夏祭",22))
+		old_column.add_child(UITheme.label("2011 · 那年夜市",22))
 		var old_picture:=TextureRect.new();old_picture.texture=load("res://assets/ui/collection/col_photo2011.jpg")
 		old_picture.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;old_picture.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED;old_picture.custom_minimum_size=Vector2(448,310);old_column.add_child(old_picture)
 	var new_column:=VBoxContainer.new();images.add_child(new_column)
 	if compare:new_column.add_child(UITheme.label("今年 · 一起试过的位置",22))
 	var picture:=TextureRect.new();picture.texture=ImageTexture.create_from_image(pixels)
 	picture.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;picture.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED;picture.custom_minimum_size=Vector2(448,310) if compare else Vector2(800,430);new_column.add_child(picture)
-	var caption: String="这次，春坐着也看得见小葵。" if str(ResidentVisits.state().photo_context)=="trial" else "后来补拍的庭院。椅子还留在我们选的位置。"
+	var caption: String="这次，春婆婆坐着也看得见豆豆。" if str(ResidentVisits.state().photo_context)=="trial" else "后来补拍的庭院。椅子还留在我们选的位置。"
 	column.add_child(UITheme.label(caption,22))
 	column.add_child(s.ui._close_button("收好照片"));s.ui._center(panel)
 	if s.ui.instant:await get_tree().process_frame;s.ui.close_modal(false)

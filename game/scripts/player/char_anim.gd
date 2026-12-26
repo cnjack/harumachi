@@ -61,6 +61,7 @@ func _init(model: Node) -> void:
 	clothing = CharacterClothing.attach(model)
 	_foot_support = FOOT_SUPPORT.attach(model as Node3D, ap)
 	APRON_SUPPORT.attach(model as Node3D, ap)
+	preload("res://scripts/characters/rongwan_cloth.gd").fit(model as Node3D)
 	_go("idle", 1.0)
 	# desynchronise characters that share the same clips
 	ap.seek(randf() * ap.get_animation("idle").length, true)

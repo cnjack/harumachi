@@ -76,6 +76,7 @@ func _ready() -> void:
 	placement = PlacementSystem.new()
 	placement.name = "Placement"
 	add_child(placement)
+	placement.register_banyan(world.get_node("T05_old_shade_tree"))
 	player = Player.new()
 	player.name = "Player"
 	add_child(player)
@@ -509,9 +510,9 @@ func _on_new_day(_d: int) -> void:
 		if nf != "":
 			lines.append("下一个节日：%s（%s）" % [G.festival(nf).name, G.date_text(int(G.festival(nf).day))])
 	if DailyLife.available("tea") and G.day == int(DailyLife.state().introduced_day) + 1:
-		lines.append("育苗台旁备了麦茶，春有空时可以去看看（J）。")
+		lines.append("育苗台旁备了麦茶，春婆婆有空时可以去看看（J）。")
 	elif DailyLife.available("card") and G.day == int(DailyLife.state().introduced_day) + 2:
-		lines.append("面包店或推车边的小纸牌，莲有空时去看看（J）。")
+		lines.append("面包店或推车边的小纸牌，阿松有空时去看看（J）。")
 	if not G._ui_locks.has("arrival"):
 		ui.panels.card("%s（%s）· %s" % [G.date_text(), G.weekday_name().substr(1), G.weather_name()], lines, "calendar", str(G.festival(fid).get("banner", "")) if fid != "" else "", 6.0)
 	for id in npcs:
@@ -529,7 +530,7 @@ func _on_phase(p: String) -> void:
 		to_market_positions(false)
 		Audio.play_music(music_for_now(), 3.0)
 		if GameState.festival_on(GameState.day) == "natsumatsuri":
-			GameState.toast.emit("夏祭开始了！今晚庭院摊位的料理按 2 倍价卖出")
+			GameState.toast.emit("夜市开始了！今晚庭院摊位的料理按 2 倍价卖出")
 		else:
 			GameState.toast.emit("周六的集市开张了！庭院的摊位可以卖菜了")
 	else:
@@ -611,7 +612,7 @@ func leave_farm() -> void:
 		return
 	_transition = true
 	GameState.lock_input("transition")
-	await _loading_region("回到晴町街道")
+	await _loading_region("回到榕湾街道")
 	await ui.fade_out(0.45)
 	world.set_region("town")
 	GameState.player_region = "town"
@@ -701,7 +702,7 @@ func _restore() -> void:
 		player.set_facing(deg_to_rad(Layout.SPAWN_YAW))
 		rig.yaw = -Layout.SPAWN_YAW + 180.0 + 180.0
 		if not G.flags.has("arrival_home") and G.qstate("Q00")!="done":
-			G.toast.emit("欢迎来到晴町。先去支巷里的新家看看信箱吧")
+			G.toast.emit("到榕湾寨了。先去东边支巷，看看奶奶家的信箱吧")
 	if life != null: life._sync_animal_seed(true)
 	_sync_location_props()
 	_sync_weather()
@@ -895,7 +896,7 @@ func exit_interior() -> void:
 	if shop_life:shop_life.on_exit()
 	_transition = true
 	GameState.lock_input("transition")
-	await _loading_region("回到晴町街道")
+	await _loading_region("回到榕湾街道")
 	Audio.fx_at("door",player.global_position,-8)
 	await ui.fade_out(0.35)
 	var sp := InteriorBuilder.spec_for(room_kind)
@@ -955,7 +956,7 @@ func exit_room() -> void:
 		return
 	_transition = true
 	GameState.lock_input("transition")
-	await _loading_region("回到晴町街道")
+	await _loading_region("回到榕湾街道")
 	Audio.fx_at("door",player.global_position,-8)
 	await ui.fade_out(0.35)
 	Audio.set_indoor(false, outdoor_amb())
@@ -994,7 +995,7 @@ func go_title() -> void:
 	GameState.clear_locks()
 	GameState.clock_paused = false
 	get_tree().paused = false
-	Loading.change_scene("res://scenes/title.tscn", "回到晴町的开始")
+	Loading.change_scene("res://scenes/title.tscn", "回到榕湾的开始")
 
 
 func area_name() -> String:
@@ -1005,13 +1006,13 @@ func area_name() -> String:
 	if world.region == "farm":
 		var q := player.global_position - FarmBuilder.ORIGIN
 		if q.x>67.0:return "镜波湖"
-		if q.x>28.0:return "晴川河湾"
-		return "河边" if q.z > 10.0 else "河边市民农园"
+		if q.x>28.0:return "江湾"
+		return "河边" if q.z > 10.0 else "河边农园"
 	var p := player.global_position
 	for a in Layout.AREAS:
 		if p.x >= a[1] and p.x <= a[3] and p.z >= a[2] and p.z <= a[4]:
 			return a[0]
-	return "晴町"
+	return "榕湾"
 
 
 func _process(delta: float) -> void:

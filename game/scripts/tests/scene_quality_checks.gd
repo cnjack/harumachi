@@ -23,7 +23,7 @@ func run() -> void:
 	var directions: Node=world.get_node("R09")
 	var direction_text: String=""
 	for part: Node in directions.find_children("Arrow_*","Node3D",true,false):direction_text+=str(part.get_meta("engraved_text",""))
-	check("direction names have consistent spacing and retain all three destinations",direction_text.contains("商店街") and direction_text.contains("住宅支巷") and direction_text.contains("农园") and not direction_text.contains("商 店") and not direction_text.contains("农 园"))
+	check("direction names have consistent spacing and retain all three destinations",direction_text.contains("老街") and direction_text.contains("住宅支巷") and direction_text.contains("农园") and not direction_text.contains("商 店") and not direction_text.contains("农 园"))
 	for index: int in 3:
 		var arrow: Node3D=directions.find_child("Arrow_%d"%index,true,false) as Node3D
 		var meshes: Array[MeshInstance3D]=WorldBuilder.find_meshes(arrow) if arrow else []

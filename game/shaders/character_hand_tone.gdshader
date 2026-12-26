@@ -20,7 +20,7 @@ void vertex() {
 	hand_weight = dot(BONE_WEIGHTS, vec4(hand_bind_mask[int(BONE_INDICES.x)], hand_bind_mask[int(BONE_INDICES.y)], hand_bind_mask[int(BONE_INDICES.z)], hand_bind_mask[int(BONE_INDICES.w)]));
 }
 void fragment() {
-	vec3 original = texture(diffuse, UV).rgb * albedo_factor.rgb;
+	vec3 original = texture(diffuse, UV).rgb * albedo_factor.rgb * COLOR.rgb;
 	vec3 painted = to_srgb(original);
 	float peak = max(painted.r, max(painted.g, painted.b));
 	float trough = min(painted.r, min(painted.g, painted.b));

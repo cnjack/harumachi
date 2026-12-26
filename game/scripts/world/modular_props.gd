@@ -15,8 +15,8 @@ const ARROW_SHADER := preload("res://shaders/direction_board.gdshader")
 const ACCENTS := [Color("9b4539"),Color("365c7a"),Color("285c49"),Color("266079"),Color("994631")]
 
 static func _destination(text: String) -> int:
- if text == "商店街":return 0
- if text in ["住宅支巷","回晴町"]:return 1
+ if text == "老街":return 0
+ if text in ["住宅支巷","回榕湾"]:return 1
  if text.contains("农园") or text.contains("菜地"):return 2
  if text == "公交站":return 4
  return 3

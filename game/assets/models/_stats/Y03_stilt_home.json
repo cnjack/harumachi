@@ -1,0 +1,16 @@
+{
+ "id": "Y03_stilt_home",
+ "src": "raw/rongwan/exports/Y03_stilt_home.glb",
+ "provider": "Rongwan Blender workshop / project materials",
+ "preserve_parts": true,
+ "origin_preserved": true,
+ "tris": 23938,
+ "bytes": 4980664,
+ "tex": 1254,
+ "godot_size_m_xyz": [
+  7.484,
+  7.278,
+  9.304
+ ],
+ "sha256": "1454bcee4667108f2b75936d2eeed2fce7ccf739638799afb34f1157086dbfc3"
+}

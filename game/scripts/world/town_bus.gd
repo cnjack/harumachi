@@ -33,7 +33,7 @@ func build(world: WorldBuilder) -> void:
 				if shin>=0:skeleton.set_bone_pose_rotation(shin,Quaternion(Vector3.RIGHT,PI*.45))
 	# The source model supplies the formed housing, inset rollsign and roof mounts.
 	# Only the readable ink is dynamic; no detached board is placed over the glass.
-	var route:=ClearSignage.label("07 晴町",Vector3(2.184,2.02,0),PI*.5,.105,Color(.98,.96,.80))
+	var route:=ClearSignage.label("07 榕湾",Vector3(2.184,2.02,0),PI*.5,.105,Color(.98,.96,.80))
 	route.name="RouteLettering";route.shaded=true
 	ClearSignage.fit(route,Vector2(.79,.13),.008)
 	model.add_child(route)

@@ -14,7 +14,7 @@ func handles(id: String) -> bool:
 
 func prompt(id: String) -> Variant:
 	if not handles(id): return null
-	return "看晚会纸签 · 菜单再用与散场" if id == "gathering_paper" else "和澪聊聊，也可以另约树下一晚"
+	return "看晚会纸签 · 菜单再用与散场" if id == "gathering_paper" else "和玉香聊聊，也可以另约树下一晚"
 
 func _present(who: String) -> bool:
 	var actor: NPC = s.npcs.get(who)
@@ -47,12 +47,12 @@ func _paper() -> void:
 		for id: String in SummerGathering.state().sessions:
 			if not SummerGathering.state().sessions[id].closed: old.append(id)
 		if old.is_empty():
-			await s.say("narrator", "", "上次的菜单还在。等夏祭，或先和澪约一晚，再找莲备一篮。灯可从现场收回工作间。")
+			await s.say("narrator", "", "上次的菜单还在。等夜市，或先和玉香约一晚，再找阿松备一篮。灯可从现场收回工作间。")
 			return
-		var pick: int = await s.ui.choose(old.map(func(id: String): return "收好" + ("夏祭" if id == "festival" else "树下晚会") + "剩的饭菜") + ["之后再收"])
+		var pick: int = await s.ui.choose(old.map(func(id: String): return "收好" + ("夜市" if id == "festival" else "树下晚会") + "剩的饭菜") + ["之后再收"])
 		if pick < old.size(): await _cleanup(old[pick])
 		return
-	await s.say("narrator", "", "今晚这篮重新烤，一篮三份。找莲说说，先分给谁？")
+	await s.say("narrator", "", "今晚这篮重新烤，一篮三份。找阿松说说，先分给谁？")
 	var choice: int = await s.ui.choose(["给今晚备一篮" if entry.is_empty() else "请街坊来桌边拿一份", "带那盏灯来挂上", "看看吃饭和跳舞会不会挤", "散场，包好剩的饭菜", "先去逛逛","商量这三份留给谁"])
 	match choice:
 		0:
@@ -67,13 +67,13 @@ func _paper() -> void:
 
 func _prepare() -> void:
 	var prior: Dictionary = SummerProjects.opening().final
-	if prior.is_empty(): await s.say("narrator", "", "还没和莲定好菜单。去面包店看看纸签，也可以今晚先坐坐。") ; return
+	if prior.is_empty(): await s.say("narrator", "", "还没和阿松定好菜单。去面包店看看纸签，也可以今晚先坐坐。") ; return
 	await s.say("narrator", "", "上回是%s、%s。今晚照旧，还是换个装法？" % [SummerProjects.MENU_NAMES[prior.menu], "纸包" if prior.presentation == "paper" else "盘子"])
 	var portion: int = await s.ui.choose(["一份切成三小份", "做三整份，食材用三倍", "先不备餐"])
 	if portion == 2: return
 	var style: int = await s.ui.choose(["纸包，拿了就能走", "盘子，得找张近处的桌子", "先看看桌子摆在哪"])
 	if style == 2: return
-	var source: int = await s.ui.choose(["我出食材，请莲来烤", "请莲用店里留的食材", "之后再准备"])
+	var source: int = await s.ui.choose(["我出食材，请阿松来烤", "请阿松用店里留的食材", "之后再准备"])
 	if source == 2: return
 	var surface: Vector3 = view.surface()
 	if not surface.is_finite(): await s.say("narrator", "", "这里还没有桌子可放这一篮。先摆好，再回来选。") ; return

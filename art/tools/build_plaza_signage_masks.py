@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parents[2]
 FONT = ROOT / "game/assets/fonts/LXGWWenKai-Medium.ttf"
 OUTPUT = ROOT / "game/assets/textures/engraving"
-TITLES = ["夏祭准备", "灯笼试挂", "夏祭入口", "树下集合", "树下晚会", "围坐聊天"]
+TITLES = ["夜市准备", "灯笼试挂", "夜市入口", "树下集合", "树下晚会", "围坐聊天"]
 
 
 def main():
@@ -34,7 +34,7 @@ def main():
                 "font_sha256": hashlib.sha256(FONT.read_bytes()).hexdigest(),
                 "use": "Short titles engraved into both faces of MS14 activity boards; stored between activities.",
                 "assets": rows}
-    (ROOT / "art/manifests/plaza_signage_20261024.json").write_text(
+    (ROOT / "art/manifests/plaza_signage_rongwan.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
     print(f"Built {len(rows)} physical-sign text masks")
 

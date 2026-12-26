@@ -1,0 +1,16 @@
+{
+ "id": "Y08_sunflower",
+ "src": "raw/rongwan/exports/Y08_sunflower.glb",
+ "provider": "Rongwan Blender workshop / project materials",
+ "preserve_parts": true,
+ "origin_preserved": true,
+ "tris": 1366,
+ "bytes": 950184,
+ "tex": 1254,
+ "godot_size_m_xyz": [
+  0.2975,
+  0.6242,
+  0.1028
+ ],
+ "sha256": "020ede86e3f1b823a9c65e6c4607e702c17dbe2b34c528ac74147809f93342a0"
+}

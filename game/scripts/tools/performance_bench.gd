@@ -54,18 +54,18 @@ var _paused_at_start := false
 ## environment_visual_qa.get_views(); `world` is the WorldBuilder region.
 static func bench_views() -> Dictionary:
 	return {
-		"street": {"source": "qa_street_east_lane", "world": "town", "minute": NOON, "label": "商店街东段 · 巷口与路牌"},
+		"street": {"source": "qa_street_east_lane", "world": "town", "minute": NOON, "label": "老街东段 · 巷口与路牌"},
 		"bus_stop": {"source": "qa_street_west_bus", "world": "town", "minute": NOON, "label": "公交站 · 车身、玻璃和驾驶室"},
 		"plaza_day": {"source": "qa_plaza_reverse", "world": "town", "minute": NOON, "label": "广场 · 南侧回望（白天）"},
 		"farm": {"source": "qa_farm_entry", "world": "farm", "minute": NOON, "label": "农园 · 入口与全景"},
 		"lake": {"source": "qa_lake_pier", "world": "farm", "minute": NOON, "label": "湖边 · 栈桥"},
 		"store_interior": {"source": "qa_store_reverse", "world": "town", "minute": 630.0, "label": "商店室内 · 后侧货架与柜台"},
 		"bedroom": {"source": "qa_home_bedroom_diorama", "world": "town", "minute": NOON, "label": "卧室 · 游戏机位"},
-		"plaza_festival_night": {"source": "qa_plaza_reverse", "world": "town", "minute": FESTIVAL_MINUTE, "day": FESTIVAL_DAY, "label": "广场 · 夏祭夜晚（白天同一机位）"},
+		"plaza_festival_night": {"source": "qa_plaza_reverse", "world": "town", "minute": FESTIVAL_MINUTE, "day": FESTIVAL_DAY, "label": "广场 · 夜市夜晚（白天同一机位）"},
 		# Moving rows use the real follow camera and the player's own auto_move hook,
 		# so the walk loop, NPC roaming and the garment solver run like normal play.
-		"street_walk": {"source": "qa_street_east_main", "world": "town", "minute": NOON, "motion": "walk", "physics_seconds": 6.0, "label": "商店街东段 · 玩家步行 6 秒"},
-		"street_run": {"source": "qa_street_east_main", "world": "town", "minute": NOON, "motion": "run", "physics_seconds": 6.0, "label": "商店街东段 · 玩家跑步 6 秒"},
+		"street_walk": {"source": "qa_street_east_main", "world": "town", "minute": NOON, "motion": "walk", "physics_seconds": 6.0, "label": "老街东段 · 玩家步行 6 秒"},
+		"street_run": {"source": "qa_street_east_main", "world": "town", "minute": NOON, "motion": "run", "physics_seconds": 6.0, "label": "老街东段 · 玩家跑步 6 秒"},
 	}
 
 

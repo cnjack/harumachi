@@ -58,7 +58,7 @@ func run() -> void:
 	check("both real milestones offer but do not accept the revival", G.qstate("Q11") == "available" and not G.flags.get("revival_accepted", false))
 	main.ui.auto_choices = [1]
 	await main.story.lore._mio()
-	check("Mio respects postponing the revival and keeps a specific return reason", G.qstate("Q11") == "available" and not G.flags.get("revival_accepted", false) and main.ui.dlg_text.text.contains("春"))
+	check("Mio respects postponing the revival and keeps a specific return reason", G.qstate("Q11") == "available" and not G.flags.get("revival_accepted", false) and main.ui.dlg_text.text.contains("春婆婆"))
 	main.ui.auto_choices = [0]
 	await main.story.lore._mio()
 	check("accepting the offered plan starts the notebook once", G.at_step("Q11", "find_notebook") and G.flags.get("revival_accepted", false) and not MainlineProgress.accept_revival())
@@ -80,7 +80,7 @@ func run() -> void:
 	G.quests["Q05"] = {"state": "done", "step": 5}
 	ResidentVisits.invite_after_market()
 	var initial: Dictionary = MainlineProgress.objective()
-	check("the market's next objective names the invited house and its actual action", initial.source == "visits" and str(initial.text).contains("春家"))
+	check("the market's next objective names the invited house and its actual action", initial.source == "visits" and str(initial.text).contains("春婆婆家"))
 	DailyLife.track("meal")
 	check("choosing a life action explicitly replaces rather than silently competing with a visit", not ResidentVisits.tracked() and MainlineProgress.objective().source == "life")
 	ResidentVisits.track()
@@ -98,7 +98,7 @@ func run() -> void:
 	await t.frames(3)
 	var picture: TextureRect = main.ui.modal_layer.find_child("StoryPicture", true, false)
 	var caption: Label = main.ui.modal_layer.find_child("StoryPictureDescription", true, false)
-	check("picture clues show actual existing art and a readable text alternative", picture != null and picture.texture != null and caption != null and caption.text.contains("空 和 澪") and G.input_locked())
+	check("picture clues show actual existing art and a readable text alternative", picture != null and picture.texture != null and caption != null and caption.text.contains("林川 和 玉香") and G.input_locked())
 	main.ui.close_modal()
 	main.ui.instant = true
 	G.new_game()

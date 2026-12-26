@@ -5,14 +5,14 @@
     {
       "id": "move_in",
       "name": "搬进新家",
-      "desc": "完成「搬家第一天」",
+      "desc": "完成「回寨第一天」",
       "cond": "q:Q00",
       "badge": 0
     },
     {
       "id": "first_market",
       "name": "第一次集市",
-      "desc": "办成晴町的第一个周末集市",
+      "desc": "办成榕湾的第一个周末集市",
       "cond": "q:Q05",
       "badge": 1
     },
@@ -46,7 +46,7 @@
     },
     {
       "id": "level_10",
-      "name": "晴町的老把式",
+      "name": "榕湾的老把式",
       "desc": "种植等级达到 10",
       "cond": "level>=10",
       "badge": 6
@@ -74,7 +74,7 @@
     },
     {
       "id": "all_dishes",
-      "name": "晴町的厨师",
+      "name": "榕湾的厨师",
       "desc": "24 道配方全都做过",
       "cond": "dishes_made>=24",
       "badge": 10
@@ -82,7 +82,7 @@
     {
       "id": "baker",
       "name": "烤箱学徒",
-      "desc": "在莲的烤箱烤出 10 份面包",
+      "desc": "在阿松的烤箱烤出 10 份面包",
       "cond": "stat:baked>=10",
       "badge": 11
     },
@@ -95,7 +95,7 @@
     },
     {
       "id": "coins_5000",
-      "name": "晴町富翁",
+      "name": "榕湾富翁",
       "desc": "手上同时有 5000 生活币",
       "cond": "coins>=5000",
       "badge": 13
@@ -130,36 +130,36 @@
     },
     {
       "id": "fest_tanabata",
-      "name": "七夕的愿望",
-      "desc": "在七夕的竹子上挂一张短册",
+      "name": "许愿夜的愿望",
+      "desc": "在许愿夜的竹子上挂一张心愿笺",
       "cond": "fest:tanabata_wish",
       "badge": 18
     },
     {
       "id": "fest_bon",
-      "name": "盆舞",
-      "desc": "在夏祭跳一次盆舞",
+      "name": "围圈舞",
+      "desc": "在夜市跳一次围圈舞",
       "cond": "fest:bon_odori",
       "badge": 19
     },
     {
       "id": "fest_hanabi",
-      "name": "夏夜花火",
-      "desc": "和邻居一起看晴川花火大会",
+      "name": "夏夜烟花",
+      "desc": "和邻居一起看榕湾河烟花夜",
       "cond": "fest:hanabi",
       "badge": 20
     },
     {
       "id": "fest_toro",
       "name": "灯笼流",
-      "desc": "在盂兰盆放一盏灯笼",
+      "desc": "在河灯夜放一盏灯笼",
       "cond": "fest:toro",
       "badge": 21
     },
     {
       "id": "fest_tsukimi",
-      "name": "月见",
-      "desc": "在月见的供台上摆团子",
+      "name": "月下茶会",
+      "desc": "在月下茶会的长桌上摆糯米粑粑",
       "cond": "fest:tsukimi",
       "badge": 22
     },
@@ -179,8 +179,8 @@
     },
     {
       "id": "taiko_3",
-      "name": "太鼓达人",
-      "desc": "祭典太鼓拿到 3 星",
+      "name": "大鼓达人",
+      "desc": "夜市鼓点拿到 3 星",
       "cond": "mg:taiko>=3",
       "badge": 25
     },
@@ -194,14 +194,14 @@
     {
       "id": "memories_6",
       "name": "翻箱倒柜",
-      "desc": "找到 6 件晴町旧物",
+      "desc": "找到 6 件榕湾旧物",
       "cond": "memories>=6",
       "badge": 27
     },
     {
       "id": "memories_all",
       "name": "旧物收藏家",
-      "desc": "找齐全部 13 件晴町旧物",
+      "desc": "找齐全部 13 件榕湾旧物",
       "cond": "memories>=13",
       "badge": 28
     },

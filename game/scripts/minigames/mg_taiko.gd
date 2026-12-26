@@ -46,8 +46,8 @@ func mg_info() -> Dictionary:
 	var count: int = Array(chart.get("notes", [])).size()
 	var maximum := _maximum_score(count)
 	return {
-		"title": "祭典太鼓",
-		"subtitle": "跟着祭囃子，敲出夏夜的节拍",
+		"title": "夜市鼓点",
+		"subtitle": "跟着夜市鼓点，敲出夏夜的节拍",
 		"rules": [
 			"红色咚敲鼓心，蓝色咔敲鼓边。",
 			"音符到达金色圆圈时敲击：良得 100 分，可得 50 分。",
@@ -159,7 +159,7 @@ func mg_reset() -> void:
 	_update_labels()
 	if _canvas:
 		_canvas.queue_redraw()
-	set_status("听着祭囃子，等待第一拍")
+	set_status("听着夜市鼓点，等待第一拍")
 
 
 func mg_begin() -> void:

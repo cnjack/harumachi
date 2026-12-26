@@ -112,7 +112,7 @@ func prompt_for(id: String) -> String:
 		"room_bed":
 			return "躺一会儿（保存进度）"
 		"room_desk":
-			return "看看地图和自己的便笺" if G.qstate("Q15")=="done" else "看看书桌上的晴町地图"
+			return "看看地图和自己的便笺" if G.qstate("Q15")=="done" else "看看书桌上的榕湾地图"
 		"house_boxes":
 			return "再整理一次客厅（小游戏）" if G.flags.get("house_tidy", false) else "拆箱整理（小游戏）"
 		"house_rice":
@@ -122,7 +122,7 @@ func prompt_for(id: String) -> String:
 		"house_tv":
 			return "看看电视"
 		"house_kotatsu":
-			return "钻进被炉歇一会儿"
+			return "到竹席边歇一会儿"
 		"house_cat":
 			return "摸摸猫"
 		"house_phone":
@@ -134,7 +134,7 @@ func prompt_for(id: String) -> String:
 		"goldfish_pool":
 			return "看看金鱼水槽" if world.lifecycle.equipment_available("goldfish") else ""
 		"taiko_drum":
-			return "看看排练的太鼓" if world.lifecycle.equipment_available("taiko") else ""
+			return "看看排练的大鼓" if world.lifecycle.equipment_available("taiko") else ""
 		"board":
 			if G.at_step("Q04", "post_sign") and G.has("event_sign"):
 				return "贴上活动标牌"
@@ -152,11 +152,11 @@ func prompt_for(id: String) -> String:
 		"tap":
 			return "给洒水壶装水" if G.at_step("Q03", "fill_can") else "喝口水"
 		"center_door":
-			return "取出活动标牌" if G.at_step("Q04", "get_sign") else "看看社区活动中心"
+			return "取出活动标牌" if G.at_step("Q04", "get_sign") else "看看村活动室"
 		"shop_florist":
-			return "进花店「千代花坊」"
+			return "进花店「缅桂花坊」"
 		"shop_zakka":
-			return "进杂货铺「小町」"
+			return "进杂货铺「竹街」"
 		"bakery":
 			return "闻闻面包香"
 		"bus_stop":
@@ -443,10 +443,10 @@ func post_checks() -> void:
 	SummerProjects.checks()
 	if G.at_step("Q05", "place_seats") and G.seating_ready():
 		G.advance("Q05", "place_seats")
-		G.toast.emit("桌椅摆好了！接下来去邀请莲和春")
+		G.toast.emit("桌椅摆好了！接下来去邀请阿松和春婆婆")
 	if G.at_step("Q05", "invite") and G.invited("ren") and G.invited("haru"):
 		G.advance("Q05", "invite")
-		G.toast.emit("大家都答应来了，去告诉澪可以开始了")
+		G.toast.emit("大家都答应来了，去告诉玉香可以开始了")
 	if G.at_step("Q05", "chat") and (not SummerProjects.uses_cooperation_mainline() or SummerProjects.market_used()) and G.flags.get("chat_mio", false) and G.flags.get("chat_ren", false) and G.flags.get("chat_haru", false):
 		G.advance("Q05", "chat")
 		_ending.call_deferred()
@@ -458,7 +458,7 @@ func _i_mio() -> void:
 	if G.at_step("Q09", "report9"):
 		await say("mio", "happy", "五份卖完啦？我就说，摆出来会有人想尝。")
 		G.advance("Q09", "report9")
-		await say("mio", "neutral", "町内会给摊主留了这份谢礼，你收着。下次还来吗？")
+		await say("mio", "neutral", "村小组给摊主留了这份谢礼，你收着。下次还来吗？")
 		return
 	if G.phase == "market" and G.qstate("Q05") == "done":
 		if await _offer_onigiri("mio"):
@@ -472,17 +472,17 @@ func _i_mio() -> void:
 		await _market_chat("mio")
 		return
 	if G.qstate("Q00") != "done":
-		await say("mio", "happy", "啊，你就是今天搬来三丁目的新邻居吧？我是澪，负责社区活动的联络。")
-		await say("mio", "neutral", "先回家放下行李吧！支巷里那栋奶油色的两层小楼，钥匙我放在门口的信箱里啦。")
+		await say("mio", "happy", "你是来开那栋老屋的吧？我叫玉香，寨子里办集市，归我跑腿。")
+		await say("mio", "neutral", "顺着主街往东，再拐进支巷。那栋檐下晾着织带的木楼，钥匙在门口的信箱里。")
 		return
 	if G.at_step("Q01", "talk_mio"):
 		G.advance("Q01", "talk_mio")
 		await say("mio", "happy", "太好了！清单就贴在我身后的公告栏上。")
 		return
 	if G.qstate("Q01") == "available":
-		await say("mio", "happy", "行李放好啦？欢迎来到晴町！")
-		await say("mio", "neutral", "以前傍晚，这几张长椅总坐满。我现在擦完，常常还是空着。")
-		await say("mio", "happy", "我想周末办个小集市。带点吃的过来，坐坐也行。")
+		await say("mio", "happy", "安顿好了？来，坐这头，板凳那头还湿着。")
+		await say("mio", "neutral", "从前收了工，大家都来榕树下剥豆子。现在我一口气能把这排凳子擦完，没人挡我。")
+		await say("mio", "happy", "我想周末把竹桌搬出来，办个小集市。带点吃的来，坐坐也好。")
 		await say("mio", "neutral", "要做的事贴在旁边的公告栏上。你愿意看看吗？")
 		var c := await ui.choose(["好啊，我去看看", "先让我逛逛"])
 		if c == 0:
@@ -499,7 +499,7 @@ func _i_mio() -> void:
 		if SummerProjects.uses_cooperation_mainline():
 			await say("mio", "happy", "菜单和取餐的位置试好了？跟我说说，我把分工写下来。")
 			await say("narrator", "", SummerProjects.notes())
-			await say("mio", "neutral", "桌椅就留在刚才试的位置吧。开摊后你招待，莲来烤，我去叫大家。")
+			await say("mio", "neutral", "桌椅就留在刚才试的位置吧。开摊后你招待，阿松来烤，我去叫大家。")
 		else:
 			await say("mio", "happy", "三枚支持标记都拿到了！我这儿的桌椅也借到了。")
 			await say("mio", "neutral", "野餐桌和长椅在仓库里，你拿去摆吧。哪边坐着舒服，咱们就放哪边。")
@@ -508,14 +508,14 @@ func _i_mio() -> void:
 		G.start_quest("Q05")
 		G.advance("Q05", "talk_plan")
 		if SummerProjects.uses_cooperation_mainline():
-			await say("mio", "happy", "再去问问莲和春愿不愿意来。约好周六傍晚，在庭院碰头。")
+			await say("mio", "happy", "再去问问阿松和春婆婆愿不愿意来。约好周六傍晚，在庭院碰头。")
 		else:
 			await say("mio", "neutral", "庭院中间的告示牌能开始布置，按 B 就行。先放一张野餐桌、一张长椅。")
 			await say("mio", "happy", "花店和杂货铺还有装饰。这次的钱只够挑两种，你看看喜欢什么。")
 		return
 	if G.at_step("Q04", "get_sign"):
 		Audio.fx("door")
-		await say("mio", "neutral", "活动标牌在主街南边的社区中心，门口挂着木牌。")
+		await say("mio", "neutral", "活动标牌在主街南边的村活动室，门口挂着木牌。")
 		return
 	if G.at_step("Q04", "post_sign"):
 		await say("mio", "happy", "拿到啦？直接贴到公告栏上就好！")
@@ -526,9 +526,9 @@ func _i_mio() -> void:
 	if G.at_step("Q05", "invite"):
 		var who := []
 		if not G.invited("ren"):
-			who.append("莲")
+			who.append("阿松")
 		if not G.invited("haru"):
-			who.append("春")
+			who.append("春婆婆")
 		await say("mio", "neutral", "还没问过%s呢。有空去找他们说一声吧。" % "和".join(who))
 		return
 	if G.at_step("Q05", "start"):
@@ -563,7 +563,7 @@ func _i_mio() -> void:
 		if not reasons.is_empty():
 			await say("mio", "neutral", "等等，好像还差一点：" + "；".join(reasons) + "。")
 			return
-		await say("mio", "happy", "那……晴町周末小集市，开始啦！")
+		await say("mio", "happy", "那……榕湾周末小集市，开始啦！")
 		ui.dialogue_end()
 		await _market_sequence()
 		ui.dialogue_begin()
@@ -572,21 +572,21 @@ func _i_mio() -> void:
 		await say("mio", "happy", "下个周六还办，大家刚跟我说好了。")
 		await say("mio", "neutral", "下次你也带点菜来卖？这里每份的价钱，比无人菜摊高一半。")
 		G.start_quest("Q09")
-		await say("mio", "happy", "第一次先试卖五份。卖完来找我，町内会留了谢礼。")
+		await say("mio", "happy", "第一次先试卖五份。卖完来找我，村小组留了谢礼。")
 		return
 	if G.at_step("Q09", "report9"):
 		await say("mio", "happy", "五份卖完啦？我就说，摆出来会有人想尝。")
 		G.advance("Q09", "report9")
-		await say("mio", "neutral", "町内会给摊主留了这份谢礼，你收着。下次还来吗？")
+		await say("mio", "neutral", "村小组给摊主留了这份谢礼，你收着。下次还来吗？")
 		return
 	if await _offer_onigiri("mio"):
 		return
 	# idle chat depends on which errands are still open
 	var left := []
 	if G.qstate("Q02") != "done":
-		left.append("莲的面包")
+		left.append("阿松的面包")
 	if G.qstate("Q03") != "done":
-		left.append("春的种植箱")
+		left.append("春婆婆的种植箱")
 	if G.qstate("Q04") != "done":
 		left.append("活动标牌")
 	if not SummerProjects.uses_cooperation_mainline() and not left.is_empty() and G.qstate("Q01") == "done":
@@ -594,7 +594,7 @@ func _i_mio() -> void:
 		G.note_talk("mio")
 		return
 	if SummerProjects.uses_cooperation_mainline() and G.qstate("Q01") == "done" and G.qstate("Q05") != "done":
-		await say("mio", "neutral", "先让一小篮东西真的递到人手里，再看看坐下方不方便。莲店里的合作纸签会记着我们试到哪一步。")
+		await say("mio", "neutral", "先让一小篮东西真的递到人手里，再看看坐下方不方便。阿松店里的合作纸签会记着我们试到哪一步。")
 		await say("narrator", "", SummerProjects.hint())
 		G.note_talk("mio")
 		return
@@ -626,7 +626,7 @@ func _i_ren() -> void:
 		return
 	if G.qstate("Q02") == "active" and G.at_step("Q02", "talk_ren"):
 		if not G.flags.get("met_ren",false):
-			await say("ren", "happy", "欢迎光临～啊，你就是澪说的新邻居？我是莲，这家面包店是我爷爷开的。")
+			await say("ren", "happy", "欢迎光临～啊，你就是玉香说的新邻居？我是阿松，这家面包店是我爷爷开的。")
 			G.flags["met_ren"] = true
 		await say("ren", "neutral", "我试做了一篮新口味，想放在集市的摊位上让大家尝尝……可店里一个人走不开。")
 		await say("ren", "neutral", "能帮我把篮子送到庭院里的集市摊位吗？就是绿白条纹遮阳棚那个。")
@@ -645,14 +645,14 @@ func _i_ren() -> void:
 		return
 	if G.qstate("Q01") != "done":
 		if not G.flags.get("met_ren",false):
-			await say("ren", "happy", "欢迎光临～是新面孔呢！我是莲。刚出炉的菠萝包，下次一定来尝尝。")
+			await say("ren", "happy", "欢迎光临～是新面孔呢！我是阿松。刚出炉的菠萝包，下次一定来尝尝。")
 			G.flags["met_ren"] = true
 		else: await farm.daily_talk("ren")
 	elif G.qstate("Q02") == "done" and G.qstate("Q05") != "done" and not G.flags.get("ren_nervous", false):
 		G.flags["ren_nervous"] = true
 		await say("ren", "neutral", "大家会喜欢那篮面包吗……啊，集市还没开始，我就开始紧张了。")
 	elif G.qstate("Q02") != "done":
-		await say("ren", "neutral", "澪说你在帮忙准备集市？辛苦啦。")
+		await say("ren", "neutral", "玉香说你在帮忙准备集市？辛苦啦。")
 	else:
 		await farm.daily_talk("ren")
 
@@ -685,7 +685,7 @@ func _i_haru() -> void:
 		if G.flags.get("met_haru", false):
 			await say("haru", "happy", "歇好了？我带你看看这只种植箱。")
 		else:
-			await say("haru", "happy", "哎呀，是新来的孩子？我是春，在这个庭院种了三十年的花啦。")
+			await say("haru", "happy", "哎呀，是新来的孩子？我是春婆婆，在这个庭院种了三十年的花啦。")
 			G.flags["met_haru"] = true
 		await say("haru", "neutral", "这个种植箱空了好久……我膝盖不好，一个人忙不过来。")
 		await say("haru", "neutral", "你愿意帮我种下番茄吗？种子和洒水壶都借给你。")
@@ -713,9 +713,9 @@ func _i_haru() -> void:
 		await say("haru", "happy", "这个标记给你，零花钱也收着。想买什么就去看看。")
 		return
 	if G.qstate("Q06") == "available" and G.phase != "market":
-		await say("haru", "neutral", "田中看见你种的番茄，准要过来瞧瞧。他也爱种这个。")
-		await say("haru", "neutral", "主街东头下坡，就是河边农园。田中在那里，我认识他六十年啦。")
-		await say("haru", "happy", "那儿还有空地。这封信你带给田中，他认得我的字。")
+		await say("haru", "neutral", "岩伯看见你种的番茄，准要过来瞧瞧。他也爱种这个。")
+		await say("haru", "neutral", "主街东头下坡，就是河边农园。岩伯在那里，我认识他六十年啦。")
+		await say("haru", "happy", "那儿还有空地。这封信你带给岩伯，他认得我的字。")
 		G.start_quest("Q06")
 		G.add_item("letter_haru", 1)
 		G.advance("Q06", "talk_haru6")
@@ -732,7 +732,7 @@ func _i_haru() -> void:
 		G.note_talk("haru")
 	elif G.qstate("Q01") != "done":
 		if not G.flags.get("met_haru",false):
-			await say("haru", "neutral", "哎呀，新来的孩子？我是春。庭院里的花都是我照看的。")
+			await say("haru", "neutral", "叫我春婆婆吧。院里的花归我管。你奶奶以前还跟我换过一兜缅桂花。")
 			G.flags["met_haru"] = true
 		else: await farm.daily_talk("haru")
 	else:
@@ -747,9 +747,9 @@ func _i_tanaka() -> void:
 	if G.at_step("Q06", "talk_tanaka"):
 		await say("tanaka", "neutral", "……新来的？从地边走，别踩着苗。")
 		if G.has("letter_haru"):
-			await say("narrator", "", "你把春的信递给他。田中爷爷读完，眉头慢慢松开了。")
+			await say("narrator", "", "你把春婆婆的信递给他。岩伯读完，眉头慢慢松开了。")
 			G.remove_item("letter_haru", 1)
-		await say("tanaka", "happy", "春这家伙，信里把你夸上天了。……行吧。")
+		await say("tanaka", "happy", "春婆婆这家伙，信里把你夸上天了。……行吧。")
 		await say("tanaka", "neutral", "前排四块地借你。锄头、壶拿去。壶够浇五次，空了去棚边的手压泵装。")
 		G.add_item("hoe", 1)
 		G.add_item("farm_can", 1)
@@ -795,7 +795,7 @@ func _i_aoi() -> void:
 	var G := GameState
 	if not G.flags.get("met_aoi", false):
 		G.flags["met_aoi"] = true
-		await say("aoi", "happy", "你就是新搬来的邻居？我叫小葵！是春奶奶的孙女，暑假来晴町住！")
+		await say("aoi", "happy", "你就是新搬来的邻居？我叫豆豆！是春婆婆的孙女，暑假来榕湾住！")
 		if G.qstate("Q03") == "done":
 			await say("aoi", "neutral", "奶奶说你会种番茄。……真的吗？好厉害！")
 		else:
@@ -816,7 +816,7 @@ func _i_aoi() -> void:
 		if G.has("sunflower"):
 			G.remove_item("sunflower", 1)
 			await say("aoi", "happy", "哇——！！好大！比我的脸还大！")
-			await say("narrator", "", "小葵抱着向日葵跑向春。春愣了一下，然后笑得眼睛都眯起来了。")
+			await say("narrator", "", "豆豆抱着向日葵跑向春婆婆。春婆婆愣了一下，然后笑得眼睛都眯起来了。")
 			await say("haru", "happy", "呀，门口正缺一束花。你们先让我找个大点的瓶子。")
 			await say("aoi", "happy", "这个发夹给你！我挑了最亮的那个。")
 			G.advance("Q08", "give_aoi")
@@ -836,10 +836,10 @@ func _market_chat(who: String) -> void:
 				await say("mio", "happy", "彩旗！我一直想在这里挂一串的……你怎么知道？")
 			else:
 				await say("mio", "happy", "你看，大家真的都来了。")
-			await say("mio", "neutral", "谢谢你。有你搭把手，庭院好久没这么热闹了。下次办秋祭吧？")
+			await say("mio", "neutral", "谢谢你。有你搭把手，庭院好久没这么热闹了。下次办秋收集市吧？")
 		"ren":
 			if decor.has("lantern"):
-				await say("ren", "happy", "灯笼一亮……好像回到了老家的夏祭。谢谢你挂上它。")
+				await say("ren", "happy", "灯笼一亮……好像回到了老家的夜市。谢谢你挂上它。")
 			if SummerProjects.uses_cooperation_mainline():
 				await say("ren", "happy", "这一篮就照试吃时的纸签准备。有人来拿的时候，你招呼一声，我帮你添盘子。")
 			else: await say("ren", "happy", "面包一下子就卖光了！有个小朋友说想天天吃。")
@@ -863,13 +863,14 @@ func _i_mailbox() -> void:
 	var G := GameState
 	Audio.fx_at("mailbox",player.global_position+Vector3.UP*.8,-8)
 	if G.at_step("Q00", "mailbox"):
-		await say("narrator", "", "信箱里有一把挂着叶子木牌的钥匙，和一张折好的便笺。")
+		await say("narrator", "", "信封口有点潮。你倒出一把钥匙，木牌上刻着一片榕树叶。里面还有张便笺。")
 		G.add_item("house_key", 1)
 		G.add_item("welcome_note", 1)
-		await say("narrator", "", "便笺上写着：“欢迎搬来晴町！方便的时候，来庭院门口的公告栏找我。——澪”")
+		await say("narrator", "", "便笺上写着：“雨大，我帮你把窗掩上了。安顿好了，来榕树院门口的公告栏找我。——玉香”")
 		G.advance("Q00", "mailbox")
+		if world.arrival_letter: world.arrival_letter.hide()
 	else:
-		await say("narrator", "", "信箱空空的。门牌上写着：晴町 3-2。")
+		await say("narrator", "", "信箱空空的。门牌上写着：榕湾寨三组 2 号。")
 
 
 func _i_home_door() -> void:
@@ -904,14 +905,14 @@ func _i_room_bed() -> void:
 func _i_room_desk() -> void:
 	var G := GameState
 	if G.qstate("Q15")=="done":
-		var choice: int = await ui.choose(["看看原来的晴町地图", "读读自己留下的便笺", "重新写一句下一步的打算", "先放着"])
+		var choice: int = await ui.choose(["看看原来的榕湾地图", "读读自己留下的便笺", "重新写一句下一步的打算", "先放着"])
 		if choice==3: return
 		if choice in [1,2]:
 			if choice==2 or MainlineProgress.direction().is_empty(): await lore.future_direction("home")
 			else: await say("narrator","",str(MainlineProgress.DIRECTION_NOTES[int(MainlineProgress.direction().choice)]))
 			return
 	if not G.flags.get("map_framed", false):
-		await say("narrator", "", "奶奶留的滑块地图放在书桌上。旁边夹着一张完整的小图，能认出庭院和商店街。想拼的话，照着它慢慢来。")
+		await say("narrator", "", "奶奶留的滑块地图放在书桌上。旁边夹着一张完整的小图，能认出庭院和老街。想拼的话，照着它慢慢来。")
 	StoryKnowledge.observe_activity("puzzle")
 	await play_mg("puzzle")
 
@@ -951,7 +952,7 @@ func _i_house_rice() -> void:
 		return
 	if not GameState.flags.get("rice_seen", false):
 		GameState.flags["rice_seen"] = true
-		await say("narrator", "", "电饭煲旁夹着几张馅料练习单。可以试试盛饭、放馅、捏形；想做自己的第一顿饭，碗柜上有和子留下的便笺。")
+		await say("narrator", "", "电饭煲旁夹着几张馅料练习单。可以试试盛饭、放馅、捏形；想做自己的第一顿饭，碗柜上有兰姨留下的便笺。")
 	StoryKnowledge.observe_activity("onigiri")
 	await play_mg("onigiri")
 
@@ -962,14 +963,14 @@ func _i_house_fridge() -> void:
 	if n > 0:
 		await say("narrator", "", "冰箱里有麦茶、鸡蛋，还有你捏的 %d 个饭团。" % n)
 	else:
-		await say("narrator", "", "冰箱里只有一瓶麦茶和几个鸡蛋。该去商店街采购了。")
+		await say("narrator", "", "冰箱里只有一瓶麦茶和几个鸡蛋。该去老街采购了。")
 
 
 func _i_house_tv() -> void:
 	var G := GameState
 	var tomorrow: String = G.WEATHERS.get(G.weather_for(G.day + 1), "晴")
-	var lines := ["电视里在播天气预报：“明天%s，晴町一带%s。”" % [G.weekday_name(G.day + 1), tomorrow],
-		"电视里的主持人在介绍夏祭的捞金鱼摊。", "午间新闻说，今年的萤火虫比往年早。"]
+	var lines := ["电视里在播天气预报：“明天%s，榕湾一带%s。”" % [G.weekday_name(G.day + 1), tomorrow],
+		"电视里的主持人在介绍夜市的捞金鱼摊。", "午间新闻说，今年的萤火虫比往年早。"]
 	await say("narrator", "", lines[0])
 	await say("narrator", "", lines[1 + G.day % 2])
 	if tomorrow == "小雨":
@@ -977,7 +978,7 @@ func _i_house_tv() -> void:
 
 
 func _i_house_kotatsu() -> void:
-	await say("sora", "happy", "被炉虽然没通电，钻进去还是暖暖的……")
+	await say("sora", "happy", "竹席还是这么凉快。小时候，我常趴在这儿听奶奶讲故事。")
 	await say("narrator", "", "窗外的风铃叮铃响了一声。")
 
 
@@ -989,7 +990,7 @@ func _i_house_cat() -> void:
 	GameState.flags["cat_pets"] = i + 1
 	await say("narrator", "", lines[i % lines.size()])
 	if i == 0:
-		await say("sora", "happy", "原来这只猫是附近的常客……以后就叫你“小团子”吧。")
+		await say("sora", "happy", "原来这只猫是附近的常客……以后就叫你“小糯米粑粑”吧。")
 
 
 func _i_house_phone() -> void:
@@ -1000,11 +1001,11 @@ func _i_house_phone() -> void:
 		else:
 			await say("sora", "happy", "我自己包过两份饭团。出门带点吃的，走累了就歇一下。")
 	else:
-		await say("sora", "happy", "嗯，都安顿好了。邻居们都很好，下次寄晴町的菠萝包给你们。")
+		await say("sora", "happy", "嗯，都安顿好了。邻居们都很好，下次寄榕湾的菠萝包给你们。")
 
 
 func _i_house_goldfish() -> void:
-	await say("narrator", "", "缘侧的金鱼缸里，小金鱼摆着尾巴，追着水面的光点。")
+	await say("narrator", "", "檐廊的金鱼缸里，小金鱼摆着尾巴，追着水面的光点。")
 
 
 func _i_house_garden() -> void:
@@ -1030,7 +1031,7 @@ func _i_taiko_drum() -> void:
 	var loan: int = world.lifecycle.begin_practice("taiko")
 	if not GameState.flags.get("taiko_seen", false):
 		GameState.flags["taiko_seen"] = true
-		await say("narrator", "", "小舞台边放着一面太鼓。鼓面上贴着纸条：“祭典排练中，欢迎试打！”")
+		await say("narrator", "", "小舞台边放着一面大鼓。鼓面上贴着纸条：“夜市排练中，欢迎试打！”")
 	StoryKnowledge.observe_activity("taiko")
 	await play_mg("taiko")
 	world.lifecycle.end_practice("taiko", loan)
@@ -1044,7 +1045,7 @@ func _i_festival_storage() -> void:
 		elif lore.pending("center_door"): await lore.handle("center_door")
 		else: await _i_center_door()
 		return
-	var choice: int = await ui.choose(["走进社区工作间", "借太鼓，到庭院练一会儿", "借水槽和纸网，到庭院试试", "之后再来"])
+	var choice: int = await ui.choose(["走进社区工作间", "借大鼓，到庭院练一会儿", "借水槽和纸网，到庭院试试", "之后再来"])
 	if choice == 0:
 		await workshop.handle("center_door")
 		return
@@ -1052,7 +1053,7 @@ func _i_festival_storage() -> void:
 	var kind: String = "taiko" if choice == 1 else "goldfish"
 	var point: Variant = physical_point("taiko_drum" if kind == "taiko" else "goldfish_pool")
 	if not point is Vector3: return
-	await say("narrator", "", "你和街坊从储物间取出太鼓，摆好练习台。练完再一起收回。" if kind == "taiko" else "你和街坊搬出水槽，放好纸网。玩完把鱼送回饲养缸，水槽也要收好。")
+	await say("narrator", "", "你和街坊从储物间取出大鼓，摆好练习台。练完再一起收回。" if kind == "taiko" else "你和街坊搬出水槽，放好纸网。玩完把鱼送回饲养缸，水槽也要收好。")
 	await ui.fade_out(.2)
 	var loan: int = world.lifecycle.begin_practice(kind)
 	player.global_position = Vector3(point.x, .05, point.z + 1.6)
@@ -1097,16 +1098,16 @@ func _i_board() -> void:
 		return
 	if G.at_step("Q01", "read_board"):
 		if SummerProjects.uses_cooperation_mainline():
-			await ui.show_notice("周末小集市 · 一起准备", ["面包店柜台旁：找莲试做一份，也可帮着招待。", "请两位街坊尝尝，选小份或整份、纸包或盘子，再去庭院试试路。", "试好告诉澪，约街坊来；周六开摊后，给来的人递一份。", "还有送面包、种菜、贴标牌的活儿。有空愿意帮哪件，按 J 看。"], "—— 晴町社区 · 澪")
+			await ui.show_notice("周末小集市 · 一起准备", ["面包店柜台旁：找阿松试做一份，也可帮着招待。", "请两位街坊尝尝，选小份或整份、纸包或盘子，再去庭院试试路。", "试好告诉玉香，约街坊来；周六开摊后，给来的人递一份。", "还有送面包、种菜、贴标牌的活儿。有空愿意帮哪件，按 J 看。"], "—— 榕湾村 · 玉香")
 		else:
-			await ui.show_notice("周末小集市 · 准备清单", ["☐  面包店：把莲的试做面包送到庭院的集市摊位", "☐  庭院菜圃：和春一起把种植箱重新种上", "☐  活动中心：把活动标牌取来，贴到这块公告栏", "每件做完拿一枚邻里支持标记。先做哪件都行。"], "—— 晴町社区 · 澪")
+			await ui.show_notice("周末小集市 · 准备清单", ["☐  面包店：把阿松的试做面包送到庭院的集市摊位", "☐  庭院菜圃：和春婆婆一起把种植箱重新种上", "☐  活动中心：把活动标牌取来，贴到这块公告栏", "每件做完拿一枚邻里支持标记。先做哪件都行。"], "—— 榕湾村 · 玉香")
 		G.advance("Q01", "read_board")
 		if not SummerProjects.uses_cooperation_mainline():
 			for q in ["Q02", "Q03", "Q04"]: G.start_quest(q)
 			G.tracked_quest = "Q02"
 		G.state_changed.emit()
 		return
-	var lines := ["晴町社区公告"]
+	var lines := ["榕湾村公告"]
 	lines.append("· 周六傍晚：庭院小集市（%s）" % ("进行中！" if G.phase == "market" else "筹备中"))
 	lines.append("· 回收日：周二可燃、周五瓶罐")
 	lines.append("· 柳影河湾鱼讯　" + G.spot_fish_hint("fish_bend"))
@@ -1135,7 +1136,7 @@ func _i_stall() -> void:
 			if world.lifecycle != null: world.lifecycle.record_delivery("bread")
 			await say("narrator", "", "你把面包篮放在摊位中央。黄油的香味一下子飘开了。")
 			G.advance("Q02", "deliver_basket")
-			await say("narrator", "", "（莲托人送来了谢礼：一个绣球花盆。）")
+			await say("narrator", "", "（阿松托人送来了谢礼：一个绣球花盆。）")
 		return
 	if G.phase == "market":
 		await say("narrator", "", "摊位前排起了小队，面包和蔬菜都快卖完了。")
@@ -1193,35 +1194,35 @@ func _i_center_door() -> void:
 		G.add_item("event_sign", 1)
 		G.advance("Q04", "get_sign")
 		return
-	await say("narrator", "", "社区活动中心。门上贴着“太极拳 周三上午”。")
+	await say("narrator", "", "村活动室。门上贴着“太极拳 周三上午”。")
 
 
 func _i_shop_florist() -> void:
 	ui.dialogue_end()
-	await ui.open_shop("千代花坊", "千代", "今天的绣球开得正好，放在庭院里一下子就亮了。", ["flower_pot"])
+	await ui.open_shop("缅桂花坊", "秀姨", "今天的绣球开得正好，放在庭院里一下子就亮了。", ["flower_pot"])
 	ui.dialogue_begin()
 
 
 func _i_shop_zakka() -> void:
 	ui.dialogue_end()
-	await ui.open_shop("杂货铺 · 小町", "阿健", "办集市？那得有彩旗和灯笼啊！", ["bunting", "lantern"])
+	await ui.open_shop("杂货铺 · 竹街", "阿健", "办集市？那得有彩旗和灯笼啊！", ["bunting", "lantern"])
 	ui.dialogue_begin()
 
 
 func _i_bakery() -> void:
 	if await _place_line("bakery"):
 		return
-	await say("narrator", "", "橱窗里摆着刚出炉的菠萝包和吐司。莲在门口招呼客人。")
+	await say("narrator", "", "橱窗里摆着刚出炉的菠萝包和吐司。阿松在门口招呼客人。")
 
 
 func _i_bus_driver() -> void:
-	await say("narrator","","司机朝你挥挥手：“回来了呀。这班到晴町就停了，我也下车歇歇。”")
+	await say("narrator","","司机擦着挡风玻璃，朝你笑了笑。“到榕湾寨喽！往回走的末班车，傍晚六点半。”")
 
 
 func _i_bus_stop() -> void:
 	if await _place_line("bus_stop"):
 		return
-	await say("narrator", "", "“晴町三丁目”站。下一班车是一小时后。")
+	await say("narrator", "", "榕湾寨站。开往瑞丽的班车经水沟桥，末班车 18:30。")
 
 
 func _i_vending() -> void:
@@ -1233,7 +1234,7 @@ func _i_vending() -> void:
 func _i_library() -> void:
 	if await _place_line("library"):
 		return
-	await say("narrator", "", "“自由取阅”的小书屋。里面有一本旧旧的《晴町的四季》。")
+	await say("narrator", "", "“自由取阅”的小书屋。里面有一本旧旧的《榕湾的四季》。")
 
 
 func _i_build_sign() -> void:
@@ -1249,7 +1250,7 @@ func _i_build_sign() -> void:
 		ui.dialogue_begin()
 		return
 	if G.qstate("Q05") == "locked" or G.qstate("Q05") == "available":
-		await say("narrator", "", "告示：“周末集市布置区。桌椅请向澪借用。”")
+		await say("narrator", "", "告示：“周末集市布置区。桌椅请向玉香借用。”")
 	else:
 		await say("narrator", "", "背包里没有可以摆放的东西了。")
 
@@ -1259,11 +1260,11 @@ func _i_lane_end() -> void:
 
 
 func _i_east_end() -> void:
-	await say("narrator", "", "主街从这里拐下坡去。今天就在晴町里逛逛吧。")
+	await say("narrator", "", "主街从这里拐下坡去。今天就在榕湾里逛逛吧。")
 
 
 func _i_west_end() -> void:
-	await say("narrator", "", "这是通往村外的大路。暂时还不能离开晴町，先在镇里逛逛吧。")
+	await say("narrator", "", "这是通往村外的大路。暂时还不能离开榕湾，先在寨子里逛逛吧。")
 
 
 func _place_line(id: String) -> bool:
@@ -1351,12 +1352,12 @@ func _ending() -> void:
 	MainlineProgress.weekend_complete()
 	DailyLife.record_market()
 	ResidentVisits.invite_after_market()
-	var lines: Array[String] = ["今天这一篮真正递到了街坊手里。你摆过的桌椅，也有人坐下试过了。" if SummerProjects.uses_cooperation_mainline() else "第一场集市按你的布置开张了。莲和春都来过，庭院又有了聊天的声音。"]
-	lines.append("春把健一留下的图纸找了出来。明天十点后，去支巷里的春家坐坐，看看旧台子怎样才适合今天的人。")
+	var lines: Array[String] = ["今天这一篮真正递到了街坊手里。你摆过的桌椅，也有人坐下试过了。" if SummerProjects.uses_cooperation_mainline() else "第一场集市按你的布置开张了。阿松和春婆婆都来过，庭院又有了聊天的声音。"]
+	lines.append("春婆婆把老梁留下的图纸找了出来。明天十点后，去支巷里的春婆婆家坐坐，看看旧台子怎样才适合今天的人。")
 	lines.append("邀请记在 J 里。今晚继续逛，或先回家歇一晚，都能接着做。")
 	G.save_game()
 	Audio.sting("quest_done")
-	await ui.show_notice("第一场集市 · 下一次一起坐下", lines, "春家的邀请已经留好")
+	await ui.show_notice("第一场集市 · 下一次一起坐下", lines, "春婆婆家的邀请已经留好")
 	busy = false
 	player.frozen = false
 	ended.emit()

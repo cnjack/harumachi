@@ -25,7 +25,11 @@ static func add(building: Node3D, id: String) -> Dictionary:
 				cloth.set_shader_parameter("albedo_color", source.albedo_color)
 				cloth.set_shader_parameter("textured", source.albedo_texture != null)
 				# Provider atlas UVs are unrelated to the physical sewn edge.
-				if id == "H02" or id == "S08":
+				if id == "Y03_stilt_home":
+					cloth.set_shader_parameter("physical_anchor", true)
+					cloth.set_shader_parameter("cloth_top", 3.33)
+					cloth.set_shader_parameter("cloth_height", .98)
+				elif id == "H02" or id == "S08":
 					cloth.set_shader_parameter("physical_anchor", true)
 					cloth.set_shader_parameter("cloth_top", 4.03 if id == "H02" else 2.20)
 					cloth.set_shader_parameter("cloth_height", (0.68 if material_name.begins_with("cloth_towel") else 0.93) if id == "H02" else 1.01)

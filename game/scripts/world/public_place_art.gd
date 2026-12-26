@@ -263,7 +263,7 @@ static func _community_porch(world: WorldBuilder,root: Node3D) -> void:
   var page: Node3D=sketch(board,"NeighbourNote_%d"%index,Vector3(-.285+index*.57,.03,.085),Vector2(.48,.67),index)
   page.rotation.z=deg_to_rad(-2.0 if index==0 else 1.0)
  var hood:=box(board,"RainHood",Vector3(1.46,.055,.40),Vector3(0,.62,.06),wood(Color(.40,.30,.23)));hood.rotation.x=-.12
- ClearSignage.paper_tag(board,"NoticeTitle","夏祭一起做",Vector3(0,.44,.14),Vector2(.70,.13),0,.074)
+ ClearSignage.paper_tag(board,"NoticeTitle","夜市一起做",Vector3(0,.44,.14),Vector2(.70,.13),0,.074)
  # Slatted umbrella holder against the wall, outside stair and accessible ramp footprints.
  var holder:=box(root,"UmbrellaHolder",Vector3(.28,.55,.28),Vector3(-3.7,.275,3.15),wood(Color(.43,.33,.24)))
  for index in 3:rod(root,"Umbrella_%d"%index,Vector3(-3.79+index*.08,.48,3.15),Vector3(-3.75+index*.08,.91,3.15),.012,matte(Color(.29,.37,.41)))

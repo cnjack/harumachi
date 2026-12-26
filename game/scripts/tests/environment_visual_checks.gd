@@ -436,17 +436,28 @@ func upper_bark_camera_check() -> void:
 		for node: StaticBody3D in hero.find_children("*", "StaticBody3D", true, false):
 			if node.collision_layer & WorldBuilder.L_SOLID: solid_bodies += 1
 		var trunk_body: StaticBody3D = hero.get_node_or_null("TrunkCollision") as StaticBody3D
-		actual_bark = actual_bark and trunk_body != null and solid_bodies == 1
+		var guards := hero.get_node_or_null("Y01_banyan/RootGuards") as StaticBody3D
+		actual_bark = actual_bark and trunk_body != null and solid_bodies == 2 and guards != null and guards.get_child_count() == 3
 		if trunk_body != null:
 			var original_shapes: Array[Node] = trunk_body.find_children("*", "CollisionShape3D", false, false)
 			actual_bark = actual_bark and original_shapes.size() == 2
 			for shape: CollisionShape3D in original_shapes:
-				var cylinder: CylinderShape3D = shape.shape as CylinderShape3D
-				if cylinder == null: actual_bark = false; continue
 				if shape.name == "RootClearance":
-					actual_bark = actual_bark and absf(cylinder.radius - 2.35) < .0001 and absf(cylinder.height - .70) < .0001
+					# The old 2.35 m circle caught the avatar 20 cm before the
+					# benches. Check the actual hull and both sources instead.
+					var base := shape.shape as ConvexPolygonShape3D
+					if base == null: actual_bark = false; continue
+					actual_bark = actual_bark and base.points.size() >= 12 and base.points.size() <= 128
+					actual_bark = actual_bark and str(base.get_meta("visual_bark_sha256","")) == FileAccess.get_sha256("res://assets/models/Y01_banyan.glb")
+					actual_bark = actual_bark and str(base.get_meta("old_trunk_sha256","")) == FileAccess.get_sha256("res://assets/models/T05_old_shade_tree.glb")
+					var extent := AABB()
+					for vertex: Vector3 in base.points:
+						extent = extent.expand(vertex)
+						actual_bark = actual_bark and Vector2(vertex.x,vertex.z).length()<=2.4
+					actual_bark = actual_bark and absf(extent.size.y-.70)<.0001 and extent.size.x>3.65 and extent.size.z>4.0
 				else:
-					actual_bark = actual_bark and absf(cylinder.radius - 1.35) < .0001 and absf(cylinder.height - 2.0) < .0001 and absf(shape.position.z - .55) < .0001
+					var cylinder := shape.shape as CylinderShape3D
+					actual_bark = actual_bark and cylinder != null and absf(cylinder.radius - 1.35) < .0001 and absf(cylinder.height - 2.0) < .0001 and absf(shape.position.z - .55) < .0001
 	var old_bad_point := Vector3(4.4741669, 2.8000002, 7.3787193)
 	var lantern_focus := Vector3(4.0, 2.4, 10.8)
 	var ray := PhysicsRayQueryParameters3D.create(old_bad_point, lantern_focus, WorldBuilder.L_SOLID | WorldBuilder.L_CAMERA)
@@ -455,7 +466,7 @@ func upper_bark_camera_check() -> void:
 	var hit: Dictionary = main.get_world_3d().direct_space_state.intersect_ray(ray)
 	var hit_bark: bool = not hit.is_empty() and (hit.collider as CollisionObject3D).collision_layer == WorldBuilder.L_CAMERA and hero != null and hero.is_ancestor_of(hit.collider)
 	var camera_only: bool = (main.player.collision_mask & WorldBuilder.L_CAMERA) == 0 and (main.rig.arm.collision_mask & WorldBuilder.L_CAMERA) != 0
-	check("upper rendered old-tree bark blocks the real camera and old inside-tree QA ray while original avatar/root cylinders stay unchanged", actual_bark and bark_meshes > 0 and camera_bodies == bark_meshes and hit_bark and camera_only,
+	check("upper rendered old-tree bark blocks the real camera and old inside-tree QA ray while the walking trunk, root footprint and three column guards stay separate", actual_bark and bark_meshes > 0 and camera_bodies == bark_meshes and hit_bark and camera_only,
 		"bark=%d camera_bodies=%d solid_bodies=%d old_bad_ray=%s camera_only=%s" % [bark_meshes, camera_bodies, solid_bodies, hit_bark, camera_only])
 
 

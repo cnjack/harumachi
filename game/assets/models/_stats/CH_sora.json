@@ -1,10 +1,10 @@
 {
  "id": "CH_sora",
- "src": "character_run_compact_20261025/exports/CH_sora.glb",
+ "src": "raw/rongwan/exports/CH_sora.glb",
  "provider": "Hyper3D Rodin / welded anatomical character pipeline",
  "preserve_rigged_character": true,
  "tris": 94032,
- "bytes": 12609428,
+ "bytes": 13248972,
  "bones": 66,
  "animations": [
   "idle",
@@ -20,6 +20,6 @@
   "dance",
   "reference"
  ],
- "sha256": "22f967a720acbefb144918446d269e65db05c0f56ff20586a5dfd7fc1c71f3a1",
+ "sha256": "e533bcf55298541395cfb904d7a45229fa8336327b0d82c775d65c89c97de147",
  "character_pipeline": "characters-apose-20261004"
 }

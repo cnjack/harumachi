@@ -1,0 +1,97 @@
+{
+  "font": "game/assets/fonts/LXGWWenKai-Medium.ttf",
+  "font_sha256": "d4bdeb38a39151d74d084cba5090f8cb7d20bf83eedb78c35939ae70b9f4e3f6",
+  "style": "WenKai hand lettering projected into actual timber; dark recessed fibres, bevel edge and local normal response",
+  "assets": [
+    {
+      "text": "榕湾",
+      "mask": "game/assets/textures/engraving/7a02cbef67f6168118feda5337541878.png",
+      "sha256": "48257bb9260aec92300621012b799300cc372b50801bd538d431f228dc3373b1"
+    },
+    {
+      "text": "老街",
+      "mask": "game/assets/textures/engraving/33baa40a05fd40d9f81c74c41452b6a8.png",
+      "sha256": "39dc10c01c720edeebd07f0c22bc37ff3b1cb03b75653235e6145edd5f508aa7"
+    },
+    {
+      "text": "住宅支巷",
+      "mask": "game/assets/textures/engraving/35d4f3e3bcb8ed0f9d30ad3adc63741d.png",
+      "sha256": "a66f68eda073a76ba4e20a93b7128d821e8c1b99e02bcfd0c6c9f37b4190be53"
+    },
+    {
+      "text": "河边农园",
+      "mask": "game/assets/textures/engraving/57720817b8119086ebcfd4f618f7049e.png",
+      "sha256": "afa2ab850c7dcf843798967daa18644664410a6f6e8d09856889635136ad67c1"
+    },
+    {
+      "text": "公交站",
+      "mask": "game/assets/textures/engraving/006a215bba41ee6b80c378aeeba98f00.png",
+      "sha256": "7225d30f67c848ad8dc60ffbd609df6c76764f1af88c75b34286660912c82ac5"
+    },
+    {
+      "text": "菜地 · 温室",
+      "mask": "game/assets/textures/engraving/495d4dd62d9b3853b435ec81a491c1df.png",
+      "sha256": "654b6ab46809c1722f06168c17ab66921e62fbd7d68228ddaf191418a76a5cad"
+    },
+    {
+      "text": "回榕湾",
+      "mask": "game/assets/textures/engraving/d18de84975b73fc409273923a99a9b63.png",
+      "sha256": "5e00bed422787d065ec9e2f670aff818e24ac35c4e3132c275c1d361e24863c0"
+    },
+    {
+      "text": "河边 · 木桥",
+      "mask": "game/assets/textures/engraving/887f6698504a1465d719b13d38456690.png",
+      "sha256": "7560c7e3184a14ac0182f701836948efceae75976b08addeb08e4e3104148217"
+    },
+    {
+      "text": "镜波湖",
+      "mask": "game/assets/textures/engraving/6ffb49e0264490f36727b9663311491c.png",
+      "sha256": "71970e7e4aa338218dfc753eda3ee2477d9ee182e2f3be93bfd18fd46835f150"
+    },
+    {
+      "text": "沿河步道",
+      "mask": "game/assets/textures/engraving/dfb036a4a0c439a40780c3d5fd571e29.png",
+      "sha256": "958453ece4f6caf159e57692ad32a7bcb1cd4e295f01e20402d2411b4cc3b248"
+    },
+    {
+      "text": "钓鱼 · 木桥",
+      "mask": "game/assets/textures/engraving/8458a1767f0c65e2b19dfcd25af44d45.png",
+      "sha256": "a2de227fd6b0358b2035fb0ea750c4d5058ca25da8d9b925db3f64f5ae423eb4"
+    },
+    {
+      "text": "榕湾 河边菜园",
+      "mask": "game/assets/textures/engraving/2ea6a0b25fd12bf6c5630fd4c1e19211.png",
+      "sha256": "8eed34e2100f201c6386d4cb7d155c30b5bc8c7765e35913535164afd3123691"
+    },
+    {
+      "text": "榕湾 小集市",
+      "mask": "game/assets/textures/engraving/c7b43b92c0a9a66ba598a9eb195d104b.png",
+      "sha256": "a5a91d82189781fe2a01b9bf705afd95db8bf5177b44a08617e5e68d8ae145b0"
+    },
+    {
+      "text": "小份试作",
+      "mask": "game/assets/textures/engraving/9b5295a569b4fdf9120c709c0eddd975.png",
+      "sha256": "27a5cce78edbd9a7ce752fa038e996abece521ac73bb302eb93ffb89cd68577b"
+    },
+    {
+      "text": "点心",
+      "mask": "game/assets/textures/engraving/1fb711ff1facf2d9f5136ecda5959941.png",
+      "sha256": "1411ebd3e5128c7b19de5a106cf45dd215e8f783253dc8ae1c47c6cf5e78de50"
+    },
+    {
+      "text": "现烤",
+      "mask": "game/assets/textures/engraving/57fec4240842a19813be0afb779fef01.png",
+      "sha256": "034dea5e2663e020f2ce38ca20d23b667dbef50339c954994600352f4ca1389e"
+    },
+    {
+      "text": "米粮",
+      "mask": "game/assets/textures/engraving/fbaf8c920f160c2ccb770ed04d7d27f8.png",
+      "sha256": "8fc1a33c9dcc7e1128e1ca9b528447dffd189adff4b908167eee8f64c743674f"
+    },
+    {
+      "text": "茶和调料",
+      "mask": "game/assets/textures/engraving/e55cfaf8a3e7c22ddec1fee3983beef8.png",
+      "sha256": "1285c0ce0b8491ecdd5db2924c0b3f9d2ecf37922425f469feb3a3c51b75d9f0"
+    }
+  ]
+}

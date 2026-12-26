@@ -53,8 +53,8 @@ func other(who: String) -> void:
 
 func arrange() -> void:
 	var entry: Dictionary=SummerGathering.current()
-	if entry.is_empty(): await s.say("narrator","","篮里还空着。等莲烤好，再分这三份。") ;return
-	var target: int=await s.ui.choose(["给春留一份，带去配茶","给莲留一份，等他忙完","我带一份回家","放桌上，谁来谁拿"])
+	if entry.is_empty(): await s.say("narrator","","篮里还空着。等阿松烤好，再分这三份。") ;return
+	var target: int=await s.ui.choose(["给春婆婆留一份，带去配茶","给阿松留一份，等他忙完","我带一份回家","放桌上，谁来谁拿"])
 	if target==3: return
 	var who: String=["haru","ren","self"][target]
 	if who!="self" and not present(who): await s.say("narrator","","先问问本人想怎么吃。人不在，这一份就先放着。") ;return
@@ -71,7 +71,7 @@ func arrange() -> void:
 			var packed: String=FoodPurpose.claim_self(entry)
 			await s.say("narrator","",packed if packed!="" else "这一份装进背包了，回家可以放到饭桌上。")
 	else:
-		await s.say("narrator","","纸包上写好了名字。春的配茶，莲的等他忙完再拿。")
+		await s.say("narrator","","纸包上写好了名字。春婆婆的配茶，阿松的等他忙完再拿。")
 
 func tea_entry() -> Dictionary:
 	var entries: Array=SummerGathering.state().sessions.values()
@@ -86,7 +86,7 @@ func tea_entry() -> Dictionary:
 	return {}
 
 func tea_use(entry: Dictionary) -> void:
-	if not present("haru"): await s.say("narrator","","春这会儿不在附近。饭菜在她那儿，下次见面再问问。") ;return
+	if not present("haru"): await s.say("narrator","","春婆婆这会儿不在附近。饭菜在她那儿，下次见面再问问。") ;return
 	var actor: NPC=s.npcs.haru
 	var surface: Vector3=s.gathering.view.tea_surface()
 	if not surface.is_finite(): await s.say("narrator","","杯边放满了东西，先腾一点地方。饭菜还收着。") ;return
@@ -111,7 +111,7 @@ func tea_use(entry: Dictionary) -> void:
 	if why!="": await s.say("narrator","",why);return
 	await s.gathering.view.show_tea()
 	await s.say("haru","happy","放我茶杯旁吧，来喝茶就不用回摊子拿了。")
-	await s.say("narrator","","春在麦茶旁停下来，把这一份放到杯边。夜风吹过来，纸包轻轻响了一下。")
+	await s.say("narrator","","春婆婆在麦茶旁停下来，把这一份放到杯边。夜风吹过来，纸包轻轻响了一下。")
 
 func haru_followup(entry: Dictionary) -> void:
 	if not present("haru"): return
@@ -145,7 +145,7 @@ func own_meal_at_tea() -> void:
 	if not present("haru") or not GameState.has(FoodPurpose.NEXT_PORTION): return
 	var actor: NPC=s.npcs.haru
 	if actor.global_position.distance_to(Vector3(14.6,0,16.1))>2.8:
-		await s.say("narrator","","春还没在杯边，饭团先留着，等她实际来歇脚。")
+		await s.say("narrator","","春婆婆还没在杯边，饭团先留着，等她实际来歇脚。")
 		return
 	var was_talking: bool=actor.talking
 	actor.set_talking(true)

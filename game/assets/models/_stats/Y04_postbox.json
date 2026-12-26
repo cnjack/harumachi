@@ -1,0 +1,16 @@
+{
+ "id": "Y04_postbox",
+ "src": "raw/rongwan/exports/Y04_postbox.glb",
+ "provider": "Rongwan Blender workshop / project materials",
+ "preserve_parts": true,
+ "origin_preserved": true,
+ "tris": 504,
+ "bytes": 1390956,
+ "tex": 1254,
+ "godot_size_m_xyz": [
+  0.599,
+  1.475,
+  0.6809
+ ],
+ "sha256": "94dd04a06e1b26aed0cddfde4957f277f6e3224ba167632319bdb0f37c95aab4"
+}

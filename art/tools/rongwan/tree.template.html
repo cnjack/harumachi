@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>榕树院 · 榕下等你</title>
+<!-- {{license}} -->
+<style>
+:root{--ink:#153b33;--jade:#1e6752;--cinnabar:#af472a;--line:#cfdbcb;--paper:#fbf8ee;--serif:"Songti SC","STSong","Noto Serif CJK SC",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "PingFang SC","Microsoft YaHei",sans-serif}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(285px,25vw,360px);min-height:100svh}
+#viewer{height:100svh;position:sticky;top:0;background:radial-gradient(ellipse at 50% 36%,#faf9ee,#f2f0df 63%,#dfdfc9);overflow:hidden}
+#viewer canvas{position:absolute;inset:0;display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+#viewer canvas:active{cursor:grabbing}
+.inscription{position:absolute;inset:28px auto auto 30px;display:flex;align-items:center;gap:12px;font:600 18px/1 var(--serif);pointer-events:none;letter-spacing:.15em}
+.seal{writing-mode:vertical-rl;padding:5px;background:var(--cinnabar);color:#fffbed;font-size:14px;letter-spacing:.06em}
+.tools{position:absolute;bottom:24px;left:26px;display:flex;gap:6px;flex-wrap:wrap}
+button{color:inherit;background:none;font:inherit;border:0;cursor:pointer}
+button:focus-visible,canvas:focus-visible,input:focus-visible{outline:3px solid var(--cinnabar);outline-offset:2px}
+.tools button{background:#fffcf0eb;padding:7px 14px;min-width:36px;border:1px solid #bec6ae;border-radius:3px;font-size:14px}
+.tools button:hover,#spin[aria-pressed=true]{color:#fff;background:var(--jade)}
+#status{position:absolute;inset:45% 5% auto;text-align:center;pointer-events:none}
+aside{padding:38px 28px 24px;display:flex;flex-direction:column;border-left:1px solid var(--line)}
+h1,h2,p{margin:0}h1{font:600 35px/1.4 var(--serif);letter-spacing:.04em}
+h2{font-size:13px;letter-spacing:.1em;color:var(--cinnabar);font-weight:500;margin-bottom:8px}
+p{font-size:14px;color:#53635a;margin:8px 0 19px}
+nav{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:0 0 20px}
+nav button{font-size:14px;padding:8px 4px;border:1px solid var(--line);border-radius:3px}
+nav button:hover{border-color:var(--jade)}
+nav button[aria-pressed=true]{background:var(--jade);color:#fff;border-color:var(--jade)}
+label{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);min-height:42px;cursor:pointer}
+label:hover{color:var(--cinnabar)}
+label:last-child{border-bottom:1px solid var(--line)}
+input{width:17px;height:17px;accent-color:var(--jade);margin:0 0 0 auto}
+label span,output{font:13px/1.5 "SF Mono",monospace;color:#657666}
+label:has(input:not(:checked)){color:#7a8077}
+footer{margin-top:auto;padding-top:18px}footer p{font-size:13px;margin:6px 0}
+@media (max-width:760px){
+ main{display:block}#viewer{height:53svh;position:sticky;z-index:2}
+ .inscription{inset:12px auto auto 12px;font-size:14px}.seal{font-size:11px;padding:4px}
+ .tools{bottom:9px;left:12px}.tools button{padding:5px 11px}aside{padding:18px;border:0}h1{font-size:27px}
+ nav{grid-template-columns:repeat(4,1fr);margin:0 0 15px}p{margin:5px 0 13px}label{min-height:44px}
+}
+</style>
+<script type="importmap">{{imports}}</script>
+</head>
+<body>
+<main>
+<section id="viewer" aria-label="榕树三维模型">
+  <canvas aria-label="拖动旋转，滚轮缩放，右键平移，方向键转动视角" tabindex="0"></canvas>
+  <div class="inscription"><span class="seal">榕湾</span>榕下等你　/　榕树院</div>
+  <div id="status" role="status">正在装配木枝与树根…</div>
+  <div class="tools">
+    <button id="spin" aria-pressed="false">旋转</button>
+    <button id="home">复位</button>
+    <button id="closer" aria-label="放大">＋</button>
+    <button id="farther" aria-label="缩小">−</button>
+  </div>
+</section>
+<aside>
+  <h2>德宏　/　庭院模型</h2>
+  <h1>榕树的枝与根</h1>
+  <p>从树梢往下看，细根悬在风里。早早触到泥土的三根，已经能撑住横枝。</p>
+  <nav aria-label="查看方式">
+    <button data-mode="all" aria-pressed="true">整棵树</button>
+    <button data-mode="old" aria-pressed="false">原来的树</button>
+    <button data-mode="bare" aria-pressed="false">隐藏树冠</button>
+    <button data-mode="pillars" aria-pressed="false">支柱近看</button>
+  </nav>
+  <h2>逐层查看</h2>
+  <div id="parts">
+    <label><span>01</span>原树干<input type="checkbox" value="core" checked></label>
+    <label><span>02</span>支柱根 · Hyper3D<input type="checkbox" value="props" checked></label>
+    <label><span>03</span>板根与横枝<input type="checkbox" value="wood" checked></label>
+    <label><span>04</span>悬垂的气生根<input type="checkbox" value="aerial" checked></label>
+    <label><span>05</span>原树冠<input type="checkbox" value="oldleaves" checked></label>
+    <label><span>06</span>新树冠<input type="checkbox" value="leaves" checked></label>
+    <label><span>07</span>根底、落叶和草<input type="checkbox" value="soil" checked></label>
+    <label><span>08</span>两边的长椅<input type="checkbox" value="seats" checked></label>
+  </div>
+  <footer>
+    <output id="stats"></output>
+    <p>拖动转向，双指或滚轮缩放。右键拖动平移。使用游戏里的原模型，浏览器采用独立布光，未模拟风和绒苔。</p>
+  </footer>
+</aside>
+</main>
+<script type="application/octet-stream" id="old">{{T05_old_shade_tree}}</script>
+<script type="application/octet-stream" id="new">{{Y01_banyan}}</script>
+<script type="application/octet-stream" id="bench">{{A12_bench}}</script>
+<script type="module">
+import * as T from 'three'
+import {GLTFLoader} from 'gltf'
+import {OrbitControls} from 'orbit'
+const byId=id=>document.getElementById(id)
+const viewer=byId('viewer'),canvas=viewer.querySelector('canvas')
+const parts=[...document.querySelectorAll('input[type=checkbox]')]
+const modes=[...document.querySelectorAll('[data-mode]')]
+const groups=Object.fromEntries(parts.map(el=>[el.value,[]]))
+const status=byId('status')
+async function start(){
+  const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true})
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.75))
+  renderer.shadowMap.enabled=true
+  renderer.shadowMap.type=T.PCFShadowMap
+  const scene=new T.Scene()
+  const camera=new T.OrthographicCamera(-10,10,6,-6,.1,120)
+  const orbit=new OrbitControls(camera,canvas)
+  orbit.maxPolarAngle=Math.PI*.499
+  orbit.minZoom=.38
+  orbit.maxZoom=12
+  orbit.autoRotateSpeed=.85
+  const sun=new T.DirectionalLight(0xfff1ce,2.1)
+  sun.position.set(-6,14,8)
+  sun.castShadow=true
+  Object.assign(sun.shadow.camera,{left:-12,right:12,top:12,bottom:-12,near:.2,far:42})
+  sun.shadow.mapSize.set(2048,2048)
+  sun.shadow.normalBias=.025
+  sun.shadow.bias=-.00025
+  const rim=new T.DirectionalLight(0xffdb9e,1.1)
+  rim.position.set(9,10,-10)
+  scene.add(sun,rim,new T.HemisphereLight(0xfffce9,0xf3e5cf,1.68))
+  const plane=new T.Mesh(new T.PlaneGeometry(90,90),new T.ShadowMaterial({color:0x364b35,opacity:.16}))
+  plane.rotation.x=-Math.PI/2
+  plane.receiveShadow=true
+  scene.add(plane)
+  const surface=new T.GridHelper(24,24,0x9b926b,0x9b926b)
+  surface.material.transparent=true
+  surface.material.opacity=.18
+  surface.position.y=-.008
+  scene.add(surface)
+  const loader=new GLTFLoader()
+  async function load(id){
+    const node=byId(id)
+    const raw=atob(node.textContent.trim())
+    node.remove()
+    const bytes=new Uint8Array(raw.length)
+    for(let i=0;i<bytes.length;i++)bytes[i]=raw.charCodeAt(i)
+    return (await loader.parseAsync(bytes.buffer,'')).scene
+  }
+  function layer(obj,key){
+    groups[key].push(obj)
+    obj.traverse(m=>{
+      if(!m.isMesh)return
+      m.castShadow=m.receiveShadow=true
+      const mat=m.material
+      if(key==='props')mat.color.setRGB(.58,.49,.39)
+      if(key==='core')mat.color.setRGB(.71,.58,.45)
+      if(key==='leaves'||key==='oldleaves'){
+        mat.side=T.DoubleSide
+        mat.transparent=false
+        mat.depthWrite=true
+        mat.alphaTest=.44
+      }
+      mat.roughness=.94
+    })
+  }
+  const [oldTree,newTree,bench]=await Promise.all(['old','new','bench'].map(load))
+  for(const tree of [oldTree,newTree]){
+    tree.rotation.y=T.MathUtils.degToRad(20)
+    scene.add(tree)
+    for(const obj of tree.children){
+      const name=obj.name
+      if(name.startsWith('Moss_')){obj.visible=false;continue}
+      if(name.startsWith('Foliage_'))layer(obj,tree===oldTree?'oldleaves':'leaves')
+      else if(name.startsWith('Trunk_'))layer(obj,'core')
+      else if(name.startsWith('Buttress_'))layer(obj,'props')
+      else if(name==='Fig_AerialRoots')layer(obj,'aerial')
+      else if(name==='Rain_garden')layer(obj,'soil')
+      else if(name==='Fig_Limbs'||name==='Fig_Basal')layer(obj,'wood')
+      else throw new Error('Unknown GLB node '+name)
+    }
+  }
+  for(const sign of [-1,1]){
+    const seat=bench.clone()
+    seat.position.set(sign*3.25,0,1.1)
+    seat.rotation.y=-sign*Math.PI/2
+    scene.add(seat)
+    layer(seat,'seats')
+  }
+  if(Object.values(groups).some(group=>!group.length))throw new Error('Missing assembly layer')
+  let close=false,animating=false
+  function draw(){renderer.render(scene,camera)}
+  function resize(){
+    const w=viewer.clientWidth,h=viewer.clientHeight
+    const half=Math.max(6.6,10.5*h/w)
+    renderer.setSize(w,h,false)
+    Object.assign(camera,{left:-half*w/h,right:half*w/h,top:half,bottom:-half})
+    camera.updateProjectionMatrix()
+    draw()
+  }
+  function home(){
+    orbit.target.set(0,close?2:4.45,0)
+    camera.position.set(close?11:-12,close?6.2:7.35,close?26:-26)
+    camera.zoom=close?2.55:1
+    camera.updateProjectionMatrix()
+    orbit.update()
+    draw()
+  }
+  function display(mode){
+    for(const b of modes)b.setAttribute('aria-pressed',b.dataset.mode===mode)
+    for(const input of parts){
+      for(const obj of groups[input.value])obj.visible=input.checked
+    }
+    let triangles=0
+    scene.traverseVisible(m=>{
+      if(m.isMesh&&m!==plane)triangles+=(m.geometry.index?.count||m.geometry.attributes.position.count)/3
+    })
+    byId('stats').textContent=Math.round(triangles).toLocaleString('zh-CN')+' 个已启用三角面'
+    draw()
+  }
+  function choose(mode){
+    const enabled={
+      all:Object.keys(groups),
+      old:['core','oldleaves','seats'],
+      bare:['core','wood','props','aerial','soil','seats'],
+      pillars:['props','soil']
+    }[mode]
+    for(const el of parts)el.checked=enabled.includes(el.value)
+    close=mode==='pillars'
+    display(mode)
+    home()
+  }
+  for(const b of modes)b.onclick=()=>choose(b.dataset.mode)
+  for(const el of parts)el.onchange=()=>display('custom')
+  byId('home').onclick=home
+  function zoom(n){
+    camera.zoom=T.MathUtils.clamp(camera.zoom*n,orbit.minZoom,orbit.maxZoom)
+    camera.updateProjectionMatrix()
+    draw()
+  }
+  byId('closer').onclick=()=>zoom(1.25)
+  byId('farther').onclick=()=>zoom(.8)
+  canvas.onkeydown=event=>{
+    if(!event.key.startsWith('Arrow'))return
+    event.preventDefault()
+    if(event.key==='ArrowUp'||event.key==='ArrowDown')return zoom(event.key==='ArrowUp'?1.16:1/1.16)
+    camera.position.sub(orbit.target).applyAxisAngle(camera.up,event.key==='ArrowLeft'?-.16:.16).add(orbit.target)
+    orbit.update()
+  }
+  function frame(){
+    if(!animating)return
+    orbit.update()
+    requestAnimationFrame(frame)
+  }
+  byId('spin').onclick=()=>{
+    orbit.autoRotate=animating=!animating
+    byId('spin').setAttribute('aria-pressed',animating)
+    byId('spin').textContent=animating?'暂停':'旋转'
+    if(animating)frame()
+  }
+  orbit.addEventListener('change',draw)
+  new ResizeObserver(resize).observe(viewer)
+  resize()
+  choose('all')
+  status.hidden=true
+}
+start().catch(error=>{
+  console.error(error)
+  status.textContent='模型未能显示，请在支持 WebGL 2 的浏览器中打开完整文件。'
+})
+</script>
+</body>
+</html>

@@ -2452,8 +2452,8 @@
     },
     "CH_aoi": {
       "id": "CH_aoi",
-      "sha256": "ec8504eb16c06ce378b1c08c951beb5727773f2670967978c836f7e0e7edeeda",
-      "source_mtime": 1792921537.8266761,
+      "sha256": "b0730169d9fb3a6b25b4441d497a6bf6534a4fc84cde698171d42958277c4f31",
+      "source_mtime": 1798304443.2475786,
       "triangles": 92351,
       "bounds_godot": {
         "min": [
@@ -2503,8 +2503,8 @@
     },
     "CH_haru": {
       "id": "CH_haru",
-      "sha256": "ded7df758780201e0757885173912e844b204b794f4c7627fd912ee4ded8fed1",
-      "source_mtime": 1792921537.8299751,
+      "sha256": "c0afe5acb71ef8b53e4650a575207f154158a1cbe9f8a9cea40d919fcf73e344",
+      "source_mtime": 1798304443.04799,
       "triangles": 89683,
       "bounds_godot": {
         "min": [
@@ -2554,8 +2554,8 @@
     },
     "CH_kazuko": {
       "id": "CH_kazuko",
-      "sha256": "dc3be276155cc85514442d32d6bfbdace421ae1bc48a7fa7d9936f5170a13491",
-      "source_mtime": 1792921537.8454893,
+      "sha256": "a745803bf399ea3b0e43032b4945a9df404757629df770ff44aee2622b66ad4b",
+      "source_mtime": 1798304443.1124997,
       "triangles": 97948,
       "bounds_godot": {
         "min": [
@@ -2605,9 +2605,9 @@
     },
     "CH_mio": {
       "id": "CH_mio",
-      "sha256": "a7a0dc058569505f06a0ddc9227e203079f7215596cf9181a9df72e14689978c",
-      "source_mtime": 1792921537.8746758,
-      "triangles": 96748,
+      "sha256": "48d7eb504f1a776a78ec1966f86e0d5b963d6493d63d12b1545de46b4934292e",
+      "source_mtime": 1798305056.3513587,
+      "triangles": 97428,
       "bounds_godot": {
         "min": [
           -0.4842049479484558,
@@ -2625,7 +2625,7 @@
         1.5800000429153442,
         0.3970518112182617
       ],
-      "surface_area_m2": 3.058,
+      "surface_area_m2": 3.063,
       "albedo_image_sizes": [
         [
           2048,
@@ -2633,35 +2633,35 @@
         ]
       ],
       "topology": {
-        "components": 4,
-        "largest_component_area_fraction": 0.9958,
-        "boundary_edge_fraction": 0.0009
+        "components": 6,
+        "largest_component_area_fraction": 0.9941,
+        "boundary_edge_fraction": 0.0018
       },
       "uv_density_px_m": {
-        "p10": 887.4,
-        "median": 952.12
+        "p10": 887.59,
+        "median": 952.13
       },
       "material_density_px_m": {
         "model": {
-          "p10": 887.4,
-          "median": 952.12
+          "p10": 887.59,
+          "median": 952.13
         }
       },
       "node_density_px_m": {
-        "CharacterBody": 952.02,
+        "CharacterBody": 952.04,
         "HiddenArm_Left": null,
         "HiddenArm_Right": null,
         "Sleeve_Left": 954.77,
         "Sleeve_Right": 951.07
       },
-      "untextured_area_fraction": 0.0,
+      "untextured_area_fraction": 0.0017,
       "inherited_pbr_maps": 0,
       "metallic_max": 0
     },
     "CH_ren": {
       "id": "CH_ren",
-      "sha256": "480c39953fe09ac800fa5c0d8402a43296372e72ac569ceeea37ae45c7230e3f",
-      "source_mtime": 1792921537.882319,
+      "sha256": "99496e3490d223edf9d300458f8f2f0bd28bf6514b2187c78a0d0915bdde1623",
+      "source_mtime": 1798304442.989751,
       "triangles": 94957,
       "bounds_godot": {
         "min": [
@@ -2711,8 +2711,8 @@
     },
     "CH_sora": {
       "id": "CH_sora",
-      "sha256": "22f967a720acbefb144918446d269e65db05c0f56ff20586a5dfd7fc1c71f3a1",
-      "source_mtime": 1792921537.8868735,
+      "sha256": "e533bcf55298541395cfb904d7a45229fa8336327b0d82c775d65c89c97de147",
+      "source_mtime": 1798304442.692808,
       "triangles": 94032,
       "bounds_godot": {
         "min": [
@@ -2766,8 +2766,8 @@
     },
     "CH_tanaka": {
       "id": "CH_tanaka",
-      "sha256": "2405cc1af4bc8b84f98d380713cb2bc8940ea3e30afa0dc4b815380983deb167",
-      "source_mtime": 1792921537.8937213,
+      "sha256": "6cdccb3f814670642d5bf672cba5ddac7418fbd071cdd1dfe28e05e56a89c47b",
+      "source_mtime": 1798304443.1861928,
       "triangles": 89902,
       "bounds_godot": {
         "min": [
@@ -15428,6 +15428,671 @@
       "material_density_px_m": {},
       "node_density_px_m": {},
       "untextured_area_fraction": 1.0,
+      "inherited_pbr_maps": 0,
+      "metallic_max": 0
+    },
+    "Y01_banyan": {
+      "id": "Y01_banyan",
+      "sha256": "7e68aa355011e0be80b486d874da1244cd2bbc5c8761fd1212363da964529b04",
+      "source_mtime": 1798306702.6803558,
+      "triangles": 172534,
+      "bounds_godot": {
+        "min": [
+          -9.447094917297363,
+          -0.08421248942613602,
+          -8.307648658752441
+        ],
+        "max": [
+          8.895204544067383,
+          9.268107414245605,
+          8.340394973754883
+        ]
+      },
+      "size_m": [
+        18.342299461364746,
+        9.352319903671741,
+        16.648043632507324
+      ],
+      "surface_area_m2": 2498.598,
+      "albedo_image_sizes": [
+        [
+          2048,
+          2048
+        ],
+        [
+          1254,
+          1254
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "topology": {
+        "components": 4711,
+        "largest_component_area_fraction": 0.0066,
+        "boundary_edge_fraction": 0.0566
+      },
+      "uv_density_px_m": {
+        "p10": 604.86,
+        "median": 710.8
+      },
+      "material_density_px_m": {
+        "model": {
+          "p10": 403.95,
+          "median": 498.62
+        },
+        "Ficus 0": {
+          "p10": 605.83,
+          "median": 713.07
+        },
+        "Ficus 1": {
+          "p10": 605.98,
+          "median": 709.05
+        },
+        "Ficus 2": {
+          "p10": 607.46,
+          "median": 721.92
+        },
+        "Garden earth": {
+          "p10": 675.57,
+          "median": 675.83
+        },
+        "Wet soil": {
+          "p10": 657.89,
+          "median": 660.52
+        }
+      },
+      "node_density_px_m": {
+        "Buttress_Hyper3D_00": 474.16,
+        "Buttress_Hyper3D_01": 480.83,
+        "Buttress_Hyper3D_02": 568.44,
+        "Foliage_RainCrown": 713.58,
+        "Rain_garden": 675.83
+      },
+      "untextured_area_fraction": 0.1381,
+      "inherited_pbr_maps": 0,
+      "metallic_max": 0
+    },
+    "Y02_banana": {
+      "id": "Y02_banana",
+      "sha256": "77928de874e4e17286421076d220696d51fcdd7f752f6585a715b11c9c6fea29",
+      "source_mtime": 1798304840.9754703,
+      "triangles": 10500,
+      "bounds_godot": {
+        "min": [
+          -1.321658730506897,
+          0.0,
+          -1.6507372856140137
+        ],
+        "max": [
+          1.4329992532730103,
+          3.1736109256744385,
+          1.6898635625839233
+        ]
+      },
+      "size_m": [
+        2.7546579837799072,
+        3.1736109256744385,
+        3.340600848197937
+      ],
+      "surface_area_m2": 20.797,
+      "albedo_image_sizes": [
+        [
+          2048,
+          2048
+        ]
+      ],
+      "topology": {
+        "components": 3,
+        "largest_component_area_fraction": 0.8316,
+        "boundary_edge_fraction": 0.0
+      },
+      "uv_density_px_m": {
+        "p10": 349.69,
+        "median": 354.53
+      },
+      "material_density_px_m": {
+        "Material_0": {
+          "p10": 349.69,
+          "median": 354.53
+        }
+      },
+      "node_density_px_m": {
+        "Musa_Fruiting": 354.53
+      },
+      "untextured_area_fraction": 0.0,
+      "inherited_pbr_maps": 0,
+      "metallic_max": 0
+    },
+    "Y03_stilt_home": {
+      "id": "Y03_stilt_home",
+      "sha256": "1454bcee4667108f2b75936d2eeed2fce7ccf739638799afb34f1157086dbfc3",
+      "source_mtime": 1798304783.016776,
+      "triangles": 23938,
+      "bounds_godot": {
+        "min": [
+          -3.742000102996826,
+          -0.04969862103462219,
+          -4.6519999504089355
+        ],
+        "max": [
+          3.742000102996826,
+          7.2282538414001465,
+          4.6519999504089355
+        ]
+      },
+      "size_m": [
+        7.484000205993652,
+        7.277952462434769,
+        9.303999900817871
+      ],
+      "surface_area_m2": 1072.586,
+      "albedo_image_sizes": [
+        [
+          1254,
+          1254
+        ]
+      ],
+      "topology": {
+        "components": 1512,
+        "largest_component_area_fraction": 0.0994,
+        "boundary_edge_fraction": 0.0301
+      },
+      "uv_density_px_m": {
+        "p10": 1254.0,
+        "median": 1254.0
+      },
+      "material_density_px_m": {
+        "Oiled hardwood": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Timber": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Rattan": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "lamp": {
+          "p10": 1070.18,
+          "median": 1254.0
+        },
+        "Stone footing": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Lime plaster": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Grey tile": {
+          "p10": 1153.42,
+          "median": 1206.71
+        },
+        "Ridge cap": {
+          "p10": 1057.42,
+          "median": 1229.56
+        },
+        "Split bamboo": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "cloth_towel_jade": {
+          "p10": 1386.45,
+          "median": 1444.04
+        },
+        "cloth_towel_gold": {
+          "p10": 1408.72,
+          "median": 9413.55
+        },
+        "cloth_towel_pomegranate": {
+          "p10": 1515.51,
+          "median": 1559.34
+        }
+      },
+      "node_density_px_m": {
+        "Doors_and_lattice": 1254.0,
+        "Footings_and_frame": 1254.0,
+        "Hipped_tile_roof": 1269.43,
+        "Lamp_baskets": 1105.38,
+        "Split_bamboo_walls": 1254.0,
+        "Veranda_and_steps": 1254.0,
+        "Village_weaving": 1511.07
+      },
+      "untextured_area_fraction": 0.0288,
+      "inherited_pbr_maps": 0,
+      "metallic_max": 0
+    },
+    "Y04_postbox": {
+      "id": "Y04_postbox",
+      "sha256": "94dd04a06e1b26aed0cddfde4957f277f6e3224ba167632319bdb0f37c95aab4",
+      "source_mtime": 1798304783.061477,
+      "triangles": 504,
+      "bounds_godot": {
+        "min": [
+          -0.2994999885559082,
+          0.0,
+          -0.17499999701976776
+        ],
+        "max": [
+          0.2994999885559082,
+          1.4749999046325684,
+          0.5059224367141724
+        ]
+      },
+      "size_m": [
+        0.5989999771118164,
+        1.4749999046325684,
+        0.6809224337339401
+      ],
+      "surface_area_m2": 4.365,
+      "albedo_image_sizes": [
+        [
+          1254,
+          1254
+        ]
+      ],
+      "topology": {
+        "components": 26,
+        "largest_component_area_fraction": 0.2212,
+        "boundary_edge_fraction": 0.0
+      },
+      "uv_density_px_m": {
+        "p10": 1254.0,
+        "median": 1254.0
+      },
+      "material_density_px_m": {
+        "Lime plaster": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Timber": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "cloth_towel_gold": {
+          "p10": 2733.36,
+          "median": 2733.36
+        },
+        "Stone footing": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Oiled hardwood": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Jade enamel": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Weathered edges": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Split bamboo": {
+          "p10": 3555.78,
+          "median": 3555.79
+        },
+        "Rattan": {
+          "p10": 3700.97,
+          "median": 3700.98
+        }
+      },
+      "node_density_px_m": {
+        "GrandmasEnvelope": 1254.0,
+        "Green_gate_box": 1254.0
+      },
+      "untextured_area_fraction": 0.0289,
+      "inherited_pbr_maps": 0,
+      "metallic_max": 0
+    },
+    "Y05_shelter": {
+      "id": "Y05_shelter",
+      "sha256": "84eb2e6167582c12772960ce7ab3bc44d2880fffa1c464dc51b6a90f3e3dc156",
+      "source_mtime": 1798304783.1724188,
+      "triangles": 4594,
+      "bounds_godot": {
+        "min": [
+          -1.3584399223327637,
+          0.0,
+          -0.962440013885498
+        ],
+        "max": [
+          1.3584399223327637,
+          2.931382894515991,
+          0.962440013885498
+        ]
+      },
+      "size_m": [
+        2.7168798446655273,
+        2.931382894515991,
+        1.924880027770996
+      ],
+      "surface_area_m2": 40.116,
+      "albedo_image_sizes": [
+        [
+          1254,
+          1254
+        ]
+      ],
+      "topology": {
+        "components": 157,
+        "largest_component_area_fraction": 0.1345,
+        "boundary_edge_fraction": 0.0006
+      },
+      "uv_density_px_m": {
+        "p10": 1254.0,
+        "median": 1414.19
+      },
+      "material_density_px_m": {
+        "Split bamboo": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Oiled hardwood": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Grey tile": {
+          "p10": 1182.07,
+          "median": 1328.48
+        },
+        "Ridge cap": {
+          "p10": 1443.56,
+          "median": 1450.86
+        },
+        "Rattan": {
+          "p10": 1761.04,
+          "median": 2027.11
+        },
+        "Timber": {
+          "p10": 1254.0,
+          "median": 1382.48
+        },
+        "Stone footing": {
+          "p10": 1254.0,
+          "median": 1254.0
+        }
+      },
+      "node_density_px_m": {
+        "Painted_suns": 1496.03,
+        "Riverside_refuge": 1254.0
+      },
+      "untextured_area_fraction": 0.0045,
+      "inherited_pbr_maps": 0,
+      "metallic_max": 0
+    },
+    "Y06_market_stage": {
+      "id": "Y06_market_stage",
+      "sha256": "dfaba8e3a56ff14943416bf345e85d66f549fae132a80a5e047bf50f14c38018",
+      "source_mtime": 1798304783.3276443,
+      "triangles": 21282,
+      "bounds_godot": {
+        "min": [
+          -1.9696199893951416,
+          -0.0020000040531158447,
+          -2.1600000858306885
+        ],
+        "max": [
+          1.9696199893951416,
+          4.331055641174316,
+          1.9596199989318848
+        ]
+      },
+      "size_m": [
+        3.939239978790283,
+        4.333055645227432,
+        4.119620084762573
+      ],
+      "surface_area_m2": 132.239,
+      "albedo_image_sizes": [
+        [
+          1254,
+          1254
+        ]
+      ],
+      "topology": {
+        "components": 991,
+        "largest_component_area_fraction": 0.1268,
+        "boundary_edge_fraction": 0.1497
+      },
+      "uv_density_px_m": {
+        "p10": 1235.83,
+        "median": 1254.0
+      },
+      "material_density_px_m": {
+        "Grey tile": {
+          "p10": 1153.34,
+          "median": 1206.82
+        },
+        "Ridge cap": {
+          "p10": 1361.91,
+          "median": 1366.98
+        },
+        "Oiled hardwood": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Rattan": {
+          "p10": 1254.0,
+          "median": 2198.71
+        },
+        "Timber": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "cloth_towel_jade": {
+          "p10": 1507.55,
+          "median": 1767.36
+        },
+        "cloth_towel_gold": {
+          "p10": 1730.56,
+          "median": 9843.01
+        },
+        "cloth_towel_pomegranate": {
+          "p10": 1742.58,
+          "median": 1779.95
+        },
+        "lamp": {
+          "p10": 732.37,
+          "median": 934.13
+        }
+      },
+      "node_density_px_m": {
+        "Market_eaves": 1365.69,
+        "Night_market_weaving": 1778.59,
+        "Raised_market_platform": 1254.0
+      },
+      "untextured_area_fraction": 0.0006,
+      "inherited_pbr_maps": 0,
+      "metallic_max": 0
+    },
+    "Y07_basket_lamp": {
+      "id": "Y07_basket_lamp",
+      "sha256": "64ce29cc254943891c312aaa0a68cb56f9a788da5895ca19ce082f04633e258f",
+      "source_mtime": 1798304783.3618171,
+      "triangles": 708,
+      "bounds_godot": {
+        "min": [
+          -0.14515098929405212,
+          -0.5055999755859375,
+          -0.13856716454029083
+        ],
+        "max": [
+          0.14476650953292847,
+          0.0,
+          0.13848204910755157
+        ]
+      },
+      "size_m": [
+        0.2899174988269806,
+        0.5055999755859375,
+        0.2770492136478424
+      ],
+      "surface_area_m2": 0.483,
+      "albedo_image_sizes": [
+        [
+          1254,
+          1254
+        ]
+      ],
+      "topology": {
+        "components": 15,
+        "largest_component_area_fraction": 0.5018,
+        "boundary_edge_fraction": 0.0
+      },
+      "uv_density_px_m": {
+        "p10": 985.35,
+        "median": 1202.56
+      },
+      "material_density_px_m": {
+        "Oiled hardwood": {
+          "p10": 1520.45,
+          "median": 1520.45
+        },
+        "lamp": {
+          "p10": 844.33,
+          "median": 1076.94
+        },
+        "Timber": {
+          "p10": 4837.08,
+          "median": 4951.61
+        }
+      },
+      "node_density_px_m": {
+        "Cotton_paper": 1202.56
+      },
+      "untextured_area_fraction": 0.0229,
+      "inherited_pbr_maps": 0,
+      "metallic_max": 0
+    },
+    "Y08_sunflower": {
+      "id": "Y08_sunflower",
+      "sha256": "020ede86e3f1b823a9c65e6c4607e702c17dbe2b34c528ac74147809f93342a0",
+      "source_mtime": 1798304783.395609,
+      "triangles": 1366,
+      "bounds_godot": {
+        "min": [
+          -0.1444559395313263,
+          -0.6242249608039856,
+          -0.041810937225818634
+        ],
+        "max": [
+          0.15299999713897705,
+          0.0,
+          0.061000000685453415
+        ]
+      },
+      "size_m": [
+        0.29745593667030334,
+        0.6242249608039856,
+        0.10281093791127205
+      ],
+      "surface_area_m2": 0.375,
+      "albedo_image_sizes": [
+        [
+          1254,
+          1254
+        ]
+      ],
+      "topology": {
+        "components": 25,
+        "largest_component_area_fraction": 0.2233,
+        "boundary_edge_fraction": 0.0
+      },
+      "uv_density_px_m": {
+        "p10": 1288.82,
+        "median": 1959.92
+      },
+      "material_density_px_m": {
+        "Ochre textile": {
+          "p10": 1661.08,
+          "median": 2069.54
+        },
+        "Split bamboo": {
+          "p10": 801.51,
+          "median": 1288.82
+        },
+        "Oiled hardwood": {
+          "p10": 4054.23,
+          "median": 5641.56
+        }
+      },
+      "node_density_px_m": {
+        "Sunflower_charm": 1959.92
+      },
+      "untextured_area_fraction": 0.1847,
+      "inherited_pbr_maps": 0,
+      "metallic_max": 0
+    },
+    "Y09_path_lamp": {
+      "id": "Y09_path_lamp",
+      "sha256": "1e4929568caa0c38c2f24c1144e6782d58c9c2b06e179eadbb38856aa06d556b",
+      "source_mtime": 1798306472.6458921,
+      "triangles": 4412,
+      "bounds_godot": {
+        "min": [
+          -0.24342627823352814,
+          0.0,
+          -0.23766657710075378
+        ],
+        "max": [
+          0.24377620220184326,
+          1.2740000486373901,
+          0.23805317282676697
+        ]
+      },
+      "size_m": [
+        0.4872024804353714,
+        1.2740000486373901,
+        0.47571974992752075
+      ],
+      "surface_area_m2": 4.28,
+      "albedo_image_sizes": [
+        [
+          1254,
+          1254
+        ]
+      ],
+      "topology": {
+        "components": 44,
+        "largest_component_area_fraction": 0.1194,
+        "boundary_edge_fraction": 0.0
+      },
+      "uv_density_px_m": {
+        "p10": 1061.76,
+        "median": 3227.31
+      },
+      "material_density_px_m": {
+        "Stone footing": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Oiled hardwood": {
+          "p10": 1199.37,
+          "median": 3812.58
+        },
+        "Rattan": {
+          "p10": 3264.55,
+          "median": 3401.48
+        },
+        "Frosted core": {
+          "p10": 1061.76,
+          "median": 1061.76
+        },
+        "Timber": {
+          "p10": 3278.44,
+          "median": 3337.64
+        }
+      },
+      "node_density_px_m": {
+        "Cane_path_light": 3227.31
+      },
+      "untextured_area_fraction": 0.3473,
       "inherited_pbr_maps": 0,
       "metallic_max": 0
     }

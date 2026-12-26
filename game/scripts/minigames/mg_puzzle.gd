@@ -32,10 +32,10 @@ var _auto_cursor_velocity := 10.0
 
 func mg_info() -> Dictionary:
 	return {
-		"title": "晴町地图拼图",
+		"title": "榕湾地图拼图",
 		"subtitle": "搬家时散开的地图，能帮忙拼好吗？",
 		"rules": [
-			"把 15 块地图滑回原位，让晴町重新连在一起。",
+			"把 15 块地图滑回原位，让榕湾重新连在一起。",
 			"点击与空格同行或同列的拼块，可以一次推动一整排。",
 			"右边有完整地图；按 H 可以查看拼块编号。",
 			"240 秒内完成得分更高，移动次数越少越好。"
@@ -120,7 +120,7 @@ func mg_build(_stage: Control) -> void:
 	reference.add_theme_stylebox_override("panel", UIKitStyles.surface("modal",0))
 	reference.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	stage.add_child(reference)
-	var title := UITheme.label("搬家前的晴町", 34, UITheme.INK)
+	var title := UITheme.label("搬家前的榕湾", 34, UITheme.INK)
 	title.position = Vector2(1016, 82)
 	title.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	stage.add_child(title)
@@ -142,7 +142,7 @@ func mg_build(_stage: Control) -> void:
 	thumb.stretch_mode = TextureRect.STRETCH_SCALE
 	thumb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	stage.add_child(thumb)
-	var note := UITheme.label("樱花树在中央，商店街在北边。", 25, UITheme.INK_SOFT)
+	var note := UITheme.label("樱花树在中央，老街在北边。", 25, UITheme.INK_SOFT)
 	note.position = Vector2(970, 572)
 	note.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	stage.add_child(note)
@@ -282,7 +282,7 @@ func _solve() -> void:
 	_queue.clear()
 	var seconds := ceili(240.0 - time_left)
 	set_score(_solved_score(_moves, seconds))
-	set_status("晴町的地图复原了！")
+	set_status("榕湾的地图复原了！")
 	sfx("solved")
 	pop_text("地图复原啦！", Vector2(375, 335), UITheme.GOOD, 43)
 	_full_map.visible = true
@@ -301,7 +301,7 @@ func _solve() -> void:
 func mg_time_up() -> void:
 	if not _solved:
 		set_score(25 * _right_count(_board))
-		set_status("时间到，晴町还留着一点小秘密。")
+		set_status("时间到，榕湾还留着一点小秘密。")
 		sfx("miss")
 	end_round()
 

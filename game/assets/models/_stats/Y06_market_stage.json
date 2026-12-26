@@ -1,0 +1,16 @@
+{
+ "id": "Y06_market_stage",
+ "src": "raw/rongwan/exports/Y06_market_stage.glb",
+ "provider": "Rongwan Blender workshop / project materials",
+ "preserve_parts": true,
+ "origin_preserved": true,
+ "tris": 21282,
+ "bytes": 4742384,
+ "tex": 1254,
+ "godot_size_m_xyz": [
+  3.9392,
+  4.3331,
+  4.1196
+ ],
+ "sha256": "dfaba8e3a56ff14943416bf345e85d66f549fae132a80a5e047bf50f14c38018"
+}

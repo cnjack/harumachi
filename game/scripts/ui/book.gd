@@ -1,6 +1,6 @@
 class_name BookPanel
 extends RefCounted
-## v0.6 图鉴: achievements (成就), 晴町旧物 keepsakes, crops and dishes the player has made.
+## v0.6 图鉴: achievements (成就), 榕湾旧物 keepsakes, crops and dishes the player has made.
 ## Opened with K or from the pause menu; one modal with four tabs.
 
 var ui: GameUI
@@ -9,7 +9,7 @@ var _body: Control
 var _detail: Label
 var _pic: TextureRect
 var _count: Label
-const TABS := [["notes", "手账"], ["ach", "成就"], ["col", "晴町旧物"], ["crops", "作物"], ["dishes", "料理"], ["fish", "鱼类"], ["homage", "远方小记"]]
+const TABS := [["notes", "手账"], ["ach", "成就"], ["col", "榕湾旧物"], ["crops", "作物"], ["dishes", "料理"], ["fish", "鱼类"], ["homage", "远方小记"]]
 
 
 func _init(root: GameUI) -> void:
@@ -24,7 +24,7 @@ func open(tab: String = "") -> void:
 	v.add_theme_constant_override("separation", 10)
 	p.add_child(v)
 	var top := HBoxContainer.new()
-	top.add_child(ui._header("晴町图鉴", "book"))
+	top.add_child(ui._header("榕湾图鉴", "book"))
 	var spc := Control.new()
 	spc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(spc)
@@ -116,7 +116,7 @@ func _refresh() -> void:
 				var definition:Dictionary=G.fish_db[fish_id]
 				var caught:=int(G.fishing.caught.get(fish_id,0))
 				var waters:Array=[]
-				for habitat:String in definition.habitats:waters.append("晴川" if habitat=="river" else "镜波湖")
+				for habitat:String in definition.habitats:waters.append("榕湾河" if habitat=="river" else "镜波湖")
 				var hours:Array=[]
 				for interval:Array in definition.hours:hours.append("%02d:00–%02d:00" % [int(interval[0]),int(interval[1])])
 				var detail:="%s\n%s\n常见时间：%s\n%s\n钓起 %d 条 · 最长 %.1f cm" % [G.item_name(fish_id)," / ".join(waters),"、".join(hours),definition.desc,caught,float(G.fishing.best_cm.get(fish_id,0))]
@@ -128,7 +128,7 @@ func _refresh() -> void:
 				var r: Dictionary = G.recipes_db[rid]
 				var out: String = r.output.keys()[0]
 				var n := int(G.zukan.dishes.get(rid, 0))
-				var where: String = {"kitchen": "家里的厨房", "oven": "莲的烤箱", "mill": "石磨"}.get(str(r.station), "")
+				var where: String = {"kitchen": "家里的厨房", "oven": "阿松的烤箱", "mill": "石磨"}.get(str(r.station), "")
 				grid.add_child(_item_tile(out, n > 0, "%s　在%s做过 %d 次" % [G.item_name(out), where, n] if n > 0 else "还没做过（%s）" % where))
 
 
@@ -194,7 +194,7 @@ func _keepsake_tile(c: Dictionary) -> Control:
 		_pic.texture = tex if got else null
 		_detail.text = "%s\n%s" % [c.name, c.text] if got else "这一页还空着。现在的约定和去处可以在 J 查看。"
 		if got and c.id == "col_photo_new":
-			_detail.text += "\n第 %d 天，和澪在水槽旁合影。" % int(GameState.flags.get("photo_taken_day", GameState.collection[c.id]))
+			_detail.text += "\n第 %d 天，和玉香在水槽旁合影。" % int(GameState.flags.get("photo_taken_day", GameState.collection[c.id]))
 	b.mouse_entered.connect(show)
 	b.pressed.connect(show)
 	return b
@@ -213,7 +213,7 @@ func _notes() -> void:
 	var workshop: Dictionary = WorkshopProject.state()
 	if workshop.phase != "invitation":
 		any_note = true
-		var craft_note := UITheme.label("代表灯笼 · %s\n%s灯体；空决定用途；接头%d/3\n用途：%s；纸面：%s；现场：%s" % [{"assembly": "固定接头", "assembled": "待试挂", "tested": "试挂后待决定", "retained": "方案已收好"}.get(str(workshop.phase), "待商量"), "空组装" if workshop.maker == "player" else "街坊准备" if workshop.maker == "town" else "尚未完成", int(workshop.joints), "入口指路" if workshop.purpose == "guide" else "树下碰头", "榉叶" if workshop.pattern == "leaf" else "水纹", "已实际安装" if not workshop.installed.is_empty() else "尚未安装"], 24)
+		var craft_note := UITheme.label("代表灯笼 · %s\n%s灯体；林川决定用途；接头%d/3\n用途：%s；纸面：%s；现场：%s" % [{"assembly": "固定接头", "assembled": "待试挂", "tested": "试挂后待决定", "retained": "方案已收好"}.get(str(workshop.phase), "待商量"), "林川组装" if workshop.maker == "player" else "街坊准备" if workshop.maker == "town" else "尚未完成", int(workshop.joints), "入口指路" if workshop.purpose == "guide" else "树下碰头", "榕叶" if workshop.pattern == "leaf" else "水纹", "已实际安装" if not workshop.installed.is_empty() else "尚未安装"], 24)
 		craft_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		_body.add_child(craft_note)
 	for id: String in DailyLife.IDS:
@@ -224,10 +224,10 @@ func _notes() -> void:
 		if id == "meal" and DailyLife.done(id):
 			line += " · 吃了一份，收好另一份" if life.get("ate", false) else " · 两份都包好了"
 		elif id == "tea" and DailyLife.done(id):
-			line += " · 和春一起喝过麦茶"
+			line += " · 和春婆婆一起喝过麦茶"
 		elif id == "card" and DailyLife.done(id):
 			var card_choice: int = int(life.get("choice", 2))
-			line += {0: " · 帮莲扶正纸牌", 1: " · 尝过莲的小面包", 2: " · 和莲聊过纸牌", 3: " · 首次集市已经一起开过"}.get(card_choice, " · 记下了这次见面")
+			line += {0: " · 帮阿松扶正纸牌", 1: " · 尝过阿松的小面包", 2: " · 和阿松聊过纸牌", 3: " · 首次集市已经一起开过"}.get(card_choice, " · 记下了这次见面")
 		else: line += " · " + DailyLife.hint(id)
 		var label := UITheme.label(line, 24)
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -243,7 +243,7 @@ func _notes() -> void:
 			_detail.text = str(memory.text))
 		_body.add_child(entry)
 	if not any_note:
-		var empty_note := "刚到晴町。先把行李放好，给自己弄点吃的。" if GameState.qstate("Q00") != "done" else "手账还没记下新的生活片段。找到过的旧物可以在旁边查看。"
+		var empty_note := "刚到榕湾。先把行李放好，给自己弄点吃的。" if GameState.qstate("Q00") != "done" else "手账还没记下新的生活片段。找到过的旧物可以在旁边查看。"
 		_body.add_child(UITheme.label(empty_note, 24, UITheme.INK_SOFT))
 	_detail.text = "生活里的选择慢慢记在这里。回想只翻看已经呈现的内容。"
 

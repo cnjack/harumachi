@@ -108,7 +108,7 @@ func together() -> bool:
 func prompt() -> String:
 	if not together():return ""
 	if facts().helped:return "看看苗台留出的空处" if placed_now else "苗台又放了东西 · 可以看看"
-	return "春和小葵在看苗 · 可以问一句"
+	return "春婆婆和豆豆在看苗 · 可以问一句"
 
 func _process(delta: float) -> void:
 	if not is_instance_valid(s) or not is_instance_valid(bubble):return
@@ -135,7 +135,7 @@ func _process(delta: float) -> void:
 		ambient_faces.clear()
 	bubble.visible=show_exchange
 	if bubble.visible:
-		bubble.text="小葵：现在能浇水吗？\n春：先摸摸土，湿着就先不浇。"
+		bubble.text="豆豆：现在能浇水吗？\n春婆婆：先摸摸土，湿着就先不浇。"
 	if not active:sync_tray()
 
 func readable() -> bool:
@@ -172,7 +172,7 @@ func handle() -> void:
 		s.npcs[who].face(s.player.global_position)
 	await Story.CONVERSATION.introduce(s,"haru")
 	if not GameState.flags.get("met_aoi",false) and together():
-		await _say("aoi","happy","你就是新搬来的邻居？我叫小葵！是春奶奶的孙女，暑假来晴町住！")
+		await _say("aoi","happy","你就是新搬来的邻居？我叫豆豆！是春婆婆的孙女，暑假来榕湾住！")
 		if together():
 			GameState.flags["met_aoi"]=true
 			GameState.state_changed.emit()
@@ -180,7 +180,7 @@ func handle() -> void:
 		if placed_now:await _say("haru","neutral","上回留的空处还在。照苗不必每天多浇一点，先看看土就好。")
 		else:await _say("haru","neutral","苗台上又放了东西。上回留空的办法还记得，今天先按现在的地方慢慢做。")
 	else:
-		await _say("aoi","neutral","春奶奶说，不能看见苗就浇水。我还以为多一点总是好的。")
+		await _say("aoi","neutral","春婆婆说，不能看见苗就浇水。我还以为多一点总是好的。")
 		await _say("haru","neutral","这几棵先让我照看。想帮忙，就先摸摸土。杯子倒占了手边的地方。")
 		var choice: int=await s.ui.choose(["问问怎么知道土还湿着","托盘往里挪一点，留出手边","托盘挪到另一头，多留一块空面","先去忙自己的事"])
 		if choice==0 and together():

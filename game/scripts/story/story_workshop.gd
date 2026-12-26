@@ -10,7 +10,7 @@ func handles(id: String) -> bool:
 
 func prompt(id: String) -> Variant:
 	if not handles(id): return null
-	return {"center_door": "走进社区工作间", "workroom_sign": "看看活动标牌", "workroom_exit": "回到街上", "workroom_archive": "翻看储物架上的账本", "workroom_table": "制作这一盏代表灯笼", "workroom_lantern_test": "亮灯试挂 · 看朝向和净空", "festival_work": "带这一盏到夏祭现场"}.get(id, "")
+	return {"center_door": "走进社区工作间", "workroom_sign": "看看活动标牌", "workroom_exit": "回到街上", "workroom_archive": "翻看储物架上的账本", "workroom_table": "制作这一盏代表灯笼", "workroom_lantern_test": "亮灯试挂 · 看朝向和净空", "festival_work": "带这一盏到夜市现场"}.get(id, "")
 
 func handle(id: String) -> void:
 	match id:
@@ -43,12 +43,12 @@ func site() -> void:
 
 func _archive() -> void:
 	var p: Dictionary = WorkshopProject.state()
-	var page: int = await s.ui.choose(["翻用具清单，看看灯笼怎么用", "翻木料与花火的那一页", "收好账本，之后再看"])
+	var page: int = await s.ui.choose(["翻用具清单，看看灯笼怎么用", "翻木料与烟花的那一页", "收好账本，之后再看"])
 	if page == 2: return
 	if page == 0:
-		await s.ui.show_notice("健一的账本 · 用具", ["灯笼二十盏，春负责糊。", "旧的灯笼除了照亮庭院，也挂在树下，方便约人碰头。", "今年做一盏样灯，先看看从来路能否看见、走过时会不会碰到。"])
+		await s.ui.show_notice("老梁的账本 · 用具", ["灯笼二十盏，春婆婆负责糊。", "旧的灯笼除了照亮庭院，也挂在树下，方便约人碰头。", "今年做一盏样灯，先看看从来路能否看见、走过时会不会碰到。"])
 	else:
-		await s.ui.show_notice("健一的账本 · 场地", ["盆舞台的木料、屋台排班、花火申请，分开记在几栏。", "最后一页停在2011年7月，后面全是空白。", "今年的场地已经不同。旧图纸能参考，走道还得按现在的桌椅留。"])
+		await s.ui.show_notice("老梁的账本 · 场地", ["木舞台的木料、小吃摊排班、烟花申请，分开记在几栏。", "最后一页停在2011年7月，后面全是空白。", "今年的场地已经不同。旧图纸能参考，走道还得按现在的桌椅留。"])
 	if not p.archive_seen.has(page): p.archive_seen.append(page)
 	GameState.save_game()
 	if GameState.at_step("Q11", "find_notebook"):
@@ -57,15 +57,15 @@ func _archive() -> void:
 func _table() -> void:
 	var p: Dictionary = WorkshopProject.state()
 	if p.phase == "invitation" and GameState.qstate("Q11") != "done":
-		await s.say("narrator", "", "账本还没给春和澪看。先问问，今年缺哪样东西。")
+		await s.say("narrator", "", "账本还没给春婆婆和玉香看。先问问，今年缺哪样东西。")
 		return
 	if p.phase == "invitation":
-		await s.say("narrator", "", "纸签上写着：先做一盏样灯，其余街坊来糊。和纸一张、竹篾一份都留好了，没做完的可以放工作台上。")
+		await s.say("narrator", "", "纸签上写着：先做一盏样灯，其余街坊来糊。棉纸一张、竹篾一份都留好了，没做完的可以放工作台上。")
 		var mode: int = await s.ui.choose(["自己对齐，扣好三个接头", "请街坊做灯体，我来试挂", "之后再来"])
 		if mode == 2: return
 		var purpose: int = await s.ui.choose(["挂树下，碰头时好认", "挂入口，让来的人看见", "之后再决定"])
 		if purpose == 2: return
-		var pattern: int = await s.ui.choose(["暖黄和纸 · 榉叶", "浅蓝和纸 · 水纹", "之后再决定"])
+		var pattern: int = await s.ui.choose(["暖黄棉纸 · 榕叶", "浅蓝棉纸 · 水纹", "之后再决定"])
 		if pattern == 2: return
 		var why: String = WorkshopProject.start("hand" if mode == 0 else "plan", "meeting" if purpose == 0 else "guide", "leaf" if pattern == 0 else "wave")
 		if why != "": await s.say("narrator", "", why); return
@@ -115,4 +115,4 @@ func _test(outdoor: bool) -> void:
 	var choice: int = await s.ui.choose(["就这样挂", "之后再调整"])
 	if choice == 0:
 		var retained: String = WorkshopProject.retain()
-		await s.say("narrator", "", retained if retained != "" else "灯收好了。跟澪说说挂在哪儿，到夏祭再带来。")
+		await s.say("narrator", "", retained if retained != "" else "灯收好了。跟玉香说说挂在哪儿，到夜市再带来。")

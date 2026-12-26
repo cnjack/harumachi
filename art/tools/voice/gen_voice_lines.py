@@ -21,7 +21,7 @@ FF = "/opt/homebrew/bin/ffmpeg"
 SR = 24000
 # characters the TTS does not know, replaced by a common character with the same reading (the clip's
 # file name still comes from the original text, so the game finds it)
-PRON = {"澪": "玲", "晴町": "晴挺"}     # names the TTS does not know: 澪 líng, 町 tǐng
+PRON = {}  # The new cast and place names use common readings.
 MOOD = {"happy": "，语气开心，带着笑意。", "sad": "，语气有点难过，轻声慢慢说。", "surprised": "，语气惊讶。", "neutral": ""}
 PAT = re.compile(r'(?:_say|say)\(\s*"(\w+)"\s*,\s*"(\w*)"\s*,\s*"((?:[^"\\]|\\.)*)"\s*\)')
 

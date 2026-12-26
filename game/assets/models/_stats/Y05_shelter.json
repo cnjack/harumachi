@@ -1,0 +1,16 @@
+{
+ "id": "Y05_shelter",
+ "src": "raw/rongwan/exports/Y05_shelter.glb",
+ "provider": "Rongwan Blender workshop / project materials",
+ "preserve_parts": true,
+ "origin_preserved": true,
+ "tris": 4594,
+ "bytes": 3641492,
+ "tex": 1254,
+ "godot_size_m_xyz": [
+  2.7169,
+  2.9314,
+  1.9249
+ ],
+ "sha256": "84eb2e6167582c12772960ce7ab3bc44d2880fffa1c464dc51b6a90f3e3dc156"
+}

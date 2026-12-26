@@ -104,8 +104,8 @@ func prepare(model: Node3D) -> void:
 	var front_delta: PackedVector3Array = built.front_delta
 	var back_delta: PackedVector3Array = built.back_delta
 	var relative: bool = original.blend_shape_mode == Mesh.BLEND_SHAPE_MODE_RELATIVE
-	var material: BaseMaterial3D = mesh.get_active_material(0) as BaseMaterial3D
-	var atlas: Image = material.albedo_texture.get_image()
+	var atlas_texture := preload("res://scripts/characters/rongwan_cloth.gd").original_atlas(mesh)
+	var atlas: Image = atlas_texture.get_image()
 	if atlas.is_compressed(): atlas.decompress()
 	var height := 0.0
 	for point: Vector3 in positions: height = maxf(height, point.y)

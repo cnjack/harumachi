@@ -174,7 +174,7 @@ func handle(point: Interactable) -> void:
 		GameState.toast.emit("坐着歇一会儿 · E或Esc站起来")
 		return
 	if point.id.begins_with("public_reading"):
-		await s.say("narrator","","《晴町小志》翻到了旧车站那一页：夏天的末班车晚半小时，好让看完烟火的人慢慢走回来。页角还夹着一片干叶。")
+		await s.say("narrator","","《榕湾小志》翻到了旧车站那一页：夏天的末班车晚半小时，好让看完烟火的人慢慢走回来。页角还夹着一片干叶。")
 	elif point.id=="public_shared_seat":
 		await news()
 	else:
@@ -200,5 +200,5 @@ func handle(point: Interactable) -> void:
 	GameState.toast.emit("坐着歇一会儿 · E或Esc站起来")
 
 func news() -> void:
-	var notice: String=["图书交换：看完的书请放回窗边书架，扉页写了名字的先别带走。","周日下午修伞。坏伞和松了把手的篮子，都可以带来一起想办法。","茶水角今天用的是和子阿姨送来的焙茶。杯子不够时，请把洗好的倒扣晾着。"][posmod(GameState.day-1,3)]
+	var notice: String=["图书交换：看完的书请放回窗边书架，扉页写了名字的先别带走。","周日下午修伞。坏伞和松了把手的篮子，都可以带来一起想办法。","茶水角今天用的是兰姨送来的焙茶。杯子不够时，请把洗好的倒扣晾着。"][posmod(GameState.day-1,3)]
 	await s.say("narrator","","《街坊小报》\n"+notice)

@@ -23,12 +23,12 @@ func prompt(id: String) -> Variant:
 		"life_tea":
 			if DailyLife.done("tea") and not GameState.inventory.is_empty():
 				for item: String in DailyLife.FISH_DISHES:
-					if GameState.count(item)>0 and DailyLife.can_share(item) and _present("haru"): return "春的麦茶 · 分一份鱼料理"
-			return "春的麦茶 · 聊聊一碗小菜" if NeighbourMeals.can_offer() or not NeighbourMeals.current().is_empty() else "春的麦茶 · 育苗台旁"
+					if GameState.count(item)>0 and DailyLife.can_share(item) and _present("haru"): return "春婆婆的麦茶 · 分一份鱼料理"
+			return "春婆婆的麦茶 · 聊聊一碗小菜" if NeighbourMeals.can_offer() or not NeighbourMeals.current().is_empty() else "春婆婆的麦茶 · 育苗台旁"
 		"life_bakery_card":
-			if not DailyLife.done("card") and s.main.shopkeeper_present("bakery"): return "莲在店里 · 从正门进去找他"
-			return "看看莲的小纸牌"
-		"life_bakery_card_in": return "看看莲的小纸牌"
+			if not DailyLife.done("card") and s.main.shopkeeper_present("bakery"): return "阿松在店里 · 从正门进去找他"
+			return "看看阿松的小纸牌"
+		"life_bakery_card_in": return "看看阿松的小纸牌"
 	return null
 
 
@@ -103,7 +103,7 @@ func _pantry() -> void:
 		return
 	if not await _allowed("meal"):
 		return
-	await _say("narrator", "", "碗柜旁压着一张便笺：“米和盐留了一小包。安顿好，先吃点东西。——和子”")
+	await _say("narrator", "", "碗柜旁压着一张便笺：“米和盐留了一小包。安顿好，先吃点东西。——兰姨”")
 	await _say("sora", "neutral", "刚好两份。先吃一份，另一份包起来。")
 	var pick: int = await s.ui.choose(["拿米和盐，去做饭", "先安顿，改天再做"])
 	if pick != 0:
@@ -204,7 +204,7 @@ func _tea() -> void:
 		if not dishes.is_empty():
 			topics.append("和春分一份鱼料理")
 			actions.append("fish")
-		if new_meal:topics.append("春的一碗小菜");actions.append("neighbour")
+		if new_meal:topics.append("春婆婆的一碗小菜");actions.append("neighbour")
 		if own_side:topics.append("吃带来的饭菜");actions.append("own_side")
 		if rice_ready:topics.append("在杯边吃自己带来的饭团");actions.append("rice")
 		if not previous.is_empty():topics.append("继续晚会杯边那一份");actions.append("previous")
@@ -235,7 +235,7 @@ func _tea() -> void:
 		await s.food_use.haru_followup(previous)
 		return
 	if not _present("haru"):
-		await _say("narrator", "", "托盘先收在育苗台边。春下次在菜圃时，再一起喝一杯。")
+		await _say("narrator", "", "托盘先收在育苗台边。春婆婆下次在菜圃时，再一起喝一杯。")
 		return
 	if DailyLife.done("tea"):
 		if not just_tea and own_side and not new_meal and await s.neighbours.own_meal():return
@@ -245,7 +245,7 @@ func _tea() -> void:
 	if not await _allowed("tea"):
 		return
 	if not GameState.flags.get("met_haru", false):
-		await _say("haru", "happy", "我是春，庭院里的花都是我照看的。先喝一口麦茶吧。")
+		await _say("haru", "happy", "我是春婆婆，庭院里的花都是我照看的。先喝一口麦茶吧。")
 		GameState.flags["met_haru"] = true
 	await _say("haru", "neutral", "这壶是我早上泡的。冰的在这边，还有一杯没放冰。")
 	var temperature: int = int(DailyLife.event("tea").get("temperature", -1))
@@ -278,7 +278,7 @@ func _tea() -> void:
 		if GameState.at_step("Q03", "talk_haru"):
 			await s._i_haru()
 		elif GameState.qstate("Q03") == "locked":
-			await _say("haru", "happy", "想学就来找我。澪那张清单也写着菜圃，你方便时先看看。")
+			await _say("haru", "happy", "想学就来找我。玉香那张清单也写着菜圃，你方便时先看看。")
 		else:
 			await _say("haru", "happy", "菜圃就在那边，按自己的时间来就行。想问什么再来找我。")
 	else:
@@ -299,7 +299,7 @@ func _card() -> void:
 			if s.main.in_room and s.main.room_kind == "bakery":
 				await _say("ren", "happy", "今天切了一小份试吃，坐着也能尝。")
 			else:
-				await _say("ren", "happy", "我是莲，旁边这家面包店的。今天切了一小份试吃，坐着也能尝。")
+				await _say("ren", "happy", "我是阿松，旁边这家面包店的。今天切了一小份试吃，坐着也能尝。")
 			GameState.flags["met_ren"] = true
 		else:
 			await _say("ren", "happy", "今天切了一小份试吃，坐着也能尝。")

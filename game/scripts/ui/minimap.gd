@@ -14,7 +14,7 @@ func setup(owner_main: Node) -> void:
 	var header:=Panel.new();header.size=Vector2(286,38);header.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	header.add_theme_stylebox_override("panel",UITheme.paper("hud",0));add_child(header)
 	var map_icon:=UITheme.icon("map",23);map_icon.position=Vector2(13,7);add_child(map_icon)
-	_title=UITheme.label("晴町",19);_title.position=Vector2(44,6);add_child(_title)
+	_title=UITheme.label("榕湾",19);_title.position=Vector2(44,6);add_child(_title)
 	var header_button:=Button.new();header_button.text="M";header_button.position=Vector2(246,5);header_button.size=Vector2(28,28)
 	header_button.add_theme_font_size_override("font_size",16);header_button.focus_mode=Control.FOCUS_NONE
 	UIKitComponents.style_button(header_button,"icon",true)
@@ -41,9 +41,9 @@ func setup(owner_main: Node) -> void:
 func _process(_delta: float) -> void:
 	if main==null:return
 	visible=not main.in_room and main.ui.modal=="" and not main.story.cutscene
-	_title.text="镜波湖水岸" if main.world.region=="farm" and canvas.local_player().x>70 else ("晴川与农园" if main.world.region=="farm" else "晴町街巷")
+	_title.text="镜波湖水岸" if main.world.region=="farm" and canvas.local_player().x>70 else ("榕湾河与农园" if main.world.region=="farm" else "榕湾街巷")
 	var target: Dictionary=MapPlaces.next_target(main)
-	if target.is_empty():_destination.text="随处走走，看看晴町。"
+	if target.is_empty():_destination.text="随处走走，看看榕湾。"
 	else:
 		var distance: float=main.player.global_position.distance_to(MapPlaces.world_position(target))
 		_destination.text="%s  ·  %s"%[target.name,"已到附近" if distance<3 else "%d m"%roundi(distance)]

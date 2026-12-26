@@ -1,6 +1,6 @@
 class_name FarmBuilder
 extends Node3D
-## 河边市民农园: the riverside allotment reached from the east end of the main street.
+## 河边农园: the riverside allotment reached from the east end of the main street.
 ## A separate walkable region far east of the town (the town is hidden while the player is here).
 ## Local axes: +Z is south toward the river, the entrance path comes in from the west.
 
@@ -37,8 +37,8 @@ const DECOR := [
 	["D09_log_pile", -15.2, -9.8, 10.0, 1, 1.0], ["D06_well", -15.5, 6.8, 180.0, 1, 1.0],
 	["D12_flower_planter", 4.3, 3.3, 180.0, 1, 1.0], ["D12_flower_planter", -23.4, -2.9, 0.0, 1, 1.0],
 	["D10_rocks", -24.2, 9.6, 40.0, 1, 1.1], ["D10_rocks", 14.6, 9.9, 200.0, 1, 0.9], ["D10_rocks", 22.3, -7.2, 90.0, 1, 1.2],
-	["D10_rocks", -9.0, 27.4, 120.0, 1, 1.0], ["D05_hokora", -6.6, 26.2, 180.0, 1, 1.0], ["D04_stone_lantern", -4.6, 25.9, 180.0, 1, 1.0],
-	["D04_stone_lantern", 4.4, 25.9, 180.0, 1, 1.0],
+	["D10_rocks", -9.0, 27.4, 120.0, 1, 1.0], ["Y05_shelter", -6.6, 26.2, 180.0, 1, 1.0], ["Y09_path_lamp", -4.6, 25.9, 180.0, 1, 1.0],
+	["Y09_path_lamp", 4.4, 25.9, 180.0, 1, 1.0],
 	["D11_reeds", -20.0, 13.2, 0.0, 0, 1.0], ["D11_reeds", -12.8, 13.3, 70.0, 0, 0.9], ["D11_reeds", -6.4, 13.2, 140.0, 0, 1.1],
 	["D11_reeds", 5.6, 13.3, 30.0, 0, 1.0], ["D11_reeds", 13.2, 13.2, 200.0, 0, 0.9], ["D11_reeds", 19.4, 13.3, 90.0, 0, 1.0],
 	["D11_reeds", -16.8, 20.8, 10.0, 0, 1.0], ["D11_reeds", -9.4, 20.8, 250.0, 0, 0.9], ["D11_reeds", 9.2, 20.8, 120.0, 0, 1.1],
@@ -206,7 +206,7 @@ func _field() -> void:
 	var sign: Node3D=ModularProps.part(wb,self,"MS03_garden_board","FarmNameSign",Vector3(-21.5,0,-2.4))
 	if sign:
 		sign.set_meta("decorated_sign",true)
-		ModularProps.engrave(sign,"晴町 市民农园",Vector4(.02,1.05,.80,.25),true,.65)
+		ModularProps.engrave(sign,"榕湾 河边菜园",Vector4(.02,1.05,.80,.25),true,.65)
 
 
 func _buildings() -> void:
@@ -253,6 +253,20 @@ func _greenhouse(at: Vector3) -> void:
 
 
 func _greenery() -> void:
+	# The refuge sits on the far bank. Keep the centre of the path and the
+	# approach to the plaque clear for the capsule and for photography.
+	for bed: Array in [[-9.4,28.7,1.27],[-10.4,28.1,.87],[-7.9,29.4,1.37],[-4.8,28.6,1.1],[-3.9,28.7,.77],[-11.9,29.6,1.43]]:
+		var base := Vector2(bed[0],bed[1])
+		var level := LakesideLayout.height_at(base)
+		var banana := wb.spawn("Y02_banana",Vector3(base.x,level,base.y),base.x*130,0,self,bed[2])
+		WorldBuilder.rest_on_terrain(banana,level,.02)
+		WorldBuilder.make_sway(banana,.016,1.2)
+		wb._trunk_collider(banana,.13)
+	for point in [Vector2(-12,30.1), Vector2(-5.2,30.7)]:
+		var level := LakesideLayout.height_at(point)
+		var grove := wb.spawn("T09_bamboo_grove",Vector3(point.x,level,point.y),point.y*10,0,self,1.46)
+		WorldBuilder.rest_on_terrain(grove,level)
+		wb._trunk_collider(grove,.35)
 	for t in [[-19.0, -12.0, 0.62], [17.5, -12.5, 0.56], [-25.0, 6.5, 0.5], [23.0, 6.0, 0.52], [-6.0, -15.0, 0.6],
 			[-17.0, 26.0, 0.66], [22.0, 27.0, 0.6], [3.5, 30.0, 0.55]]:
 		var tree := wb.spawn("T01_courtyard_tree", Vector3(t[0], 0, t[1]), randf() * 360.0, 0, self, t[2])
@@ -410,10 +424,10 @@ var gate_lights: Array[OmniLight3D] = []
 func _label(text: String, pos: Vector3, yaw: float, size: int = 40, parent: Node3D = null, both: bool = true) -> void:
 	for side in ([0.0, PI] if both else [0.0]):
 		var l: Label3D=ClearSignage.label(text,Vector3.ZERO,0.,float(size)*.0036,Color(.3,.2,.12))
-		if text=="晴町 市民农园":ClearSignage.fit(l,Vector2(1.6,.50),.045)
-		if text == "晴町 市民农园":
+		if text=="榕湾 河边菜园":ClearSignage.fit(l,Vector2(1.6,.50),.045)
+		if text == "榕湾 河边菜园":
 			l.name = "GateTitle_farm_%d" % int(side * 100.0)
-		var offset := 0.065 if text == "晴町 市民农园" else 0.035
+		var offset := 0.065 if text == "榕湾 河边菜园" else 0.035
 		l.position = pos + Vector3(sin(yaw + side), 0, cos(yaw + side)) * offset
 		l.rotation.y = yaw + side
 		(parent if parent else self).add_child(l)
@@ -425,7 +439,7 @@ func _landmarks() -> void:
 	if gate:
 		WorldBuilder.add_gate_colliders(gate)
 		SurfaceFinish.decorate_timber(gate)
-	_label("晴町 市民农园", GATE_POS + Vector3(0, WorldBuilder.GATE_TITLE_Y, 0), PI / 2.0, 34)
+	_label("榕湾 河边菜园", GATE_POS + Vector3(0, WorldBuilder.GATE_TITLE_Y, 0), PI / 2.0, 34)
 	for z in [-1.5, 1.5]:
 		var l := OmniLight3D.new()
 		l.position = GATE_POS + Vector3(0, 2.0, z)
@@ -436,7 +450,7 @@ func _landmarks() -> void:
 		gate_lights.append(l)
 		lamp_lights.append(l)
 	var back := Label3D.new()
-	back.text = "← 回晴町"
+	back.text = "← 回榕湾"
 	back.font_size = 72
 	back.pixel_size = 0.006
 	back.billboard = BaseMaterial3D.BILLBOARD_ENABLED
@@ -451,7 +465,7 @@ func _landmarks() -> void:
 		LakesideMaterials.decorate_bridge(sp)
 		# board 0 points +X (into the farm), board 1 -X (back to town), board 2 toward the river
 		SurfaceFinish.decorate_timber(sp)
-		ClearSignage.signpost_text(sp,["菜地 · 温室","回晴町","河边 · 木桥"])
+		ClearSignage.signpost_text(sp,["菜地 · 温室","回榕湾","河边 · 木桥"])
 
 
 func _fest_root(fid: String) -> Node3D:
@@ -481,7 +495,7 @@ func _festival_decor() -> void:
 		mi.position = Vector3(x, h / 2.0, z)
 		parent.add_child(mi)
 	var ob := _fest_root("obon")
-	var bon := WorldBuilder.model_scene("P_chochin_bon")
+	var bon := WorldBuilder.model_scene("Y07_basket_lamp")
 	for x in [-20.0, -14.0, -8.0, -3.2, 3.2, 8.0, 14.0, 20.0]:
 		var z := RIVER[0] - 1.6
 		pole.call(ob, x, z, 2.1)

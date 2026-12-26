@@ -12,7 +12,7 @@ func checks() -> void:
 	var G := GameState
 	if G.qstate("Q16") == "locked" and G.qstate("Q05") == "done" and G.qstate("Q06") == "done":
 		G.quests["Q16"] = {"state": "available", "step": 0}
-		G.toast.emit("莲在面包店留了一张试吃纸签。也可以按 J 查看新委托。")
+		G.toast.emit("阿松在面包店留了一张试吃纸签。也可以按 J 查看新委托。")
 		G.quest_changed.emit("Q16")
 		G.state_changed.emit()
 	if G.at_step("Q16", "bakery_bake") and G.flags.get("bakery_trial_baked", false):
@@ -38,10 +38,10 @@ func prompt(id: String) -> Variant:
 	if not pending(id):
 		return null
 	if id == "stall":
-		return "交给莲这一篮菜 / 卖其他东西"
+		return "交给阿松这一篮菜 / 卖其他东西"
 	if id in ["mio", "haru", "kazuko", "store_counter"]:
-		return "请%s尝尝三明治" % ("和子阿姨" if id in ["kazuko", "store_counter"] else s.npc_name(id))
-	return "和莲聊试做与供货" if GameState.qstate("Q16") != "locked" else "看看柜台旁的试吃纸签"
+		return "请%s尝尝三明治" % ("兰姨" if id in ["kazuko", "store_counter"] else s.npc_name(id))
+	return "和阿松聊试做与供货" if GameState.qstate("Q16") != "locked" else "看看柜台旁的试吃纸签"
 
 
 func handle(id: String) -> void:
@@ -87,10 +87,10 @@ func _ren() -> void:
 		G.add_item("bakery_sample", 3, true)
 		G.flags["bakery_tasters"] = {}
 		G.advance("Q16", "bakery_trial")
-		await s.say("ren", "happy", "切成三小份。澪、春婆婆、和子阿姨，找两个人就好。剩下一份你吃。")
+		await s.say("ren", "happy", "切成三小份。玉香、春婆婆、兰姨，找两个人就好。剩下一份你吃。")
 		return
 	if G.at_step("Q16", "bakery_taste"):
-		await s.say("ren", "neutral", "和子阿姨多半会说好吃。得再找个肯说实话的。")
+		await s.say("ren", "neutral", "兰姨多半会说好吃。得再找个肯说实话的。")
 		return
 	if G.at_step("Q16", "bakery_menu"):
 		await s.say("ren", "neutral", "有人喜欢清爽，有人说切小份好拿。周六，咱们先摆哪一篮？")
@@ -150,10 +150,10 @@ func _taste(who: String) -> void:
 		"haru":
 			await s.say("haru", "happy", "切小一点就好了。坐着吃，也不用两只手都拿着。")
 		"kazuko":
-			await s.say("kazuko", "happy", "好吃！……等等，别光记好吃。让莲少放一点汁，纸袋就不会湿。")
+			await s.say("kazuko", "happy", "好吃！……等等，别光记好吃。让阿松少放一点汁，纸袋就不会湿。")
 	if GameState.flags.get("bakery_tasters", {}).size() >= 2:
 		GameState.advance("Q16", "bakery_taste")
-		GameState.toast.emit("两位街坊尝过了。回面包店和莲定下周六的试吃。")
+		GameState.toast.emit("两位街坊尝过了。回面包店和阿松定下周六的试吃。")
 	GameState.save_game()
 
 
@@ -178,7 +178,7 @@ func _order() -> void:
 
 func _market() -> void:
 	var G := GameState
-	var pick := await s.ui.choose(["把预留的菜交给莲", "这次用店里材料", "改到下一次周六", "先卖其他东西"])
+	var pick := await s.ui.choose(["把预留的菜交给阿松", "这次用店里材料", "改到下一次周六", "先卖其他东西"])
 	if pick == 0:
 		var err := G.bakery_deliver()
 		if err != "":

@@ -17,9 +17,9 @@ func run(story: Story) -> void:
 	panel=s.ui._open_modal("meal_arrangement");s.ui.dim.hide()
 	var box:=VBoxContainer.new();box.custom_minimum_size=Vector2(400,0);box.add_theme_constant_override("separation",10);panel.add_child(box)
 	box.add_child(UITheme.label("给两个人留一块空面",28))
-	box.add_child(UITheme.label("1 春的碗 · 2 自己的碗\nA/D/W/S 移动，也能直接拖碗\n让开茶托盘，两碗不重叠\nR 回到初案 · 合适可直接保留",21))
+	box.add_child(UITheme.label("1 春婆婆的碗 · 2 自己的碗\nA/D/W/S 移动，也能直接拖碗\n让开茶托盘，两碗不重叠\nR 回到初案 · 合适可直接保留",21))
 	status=UITheme.label("",22);status.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;box.add_child(status)
-	for row: Array in [[["春的碗","haru"],["自己的碗","self"]],[["左","left"],["右","right"],["前","up"],["后","down"]],[["回到初案","reset"],["保留摆法","retain"]],[["先收好，之后再摆","leave"]]]:
+	for row: Array in [[["春婆婆的碗","haru"],["自己的碗","self"]],[["左","left"],["右","right"],["前","up"],["后","down"]],[["回到初案","reset"],["保留摆法","retain"]],[["先收好，之后再摆","leave"]]]:
 		var controls:=HBoxContainer.new();controls.add_theme_constant_override("separation",8);box.add_child(controls)
 		for entry: Array in row:
 			var button:=Button.new();button.text=entry[0];button.size_flags_horizontal=Control.SIZE_EXPAND_FILL;var action: String=entry[1];button.pressed.connect(func():act(action));controls.add_child(button)
@@ -82,7 +82,7 @@ func act(action: String) -> void:
 
 func update_status() -> void:
 	var why: String=s.neighbours.view.layout_reason()
-	status.text=("春的碗" if selected==0 else "自己的碗")+"已选中\n"+("取茶空处留好了，可以保留" if why=="" else why)
+	status.text=("春婆婆的碗" if selected==0 else "自己的碗")+"已选中\n"+("取茶空处留好了，可以保留" if why=="" else why)
 	for index in 2:
 		var node: MeshInstance3D=s.neighbours.view.dish.get_node_or_null("Bowl_%d"%index)
 		if node:node.material_override=LivingAction.matte(Color(.91,.83,.46) if selected==index else Color(.92,.96,.98))

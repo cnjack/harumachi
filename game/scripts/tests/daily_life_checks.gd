@@ -205,7 +205,7 @@ func run() -> void:
 	var outside_hint: String = main.ui.obj_text.text
 	var outside_title: String = main.ui.obj_title.text
 	await main.enter_room()
-	t.check("DAILY_LIFE", "leaving and re-entering the house refreshes the meal hint immediately", outside_title == MainlineProgress.season_goal() and main.ui.obj_title.text == outside_title and outside_hint == str(rules.title("meal")) + "：" + str(rules.hint("meal")) and main.ui.obj_text.text == str(rules.title("meal")) + "：沿走廊向左，穿过暖帘就是厨房。" and MainlineProgress.objective().source == "life" and str(rules.state().tracked) == "meal", "outside=%s / inside=%s" % [outside_hint, main.ui.obj_text.text])
+	t.check("DAILY_LIFE", "leaving and re-entering the house refreshes the meal hint immediately", outside_title == MainlineProgress.season_goal() and main.ui.obj_title.text == outside_title and outside_hint == str(rules.title("meal")) + "：" + str(rules.hint("meal")) and main.ui.obj_text.text == str(rules.title("meal")) + "：沿走廊向左，穿过织花门帘就是厨房。" and MainlineProgress.objective().source == "life" and str(rules.state().tracked) == "meal", "outside=%s / inside=%s" % [outside_hint, main.ui.obj_text.text])
 	main.player.global_position = prior_position
 	await t.frames(3)
 	await t.use("life_pantry", [1])

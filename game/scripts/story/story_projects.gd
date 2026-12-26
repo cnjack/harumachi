@@ -10,7 +10,7 @@ func handles(id: String) -> bool:
 
 func prompt(id: String) -> Variant:
 	if not handles(id): return null
-	if id == "opening_paper": return "看看莲的合作纸签" if SummerProjects.phase() == "invitation" else "继续这一小篮的合作"
+	if id == "opening_paper": return "看看阿松的合作纸签" if SummerProjects.phase() == "invitation" else "继续这一小篮的合作"
 	if id == "opening_site": return "看取餐停点 · 试走 · 招待"
 	return "请%s尝这一批小份" % GameState.npc_display("kazuko" if id == "store_counter" else id)
 
@@ -25,7 +25,7 @@ func handle(id: String) -> void:
 
 func _paper() -> void:
 	if not _present("ren"):
-		await s.say("narrator", "", "莲不在柜台旁。纸签放着，下次找他聊。")
+		await s.say("narrator", "", "阿松不在柜台旁。纸签放着，下次找他聊。")
 		return
 	var phase: String = SummerProjects.phase()
 	if phase == "invitation":
@@ -48,11 +48,11 @@ func _paper() -> void:
 		phase = SummerProjects.phase()
 	if phase == "trial":
 		var p: Dictionary = SummerProjects.opening()
-		var prepare: int = await s.ui.choose(["照这张纸签继续做", "换菜单或食材", "把没用的试料还给莲", "之后再来"])
+		var prepare: int = await s.ui.choose(["照这张纸签继续做", "换菜单或食材", "把没用的试料还给阿松", "之后再来"])
 		if prepare == 3: return
 		if prepare == 2:
 			var returned: String = SummerProjects.return_kit()
-			await s.say("narrator", "", returned if returned != "" else "未用的试料还给莲了，想试别的可以再选。")
+			await s.say("narrator", "", returned if returned != "" else "未用的试料还给阿松了，想试别的可以再选。")
 			return
 		if prepare == 1:
 			if p.kit_held: SummerProjects.return_kit()
@@ -70,7 +70,7 @@ func _paper() -> void:
 			await s.say("ren", "happy", "里面的烤箱借你。这份配方不用买卡，烤好切成三小份就行。")
 		return
 	if phase == "feedback":
-		await s.say("ren", "neutral", "找澪、春婆婆、和子阿姨，问两个人就行。带着走和坐着吃，兴许想法不一样。")
+		await s.say("ren", "neutral", "找玉香、春婆婆、兰姨，问两个人就行。带着走和坐着吃，兴许想法不一样。")
 		var choice: int = await s.ui.choose(["带小份去请人尝尝", "收好这批，另试一种", "之后再来"])
 		if choice == 1:
 			SummerProjects.opening().phase = "plan"
@@ -211,7 +211,7 @@ func _site() -> void:
 		elif pick == candidates.size(): await s.say("narrator", "", "合作纸签收好了，谁拿了哪份也记在上面。")
 		else: await s.say("narrator", "", "剩的饭菜已包进背包，可以带回家吃。")
 		return
-	await s.say("narrator", "", "这回的菜单记好了。等夏祭还想做，拿这张纸签去找莲。")
+	await s.say("narrator", "", "这回的菜单记好了。等夜市还想做，拿这张纸签去找阿松。")
 
 func _trial_route(apply_after: bool = true) -> void:
 	if not GameState.seating_ready():
@@ -248,16 +248,16 @@ func _trial_route(apply_after: bool = true) -> void:
 	await s.say("narrator", "", "已经走到摊前了。桌椅再挪的话，记得也走一遍。")
 	if not apply_after: return
 	if SummerProjects.uses_cooperation_mainline() and GameState.phase != "market":
-		await s.say("narrator", "", "路试好了，去跟澪说，约街坊来。等开摊再摆这一篮。")
+		await s.say("narrator", "", "路试好了，去跟玉香说，约街坊来。等开摊再摆这一篮。")
 		return
 	await _apply_basket()
 
 func _apply_basket() -> void:
-	var use: int = await s.ui.choose(["就这样摆，我出这一篮食材", "就这样摆，请莲出这一篮食材", "先挪桌椅，待会儿再备"])
+	var use: int = await s.ui.choose(["就这样摆，我出这一篮食材", "就这样摆，请阿松出这一篮食材", "先挪桌椅，待会儿再备"])
 	if use == 2: return
 	var applied: String = SummerProjects.apply("own" if use == 0 else "shop")
 	if applied != "": await s.say("narrator", "", applied)
-	else: await s.say("narrator", "", "莲烤好这一篮，摊前也留出了位置。街坊来了，就能递给他们。")
+	else: await s.say("narrator", "", "阿松烤好这一篮，摊前也留出了位置。街坊来了，就能递给他们。")
 
 func _deliver(who: String) -> void:
 	var actor: NPC = s.npcs[who]

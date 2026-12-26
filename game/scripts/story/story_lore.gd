@@ -1,6 +1,6 @@
 class_name StoryLore
 extends RefCounted
-## 第三章「停了十五年的夏祭」(Q10–Q15) and the 晴町旧物 keepsakes found around town.
+## 第三章「停了十五年的夜市」(Q10–Q15) and the 榕湾旧物 keepsakes found around town.
 ## The story is in docs/game-design/LORE.md. An interaction goes through this module only when
 ## chapter 3 has something to do with it right now (pending); otherwise the usual handlers run.
 
@@ -71,11 +71,11 @@ func prompt(id: String) -> Variant:
 		"room_closet":
 			return "打开奶奶的箱子" if G.at_step("Q10", "open_box") else "看看壁橱"
 		"zelkova":
-			return "看看庭院的榉树"
+			return "看看庭院的榕树"
 		"farm_logs":
 			return "搬木料" if G.at_step("Q13", "carry_wood") else "看看柴堆"
 		"farm_hokora":
-			return "拜一拜小祠堂"
+			return "看看避雨亭"
 		"center_door":
 			return "去储物间找账本"
 		"board":
@@ -83,15 +83,15 @@ func prompt(id: String) -> Variant:
 		"shop_zakka":
 			return "和阿健聊聊夜市"
 		"shop_florist":
-			return "和千代阿姨聊聊"
+			return "和秀姨聊聊"
 		"library":
 			return "翻翻小书屋的旧书"
 		"farm_shed":
-			return "取下旧花火筒"
+			return "取下旧烟花筒"
 		"farm_bench":
-			return "和田中聊聊错过的花火"
+			return "和岩伯聊聊错过的烟花"
 		"mio":
-			return "和澪约一次树下的晚会" if reunion_pending() else "和澪说话"
+			return "和玉香约一次树下的晚会" if reunion_pending() else "和玉香说话"
 		_:
 			return "和%s说话" % s.npc_name(id) if s.npcs.has(id) else null
 
@@ -179,10 +179,10 @@ func checks() -> void:
 		G.quests["Q14"] = {"state": "available", "step": 0}
 	if not SummerProjects.uses_cooperation_mainline() and G.at_step("Q12", "buy_washi") and G.count("washi") >= LANTERNS:
 		G.advance("Q12", "buy_washi")
-		G.toast.emit("和纸买齐了。去河边农园找田中爷爷要竹篾")
+		G.toast.emit("棉纸买齐了。去河边农园找岩伯要竹篾")
 	if _q("Q14") == "available" and G.festival_now() == "natsumatsuri":
 		G.start_quest("Q14")
-		s.ui.chapter_card("晴町夏祭", "十五年后，庭院里又立起了盆舞台。")
+		s.ui.chapter_card("榕下夜市", "十五年后，庭院里又立起了木舞台。")
 	var at_courtyard: bool = Rect2(-13.0, -5.5, 30.0, 29.5).has_point(Vector2(s.player.global_position.x, s.player.global_position.z))
 	if G.at_step("Q14", "go_fest") and G.festival_now() == "natsumatsuri" and s.main.world.region == "town" and not s.main.in_room and at_courtyard:
 		DailyLife.mark_major("festival:summer_attended")
@@ -190,7 +190,7 @@ func checks() -> void:
 		G.advance("Q14", "go_fest")
 	if G.at_step("Q14", "bon_odori14") and G.flags.get("fest_bon_odori", false):
 		G.advance("Q14", "bon_odori14")
-		G.toast.emit("盆舞跳完了。去找澪吧")
+		G.toast.emit("围圈舞跳完了。去找玉香吧")
 	if G.at_step("Q15", "watch_hanabi") and G.flags.get("fest_hanabi", false) and not s.busy:
 		_hanabi_end.call_deferred()
 
@@ -198,13 +198,13 @@ func _unlock_box() -> void:
 	MainlineProgress.initialize()
 	if (_q("Q00") == "done" or _q("Q05") == "done") and _q("Q10") == "locked":
 		GameState.quests["Q10"] = {"state":"available","step":0}
-		s.ui.panels.card("奶奶留下的箱子", ["卧室壁橱里有写着空的箱子。打开照片，看看奶奶想让你去的地方。"], "quest")
+		s.ui.panels.card("奶奶留下的箱子", ["卧室壁橱里有写着林川的箱子。打开照片，看看奶奶想让你去的地方。"], "quest")
 
 
 # ------------------------------------------------------------------ Q10 奶奶的箱子
 func _reunion() -> void:
 	var G := GameState
-	await _say("mio", "neutral", "夏祭那晚，有些事还没来得及一起做。今晚去树下看看？金鱼摊的水槽还在。")
+	await _say("mio", "neutral", "夜市那晚，有些事还没来得及一起做。今晚去树下看看？金鱼摊的水槽还在。")
 	var choice := await s.ui.choose(["今晚一起去", "之后再约"])
 	if choice != 0:
 		await _say("mio", "happy", "好。这次慢慢来，什么时候想去了就找我。")
@@ -218,7 +218,7 @@ func _reunion() -> void:
 	if G.at_step("Q14", "go_fest"):
 		G.advance("Q14", "go_fest")
 	if G.at_step("Q14", "bon_odori14"):
-		await _say("mio", "neutral", "盆舞下次再学。今天，先把金鱼和照片补上。")
+		await _say("mio", "neutral", "围圈舞下次再学。今天，先把金鱼和照片补上。")
 		G.advance("Q14", "bon_odori14")
 	await _goldfish_promise()
 
@@ -226,13 +226,13 @@ func _reunion() -> void:
 func _revisit_hanabi() -> void:
 	var G := GameState
 	await _say("tanaka", "neutral", "……那晚没赶上？坐吧。")
-	await _say("narrator", "", "田中翻开记着花火顺序的小本子，最后一发旁边，画了一朵金色的花。")
-	await _say("tanaka", "neutral", "……这发是给健一的。孩子们说，还想看。")
+	await _say("narrator", "", "岩伯翻开记着烟花顺序的小本子，最后一发旁边，画了一朵金色的花。")
+	await _say("tanaka", "neutral", "……这发是给老梁的。孩子们说，还想看。")
 	await _say("tanaka", "neutral", "下次，一起在这里看。台子也一起检查，别全压在一个人身上。")
 	G.flags["hanabi_revisit"] = true
 	G.advance("Q15", "watch_hanabi")
 	await future_direction("record")
-	s.ui.chapter_card("第三章 · 完", "花火已经放过，田中的小本子上留出了下一次的空白。")
+	s.ui.chapter_card("第三章 · 完", "烟花已经放过，岩伯的小本子上留出了下一次的空白。")
 
 
 func _closet() -> void:
@@ -242,64 +242,64 @@ func _closet() -> void:
 		var choice: int = await s.ui.choose(["打开看看", "先收好，之后再看"])
 		if choice != 0: return
 		G.start_quest("Q10")
-		s.ui.chapter_card("树底下的约定", "奶奶的箱子里，留着一张旧照片。")
+		s.ui.chapter_card("榕树下的约定", "奶奶的箱子里，留着一张旧照片。")
 	if not G.at_step("Q10", "open_box"):
 		await _say("narrator", "", "壁橱里叠着奶奶的被褥，还有一股樟脑的味道。" if _q("Q10") != "done" else "奶奶的箱子收好了。照片和信都在图鉴里（K）。")
 		return
-	await _say("narrator", "", "壁橱最里面，有一只写着“空”的纸箱。")
-	await _say("narrator", "", "箱子里是一叠旧照片、一件叠好的小浴衣，还有一封没有寄出的信。")
+	await _say("narrator", "", "壁橱最里面，有一只写着“林川”的纸箱。")
+	await _say("narrator", "", "箱子里是一叠旧照片、一件叠好的靛蓝小褂，还有一封没有寄出的信。")
 	Progress.find("col_photo2011")
 	await s.ui.show_keepsake("col_photo2011")
-	await _say("sora", "neutral", "这是十岁那年的夏祭。背面写着“空和澪”……会是公告栏边的澪吗？拿去问问她。")
+	await _say("sora", "neutral", "这是十岁那年的夜市。背面写着“林川和玉香”……公告栏边的玉香，会是她吗？")
 	Progress.find("col_letter")
 	await s.ui.show_keepsake("col_letter")
-	await _say("narrator", "", "“空：晴町的夏祭停了好多年了。要是哪天你回来，替奶奶去庭院看看那棵榉树，看它是不是又长高了。你们小时候，总约在树底下碰头。——千鹤”")
-	await _say("sora", "neutral", "……树底下碰头。拿去问问澪吧，她什么都记得。")
+	await _say("narrator", "", "“林川：寨里的夜市停了好多年了。你回来的时候，替奶奶看看院里那棵榕树。最矮那绺根，挨着地了没有？你们小时候，总约在树底下碰头。——奶奶”")
+	await _say("sora", "neutral", "……最矮的那绺根。我得回树下看看。")
 	G.advance("Q10", "open_box")
 
 
 func _mio() -> void:
 	var G := GameState
 	if G.at_step("Q10", "show_mio"):
-		await _say("mio", "neutral", "嗯？一张旧照片……2011 年的夏祭？")
-		await _say("mio", "surprised", "背面是我的字，空和澪。原来你就是那年一起捞金鱼的空。")
+		await _say("mio", "neutral", "嗯？一张旧照片……2011 年的夜市？")
+		await _say("mio", "surprised", "背面是我的字，林川和玉香。原来你就是那年一起捞金鱼的林川。")
 		var c := await s.ui.choose(["是我。那年夏天我住在奶奶家。", "……你还记得吗？"])
 		if c == 0:
 			await _say("mio", "happy", "真的是你！难怪我总觉得在哪儿见过。")
 		await _say("mio", "happy", "我想起来了。捞金鱼的时候你把网弄破了，还非说是金鱼太重。")
 		await _fragment("promise")
-		await _say("mio", "neutral", "我们约好了，明年夏祭还要一起来。可是那之后，晴町再也没有办过夏祭。")
+		await _say("mio", "neutral", "你还答应我，明年夜市再来。我带了两张网，结果那年连摊子都没摆。")
 		await _fragment("stopped")
-		await _say("mio", "neutral", "健一爷爷走了以后，町内会散了。灯笼收进仓库，再没人拿出来。")
+		await _say("mio", "neutral", "梁爷爷走后，管桌子的人去城里带孙子，管灯的人又去了外地。钥匙传了几家，谁都没再开那间库房。")
 		if summer_missed():
 			await _say("mio", "happy", "……今年大家先办了一次。咱们还可以另约一晚，把那时的约定补上。")
 		else:
-			await _say("mio", "neutral", "先不急着把整场夏祭搬回来。树下还空着，我们先请今天的邻居坐一会儿，看看他们需要什么。")
+			await _say("mio", "neutral", "先不急着把整场夜市搬回来。树下还空着，我们先请今天的邻居坐一会儿，看看他们需要什么。")
 		G.add_warmth("mio", 2)
 		G.advance("Q10", "show_mio")
 		# Recognition is its own scene. Do not chain a new project onto this conversation.
 		return
 	if _q("Q11") == "available" and MainlineProgress.can_offer_revival():
-		await _say("mio", "neutral", "上次的小集市办成了。要一起试着复办今年的夏祭吗？先翻健一爷爷的账本，哪些照旧、哪些改，听过大家的需要再决定。")
+		await _say("mio", "neutral", "上次的小集市办成了。要一起试着复办今年的夜市吗？先翻梁爷爷的账本，哪些照旧、哪些改，听过大家的需要再决定。")
 		var accept: int = await s.ui.choose(["一起试试，先去看账本", "我先去听听街坊怎么想"] )
 		if accept == 0:
 			MainlineProgress.accept_revival()
 		else:
-			await _say("mio", "happy", "好。春刚邀请你去家里看图纸。等你想继续时，再来找我，账本不会跑掉。")
+			await _say("mio", "happy", "好。春婆婆刚邀请你去家里看图纸。等你想继续时，再来找我，账本不会跑掉。")
 		return
 	if G.at_step("Q11", "report_mio11"):
-		await _say("mio", "neutral", "灯笼、盆舞台、屋台、花火……清单还挺长。")
+		await _say("mio", "neutral", "灯笼、木舞台、小吃摊、烟花……清单还挺长。")
 		if summer_missed():
-			await _say("mio", "neutral", "今年的夏祭，大家先办了一次。你没赶上的话，咱们另约一晚。")
+			await _say("mio", "neutral", "今年的夜市，大家先办了一次。你没赶上的话，咱们另约一晚。")
 		else:
-			await _say("mio", "happy", "不过还来得及。夏祭就定在 7 月 20 日，星期六！")
-		await _say("mio", "neutral", "灯笼可以请春婆婆教。盆舞台……得有人会搭才行。")
+			await _say("mio", "happy", "不过还来得及。夜市就定在 7 月 20 日，星期六！")
+		await _say("mio", "neutral", "灯笼可以请春婆婆教。木舞台……得有人会搭才行。")
 		if not summer_missed(): _record_summer_invitation()
 		G.advance("Q11", "report_mio11")
-		s.ui.panels.card("晴町夏祭的账本", ["健一爷爷的账本找到了。", "去找春聊灯笼和盆舞台；错过夏祭也可以和澪另约一晚。"], "chochin")
+		s.ui.panels.card("榕下夜市的账本", ["梁爷爷的账本找到了。", "去找春婆婆聊灯笼和木舞台；错过夜市也可以和玉香另约一晚。"], "chochin")
 		return
 	if _q("Q11") == "done" and G.day <= 17 and not G.flags.get("summer_invitation",{}).get("presented",false):
-		await _say("mio", "happy", "不过还来得及。夏祭就定在 7 月 20 日，星期六！")
+		await _say("mio", "happy", "不过还来得及。夜市就定在 7 月 20 日，星期六！")
 		await _say("narrator", "", "纸签上约了傍晚五点，按 C 可以等到那时。没做完的先收着，其他街坊也在帮忙准备。")
 		_record_summer_invitation()
 		G.save_game()
@@ -308,13 +308,13 @@ func _mio() -> void:
 		await _reunion()
 		return
 	if G.at_step("Q12", "give_lanterns") and SummerProjects.uses_cooperation_mainline() and WorkshopProject.state().phase == "retained":
-		await _say("mio", "happy", "这盏从路口看得见，走过去也不碰头吧？我记下来。到夏祭再看看挂哪儿。")
+		await _say("mio", "happy", "这盏从路口看得见，走过去也不碰头吧？我记下来。到夜市再看看挂哪儿。")
 		await _say("mio", "neutral", "其他的灯笼交给大家。这一盏你先收好，到时带来。")
 		G.advance("Q12", "give_lanterns")
 		return
 	if G.at_step("Q12", "give_lanterns") and G.count("chochin_hand") >= LANTERNS:
 		G.remove_item("chochin_hand", LANTERNS)
-		await _say("mio", "happy", "五盏！还是手糊的……夏祭那晚，就把它们挂在庭院最显眼的地方。")
+		await _say("mio", "happy", "五盏！还是手糊的……夜市那晚，就把它们挂在庭院最显眼的地方。")
 		await _say("mio", "neutral", "账本写着二十盏，阿健说仓库里还有。等会儿我去数数。")
 		G.advance("Q12", "give_lanterns")
 		return
@@ -322,7 +322,7 @@ func _mio() -> void:
 		await _goldfish_promise()
 		return
 	if photo_optional():
-		var option: int = await s.ui.choose(["和澪聊聊今天", "一起到水槽旁补拍合影"])
+		var option: int = await s.ui.choose(["和玉香聊聊今天", "一起到水槽旁补拍合影"])
 		if option == 1:
 			if await _photo():
 				G.flags.summer_shared["photo_choice"] = 0
@@ -337,11 +337,11 @@ func _record_summer_invitation() -> void:
 	GameState.flags["summer_invitation"] = {"presented":true,"source":"mio","day":17,"minute":int(float(GameState.festival("natsumatsuri").start)*60),"seen_day":GameState.day}
 
 
-# ------------------------------------------------------------------ Q11 町内会的旧账本
+# ------------------------------------------------------------------ Q11 村小组的旧账本
 func _notebook() -> void:
 	await _say("narrator", "", "储物间里堆着旧桌椅和一卷卷红白布。最底下的纸箱里，压着一本布面的笔记本。")
 	Progress.find("col_notebook")
-	await _say("narrator", "", "封面印着三个灯笼。翻开，是一行行工整的字：灯笼二十盏、盆舞台的木料、屋台的排班、花火的申请……")
+	await _say("narrator", "", "封面印着三个灯笼。翻开，是一行行工整的字：灯笼二十盏、木舞台的木料、小吃摊的排班、烟花的申请……")
 	await _say("narrator", "", "最后一页停在 2011 年 7 月。后面全是空白。")
 	GameState.advance("Q11", "find_notebook")
 
@@ -350,29 +350,29 @@ func _haru() -> void:
 	var G := GameState
 	if G.at_step("Q11", "show_haru"):
 		if ResidentVisits.state().get("blueprint_seen", false):
-			await _say("haru", "neutral", "和刚才图纸上一样，是健一的字。账本记的是那一年，咱们试坐时说的需要，也记给澪看吧。")
+			await _say("haru", "neutral", "和刚才图纸上一样，是老梁的字。账本记的是那一年，咱们试坐时说的需要，也记给玉香看吧。")
 		else:
-			await _say("haru", "neutral", "这个本子……是健一的字。")
-			await _say("haru", "happy", "你看，“灯笼二十盏，春负责糊”。他总爱把活儿派给我。")
-			await _say("haru", "neutral", "2011 年那次，他发着烧还爬到盆舞台上系灯笼。那是最后一次了。")
-			await _say("haru", "happy", "要是能再看一次那座台子呀……拿去给澪吧，她会有办法的。")
+			await _say("haru", "neutral", "这个本子……是老梁的字。")
+			await _say("haru", "happy", "你看，“灯笼二十盏，春婆婆负责糊”。他总爱把活儿派给我。")
+			await _say("haru", "neutral", "2011 年那次，他发着烧还爬到木舞台上系灯笼。那是最后一次了。")
+			await _say("haru", "happy", "要是能再看一次那座台子呀……拿去给玉香吧，她会有办法的。")
 		G.add_warmth("haru", 2)
 		G.advance("Q11", "show_haru")
 		return
 	if _q("Q12") == "available" and SummerProjects.uses_cooperation_mainline():
-		await _say("haru", "happy", "工作间留了一份和纸和竹篾。先做一盏样灯，亮起来看看，其他街坊一起糊。")
+		await _say("haru", "happy", "工作间留了一份棉纸和竹篾。先做一盏样灯，亮起来看看，其他街坊一起糊。")
 		G.start_quest("Q12")
 		return
 	if _q("Q12") == "available":
 		await _say("haru", "happy", "糊灯笼呀？我年轻时糊过好多。")
-		await _say("haru", "neutral", "你去杂货铺买五张和纸，再找田中要些竹篾，他削得最好。东西齐了就来找我。")
+		await _say("haru", "neutral", "你去杂货铺买五张棉纸，再找岩伯要些竹篾，他削得最好。东西齐了就来找我。")
 		G.start_quest("Q12")
 	if _q("Q13") == "available":
-		await _say("haru", "neutral", "对了，还有这个——健一画的盆舞台图纸。放在我工具间里十五年了。")
+		await _say("haru", "neutral", "对了，还有这个——老梁画的木舞台图纸。放在我工具间里十五年了。")
 		Progress.find("col_blueprint")
 		if SummerProjects.uses_cooperation_mainline():
-			await _say("haru", "happy", "拿去给田中吧。台子归他和街坊搭，今年观看和供餐的位置由你安排。分工现在就能商量，晚上的往事再听。")
-		else: await _say("haru", "happy", "拿去给田中吧。台子怎么搭，他比谁都清楚。……就是那人，得等到傍晚才肯说话。")
+			await _say("haru", "happy", "拿去给岩伯吧。台子归他和街坊搭，今年观看和供餐的位置由你安排。分工现在就能商量，晚上的往事再听。")
+		else: await _say("haru", "happy", "拿去给岩伯吧。台子怎么搭，他比谁都清楚。……就是那人，得等到傍晚才肯说话。")
 		G.start_quest("Q13")
 		G.advance("Q13", "take_blueprint")
 		return
@@ -380,12 +380,12 @@ func _haru() -> void:
 		await _say("haru", "happy", "都带来啦？来，坐这儿。先把竹篾弯成圈。")
 		await s.ui.fade_out(0.6)
 		GameState.skip_to(GameState.minute + 60.0)
-		await _say("narrator", "", "春婆婆把竹篾一圈圈弯好，你把和纸一张张糊上去。等浆糊干了，五盏灯笼排在长椅上。")
+		await _say("narrator", "", "春婆婆把竹篾一圈圈弯好，你把棉纸一张张糊上去。等浆糊干了，五盏灯笼排在长椅上。")
 		await s.ui.fade_in(0.6)
 		G.remove_item("washi", LANTERNS)
 		G.remove_item("bamboo_strip", LANTERNS)
 		G.add_item("chochin_hand", LANTERNS)
-		await _say("haru", "happy", "糊得不错呀，比健一第一次糊的好多了。拿去给澪吧。")
+		await _say("haru", "happy", "糊得不错呀，比老梁第一次糊的好多了。拿去给玉香吧。")
 		G.add_warmth("haru", 1)
 		G.advance("Q12", "make_lanterns")
 
@@ -401,11 +401,11 @@ func _tanaka() -> void:
 		return
 	if G.at_step("Q13", "ask_tanaka"):
 		if G.hour() < 17.0:
-			await _say("tanaka", "neutral", "……健一的图纸？")
+			await _say("tanaka", "neutral", "……老梁的图纸？")
 			await _say("tanaka", "neutral", "……晚上再说吧。")
 			return
 		await _say("tanaka", "neutral", "……这张图纸，我看着他画的。改了三回。")
-		await _say("tanaka", "neutral", "那年最后一发花火，是我和他一起点的。点完他说：明年换你点，我在台子上看。")
+		await _say("tanaka", "neutral", "那年最后一发烟花，是我和他一起点的。点完他说：明年换你点，我在台子上看。")
 		await _say("tanaka", "neutral", "……后来就没有明年了。")
 		await _say("tanaka", "neutral", "木料在柴堆那边。挑六根干的搬过来。台子，我来搭。")
 		G.add_warmth("tanaka", 2)
@@ -414,12 +414,12 @@ func _tanaka() -> void:
 	if G.at_step("Q13", "give_wood") and G.has("wood", WOOD):
 		G.remove_item("wood", WOOD)
 		await _say("tanaka", "neutral", "……够了。")
-		await _say("tanaka", "happy", "夏祭前一天，台子会立在榉树旁边。尺寸照健一画的，一毫米都不差。")
+		await _say("tanaka", "happy", "夜市前一天，台子会立在榕树旁边。尺寸照老梁画的，一毫米都不差。")
 		G.advance("Q13", "give_wood")
 		return
 	if _q("Q15") == "available":
-		await _say("tanaka", "neutral", "……夏祭办成了。台子上，孩子们还爬上去看了。")
-		await _say("tanaka", "neutral", "工具棚最高那层架子上，有个旧花火筒。……拿下来吧。")
+		await _say("tanaka", "neutral", "……夜市办成了。台子上，孩子们还爬上去看了。")
+		await _say("tanaka", "neutral", "工具棚最高那层架子上，有个旧烟花筒。……拿下来吧。")
 		G.start_quest("Q15")
 
 
@@ -428,7 +428,7 @@ func _logs() -> void:
 	if SummerProjects.uses_cooperation_mainline():
 		var moved: int = int(SummerSpace.state().get("optional_wood", 0))
 		if moved >= WOOD:
-			await _say("narrator", "", "六根木料已搬齐。田中在搭台子，桌椅的位置还可以接着看。")
+			await _say("narrator", "", "六根木料已搬齐。岩伯在搭台子，桌椅的位置还可以接着看。")
 			return
 		var labour: int = await s.ui.choose(["顺手搬两根木料过去", "先去摆桌椅"])
 		if labour == 0:
@@ -445,22 +445,22 @@ func _logs() -> void:
 	G.add_item("wood", mini(2, WOOD - have))
 	Audio.fx("soil")
 	if G.count("wood") >= WOOD:
-		await _say("narrator", "", "六根干透的木料，扛在肩上沉甸甸的。拿去给田中爷爷吧。")
+		await _say("narrator", "", "六根干透的木料，扛在肩上沉甸甸的。拿去给岩伯吧。")
 		G.advance("Q13", "carry_wood")
 	else:
 		await _say("narrator", "", "你挑了两根干透的木料。（%d / %d）" % [G.count("wood"), WOOD])
 
 
 func _tube() -> void:
-	await _say("narrator", "", "最高那层架子上落满了灰。旧花火筒就立在最里面，标签上的红金色花纹已经褪了。")
+	await _say("narrator", "", "最高那层架子上落满了灰。旧烟花筒就立在最里面，标签上的红金色花纹已经褪了。")
 	Progress.find("col_fire_tube")
 	var tanaka: NPC = s.npcs.get("tanaka")
 	var present: bool = tanaka != null and not tanaka.home and tanaka.is_visible_in_tree() and tanaka.global_position.distance_to(s.player.global_position)<8
 	if present:
 		if fireworks_missed(): await _say("tanaka", "neutral", "……2011 年最后一发。今年放过了。到河边坐坐吧，我给你讲。")
-		else: await _say("tanaka", "neutral", "……2011 年最后一发。7 月 27 日，花火大会。我再放一次。")
+		else: await _say("tanaka", "neutral", "……2011 年最后一发。7 月 27 日，烟花夜。我再放一次。")
 	else:
-		await _say("narrator", "", "旁边是田中留下的活动纸签：7月27日，晚上七点半，晴川河边。" + ("那晚已经过去了，可以去问问他留下的记录。" if fireworks_missed() else "到那时再和大家一起去，眼下先把这只筒收好。"))
+		await _say("narrator", "", "旁边是岩伯留下的活动纸签：7月27日，晚上七点半，榕湾河河边。" + ("那晚已经过去了，可以去问问他留下的记录。" if fireworks_missed() else "到那时再和大家一起去，眼下先把这只筒收好。"))
 	GameState.advance("Q15", "take_tube")
 
 
@@ -470,14 +470,14 @@ func _hanabi_end() -> void:
 		return
 	s.busy = true
 	s.ui.dialogue_begin()
-	await _say("narrator", "", "你想起那晚，最后一发花火在晴川上方开成金色的花。" if fireworks_missed() else "最后一发花火升上夜空，在晴川上方开成一朵很大的金色的花。")
-	await _say("tanaka", "neutral", "……健一。你看见了吗？")
+	await _say("narrator", "", "你想起那晚，最后一发烟花在榕湾河上方开成金色的花。" if fireworks_missed() else "最后一发烟花升上夜空，在榕湾河上方开成一朵很大的金色的花。")
+	await _say("tanaka", "neutral", "……老梁。你看见了吗？")
 	await _say("haru", "happy", "看见了呀。他一定在台子上看着呢。")
 	G.advance("Q15", "watch_hanabi")
 	await future_direction("hanabi")
 	s.ui.dialogue_end()
 	s.busy = false
-	s.ui.chapter_card("第三章 · 完", "田中爷爷把空了的花火筒擦干净，放回了架子最高那层。")
+	s.ui.chapter_card("第三章 · 完", "岩伯把空了的烟花筒擦干净，放回了架子最高那层。")
 
 func future_direction(origin: String) -> void:
 	await _say("narrator", "", "回家时，要不要在书桌上留张便笺？写写下一步想做什么。")
@@ -501,14 +501,14 @@ func _goldfish_promise_at_pool(loan: Dictionary) -> void:
 	var shared: Dictionary = G.flags.get("summer_shared", {})
 	if shared.is_empty():
 		await _say("mio", "happy", "金鱼摊的水槽还在。一起待一会儿？想试试纸网，或坐旁边看看都行。")
-		var activity: int = await s.ui.choose(["一起试试纸网", "坐在水槽边，陪澪看一会儿", "只在这里拍张合影", "今天先回去，之后再约"])
+		var activity: int = await s.ui.choose(["一起试试纸网", "坐在水槽边，陪玉香看一会儿", "只在这里拍张合影", "今天先回去，之后再约"])
 		if activity not in [0, 1, 2]: return
 		loan.token = s.world.lifecycle.begin_practice("goldfish")
 		if not await _stand_by_pool(): return
 		if activity == 0:
 			await _say("mio", "neutral", "慢一点。按住纸网沉进水里，松手就捞起；泡久了会破，按 Esc 随时回来。")
 			StoryKnowledge.observe_activity("goldfish")
-			var result: Dictionary = await s.play_mg("goldfish", {"mode": "shared_goldfish", "start_requested": true, "result_title": "和澪在水槽边", "return_label": "回到澪身边"})
+			var result: Dictionary = await s.play_mg("goldfish", {"mode": "shared_goldfish", "start_requested": true, "result_title": "和玉香在水槽边", "return_label": "回到玉香身边"})
 			var outcome: Dictionary = result.get("outcome", {})
 			if not outcome.get("started", false): return
 			shared = {"participation": "played", "caught": int(outcome.get("caught", 0)), "day": G.day}
@@ -517,7 +517,7 @@ func _goldfish_promise_at_pool(loan: Dictionary) -> void:
 			else:
 				await _say("mio", "happy", "没捞上来也没关系。刚才那尾，游得可真快。")
 		elif activity == 1:
-			await _say("narrator", "", "你和澪在水槽边停下。她扶住池沿，指给你看躲在纸网下面的小金鱼。")
+			await _say("narrator", "", "你和玉香在水槽边停下。她扶住池沿，指给你看躲在纸网下面的小金鱼。")
 			await _say("mio", "neutral", "小时候只顾着捞。现在这样看一会儿，也挺好。")
 			shared = {"participation": "watched", "caught": 0, "day": G.day}
 		else:
@@ -529,14 +529,16 @@ func _goldfish_promise_at_pool(loan: Dictionary) -> void:
 		if photo_choice == 0 and not await _photo(): photo_choice = 2
 		shared["photo_choice"] = photo_choice
 		G.save_game()
-	await _say("mio", "neutral", "……十五年了。" if had_photo else "……晴町的夏祭，真的回来了。")
+	await _say("mio", "neutral", "……十五年了。" if had_photo else "……寨里的夜市，真的回来了。")
 	await _say("mio", "happy", "这次，我们都没有忘记。" if had_photo else "谢谢你。")
-	var c := await s.ui.choose(["明年夏祭，还一起来吧。", "如果我那时回来了，就在树下见。", "今年能一起待一会儿，已经很好了。"])
+	var c := await s.ui.choose(["明年夜市，还一起来吧。", "如果我那时回来了，就在树下见。", "今年能一起待一会儿，已经很好了。"])
 	G.flags["summer_promise"] = c
 	if c == 0:
 		await _say("mio", "happy", "好。下次也慢慢来。")
 	elif c == 1:
-		await _say("mio", "happy", "那我给你留一张网。到时候，树下见。")
+		await _say("mio", "happy", "那我给你留一张网。老榕树最弯的那根底下，认得吧？")
+		if G.flags.get("banyan_reply", false):
+			await _say("sora", "happy", "认得。奶奶信里提过的那根，已经扎进土里了。")
 	else:
 		await _say("mio", "happy", "嗯。能一起待在这里，就很好。")
 	G.add_warmth("mio", 3)
@@ -640,6 +642,12 @@ func _photo_at_pool() -> bool:
 # ------------------------------------------------------------------ keepsakes around town
 func _zelkova() -> void:
 	await _fragment("tree")
+	if Progress.found("col_letter") and not GameState.flags.get("banyan_reply", false):
+		await _say("narrator", "", "照片里最矮的那绺根，如今比你的手腕还粗。你蹲下来，摸到根和泥土接在一起的地方。")
+		await _say("sora", "neutral", "奶奶，挨着了。它都能撑住一根大树枝了。")
+		GameState.flags["banyan_reply"] = true
+		GameState.save_game()
+		return
 	var e := Dialogue.pick("place:zelkova")
 	if not e.is_empty():
 		Dialogue.mark(e)
@@ -647,9 +655,9 @@ func _zelkova() -> void:
 			await _say(ln[0] if ln[0] != "place:zelkova" else "narrator", ln[1], ln[2])
 		return
 	if Progress.found("col_letter"):
-		await _say("narrator", "", "榉树的叶子沙沙响。小时候，大家总约在这棵树底下碰头。")
+		await _say("narrator", "", "榕树的叶子沙沙响。小时候，大家总约在这棵树底下碰头。")
 	else:
-		await _say("narrator", "", "庭院中央的老榉树，树干要两个人才抱得过来。树荫底下总是凉快的。")
+		await _say("narrator", "", "一把细根从横枝上垂下来。绕到树背后，有几根已经扎进土里，撑成了柱子。")
 
 func _fragment(id: String) -> void:
 	if StoryKnowledge.presented(id): return
@@ -662,41 +670,41 @@ func _fragment(id: String) -> void:
 
 func _hokora() -> void:
 	if Progress.found("col_ema"):
-		await _say("narrator", "", "小祠堂前摆着新的野花。有人来拜过了。")
+		await _say("narrator", "", "避雨亭的竹筒里换了新花。刚才有人来歇脚。")
 		return
-	await _say("narrator", "", "河对岸的小祠堂里挂着几块褪色的绘马。其中一块画着一个笑眯眯的太阳。")
+	await _say("narrator", "", "河对岸的避雨亭里挂着几块褪色的木牌。其中一块画着一个笑眯眯的太阳。")
 	Progress.find("col_ema")
-	await _say("narrator", "", "传说晴川发大水那年，村民修了这座小祠。从那以后，晴町办祭典的日子，雨总会停。")
+	await _say("narrator", "", "河水漫上田埂那年，大伙在高处搭了这座避雨亭。等水退了，孩子们一人画了一个太阳。")
 
 
 func _ren() -> void:
-	await _say("ren", "happy", "你在收集晴町的老东西？等等，我这儿有一张——")
+	await _say("ren", "happy", "你在收集榕湾的老东西？等等，我这儿有一张——")
 	Progress.find("col_bakery1972")
 	await _say("ren", "neutral", "1972 年，爷爷奶奶开店那天。菠萝包的配方，从那天起就没改过。")
 	await _say("ren", "happy", "……我偷偷改过一次，被奶奶骂了一顿。所以现在还是这个味道！")
 
 
 func _aoi() -> void:
-	await _say("aoi", "happy", "给你！我做的晴天娃娃。")
+	await _say("aoi", "happy", "给你！我做的太阳花布偶。")
 	Progress.find("col_teruteru")
-	await _say("aoi", "neutral", "奶奶说，夏祭前一天挂在榉树上，第二天一定是晴天。你帮我挂高一点好不好？")
+	await _say("aoi", "neutral", "我想把它挂在榕树上。明天大家来赶夜市，一抬头就看得见！你帮我挂高一点好不好？")
 
 
 func _board() -> void:
-	await _say("narrator", "", "公告栏的角落里，澪贴上了一张黑白照片：一群人正把一棵小树苗种进刚铺好的庭院。")
+	await _say("narrator", "", "公告栏的角落里，玉香贴上了一张黑白照片：一群人正把一棵小树苗种进刚铺好的庭院。")
 	Progress.find("col_zelkova1968")
-	await _say("narrator", "", "照片下写着：“晴町共同庭院落成纪念 · 1968”。那棵小树苗，就是现在的榉树。")
+	await _say("narrator", "", "照片下写着：“榕湾寨榕树院落成纪念 · 1968”。那棵小树苗，就是现在的榕树。")
 
 
 func _zakka() -> void:
 	await _say("narrator", "", "阿健从仓库里翻出一卷海报：“夜市？你等等——”")
 	Progress.find("col_poster")
-	await _say("narrator", "", "昭和年代的土曜夜市海报，红白灯笼下摆满了蔬菜和面包。阿健说，他小时候每个星期六都盼着它贴出来。")
+	await _say("narrator", "", "八十年代的周六夜市海报，红白灯笼下摆满了蔬菜和面包。阿健说，他小时候每个星期六都盼着它贴出来。")
 	await s.farm.handle("shop_zakka")
 
 
 func _florist() -> void:
-	await _say("narrator", "", "千代阿姨从柜台下拿出一枚押花书签：“春年轻时送我的。那时候我们俩还争过，谁的紫阳花更蓝。”")
+	await _say("narrator", "", "秀姨从柜台下拿出一枚压花书签：“春婆婆年轻时送我的。那时候我们俩还争过，谁的绣球花更蓝。”")
 	Progress.find("col_bookmark")
 	await s.farm.handle("shop_florist")
 
@@ -704,4 +712,4 @@ func _florist() -> void:
 func _library() -> void:
 	await _say("narrator", "", "小书屋最下面一层，夹着一张折起来的旧地图。")
 	Progress.find("col_oldmap")
-	await _say("narrator", "", "手绘的晴川、木桥和商店街。街上画满了小小的铺面，比现在多了一倍。")
+	await _say("narrator", "", "手绘的榕湾河、木桥和老街。街上画满了小小的铺面，比现在多了一倍。")

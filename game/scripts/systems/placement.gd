@@ -6,6 +6,10 @@ extends Node3D
 signal exited
 
 const GRID := 0.5
+# Only the overhead camera omits full-size overhead branches. Walking, photo
+# and dialogue cameras still see the same actors, tree and contact geometry.
+const BANYAN_LAYER := 20
+var courtyard_tree: Node3D
 static var project_context := ""
 
 var ui: GameUI
@@ -167,12 +171,13 @@ func _lantern_stand() -> Node3D:
 	base.material_override = wood
 	base.position.y = 0.04
 	n.add_child(base)
-	var ps := WorldBuilder.model_scene("P_chochin_red")
+	var ps := WorldBuilder.model_scene("Y07_basket_lamp")
 	if ps:
 		var l: Node3D = ps.instantiate()
 		l.position = Vector3(0, 1.93, 0.4)
 		l.scale = Vector3.ONE * 1.25
 		n.add_child(l)
+		preload("res://scripts/world/rongwan.gd").light_lantern(l,true)
 		var world:=get_parent().get("world") as WorldBuilder
 		if world:world.swing.append([l,0.0,0.0])
 	var light := OmniLight3D.new()
@@ -234,8 +239,43 @@ func rebuild() -> void:
 
 
 # ------------------------------------------------------------------ overlay
+func register_banyan(tree: Node3D) -> void:
+	courtyard_tree = tree
+	for part: MeshInstance3D in WorldBuilder.find_meshes(tree):
+		if part.name != "Rain_garden":
+			part.layers = 1 << (BANYAN_LAYER - 1)
+	cam.set_cull_mask_value(BANYAN_LAYER, false)
+
+
+func _tree_symbol() -> void:
+	if not active or not is_instance_valid(courtyard_tree):
+		return
+	# Show a small copy on the restricted patch. Share the actual surfaces,
+	# without copying the scene, root colliders, contact guards or shadow pass.
+	var symbol := Node3D.new()
+	symbol.name = "BanyanMapSymbol"
+	overlay.add_child(symbol)
+	symbol.global_transform = courtyard_tree.global_transform
+	symbol.position.y = .12
+	symbol.scale = Vector3(.11, .085, .11)
+	var local := courtyard_tree.global_transform.affine_inverse()
+	for part: MeshInstance3D in WorldBuilder.find_meshes(courtyard_tree):
+		if part.name == "Rain_garden" or part.name.begins_with("Moss_Shell"):
+			continue
+		var marker := MeshInstance3D.new()
+		marker.mesh = part.mesh
+		marker.transform = local * part.global_transform
+		marker.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		for surface in part.mesh.get_surface_count():
+			marker.set_surface_override_material(surface,part.get_active_material(surface))
+		symbol.add_child(marker)
+
+
 func _build_overlay() -> void:
 	var z: Array = zone()
+	_tree_symbol()
+	# The old tree's stone paving is 65 mm above the path.
+	var grid_y := .03 if project_context == "space" else .085
 	var grid := MeshInstance3D.new()
 	var pm := PlaneMesh.new()
 	pm.size = Vector2(z[2] - z[0], z[3] - z[1])
@@ -259,7 +299,7 @@ void fragment() {
 	var gm := ShaderMaterial.new()
 	gm.shader = sh
 	grid.material_override = gm
-	grid.position = Vector3((z[0] + z[2]) / 2.0, 0.03, (z[1] + z[3]) / 2.0)
+	grid.position = Vector3((z[0] + z[2]) / 2.0, grid_y, (z[1] + z[3]) / 2.0)
 	grid.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	overlay.add_child(grid)
 	var red := StandardMaterial3D.new()
@@ -273,7 +313,7 @@ void fragment() {
 		qm.size = Vector2(a[2] - a[0], a[3] - a[1])
 		q.mesh = qm
 		q.material_override = red
-		q.position = Vector3((a[0] + a[2]) / 2.0, 0.035, (a[1] + a[3]) / 2.0)
+		q.position = Vector3((a[0] + a[2]) / 2.0, grid_y + .005, (a[1] + a[3]) / 2.0)
 		overlay.add_child(q)
 	for c in Layout.NOGO_CIRCLES:
 		var q := MeshInstance3D.new()
@@ -283,7 +323,7 @@ void fragment() {
 		cm.height = 0.01
 		q.mesh = cm
 		q.material_override = red
-		q.position = Vector3(c[0].x, 0.035, c[0].y)
+		q.position = Vector3(c[0].x, grid_y + .02, c[0].y)
 		overlay.add_child(q)
 
 
@@ -359,6 +399,8 @@ func _refresh_bar() -> void:
 		item_id = e[0].id if not e.is_empty() else ""
 		_make_ghost()
 	ui.show_placement(e, item_id)
+	if e.is_empty():
+		ui.set_place_message("按 Esc 结束布置", true)
 
 
 func _make_ghost() -> void:

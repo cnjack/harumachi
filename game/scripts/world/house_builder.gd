@@ -1,7 +1,7 @@
 class_name HouseBuilder
 extends Node3D
-## The player's home: a one-storey Japanese house (genkan, hall, kitchen, living room, bedroom,
-## engawa) seen as a cut-away diorama. Rooms, walls, openings and furniture come from the tables
+## The playable floor of the timber house in Rongwan, shown as a cut-away.
+## Keep the existing room keys for navigation, footsteps and saved visits. Rooms, walls, openings and furniture come from the tables
 ## below, in house-local metres (+X east, +Z south). The camera looks north from the south, so
 ## east-west walls on the south side of the player's room drop to a low stub (`update_cutaway`).
 
@@ -19,11 +19,11 @@ const DOOR_X := [4.3, 5.7]
 ## id, name, rect [x0, z0, x1, z1], floor look, footstep surface
 const ROOMS := [
 	{"id": "bedroom", "name": "卧室", "rect": [-6.5, -3.3, -1.5, 1.0], "floor": "wood", "step": "wood"},
-	{"id": "living", "name": "客厅", "rect": [-1.5, -3.3, 6.5, 1.0], "floor": "tatami", "step": "tatami"},
+	{"id": "living", "name": "客厅", "rect": [-1.5, -3.3, 6.5, 1.0], "floor": "wood", "step": "wood"},
 	{"id": "kitchen", "name": "厨房", "rect": [-6.5, 1.0, 0.5, 4.5], "floor": "kitchen", "step": "wood"},
 	{"id": "hall", "name": "走廊", "rect": [0.5, 1.0, 3.5, 4.5], "floor": "wood", "step": "wood"},
 	{"id": "genkan", "name": "玄关", "rect": [3.5, 1.0, 6.5, 4.5], "floor": "wood", "step": "wood"},
-	{"id": "engawa", "name": "缘侧", "rect": [-1.5, -4.6, 6.5, -3.3], "floor": "engawa", "step": "wood"},
+	{"id": "engawa", "name": "檐廊", "rect": [-1.5, -4.6, 6.5, -3.3], "floor": "engawa", "step": "wood"},
 	{"id": "yard", "name": "小院", "rect": [-1.5, -8.3, 6.5, -4.62], "floor": "", "step": "grass", "outdoor": true},
 ]
 ## Four plots in the yard (opened with the hoe in Q06) and the garden tap next to them.
@@ -191,6 +191,9 @@ static func kitchen_waypoint(world_pos: Vector3) -> Variant:
 	return null
 
 
+# The old soft footstep sample still applies on the woven mat.
+const TEA_MAT := Rect2(.76,-2.62,3.28,2.74)
+
 static func surface_at(world_pos: Vector3) -> String:
 	var visiting: String=InteriorBuilder.at(world_pos)
 	if ResidentPlaces.SPECS.has(visiting):
@@ -202,6 +205,7 @@ static func surface_at(world_pos: Vector3) -> String:
 	var l := world_pos - ORIGIN
 	if l.x >= PEBBLE_RECT[0] and l.x <= PEBBLE_RECT[2] and l.z >= PEBBLE_RECT[1]:
 		return "stone"
+	if TEA_MAT.has_point(Vector2(l.x,l.z)): return "tatami"
 	var r := room_at(l)
 	return str(r.get("step", "wood"))
 
@@ -727,34 +731,47 @@ func _build_details() -> void:
 	var tile := wall_mat("kitchen_tile")
 	var t := _box(Vector3(0.03, 0.45, 2.2), Vector3(-6.5 + WALL_T / 2.0 + 0.016, 1.0, 3.0), tile, null, false)
 	t.name = "Splashback"
-	# fusuma panel slid open beside the bedroom door (living-room side)
-	var fus := wall_mat("fusuma")
+	# Wooden sliding panel on the living-room side
+	var fus := wood_mat(false)
 	var fp := _box(Vector3(0.03, DOOR_H - 0.02, 0.92), Vector3(-1.5 + WALL_T / 2.0 + 0.02, DOOR_H / 2.0, -2.25 + 0.0), fus, null, false)
 	fp.name = "Fusuma"
 	var wood := wood_mat(true)
 	for fr in [[Vector3(0.04, DOOR_H, 0.04), Vector3(-1.5 + WALL_T / 2.0 + 0.025, DOOR_H / 2.0, -2.71)],
 			[Vector3(0.04, DOOR_H, 0.04), Vector3(-1.5 + WALL_T / 2.0 + 0.025, DOOR_H / 2.0, -1.79)]]:
 		_box(fr[0], fr[1], wood, null, false)
-	# v0.6: grandma's oshiire closet on the bedroom's west wall (two fusuma doors in a wooden frame)
+	# Grandma's two-door cupboard. Keep the interaction and save key.
 	var cl := _box(Vector3(0.5, 1.9, 1.34), Vector3(-6.5 + WALL_T / 2.0 + 0.26, 0.95, 0.25), wood, null, true)
 	cl.name = "Oshiire"
 	_collider(Vector3(0.5, 1.9, 1.34), Vector3(-6.5 + WALL_T / 2.0 + 0.26, 0.95, 0.25), WorldBuilder.L_SOLID)
 	for k in 2:
 		_box(Vector3(0.02, 1.72, 0.62), Vector3(-6.5 + WALL_T / 2.0 + 0.52, 0.95, 0.25 + (k - 0.5) * 0.64), fus, null, false)
-	# rugs
-	_rug(Vector3(-3.6, 0.006, -1.0), Vector2(1.9, 1.35), Color(0.55, 0.66, 0.78), Color(0.95, 0.9, 0.8))
+		var front := Vector3(-6.5 + WALL_T / 2.0 + .54,.95,.25 + (k-.5)*.64)
+		for offset: float in [-.795,-.525,.525,.795]:
+			_box(Vector3(.026,.042,.621),front+Vector3(0,offset,0),wood,null,false)
+		_box(Vector3(.052,.163,.028),front+Vector3(.016,0,(.5-k)*.46),flat_mat(Color("c69a51"),"HandleBrass"),null,false)
+	# Handwoven tea mat and three smaller household runners.
+	var centre := TEA_MAT.get_center()
+	_rug(Vector3(centre.x,.004,centre.y),TEA_MAT.size,Color("44706b"),Color("f7c56a")).name = "TeaMat"
+	_rug(Vector3(-3.6, 0.006, -1.0), Vector2(1.9, 1.35), Color("2c5275"), Color("f0cc8a"))
 	_rug(Vector3(5.0, GENKAN_Y + 0.006, 4.05), Vector2(1.2, 0.55), Color(0.36, 0.5, 0.42), Color(0.5, 0.64, 0.52))
-	_rug(Vector3(-2.3, 0.006, 3.0), Vector2(2.1, 1.7), Color(0.9, 0.78, 0.6), Color(0.82, 0.62, 0.45))
-	# noren curtain over the kitchen doorway (short, above head height)
-	var noren := flat_mat(Color(0.2, 0.3, 0.46), "noren")
-	for k in 2:
-		_box(Vector3(0.02, 0.32, 0.55), Vector3(0.5 - WALL_T / 2.0 - 0.02, DOOR_H - 0.17, 2.32 + k * 0.57), noren, null, false)
+	_rug(Vector3(-2.3, 0.006, 3.0), Vector2(2.1, 1.7), Color("b8553d"), Color("ffe1a0"))
+	# A woven pelmet spans the kitchen opening, above the collision path.
+	for k in 3:
+		var drop := .35 if k==1 else .302
+		var trim := _box(Vector3(.025,drop,.376),Vector3(.5-WALL_T/2.-.02,DOOR_H-drop*.5,2.225+k*.38),wood,null,false)
+		var yarn := ShaderMaterial.new()
+		yarn.shader = preload("res://shaders/house_rug.gdshader")
+		yarn.set_shader_parameter("size",Vector2(.376,drop))
+		yarn.set_shader_parameter("color_a",Color("ac4236" if k==1 else "12746b"))
+		yarn.set_shader_parameter("color_b",Color("ffe39d"))
+		trim.material_override = yarn
+		trim.name = "KitchenWeaving_%d" % k
 	# front-door frame on the south stub
 	for x in DOOR_X:
 		_box(Vector3(0.12, 0.6, 0.16), Vector3(x, 0.3 + GENKAN_Y, 4.5), wood)
 
 
-func _rug(pos: Vector3, size: Vector2, a: Color, b: Color) -> void:
+func _rug(pos: Vector3, size: Vector2, a: Color, b: Color) -> MeshInstance3D:
 	var m := ShaderMaterial.new()
 	m.shader = load("res://shaders/house_rug.gdshader")
 	m.set_shader_parameter("color_a", a)
@@ -768,6 +785,7 @@ func _rug(pos: Vector3, size: Vector2, a: Color, b: Color) -> void:
 	mi.position = pos
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(mi)
+	return mi
 
 
 func _build_furniture() -> void:
@@ -823,26 +841,24 @@ func _build_lights() -> void:
 		l.position = spec[0]
 		add_child(l)
 		lamps.append(l)
-	# pendant shades above the kotatsu and the dining table
+	# Basket shades above the tea and dining tables.
 	var shade := StandardMaterial3D.new()
 	shade.albedo_color = Color(1.0, 0.93, 0.78)
 	shade.emission_enabled = true
 	shade.emission = Color(1.0, 0.82, 0.55)
 	shade.emission_energy_multiplier = 0.0
 	_mats["shade"] = shade
-	for p in [Vector3(2.4, 2.05, -1.2), Vector3(-2.6, 2.05, 2.8)]:
-		var mi := MeshInstance3D.new()
-		var cm := CylinderMesh.new()
-		cm.top_radius = 0.16
-		cm.bottom_radius = 0.34
-		cm.height = 0.26
-		mi.mesh = cm
-		mi.material_override = shade
-		mi.position = p
-		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		add_child(mi)
-		var cord := _box(Vector3(0.015, 0.4, 0.015), p + Vector3(0, 0.33, 0), flat_mat(Color(0.2, 0.18, 0.16), "cord"), null, false)
-		cord.name = "Cord"
+	var basket := WorldBuilder.model_scene("Y07_basket_lamp")
+	for hook: Vector3 in [Vector3(2.4,WALL_H,-1.2),Vector3(-2.6,WALL_H,2.8)]:
+		var frame := basket.instantiate() as Node3D
+		frame.scale = Vector3.ONE*1.73
+		frame.position = hook
+		add_child(frame)
+		for part in WorldBuilder.find_meshes(frame):
+			part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			for surface in part.mesh.get_surface_count():
+				if part.get_active_material(surface).resource_name=="lamp":
+					part.set_surface_override_material(surface,shade)
 	# soft warm fill so shaded corners stay readable (no shadows, very low)
 	for p in [Vector3(-4.0, 1.8, -1.2), Vector3(2.5, 1.8, -1.2), Vector3(-3.0, 1.8, 2.8), Vector3(3.5, 1.8, 2.8)]:
 		var f := OmniLight3D.new()

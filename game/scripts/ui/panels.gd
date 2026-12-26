@@ -297,11 +297,11 @@ func open_bakery_order() -> void:
 	v.custom_minimum_size = Vector2(760, 0)
 	v.add_theme_constant_override("separation", 16)
 	p.add_child(v)
-	v.add_child(ui._header("莲的供货纸签", "bread_basket"))
+	v.add_child(ui._header("阿松的供货纸签", "bread_basket"))
 	var menu := "菠萝包为主，三明治少量试吃" if int(G.flags.get("bakery_menu", 0)) == 0 else "街坊三明治为主，也留菠萝包"
 	v.add_child(UITheme.label(menu, 26))
 	var due := int(G.flags.get("bakery_due_day", G.next_market_day()))
-	v.add_child(UITheme.label("第 %d 天 · 周六 16:30–22:00，在庭院摊位交给莲" % due, 22, UITheme.INK_SOFT))
+	v.add_child(UITheme.label("第 %d 天 · 周六 16:30–22:00，在庭院摊位交给阿松" % due, 22, UITheme.INK_SOFT))
 	for iid in G.BAKERY_ORDER:
 		v.add_child(_chip(iid, G.count(iid), int(G.BAKERY_ORDER[iid])))
 	var hint := UITheme.label("订单会预留这些菜，卖东西和做其他料理会保留它们。赶不上可以改约；选择店里材料后，这次不发供货报酬，试吃剧情照常继续。", 22, UITheme.INK_SOFT)
@@ -321,7 +321,7 @@ func open_bakery_order() -> void:
 			G.save_game()
 			ui.close_modal(), 350))
 	else:
-		v.add_child(UITheme.label("这次由莲准备材料，没有预留。", 22, UITheme.GOOD))
+		v.add_child(UITheme.label("这次由阿松准备材料，没有预留。", 22, UITheme.GOOD))
 	var close := ui._close_button("收好纸签")
 	v.add_child(close)
 	ui._center(p)
@@ -344,7 +344,7 @@ func open_craft(station: String) -> void:
 	p.add_child(v)
 	_banner(v, "ban_kitchen_anime" if station == "kitchen" else "ban_bakery")
 	var top := HBoxContainer.new()
-	top.add_child(ui._header("家里的厨房" if station == "kitchen" else "莲的烤箱", "st_pot" if station == "kitchen" else "st_oven"))
+	top.add_child(ui._header("家里的厨房" if station == "kitchen" else "阿松的烤箱", "st_pot" if station == "kitchen" else "st_oven"))
 	var spc := Control.new()
 	spc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(spc)
@@ -354,7 +354,7 @@ func open_craft(station: String) -> void:
 	var sl := _scroll(440)
 	v.add_child(sl[0])
 	_list = sl[1]
-	_status = UITheme.label("做料理要花时间：时钟会往前走。做好的料理可以卖、送人，也能在集市和夏祭上卖出好价钱。", 21, UITheme.INK_SOFT)
+	_status = UITheme.label("做料理要花时间：时钟会往前走。做好的料理可以卖、送人，也能在集市和夜市上卖出好价钱。", 21, UITheme.INK_SOFT)
 	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_status.custom_minimum_size = Vector2(960, 0)
 	v.add_child(_status)
@@ -666,7 +666,7 @@ func open_calendar() -> void:
 	v.add_theme_constant_override("separation", 10)
 	p.add_child(v)
 	var dt := G.date_of(G.day)
-	v.add_child(ui._header("%d月 · 晴町的夏天" % dt.x, "calendar"))
+	v.add_child(ui._header("%d月 · 榕湾的夏天" % dt.x, "calendar"))
 	var grid := GridContainer.new()
 	grid.columns = 7
 	grid.add_theme_constant_override("h_separation", 6)

@@ -1,0 +1,16 @@
+{
+ "id": "Y02_banana",
+ "src": "raw/rongwan/exports/Y02_banana.glb",
+ "provider": "Hyper3D Rodin + Rongwan Blender workshop",
+ "preserve_parts": true,
+ "origin_preserved": true,
+ "tris": 10500,
+ "bytes": 1114316,
+ "tex": 2048,
+ "godot_size_m_xyz": [
+  2.7547,
+  3.1736,
+  3.3406
+ ],
+ "sha256": "77928de874e4e17286421076d220696d51fcdd7f752f6585a715b11c9c6fea29"
+}

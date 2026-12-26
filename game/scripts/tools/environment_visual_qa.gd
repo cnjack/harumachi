@@ -13,7 +13,7 @@ static func get_views() -> Dictionary:
 		["kitchen", "厨房", Vector3(-3.2, 0, 3.5), Vector3(-.1, 1.65, 4.1), Vector3(-4.5, .9, 2.2), Vector3(-5.6, 1.65, 1.7), Vector3(-1.8, .9, 3.5)],
 		["hall", "走廊", Vector3(1.8, 0, 2.8), Vector3(.7, 1.9, 4.2), Vector3(2.4, .85, 1.3), Vector3(3.2, 1.8, 1.35), Vector3(.9, .85, 3.9)],
 		["genkan", "玄关", Vector3(5, 0, 3.6), Vector3(3.1, 1.75, 4.0), Vector3(6.0, .65, 2.8), Vector3(5.9, 1.55, 1.7), Vector3(4.5, .5, 4.0)],
-		["engawa", "缘侧", Vector3(1.7, 0, -3.85), Vector3(-.8, 1.55, -4.15), Vector3(4.8, .8, -3.75), Vector3(5.9, 1.55, -3.95), Vector3(.1, .7, -3.9)],
+		["engawa", "檐廊", Vector3(1.7, 0, -3.85), Vector3(-.8, 1.55, -4.15), Vector3(4.8, .8, -3.75), Vector3(5.9, 1.55, -3.95), Vector3(.1, .7, -3.9)],
 		["yard", "小院", Vector3(1.5, -.4, -6.2), Vector3(.1, 1.3, -7.9), Vector3(4.9, .05, -5.7), Vector3(6.1, 1.3, -7.5), Vector3(.2, .15, -5.3)],
 	]
 	for room: Array in rooms:
@@ -34,12 +34,12 @@ static func get_views() -> Dictionary:
 	views["qa_home_back"] = _outside("home_exterior", "自家 · 后院与背面", Vector3(20, .1, 5.5), Vector3(36.8, 3.0, 10.5), Vector3(26.8, 2.0, 5.5))
 	views["qa_home_gate_low"] = _outside("home_exterior", "自家 · 门框与门槛", Vector3(20, .1, 5.5), Vector3(21.2, 1.7, 8.2), Vector3(24.2, 1.0, 5.5))
 
-	views["qa_community_diorama"] = _inside("community", "社区中心 · 游戏机位", "workroom", Vector3(0, .05, 2.6))
-	views["qa_community_reverse"] = _inside_detail("community", "社区中心 · 北侧回望共用桌", "workroom", Vector3(0, .05, 2.6), Vector3(4.8, 2.05, -3.7), Vector3(-2, .85, 1.5))
-	views["qa_community_reading_low"] = _inside_detail("community", "社区中心 · 阅读角侧面", "workroom", Vector3(0, .05, 2.6), Vector3(.7, 1.55, 3.8), Vector3(4.6, .8, 1.7))
-	views["qa_community_front"] = _outside("community_exterior", "社区中心 · 门前", Vector3(-23.2, .1, -8.4), Vector3(-28, 3.5, -12), Vector3(-23.2, 2.1, -.1))
-	views["qa_community_back"] = _outside("community_exterior", "社区中心 · 背面", Vector3(-30, .1, 10), Vector3(-32, 3.5, 12), Vector3(-23.2, 2, 0))
-	views["qa_community_side"] = _outside("community_exterior", "社区中心 · 东侧与门廊", Vector3(-16.5, .1, -4), Vector3(-14.8, 2.2, -3.8), Vector3(-23, 1.7, 0))
+	views["qa_community_diorama"] = _inside("community", "村活动室 · 游戏机位", "workroom", Vector3(0, .05, 2.6))
+	views["qa_community_reverse"] = _inside_detail("community", "村活动室 · 北侧回望共用桌", "workroom", Vector3(0, .05, 2.6), Vector3(4.8, 2.05, -3.7), Vector3(-2, .85, 1.5))
+	views["qa_community_reading_low"] = _inside_detail("community", "村活动室 · 阅读角侧面", "workroom", Vector3(0, .05, 2.6), Vector3(.7, 1.55, 3.8), Vector3(4.6, .8, 1.7))
+	views["qa_community_front"] = _outside("community_exterior", "村活动室 · 门前", Vector3(-23.2, .1, -8.4), Vector3(-28, 3.5, -12), Vector3(-23.2, 2.1, -.1))
+	views["qa_community_back"] = _outside("community_exterior", "村活动室 · 背面", Vector3(-30, .1, 10), Vector3(-32, 3.5, 12), Vector3(-23.2, 2, 0))
+	views["qa_community_side"] = _outside("community_exterior", "村活动室 · 东侧与门廊", Vector3(-16.5, .1, -4), Vector3(-14.8, 2.2, -3.8), Vector3(-23, 1.7, 0))
 
 	views["qa_plaza_gate"] = _outside("plaza", "广场 · 入口与树冠", Vector3(-1, .1, 2), Vector3(-10, 6, -10), Vector3(4, 4.2, 7))
 	views["qa_plaza_reverse"] = _outside("plaza", "广场 · 南侧回望", Vector3(1, .1, 19), Vector3(12, 5, 22), Vector3(-3, 2, 6))
@@ -103,7 +103,7 @@ static func get_views() -> Dictionary:
 	views["qa_background_e"] = _outside("background_e", "镇外东侧 · 草坡与林缘", Vector3(19.7,.1,15), Vector3(41,6,15), Vector3(95,3,15))
 	views["qa_background_se"] = _outside("background_se", "镇外东南 · 草坡与林缘", Vector3(19.7,.1,77), Vector3(38,6,80), Vector3(90,3,130))
 	views["qa_background_s"] = _outside("background_s", "镇外南侧 · 草坡与林缘", Vector3(19.7,.1,77), Vector3(20,6,84), Vector3(20,3,145))
-	views["qa_background_sw"] = _outside("background_sw", "广场高机位向西南 · 夏祭反向背景", Vector3(-2.6,.1,18.8), Vector3(1.62618,4,9.73692), Vector3(-2.6,1,18.8))
+	views["qa_background_sw"] = _outside("background_sw", "广场高机位向西南 · 夜市反向背景", Vector3(-2.6,.1,18.8), Vector3(1.62618,4,9.73692), Vector3(-2.6,1,18.8))
 	views["qa_background_w"] = _outside("background_w", "镇外西侧 · 草坡与林缘", Vector3(-43,.1,-9), Vector3(-50,6,-1), Vector3(-110,3,35))
 	views["qa_background_nw"] = _outside("background_nw", "镇外西北 · 草坡与林缘", Vector3(-43,.1,-9), Vector3(-50,6,-23), Vector3(-108,3,-75))
 	views["review_wall_foot"] = _outside("material_review","墙脚·土壤接触与石基",Vector3(2.0,0.1,-6.5),Vector3(10.5,0.7,-7.1),Vector3(12.6,0.2,-5.4))
@@ -122,10 +122,10 @@ static func get_views() -> Dictionary:
 	views["review_oven_side"] = _inside_detail("material_review","面包房烘烤箱·门框与侧面","bakery",Vector3(1.8,0.05,-1.2),Vector3(5.0,1.3,-1.8),Vector3(3.506,1.1,-3.2))
 	views["review_street_surface"] = _outside("material_review","街道石板·两米近景",Vector3(-30.0,0.1,-10.0),Vector3(-28.0,0.8,-10.0),Vector3(-31.0,0.02,-11.5))
 	views["review_farm_marker"] = _farm("material_review","农园区域入口·木质标识",Vector3(22.0,0.1,5.6),Vector3(22.0,1.8,5.6),Vector3(24.0,1.7,2.8))
-	views["review_center_nameboard"] = _outside("material_review","社区中心·门匾近景",Vector3(-23.2,0.1,-9.0),Vector3(-23.2,2.4,-7.5),Vector3(-23.2,2.65,-4.6))
+	views["review_center_nameboard"] = _outside("material_review","村活动室·门匾近景",Vector3(-23.2,0.1,-9.0),Vector3(-23.2,2.4,-7.5),Vector3(-23.2,2.65,-4.6))
 	views["review_store_nameboard"] = _outside("material_review","小商店·门牌与木檐",Vector3(-33.7,0.1,-12.0),Vector3(-36.0,2.6,-12.8),Vector3(-36.0,2.6,-15.5))
 	views["review_home_entrance"] = _outside("material_review","自家·入口角与墙面",Vector3(20.0,0.1,-1.0),Vector3(22.0,1.8,1.0),Vector3(24.4,1.5,1.0))
-	views["review_gate_header"] = _farm("material_review","市民农园·入口木匾",Vector3(-23.7,0.1,2.7),Vector3(-22.5,2.8,0.3),Vector3(-26.2,3.0,0.3))
+	views["review_gate_header"] = _farm("material_review","河边菜园·入口木匾",Vector3(-23.7,0.1,2.7),Vector3(-22.5,2.8,0.3),Vector3(-26.2,3.0,0.3))
 	views["review_farm_marker_back"] = _farm("material_review","湖入口路牌·背面",Vector3(25.5,.1,0),Vector3(26,1.75,-.1),Vector3(24,1.70,2.8))
 	views["review_build_sign_back"] = _outside("material_review","布置木牌·背面",Vector3(-2.6,.1,-1.2),Vector3(-2.6,1.35,-1.0),Vector3(-2.6,1.05,1.0))
 	views["review_stall_under"] = _outside("material_review","榕树摊位·布面阴影与遮雨",Vector3(1.0,.1,14.5),Vector3(2,1.25,14.2),Vector3(2,1.30,15.6))
@@ -138,14 +138,14 @@ static func get_activity_views() -> Dictionary:
 	var views: Dictionary = {
 		"qa_activity_market_front": _outside("activity_market", "集市 · 入口", Vector3(-3, .1, 11), Vector3(-8, 3, 3), Vector3(2, 1, 15)),
 		"qa_activity_market_back": _outside("activity_market", "集市 · 摊位背面", Vector3(3.4, .1, 12.6), Vector3(9, 2.0, 20), Vector3(0, 1, 12)),
-		"qa_activity_tanabata_front": _outside("activity_tanabata", "七夕 · 广场入口", Vector3(-1, .1, 1.6), Vector3(-8, 3.2, -3), Vector3(4, 2, 8)),
-		"qa_activity_tanabata_back": _outside("activity_tanabata", "七夕 · 树后回望", Vector3(1, .1, 15), Vector3(12, 2.2, 18), Vector3(0, 1.8, 6)),
-		"qa_activity_natsu_front": _outside("activity_natsu", "夏祭 · 摊位与树下", Vector3(-2, .1, 11), Vector3(-8, 3.0, 5), Vector3(3, 1.5, 15)),
-		"qa_activity_natsu_back": _outside("activity_natsu", "夏祭 · 舞台侧面", Vector3(0, .1, 18), Vector3(8.5, 3.6, 15.4), Vector3(-2.6, 1.5, 18.8)),
-		"qa_activity_fireworks_front": _farm("activity_fireworks", "花火 · 河岸正面", Vector3(4, .1, 11.2), Vector3(10, 2.4, 8), Vector3(0, 4, 24)),
-		"qa_activity_fireworks_back": _farm("activity_fireworks", "花火 · 河岸背面", Vector3(4, .1, 11.2), Vector3(-7, 2.2, 11), Vector3(7, 3.4, 24)),
-		"qa_activity_obon_bridge": _farm("activity_obon", "盂兰盆 · 桥与河灯", Vector3(2, .1, 11.8), Vector3(-6, 2.4, 10), Vector3(3, .4, 19)),
-		"qa_activity_obon_farbank": _farm("activity_obon", "盂兰盆 · 对岸河灯", Vector3(0, .1, 24), Vector3(7, 1.8, 25), Vector3(-3, .2, 17)),
+		"qa_activity_tanabata_front": _outside("activity_tanabata", "许愿夜 · 广场入口", Vector3(-1, .1, 1.6), Vector3(-8, 3.2, -3), Vector3(4, 2, 8)),
+		"qa_activity_tanabata_back": _outside("activity_tanabata", "许愿夜 · 树后回望", Vector3(1, .1, 15), Vector3(12, 2.2, 18), Vector3(0, 1.8, 6)),
+		"qa_activity_natsu_front": _outside("activity_natsu", "夜市 · 摊位与树下", Vector3(-2, .1, 11), Vector3(-8, 3.0, 5), Vector3(3, 1.5, 15)),
+		"qa_activity_natsu_back": _outside("activity_natsu", "夜市 · 舞台侧面", Vector3(0, .1, 18), Vector3(8.5, 3.6, 15.4), Vector3(-2.6, 1.5, 18.8)),
+		"qa_activity_fireworks_front": _farm("activity_fireworks", "烟花 · 河岸正面", Vector3(4, .1, 11.2), Vector3(10, 2.4, 8), Vector3(0, 4, 24)),
+		"qa_activity_fireworks_back": _farm("activity_fireworks", "烟花 · 河岸背面", Vector3(4, .1, 11.2), Vector3(-7, 2.2, 11), Vector3(7, 3.4, 24)),
+		"qa_activity_obon_bridge": _farm("activity_obon", "河灯夜 · 桥与河灯", Vector3(2, .1, 11.8), Vector3(-6, 2.4, 10), Vector3(3, .4, 19)),
+		"qa_activity_obon_farbank": _farm("activity_obon", "河灯夜 · 对岸河灯", Vector3(0, .1, 24), Vector3(7, 1.8, 25), Vector3(-3, .2, 17)),
 		"qa_activity_reading_side": _inside_detail("activity_reading", "阅读 · 椅子与身体侧面", "workroom", Vector3(3.5, .05, 1.35), Vector3(1.5, 1.9, 4.3), Vector3(4.35, .85, 2.1)),
 		"qa_activity_reading_back": _inside_detail("activity_reading", "阅读 · 座椅后侧", "workroom", Vector3(3.5, .05, 1.35), Vector3(5.2, 1.55, -.2), Vector3(4.35, .85, 1.35)),
 		"qa_activity_cafe_sip_side": _inside_detail("activity_cafe", "咖啡 · 桌上杯子与休息", "bakery", Vector3(.2, .05, 3.4), Vector3(-1.8, 1.55, 3.9), Vector3(.2, .95, 2.55)),

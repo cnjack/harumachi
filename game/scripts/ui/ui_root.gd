@@ -12,8 +12,8 @@ signal place_item_selected(item_id: String)
 signal title_requested
 
 const SPEAKERS := {
-	"mio": "澪", "ren": "莲", "haru": "春", "sora": "我", "tanaka": "田中爷爷", "aoi": "小葵",
-	"florist": "花店的千代", "zakka": "杂货铺的阿健", "narrator": "", "kazuko": "和子阿姨",
+	"mio": "玉香", "ren": "阿松", "haru": "春婆婆", "sora": "我", "tanaka": "岩伯", "aoi": "豆豆",
+	"florist": "花店的秀姨", "zakka": "杂货铺的阿健", "narrator": "", "kazuko": "兰姨",
 }
 
 var root := Control.new()
@@ -613,7 +613,7 @@ func _on_keepsake(id: String) -> void:
 		return
 	var c := Progress.keepsake(id)
 	Audio.sting("item")
-	panels.card("找到晴町旧物：%s" % c.get("name", id), ["已收进图鉴的“晴町旧物”一栏（K）。"], "res://assets/ui/collection/%s.jpg" % id, "", 5.0)
+	panels.card("找到榕湾旧物：%s" % c.get("name", id), ["已收进图鉴的“榕湾旧物”一栏（K）。"], "res://assets/ui/collection/%s.jpg" % id, "", 5.0)
 
 
 # ================================================================== notice board
@@ -886,7 +886,7 @@ func _life_detail(box: VBoxContainer, id: String) -> void:
 	box.add_child(description)
 	if DailyLife.done(id):
 		var now: String = {"meal":"想再做饭团，可以去厨房看看米和盐。","tea":"做好鱼料理后，可以带到麦茶旁和春分着吃。","card":"下次路过面包店，看看推车上的纸牌。"}[id]
-		if id=="tea" and not DailyLife.recollection("haru").is_empty(): now="春在菜圃时，可以再去和她聊聊。"
+		if id=="tea" and not DailyLife.recollection("haru").is_empty(): now="春婆婆在菜圃时，可以再去和她聊聊。"
 		var follow := UITheme.label(now,22,UITheme.INK_SOFT)
 		follow.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 		box.add_child(follow)
@@ -1023,7 +1023,7 @@ func open_save_slots(mode: String) -> void:
 			if GameState.load_slot(slot):
 				GameState.clock_paused = false
 				GameState.load_on_enter=true;close_modal(false);get_tree().paused=false
-				Loading.change_scene("res://scenes/main.tscn","回到晴町")
+				Loading.change_scene("res://scenes/main.tscn","回到榕湾")
 			else:slots.status.text=GameState.last_error)
 
 
@@ -1050,7 +1050,7 @@ func open_pause() -> void:
 	mk.call("读取进度", func(): open_save_slots("load"))
 	mk.call("设置", func(): open_settings())
 	mk.call("日历与节日", func(): panels.open_calendar())
-	mk.call("晴町图鉴", func(): book.open())
+	mk.call("榕湾图鉴", func(): book.open())
 	mk.call("小游戏记录", func(): open_minigame_records())
 	mk.call("回到标题", func():
 		close_modal(false)
@@ -1367,7 +1367,7 @@ func open_minigame_records() -> void:
 		h.add_child(bl)
 		v.add_child(row)
 	if known_count == 0:
-		v.add_child(UITheme.label("还没有记下活动。先在晴町走走，看看桌面和摊位上的东西。", 24, UITheme.INK_SOFT))
+		v.add_child(UITheme.label("还没有记下活动。先在榕湾走走，看看桌面和摊位上的东西。", 24, UITheme.INK_SOFT))
 	var b := _close_button("好的")
 	b.pressed.connect(func():
 		if was_pause:

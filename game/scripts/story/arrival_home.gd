@@ -38,7 +38,7 @@ func run(show_bus: bool) -> bool:
 		if not G.save_game(): return _release(paused, false)
 		await main.ui.fade_in(.5)
 		main.ui.dialogue_begin()
-		await main.story.say("narrator", "", "钥匙和澪留下的便笺放在玄关。行李收进屋里时，天已经暗了。")
+		await main.story.say("narrator", "", "钥匙和玉香留下的便笺放在玄关。行李收进屋里时，天已经暗了。")
 		await main.story.say("narrator", "", "今晚先睡吧。那些还没拆开的纸箱，明天再慢慢来。")
 		main.ui.dialogue_end()
 	if str(flow.phase) in ["bed", "wake"]:
@@ -58,7 +58,7 @@ func run(show_bus: bool) -> bool:
 		Audio.play_music(main.music_for_now(), 1.0)
 		await main.ui.fade_in(.5)
 		main.ui.dialogue_begin()
-		await main.story.say("narrator", "", "第二天，窗外的蝉声把空叫醒了。屋子里还带着纸箱和木头的气味。")
+		await main.story.say("narrator", "", "第二天，窗外的蝉声把林川叫醒了。屋子里还带着纸箱和木头的气味。")
 		await main.story.say("narrator", "", "碗柜上留着食材便笺。先做顿早饭，或者带上钥匙出门看看，都可以。")
 		main.ui.dialogue_end()
 	return _release(paused, true)

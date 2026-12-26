@@ -23,7 +23,7 @@ func run() -> void:
 	t.check("SUM_A06", "points without a captured fish cannot bring a fish home", not G.flags.get("goldfish_home", false))
 	G.record_minigame("taiko", 900, 3)
 	var story_source := FileAccess.get_file_as_string("res://scripts/story/story.gd")
-	t.check("SUM_A06", "a past taiko score never invents a current audience", not story_source.contains("刚才在小舞台打太鼓的是你"))
+	t.check("SUM_A06", "a past taiko score never invents a current audience", not story_source.contains("刚才在小舞台打大鼓的是你"))
 	var opening: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/prologue.json"))
 	t.check("SUM_A08", "arrival starts with four present-day panels", opening.panels.size() == 4)
 	t.check("SUM_A04", "home rice prompt is an object before an activity", not main.story.prompt_for("house_rice").contains("小游戏"))
@@ -45,7 +45,7 @@ func run() -> void:
 	G.day = 25
 	main.ui.open_book("notes")
 	await t.frames(2)
-	t.check("SUM_E03", "an old settled save is not described as just arriving", not _text(main.ui.modal_layer).contains("刚到晴町"))
+	t.check("SUM_E03", "an old settled save is not described as just arriving", not _text(main.ui.modal_layer).contains("刚到榕湾"))
 	main.ui.close_modal(false)
 	var lore_source := FileAccess.get_file_as_string("res://scripts/story/story_lore.gd")
 	t.check("SUM_A08", "printed photo names agree with Sora's knowledge", not lore_source.contains("女孩是谁来着"))

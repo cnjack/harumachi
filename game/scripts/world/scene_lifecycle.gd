@@ -183,9 +183,9 @@ func sync_state() -> void:
 	var sign: Node3D = world.get_node("BuildSign")
 	activate(sign, str(state.sign) != "stored" and local_town)
 	var caption: String = {"market_planning": "小集市试摆\n桌椅 · 取餐", "summer_planning": "今年的场地\n先试走 · 再搭台", "open": "今天在这里\n坐一会儿 · 慢慢尝", "cleanup": "一起收好\n下次还用"}.get(str(state.sign), "")
-	if str(state.sign) == "summer_planning" and int(state.wood_moved) > 0: caption = "田中正在搭台\n木料到场 %d / 6" % int(state.wood_moved)
-	if str(state.sign) == "summer_planning" and bool(state.resident_finished): caption = "田中与街坊在搭台\n先留出通道"
-	if str(state.sign) == "open" and str(state.festival) == "ready" and str(world.fest_nodes.natsumatsuri.get_meta("assembled_by", "")) == "residents": caption = "田中与街坊已搭好\n今晚一起过来"
+	if str(state.sign) == "summer_planning" and int(state.wood_moved) > 0: caption = "岩伯正在搭台\n木料到场 %d / 6" % int(state.wood_moved)
+	if str(state.sign) == "summer_planning" and bool(state.resident_finished): caption = "岩伯与街坊在搭台\n先留出通道"
+	if str(state.sign) == "open" and str(state.festival) == "ready" and str(world.fest_nodes.natsumatsuri.get_meta("assembled_by", "")) == "residents": caption = "岩伯与街坊已搭好\n今晚一起过来"
 	# Stage instructions belong to the interaction, not a changing wall of text.
 	sign.set_meta("activity_caption",caption)
 	if seedling:
@@ -203,7 +203,7 @@ func _sync_festival(state: Dictionary, local_town: bool) -> void:
 	for child: Node in group.get_children():
 		if not child is Node3D: continue
 		var prop: Node3D = child
-		var structural: bool = str(prop.get_meta("model_id", "")) in ["P_yagura", "E01_yatai"]
+		var structural: bool = str(prop.get_meta("model_id", "")) in ["Y06_market_stage", "E01_yatai"]
 		# During cleanup the substantial frames remain briefly while decoration is put away.
 		activate(prop, group.visible and (phase in ["ready", "open"] or phase == "cleanup" and structural))
 	group.set_meta("lifecycle_state", phase)
@@ -230,7 +230,7 @@ func _sync_poster(state: Dictionary) -> void:
 	world.poster.visible = bool(state.poster) and world.region == "town"
 	var caption: String = "周六小集市\n第%d天 · 傍晚" % int(state.market_day)
 	if state.public_equipment: caption = "今天开摊\n庭院 · 慢慢尝"
-	elif str(state.festival) == "building": caption = "今年的夏祭\n场地试摆中"
+	elif str(state.festival) == "building": caption = "今年的夜市\n场地试摆中"
 	elif GameState.day > 17 and Progress.found("col_photo_new"): caption = "今年一起留下的照片\n下次，还在树下"
 	var notice: Label3D = world.poster.get_node_or_null("NoticeCaption") as Label3D
 	if notice != null: notice.text = caption

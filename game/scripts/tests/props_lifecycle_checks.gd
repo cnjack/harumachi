@@ -115,7 +115,7 @@ func run() -> void:
 	GameState.flags.erase("town_finished_Q13")
 	GameState.flags["summer_space"] = {"version": 1, "phase": "arranging", "optional_wood": 0}
 	_moment(16, 9.0)
-	var tower: Node3D = _model(main.world.fest_nodes.natsumatsuri, "P_yagura")
+	var tower: Node3D = _model(main.world.fest_nodes.natsumatsuri, "Y06_market_stage")
 	check("a preparation morning does not silently finish the complete tower", tower != null and not tower.visible and _solid(tower) == 0)
 	check("partial construction reserves its actual future footprint", main.story.space.view.preview.visible and _solid(main.story.space.view.preview) == 3)
 	GameState.flags.summer_space.optional_wood = 4; _sync()

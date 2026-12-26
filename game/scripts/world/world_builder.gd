@@ -77,8 +77,10 @@ var bakery_market_sign: Label3D
 var poster: Node3D
 var lifecycle: Node3D
 var lamp_lights: Array[OmniLight3D] = []
+var garden_lamp_cores: Array[StandardMaterial3D] = []
 var window_mats: Array[ShaderMaterial] = []   # v0.7.3 shop windows (ShopWindows)
 var building_life: Array[Dictionary] = []
+var arrival_letter: Node3D
 var sky_mat: ShaderMaterial
 var card_mats: Array[ShaderMaterial] = []
 var std_cards: Array = []   # [StandardMaterial3D, base colour]: unshaded painted views (the house garden)
@@ -126,11 +128,13 @@ func spawn(id: String, pos: Vector3, yaw_deg: float, collide: int = 1, parent: N
 	FurnitureWoodFinish.apply(n,id)
 	preload("res://scripts/world/plaza_timber.gd").apply(n,id)
 	ApplianceFinish.apply(n,id)
+	if id == "Y09_path_lamp":
+		preload("res://scripts/world/rongwan.gd").path_lamp(self,n)
 	if id == "D07_kei_truck":
 		TruckGlazing.apply(n)
 	if id == "T05_old_shade_tree":
 		preload("res://scripts/world/old_tree_lower_foliage.gd").attach(n)
-	if id in ["P_farm_gate", "P_signpost", "P_bridge", "P_yagura", "H01", "H02", "H03", "S06", "S01", "S02", "S03", "S05", "S08", "M01_timber_machiya", "M03_gable_house", "M05_residential"]:
+	if id in ["P_farm_gate", "P_signpost", "P_bridge", "P_yagura", "Y06_market_stage", "Y03_stilt_home", "Y04_postbox", "Y05_shelter", "H01", "H02", "H03", "S06", "S01", "S02", "S03", "S05", "S08", "M01_timber_machiya", "M03_gable_house", "M05_residential"]:
 		HouseBuilder.toonify(n)
 	if id.begins_with("T0"):
 		n.set_meta("tree_geometry_version",2)
@@ -320,7 +324,7 @@ func build() -> void:
 func build_async() -> void:
 	var steps := build_steps()
 	for i in steps.size():
-		Loading.progress("布置晴町的街道", 0.7 + 0.25 * float(i) / float(steps.size()))
+		Loading.progress("布置榕湾的街道", 0.7 + 0.25 * float(i) / float(steps.size()))
 		await get_tree().process_frame
 		steps[i].call()
 
@@ -366,6 +370,7 @@ func _spawn_building(spec: Array) -> void:
 	var building := spawn(spec[0], Vector3(spec[1], 0, spec[2]), spec[3], spec[4])
 	if building:
 		if float(spec[2])>32:building.name="SouthHome_%d_%d"%[int(spec[1]),int(spec[2])]
+		preload("res://scripts/world/rongwan.gd").letter(building, spec[0])
 		window_mats.append_array(ShopWindows.add(building, spec[0], self))
 		building_life.append(BuildingLife.add(building, spec[0]))
 
@@ -588,11 +593,8 @@ func _trunk_collider(tree: Node3D, r: float) -> void:
 			bark.add_child(camera_body)
 		var root_shape:=CollisionShape3D.new()
 		root_shape.name="RootClearance"
-		var root_cylinder:=CylinderShape3D.new()
-		root_cylinder.radius=2.35
-		root_cylinder.height=.70
-		root_shape.shape=root_cylinder
-		root_shape.position.y=.35
+		# Use the combined silhouette of the old trunk and new ground roots.
+		root_shape.shape = preload("res://assets/collision/Y01_root_walk.tres")
 		body.add_child(root_shape)
 	tree.add_child(body)
 
@@ -867,7 +869,7 @@ func _build_build_sign() -> void:
 		var face:=assembly.find_child("EventBoard",true,false) as Node3D
 		if face:face.set_meta("modular_source","MS04_wall_plaque")
 		for post: Node3D in assembly.find_children("Post_*","Node3D",true,false):post.set_meta("modular_source","MS01_signpost")
-		ModularProps.engrave(face,"晴町 小集市",Vector4(0,.12,1.03,.178),true,.60)
+		ModularProps.engrave(face,"榕湾 小集市",Vector4(0,.12,1.03,.178),true,.60)
 	var body := StaticBody3D.new()
 	body.collision_layer = L_SOLID
 	var cs := CollisionShape3D.new()
@@ -1052,7 +1054,7 @@ func _build_town_exit() -> void:
 		add_gate_colliders(gate)
 	for side in [0.0, PI]:
 		var l := Label3D.new()
-		l.text = "河边农园" if side == 0.0 else "晴町 石板主街"
+		l.text = "河边农园" if side == 0.0 else "榕湾 石板主街"
 		l.name = "GateTitle_town_%d" % int(side * 100.0)
 		l.font_size = 34
 		l.pixel_size = 0.0036
@@ -1122,7 +1124,8 @@ func _build_town_v05() -> void:
 	down.position = EXIT_GATE + Vector3(0, 4.0, 0)
 	down.visibility_range_end = 60.0
 	add_child(down)
-	# S01 now owns its measured timber name board and lettering in the GLB.
+	arrival_letter = get_node("Y04_postbox/GrandmasEnvelope")
+	arrival_letter.visible = GameState.at_step("Q00", "mailbox")
 	var g := GrassField.new()
 	g.name = "TownGrass"
 	add_child(g)
@@ -1175,11 +1178,14 @@ func _build_nature_accents() -> void:
 	paving_box.size=Vector3(7.4,.065,7.4);paving_shape.shape=paving_box;paving_shape.position.y=-.0325
 	paving_body.add_child(paving_shape);paving.add_child(paving_body)
 	var old_tree:=get_node_or_null("T05_old_shade_tree") as Node3D
-	if old_tree:rest_on(old_tree,.065,.012)
+	if old_tree:
+		rest_on(old_tree,.065,.012)
+		preload("res://scripts/world/rongwan.gd").grow(self,old_tree)
 	for index in 2:
 		var seat:=spawn("A12_bench",Vector3(.75 if index==0 else 7.25,.065,8.1),90 if index==0 else -90,0)
 		if seat:seat.name="OldTreeSeat_%d"%index;rest_on(seat,.065)
 	PlazaArtDirection.build(self)
+	preload("res://scripts/world/rongwan.gd").gardens(self)
 
 
 # ------------------------------------------------------------------ festival decorations
@@ -1212,7 +1218,7 @@ func _glow_mat(c: Color) -> StandardMaterial3D:
 
 
 ## A sagging string of paper lanterns between two points, with one light in the middle.
-## v0.6: real chochin (P_chochin_red 祭 / P_chochin_white 晴, alternating) that sway in the wind.
+## The basket lamps share their frame and alternate warm paper colours.
 func lantern_string(a: Vector3, b: Vector3, n: int, parent: Node3D) -> void:
 	var cord := StandardMaterial3D.new()
 	cord.albedo_color = Color(0.2, 0.18, 0.16)
@@ -1221,7 +1227,7 @@ func lantern_string(a: Vector3, b: Vector3, n: int, parent: Node3D) -> void:
 	for i in n + 1:
 		var t := float(i) / n
 		pts.append(a.lerp(b, t) + Vector3(0, -sag * 4.0 * t * (1.0 - t), 0))
-	var scenes := [model_scene("P_chochin_red"), model_scene("P_chochin_white")]
+	var lamp_scene := model_scene("Y07_basket_lamp")
 	var face := atan2(b.x - a.x, b.z - a.z) - PI / 2.0
 	for i in n:
 		var seg := MeshInstance3D.new()
@@ -1237,7 +1243,7 @@ func lantern_string(a: Vector3, b: Vector3, n: int, parent: Node3D) -> void:
 		seg.look_at(pts[i + 1], Vector3.UP)
 		seg.rotate_object_local(Vector3.RIGHT, PI / 2.0)
 		seg.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		hang_chochin(scenes[i % 2], (pts[i] + pts[i + 1]) / 2.0, face, parent)
+		hang_chochin(lamp_scene, (pts[i] + pts[i + 1]) / 2.0, face, parent, 1.0, i % 2 == 1)
 	var l := OmniLight3D.new()
 	l.omni_range = 7.0
 	l.light_energy = 0.0
@@ -1263,7 +1269,7 @@ func _pole(p: Vector3, h: float, parent: Node3D) -> Vector3:
 
 
 func _build_festivals() -> void:
-	# 七夕: two decorated bamboo branches just inside the courtyard gate
+	# 许愿夜: two decorated bamboo branches just inside the courtyard gate
 	var tb := _fest_root("tanabata")
 	for p in TANABATA_BAMBOO:
 		spawn("E02_tanabata_bamboo", p, randf() * 360.0, 2, tb, 1.0)
@@ -1276,7 +1282,7 @@ func _build_festivals() -> void:
 	for e in [["C02_radish", -1.1, 1.3], ["C07_sunflower", 0.0, 0.5], ["C08_strawberry", 1.1, 1.8]]:
 		spawn(e[0], CONTEST_TABLE + Vector3(e[1], 0.8, 0.0), 0.0, 0, contest_root, e[2])
 	var lb := Label3D.new()
-	lb.text = "晴町蔬菜品评会"
+	lb.text = "榕湾蔬菜品评会"
 	lb.font_size = 56
 	lb.pixel_size = 0.005
 	lb.billboard = BaseMaterial3D.BILLBOARD_ENABLED
@@ -1285,9 +1291,9 @@ func _build_festivals() -> void:
 	lb.outline_modulate = Color(0.4, 0.2, 0.1, 0.9)
 	lb.position = CONTEST_TABLE + Vector3(0, 2.4, 0)
 	contest_root.add_child(lb)
-	# 夏祭: bon-odori tower, stalls and lantern strings over the courtyard
+	# 夜市: raised timber stage, stalls and lantern strings over the courtyard
 	var nm := _fest_root("natsumatsuri")
-	spawn("P_yagura", YAGURA_POS, 0.0, 1, nm, 1.0)
+	spawn("Y06_market_stage", YAGURA_POS, 0.0, 1, nm, 1.0)
 	spawn("E01_yatai", Vector3(5.8, 0, 20.9), 180.0, 1, nm, 1.0)
 	spawn("E01_yatai", Vector3(9.2, 0, 20.9), 180.0, 1, nm, 1.0)
 	var top := YAGURA_POS + Vector3(0, 3.8, 0)
@@ -1295,19 +1301,27 @@ func _build_festivals() -> void:
 		var tip := _pole(p, 3.4, nm)
 		lantern_string(top, tip, 10, nm)
 	lantern_string(Vector3(-6.0, 2.8, -4.9), Vector3(0.0, 2.8, -4.9), 7, nm)
-	# the day before the festival the children hang teru-teru-bozu in the zelkova (LORE.md: the rain stops for festivals)
-	var tt: Texture2D = load("res://assets/ui/icons/teruteru.png") if ResourceLoader.exists("res://assets/ui/icons/teruteru.png") else null
-	if tt:
-		for k in 7:
-			var a := TAU * k / 7.0 + 0.3
-			var sp := Sprite3D.new()
-			sp.texture = tt
-			sp.pixel_size = 0.0019
-			sp.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
-			sp.shaded = false
-			sp.position = Vector3(4.0 + cos(a) * 2.3, 3.0 + 0.35 * sin(k * 1.7), 7.0 + sin(a) * 2.3)
-			nm.add_child(sp)
-	# 月见: the offering stand
+	# The cloth sunflowers hang on cords from three structural limbs. Use
+	# coordinates in the assembled tree, so rotation and ground height match.
+	var tree := get_node("T05_old_shade_tree") as Node3D
+	var limbs := tree.get_node("Y01_banyan/Fig_Limbs") as MeshInstance3D
+	var geometry := TriangleMesh.new()
+	geometry.create_from_faces(limbs.mesh.get_faces())
+	var charm := model_scene("Y08_sunflower")
+	for angle: float in [-134.,-35.,97.]:
+		var a := deg_to_rad(angle)
+		var foot := Vector3(cos(a)*2.38,2.15,sin(a)*2.38)
+		var hit := geometry.intersect_segment(foot,foot+Vector3.UP*4.)
+		if hit.is_empty(): continue
+		var anchor := limbs.to_global(hit.position)
+		var cord := PublicPlaceArt.cylinder(nm,"SunflowerString",Vector3.ZERO,.006,anchor.y-3.15,PublicPlaceArt.matte(Color("a63830")))
+		cord.global_position=anchor-Vector3.UP*(anchor.y-3.15)*.5
+		var ornament: Node3D = charm.instantiate()
+		nm.add_child(ornament)
+		ornament.global_position = Vector3(anchor.x,3.15,anchor.z)
+		ornament.set_meta("sunflower",true)
+		swing.append([ornament,randf()*TAU,PI*.5-a+tree.rotation.y])
+	# 月下茶会: the offering stand
 	var tk := _fest_root("tsukimi")
 	offering = spawn("P_offer_stand", Vector3(-1.4, 0, -2.0), 0.0, 1, tk, 1.0)
 	if offering:
@@ -1335,11 +1349,12 @@ var swing: Array = []   # [lantern, phase] for every hanging chochin
 
 
 ## Hang one chochin (origin at its hook) at `at`; it sways a little with the wind.
-func hang_chochin(ps: PackedScene, at: Vector3, yaw: float, parent: Node3D, scale_f: float = 1.0) -> Node3D:
+func hang_chochin(ps: PackedScene, at: Vector3, yaw: float, parent: Node3D, scale_f: float = 1.0, ruby := false) -> Node3D:
 	if ps == null:
 		return null
 	var lan: Node3D = ps.instantiate()
 	parent.add_child(lan)
+	preload("res://scripts/world/rongwan.gd").light_lantern(lan,ruby)
 	lan.global_position = at
 	lan.rotation.y = yaw
 	lan.scale = Vector3.ONE * scale_f
@@ -1561,6 +1576,7 @@ func update_time(minute: float, weather: String, force: bool = false) -> void:
 
 
 func _apply_look(minute: float, weather: String, force: bool = false) -> void:
+	if arrival_letter: arrival_letter.visible = GameState.at_step("Q00", "mailbox")
 	var L := look_at_hour(minute / 60.0)
 	var W: Array = WEATHER_MOD.get(weather, WEATHER_MOD.sunny)
 	var market := GameState.phase == "market"
@@ -1613,6 +1629,7 @@ func _apply_look(minute: float, weather: String, force: bool = false) -> void:
 		var building_key := "%d|%s|%d|%s" % [int(minute), weather, GameState.day, GameState.phase]
 		if force or building_key != _building_look_key:
 			_building_look_key = building_key
+			for core in garden_lamp_cores: core.emission_energy_multiplier = clampf(L.lamp,0,1.8)
 			ShopWindows.light(window_mats, L.lamp, L.fog)
 			BuildingLife.update(building_life, minute, L.lamp)
 	# the sky's radiance map is rebuilt when it changes, so only touch it every couple of game minutes

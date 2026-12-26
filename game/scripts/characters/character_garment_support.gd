@@ -532,9 +532,9 @@ func prepare(model: Node3D, profile: Dictionary) -> void:
 		DirAccess.make_dir_recursive_absolute(proxy_export_dir)
 		var export_file: FileAccess = FileAccess.open(proxy_export_dir.path_join("garment-proxy-" + character + ".json"), FileAccess.WRITE)
 		if export_file != null: export_file.store_string(JSON.stringify({"character": character, "mesh": str(mesh.name), "positions": exported_points, "uv": exported_uvs, "levels": proxy_export_levels, "candidates": proxy_candidates, "selected_target_triangles": proxy_target_triangles}))
-	var material: BaseMaterial3D = mesh.get_active_material(0) as BaseMaterial3D
-	if material == null or material.albedo_texture == null: return
-	var atlas: Image = material.albedo_texture.get_image()
+	var atlas_texture := preload("res://scripts/characters/rongwan_cloth.gd").original_atlas(mesh)
+	if atlas_texture == null: return
+	var atlas: Image = atlas_texture.get_image()
 	if atlas.is_compressed(): atlas.decompress()
 	var height := 0.0
 	for point: Vector3 in points: height = maxf(height, point.y)

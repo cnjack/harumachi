@@ -1,3 +1,14 @@
+# 榕下等你
+
+云南德宏，榕湾寨。中文单人生活游戏，使用键盘和鼠标操作。
+
+<img src="game/assets/ui/title_keyart.jpg" alt="榕湾寨的夏天" width="100%">
+
+2026-12-27　林川回乡的四段序章、三段往事、七位角色的服装和头像已接入游戏。榕树院有了悬在空中的细根和已经扎进土里的支柱根。读完奶奶的信，再回树下看看。2923 项独占全量和解压应用的 211 项夏季演示通过。见[选址、制作与验收](docs/game-design/YUNNAN.md)和[本机新旧对照与独白试听](evidence/yunnan_20261227/index.html)。
+
+<details>
+<summary>此前的开发记录与当时的游戏名称</summary>
+
 2026-12-13　镜波湖、木牌与邻里分食。镜波湖有了随天色变化的倒影和木钓台，四处路牌换上双面深色字和图标。抛竿前先看鱼讯，钓到的鱼可以卖掉、自己吃，或做成料理带给春。隔天再见面，她会聊起那道菜。见[试玩方法与验收](docs/game-design/LAKE_LIFE_20261213.md)和[本机改前改后图库](evidence/lake_life_20261213/index.html)。
 
 2026-10-25 面包房细节恢复：上一轮建筑替换丢失灰泥纹理、窗帘、细窗格和布篷褶皱，已撤下替换并恢复原模型、UV 和贴图，删除墙面模糊。第 8 轮灯光、树冠和草叶保留。新增当前显示资源检查，先在旧候选复现失败，再验证修复。见[修复与验证](docs/game-design/BAKERY_DETAIL_RESTORE_20261025.md)和[修复前后图库](evidence/bakery_detail_restore_20261025/final/index.html)。
@@ -18,7 +29,6 @@
 
 前轮将七人的跑步手臂、手腕和松握手型修回源动画，并处理澪源裙面、和子源围裙及四人源走路鞋底接触；游戏保留地形、切换和衣物残差辅助。当轮2628项独占完整回归、源保护与加密衣面检查通过，留有44秒源对照、42秒七人跑步与24秒三人同场；见[源修复记录](docs/game-design/SOURCE_CLOTH_ARMS_20261018.md)。这些结果不代表revision3已重跑验收。本会话不使用虚拟显示器。
 
-<p align="center"><img src="site/assets/wallpapers/summer-river.webp" alt="晴川与山谷中的晴町，明年夏祭官方概念插画" width="100%"></p>
 
 其余五个人物已逐一核查：澪、小葵、田中、和子的基础姿态写回源动画，春保留原源；2606项独占完整回归、575张源/游戏五方向画面复核完成。新做七人×六组MotionBricks连续挑战，提供七条单人、两组多人和源骨架录像，每条72秒1080p30，附60项点评页。极端动作仍有衣物与接触问题，POC未接入游戏；见[本轮结果与视频](docs/game-design/ROSTER_FOUNDATION_MOTIONBRICKS_20261018.md)。
 
@@ -48,30 +58,22 @@
 
 此前模型批次实际消费Hyper3D60点，余额210→150、冻结0；120个候选中逐件选择并完成60件模型，24件替换、36件新增，游戏共264件GLB。四面/灰模、60件四天气实拍、24组同机位对比、203项专项、1800项独占全量及解压应用200项完整夏季演示均通过，默认104个存档和照片文件摘要不变。唯一桌面ZIP已更新，Web保持原版本。见[模型多样性验收](docs/game-design/MODEL_DIVERSITY_20261013.md)。
 
-<h1 align="center">明年夏祭</h1>
-<p align="center"><strong>Harumachi: Next Summer</strong><br>一款关于归乡、日常与重逢的日式小镇生活游戏。</p>
-<p align="center"><a href="https://harumachi.nightc.com/">官方网站</a> · <a href="https://harumachi.nightc.com/play/">网页试玩</a> · <a href="https://harumachi.nightc.com/#wallpapers">官方壁纸</a> · <a href="https://harumachi.nightc.com/#music">游戏原声</a></p>
-<p align="center">开发中 · 中文 · macOS / 浏览器试玩 · 单人 · 键盘与鼠标<br><a href="LICENSE">MIT License</a></p>
+</details>
 
-## 回到晴町，过一个有约定的夏天
+## 回到榕湾寨
 
-空回到奶奶曾经生活的小镇。清晨照看菜园，午后做一道家常菜，傍晚去邻居的店里坐坐。随着旧物和往事逐渐浮现，他与居民开始筹备停办十五年的夏祭，也重新拾起十岁那年留下的约定。
+林川辞了昆明的工作。七月，班车把他送回德宏，雨刚停。巷子里的木楼还在，信箱里多了一把钥匙。留钥匙的玉香，正是十五年前在榕树下和他约好再见的那个女孩。
 
-《明年夏祭》将生活经营与每日剧情结合起来。故事从安顿新家和第一顿饭开始，让玩家在一次次实际参与中认识晴町，与这里的人建立关系。
+在奶奶家的厨房做第一顿饭，去河边农园种菜，带上黄瓜和阿松一起试做三明治。先摆一次小摊，或先翻出边角卷起的童年合影。等林川和玉香认出彼此，再听听街坊们打算怎么把停了十五年的榕下夜市办回来。
 
-| 生活在晴町 | 与大家一起过夏天 |
-| --- | --- |
-| 种植、收获与料理，把菜园里的成果带上餐桌 | 合作试吃、集市开摊与灯笼试挂，逐步筹备夏祭 |
-| 钓鱼、探索和旧物收藏，在小镇里发现往事 | 从日常对话到共餐、合影与花火，留下新的回忆 |
-
-<p><img src="site/assets/day_1.webp" alt="游戏实机：晴町的市民农园" width="49%"> <img src="site/assets/day_3.webp" alt="游戏实机画面" width="49%"></p>
-<p><em>上方为游戏实机画面；页首及官方壁纸为概念插画。</em></p>
+<p><img src="game/assets/ui/prologue/P1_bus.jpg" alt="七月回到德宏的班车" width="49%"> <img src="game/assets/ui/prologue/P2_street.jpg" alt="雨后，榕湾寨老街的商铺收起雨棚" width="49%"></p>
+<p><em>两幅序章插画。榕湾寨与榕下夜市均为虚构。</em></p>
 
 ## 开发进度
 
-当前开发重心是夏季篇：归乡入场、生活活动、社区合作与夏祭收尾。桌面版与网页试玩分别验收和发布，官方网站提供壁纸与原声收藏。春、秋、冬的完整章节属于后续规划。
+这次更新覆盖夏季篇的 Godot 工程与 macOS 包。官方网站和网页试玩保留此前版本。在标题页点「新的一天」从班车开始，已有存档沿用原目录。四小时是设计目标，普通游玩的实际时长和完整路线仍待体验。见[项目现状](docs/game-design/CURRENT_STATUS.md)。
 
-夏季篇的目标体验时长约四小时，仍在扩展与普通游玩验收中，尚未达到完整内容目标。最新版本、验证结果与已知限制以 [CURRENT_STATUS](docs/game-design/CURRENT_STATUS.md) 为准。
+[旧版官网](https://harumachi.nightc.com/) · [旧版网页试玩](https://harumachi.nightc.com/play/) · [授权协议](LICENSE)
 
 ## 运行与开发
 

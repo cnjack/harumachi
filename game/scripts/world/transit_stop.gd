@@ -8,17 +8,17 @@ static func build(world: WorldBuilder) -> void:
 		ClearSignage.plate(shelter,"RouteBacking",Vector2(2.42,1.12),Vector3(0,1.53,.15),0,Color(.32,.40,.38))
 		var timetable: Node3D=ModularProps.part(world,shelter,"MS07_timetable_case","Timetable",Vector3(.62,1.005,.18),Vector3(1.05,1.05,.08))
 		for index in 5:
-			var row: String=["路 线  07","晴町 → 青海駅","08:10   10:40","13:20   16:50","末班车  18:30"][index]
+			var row: String=["路 线  07","榕湾 → 瑞丽","08:10   10:40","13:20   16:50","末班车  18:30"][index]
 			timetable.add_child(ClearSignage.label(row,Vector3(0,.87-.18*index,.052),0,.11))
 		var map: Node3D=ModularProps.part(world,shelter,"MS07_timetable_case","RouteMap",Vector3(-.62,1.005,.18),Vector3(1.05,1.05,.08))
-		map.add_child(ClearSignage.label("晴町 · 青海線",Vector3(0,.86,.052),0,.13))
+		map.add_child(ClearSignage.label("榕湾 · 瑞丽",Vector3(0,.86,.052),0,.13))
 		for i in 3:
 			var y:=.63-.23*i
 			var dot:=MeshInstance3D.new();dot.name="RouteDot_%d"%i;var circle:=SphereMesh.new();circle.radius=.034;circle.height=.068;dot.mesh=circle;dot.material_override=JapaneseArchitecture._flat(Color(.19,.42,.37));dot.position=Vector3(-.29,y,.054);map.add_child(dot)
-			map.add_child(ClearSignage.label(["晴町","山下橋","青海駅"][i],Vector3(.08,y,.052),0,.12))
+			map.add_child(ClearSignage.label(["榕湾","水沟桥","瑞丽"][i],Vector3(.08,y,.052),0,.12))
 		var pole: Node3D=ModularProps.part(world,shelter,"MS06_bus_pole","BusStopPole",Vector3(1.78,0,.61))
 		if pole:
-			ModularProps.engrave(pole,"晴町",Vector4(0,2.09,.29,.15),true,.72)
+			ModularProps.engrave(pole,"榕湾",Vector4(0,2.09,.29,.15),true,.72)
 			var pole_body:=StaticBody3D.new();pole_body.name="PoleCollision";pole_body.collision_layer=WorldBuilder.L_SOLID;pole_body.set_meta("model_part",true)
 			var pole_shape:=CollisionShape3D.new();var pole_volume:=CylinderShape3D.new();pole_volume.radius=.07;pole_volume.height=2.0
 			pole_shape.shape=pole_volume;pole_shape.position.y=1.0;pole_body.add_child(pole_shape);pole.add_child(pole_body)
@@ -79,13 +79,13 @@ static func _station_name(shelter: Node3D) -> void:
 	# A distinct enamel insert seats in the casing; only 0.8 mm separates the
 	# shaded printed glyphs from its actual front triangles.
 	_sign_block(header, "EnamelFace", Vector3(2.34, .238, .012), Vector3(0, 0, .035), enamel, .002)
-	var station: Label3D = ClearSignage.label("晴町", Vector3(-.73, 0, .0418), 0, .205, Color(.98, .96, .84))
+	var station: Label3D = ClearSignage.label("榕湾", Vector3(-.73, 0, .0418), 0, .205, Color(.98, .96, .84))
 	station.name = "StationNameInk"
 	station.shaded = true
 	station.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	ClearSignage.fit(station, Vector2(.72, .206), .006)
 	header.add_child(station)
-	var romanization: Label3D = ClearSignage.label("HARUMACHI", Vector3(.38, 0, .0418), 0, .14, Color(.98, .96, .84))
+	var romanization: Label3D = ClearSignage.label("RONGWAN", Vector3(.38, 0, .0418), 0, .14, Color(.98, .96, .84))
 	romanization.name = "RomanizationInk"
 	romanization.shaded = true
 	romanization.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -173,7 +173,7 @@ static func _sign_casing_mesh(size: Vector3, bevel: float) -> ArrayMesh:
 static func _replace_small_signs(world: WorldBuilder) -> void:
 	var directions:=world.get_node_or_null("R09") as Node3D
 	if directions:
-		ModularProps.directions(directions,["商店街","住宅支巷","河边农园"])
+		ModularProps.directions(directions,["老街","住宅支巷","河边农园"])
 	var chalk:=world.get_node_or_null("A13_chalkboard") as Node3D
 	if chalk:
 		for mesh: MeshInstance3D in WorldBuilder.find_meshes(chalk):
@@ -198,4 +198,4 @@ static func _replace_small_signs(world: WorldBuilder) -> void:
 		var header_board:=notice.get_node("Board") as MeshInstance3D
 		header_board.material_override=SurfaceFinish.timber(header_board.mesh.get_aabb(),Color(.35,.27,.18),0,true)
 		ClearSignage.pins(notice,Vector2(1.95,.24))
-		notice.add_child(ClearSignage.label("晴町  お知らせ",Vector3(0,0,.025),0,.18,Color(.98,.95,.84)))
+		notice.add_child(ClearSignage.label("榕湾村  公告",Vector3(0,0,.025),0,.18,Color(.98,.95,.84)))

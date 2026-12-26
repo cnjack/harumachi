@@ -1,6 +1,6 @@
 extends Control
-## v0.6 prologue (序章): seven anime panels drawn by codex (art/tools/make_prologue.py, data/prologue.json).
-## Each panel drifts slowly (zoom / pan) and cross-fades into the next while 空 reads his line (Qwen3-TTS,
+## Four arrival panels. Three additional memories are unlocked in play.
+## Each panel drifts slowly (zoom / pan) and cross-fades into the next while 林川 reads his line (Qwen3-TTS,
 ## like every other voiced line) under the MiniMax "prologue" music. Click, Enter, Space or E moves on to the
 ## next panel; Esc skips to the game. --autoplay (or a missing data file) skips it.
 ## `-- --prologue-only` quits at the end instead of starting the game (for recording it).
@@ -124,6 +124,9 @@ func _show(i: int) -> void:
 	st.tween_interval(0.35)
 	st.tween_property(_sub, "modulate:a", 1.0, 0.5)
 	get_tree().create_timer(0.6).timeout.connect(func(): if not _leaving and shown.size() == i + 1: Audio.voice(voice_who, line))
+	if preload("res://scripts/tools/arrival_review.gd").active():
+		print("ARRIVAL_VOICE ",p.img," ",vlen)
+		preload("res://scripts/tools/arrival_review.gd").capture(self,str(p.img),2.45)
 	var t := 0.0
 	_next = false
 	while t < dur and not _next and not _leaving:
@@ -159,4 +162,4 @@ func _start() -> void:
 	if int(arrival.get("version",0)) == 1 and str(arrival.get("phase","")) == "bus":
 		arrival.phase = "home"
 		arrival["entry_route"] = "prologue_to_home"
-	Loading.change_scene("res://scenes/main.tscn", "抵达晴町")
+	Loading.change_scene("res://scenes/main.tscn", "抵达榕湾")

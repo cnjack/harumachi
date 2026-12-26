@@ -45,7 +45,7 @@ func setup(story: Story) -> void:
 		mesh.material_override = material
 		mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		body.add_child(mesh)
-		var label: Label3D = _label("舞台占地预览" if index == 0 else "屋台占地预览")
+		var label: Label3D = _label("舞台占地预览" if index == 0 else "小吃摊占地预览")
 		label.position.y = height / 2.0 + .3
 		body.add_child(label)
 	var ring := MeshInstance3D.new()
@@ -181,7 +181,7 @@ func look_from(actor: NPC, target: NPC) -> void:
 	camera.look_at(eye(target))
 	camera.fov = 58.0
 	camera.make_current()
-	await s.say("narrator", "", "这是春从观看停点看到的方向。看清楚了再继续，也可以回去换一处。")
+	await s.say("narrator", "", "这是春婆婆从观看停点看到的方向。看清楚了再继续，也可以回去换一处。")
 	if is_instance_valid(original): original.make_current()
 	camera.queue_free()
 

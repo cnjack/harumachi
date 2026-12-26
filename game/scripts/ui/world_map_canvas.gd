@@ -137,14 +137,14 @@ func _draw() -> void:
 				draw_rect(plot,Color(.66,.49,.30));draw_line(plot.position,plot.end,Color(.79,.68,.42),1)
 		if full:
 			_label(project(Vector2(101,16)),"镜波湖",26)
-			_label(project(Vector2(30,30)),"晴川",21)
+			_label(project(Vector2(30,30)),"榕湾河",21)
 	else:
 		_path(PackedVector2Array([Vector2(-52,-11),Vector2(46,-11)]),8.2,Color(.72,.75,.62))
 		_path(PackedVector2Array([Vector2(-52,-11),Vector2(46,-11)]),7.0,PATH)
 		_path(PackedVector2Array([Vector2(19.7,-11),Vector2(19.7,85)]),5.8,PATH)
 		_path(PackedVector2Array([Vector2(-3,-11),Vector2(-3,2),Vector2(4,7),Vector2(4,14)]),2.8,PATH)
 		for lane_z in [51.2,68.2]:_path(PackedVector2Array([Vector2(-1,lane_z),Vector2(39,lane_z)]),2.5,PATH)
-		if full:_label(project(Vector2(19.7,57)),"南町住宅街",22)
+		if full:_label(project(Vector2(19.7,57)),"寨南民居",22)
 		for roof: Rect2 in _roofs:
 			var box:=Rect2(project(roof.position),roof.size*_scale)
 			draw_style_box(UITheme.box(Color(.69,.70,.62),Color(.49,.58,.51),1,3,0,false),box)

@@ -1,0 +1,16 @@
+{
+ "id": "Y01_banyan",
+ "src": "raw/rongwan/exports/Y01_banyan.glb",
+ "provider": "Hyper3D Rodin + Rongwan Blender workshop",
+ "preserve_parts": true,
+ "origin_preserved": true,
+ "tris": 172534,
+ "bytes": 10448428,
+ "tex": 2048,
+ "godot_size_m_xyz": [
+  18.3423,
+  9.3523,
+  16.648
+ ],
+ "sha256": "7e68aa355011e0be80b486d874da1244cd2bbc5c8761fd1212363da964529b04"
+}

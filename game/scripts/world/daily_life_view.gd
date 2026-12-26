@@ -24,7 +24,7 @@ var _inside_paper_support_y: float = 0.0
 
 func setup(story: Story) -> void:
 	s = story
-	var pantry_note: Node3D = _card("米与盐\n——和子", .28, .20)
+	var pantry_note: Node3D = _card("米与盐\n——兰姨", .28, .20)
 	pantry_note.name = "LifePantryNote"
 	s.world.house.add_child(pantry_note)
 	pantry_note.position = Vector3(-2.95, 1.18, 1.65)
@@ -69,7 +69,7 @@ func setup(story: Story) -> void:
 	rest_carried(tea_tray, bench, 1.4)
 	var tea_cups: Node3D = s.world.spawn("W11_ceramic_set", Vector3(0, .015, 0), 0, 0, tea_root, .90)
 	rest_carried(tea_cups, tea_tray, (tea_tray.global_transform * WorldBuilder.local_aabb(tea_tray)).end.y + .01)
-	tea_label = _label("麦茶 · 春", .0017)
+	tea_label = _label("麦茶 · 春婆婆", .0017)
 	tea_label.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
 	tea_label.position = Vector3(0, .23, 0)
 	tea_root.add_child(tea_label)
@@ -118,7 +118,7 @@ func sync_state() -> void:
 		tea_root.set_meta("lifecycle_state",presentation)
 	var tea: Dictionary = DailyLife.event("tea")
 	if is_instance_valid(tea_label):
-		tea_label.text = "苗台托盘 · 春" if tea_root.get_meta("lifecycle_state", "") == "preparing" else ("常温麦茶 · 杯子已还" if tea.get("temperature", -1) == 1 else ("麦茶 · 春" if not DailyLife.done("tea") else "冰麦茶 · 杯子已还"))
+		tea_label.text = "苗台托盘 · 春婆婆" if tea_root.get_meta("lifecycle_state", "") == "preparing" else ("常温麦茶 · 杯子已还" if tea.get("temperature", -1) == 1 else ("麦茶 · 春婆婆" if not DailyLife.done("tea") else "冰麦茶 · 杯子已还"))
 	var card: Dictionary = DailyLife.event("card")
 	paper_root.visible = GameState.day >= int(DailyLife.state().introduced_day) + 2 and s.world.region == "town"
 	paper_inside.visible = GameState.day >= int(DailyLife.state().introduced_day) + 2

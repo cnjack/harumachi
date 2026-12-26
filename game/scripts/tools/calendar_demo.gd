@@ -46,7 +46,7 @@ func _ready() -> void:
 	await frames(10)
 	button = null
 	for candidate in main.ui.modal_layer.find_children("*","Button",true,false):
-		if candidate.text.begins_with("去约好的晴川花火"): button = candidate; break
+		if candidate.text.begins_with("去约好的榕湾河烟花"): button = candidate; break
 	check("the calendar exposes the fireworks appointment", button != null)
 	if button:
 		await click(button.get_global_rect().get_center())
@@ -107,7 +107,7 @@ func _ready() -> void:
 	await shot("07_summer_invitation_without_two_required_projects")
 	button = null
 	for candidate in main.ui.modal_layer.find_children("*","Button",true,false):
-		if candidate.text.begins_with("去约好的晴町夏祭"): button = candidate; break
+		if candidate.text.begins_with("去约好的榕下夜市"): button = candidate; break
 	if button:
 		await click(button.get_global_rect().get_center())
 		var invitation_deadline: int = Time.get_ticks_msec() + 10000

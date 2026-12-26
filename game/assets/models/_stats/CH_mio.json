@@ -1,10 +1,10 @@
 {
  "id": "CH_mio",
- "src": "character_run_compact_20261025/exports/CH_mio.glb",
+ "src": "raw/rongwan/exports/CH_mio.glb",
  "provider": "Hyper3D Rodin / welded anatomical character pipeline",
  "preserve_rigged_character": true,
- "tris": 96748,
- "bytes": 69869784,
+ "tris": 97428,
+ "bytes": 71855108,
  "bones": 66,
  "animations": [
   "idle",
@@ -20,6 +20,6 @@
   "dance",
   "reference"
  ],
- "sha256": "a7a0dc058569505f06a0ddc9227e203079f7215596cf9181a9df72e14689978c",
+ "sha256": "48d7eb504f1a776a78ec1966f86e0d5b963d6493d63d12b1545de46b4934292e",
  "character_pipeline": "characters-apose-20261004"
 }

@@ -1,0 +1,16 @@
+{
+ "id": "Y09_path_lamp",
+ "src": "raw/rongwan/exports/Y09_path_lamp.glb",
+ "provider": "Rongwan Blender workshop / project materials",
+ "preserve_parts": true,
+ "origin_preserved": true,
+ "tris": 4412,
+ "bytes": 1654348,
+ "tex": 1254,
+ "godot_size_m_xyz": [
+  0.4872,
+  1.274,
+  0.4757
+ ],
+ "sha256": "1e4929568caa0c38c2f24c1144e6782d58c9c2b06e179eadbb38856aa06d556b"
+}

@@ -1,0 +1,16 @@
+{
+ "id": "Y07_basket_lamp",
+ "src": "raw/rongwan/exports/Y07_basket_lamp.glb",
+ "provider": "Rongwan Blender workshop / project materials",
+ "preserve_parts": true,
+ "origin_preserved": true,
+ "tris": 708,
+ "bytes": 962076,
+ "tex": 1254,
+ "godot_size_m_xyz": [
+  0.2899,
+  0.5056,
+  0.277
+ ],
+ "sha256": "64ce29cc254943891c312aaa0a68cb56f9a788da5895ca19ce082f04633e258f"
+}

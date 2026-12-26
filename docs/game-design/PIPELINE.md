@@ -1,5 +1,11 @@
 # 模型、工程与交付流程
 
+## 榕湾寨（2026-12-27）
+
+[制作记录与复现命令](YUNNAN.md)列出人物原件、两份 Hyper3D 原稿、Blender 组合件、镜头碰撞、地面检查、配音与图标。已提交的模型与贴图可直接拉取 LFS 后导入。只有重做模型才需要原稿。
+
+`python3 tools/check_rongwan.py` 扫描游戏台词、界面和序章引用。带 `--assets` 还会解码配音、检查图像及模型摘要。Godot 的 `--only=rongwan` 运行 38 项，其中六项单独测舞步。树干和镜头另用 `--only=tree-locomotion`。两组都使用独立存档。
+
 ## 镜波湖、木牌与邻里分食（2026-12-13）
 
 `art/tools/lakeside_carpentry.py` 使用原 MS01 立柱和手绘桥木，生成两种路牌和独立钓台。`art/tools/repair_noticeboard_mount.py` 从原始公告栏重建贴合面。重新导出后跑 `level_check.py` 和带 `art/models/model_quality_contracts.json` 的 `model_audit.py`，更新测量报告后再做 Godot 导入。
@@ -202,7 +208,7 @@ prepare_shop_refresh.py使用原W14和W18正式网格：保留包装底色/UV拆
 
 常用命令与测试组见[AGENTS.md](../../AGENTS.md)。原生Cua持续按键已可用，普通首餐和入口已测；连续三天/两条自然整篇未完成。技术、普通AI与真人体验证据分开。
 
-## 1. 模型服务：从 Hyper3D 换成混元
+## 1. 早期模型服务记录（历史版本）
 
 用户指定的是 Hyper3D Rodin。接入时 Blender MCP 里的 Hyper3D 试用 key 返回 `API_INSUFFICIENT_FUNDS`，完全没法生成。经用户同意，改用腾讯混元 3D `hy-3d-3.1`（TokenHub 接口），调用封装在 skill `~/.agents/skills/hunyuan-3d/scripts/hy3d.py`。
 
@@ -402,7 +408,7 @@ Godot 这边是 `Audio` 自动加载（`game/scripts/autoload/audio.gd`）：
 
 - **测试入口（2026-10-24）**：F5 用于普通试玩；F6 误开 `tests.tscn` 会回到标题。测试必须同时提供 `--run-tests` / `--only=…` / `--out=…` / `--test-db=…` 中的显式参数，以及真正独立的存档目录。例如 `HARUMACHI_SAVE_DIR="$(mktemp -d /tmp/harumachi-tests.XXXXXX)" timeout 240 ./tools/godot --headless --audio-driver Dummy --path game res://scenes/tests.tscn -- --only=dialogue-ui --out=/tmp/dialogue-ui.json`。对话专项现为 24 项，座位专项 27 项；完整回归未在本轮重跑。入口负例和复现见 [INTERACTION_ENTRY_20261024.md](INTERACTION_ENTRY_20261024.md)，独立检查为 `python3 tools/check_test_entry.py`。
 
-- 自动测试：`res://scenes/tests.tscn`，当前 2891 项独占完整功能回归通过、退出 0，见[实机与回归记录](LAKE_LIFE_20261213.md)。独立 `HARUMACHI_SAVE_DIR`、超时和 SCRIPT/SHADER ERROR 检查必须同时使用，全量不与其他 Godot 并发。原 5mm 衣面、12cm 模板及 8ms 求解门槛不变。dummy renderer 与主动制造的保存失败日志已分类，不能称为严格零 ERROR；最终数量以 JSON 报告为准。
+- 自动测试：`res://scenes/tests.tscn`，当前 2923 项独占完整功能回归通过、退出 0，见[榕湾记录](YUNNAN.md)。独立 `HARUMACHI_SAVE_DIR`、超时和 SCRIPT/SHADER ERROR 检查必须同时使用，全量不与其他 Godot 并发。原 5mm 衣面、12cm 模板及 8ms 求解门槛不变。dummy renderer 与主动制造的保存失败日志已分类，不能称为严格零 ERROR；最终数量以 JSON 报告为准。
 - 卡顿检查要让时钟实际推进，记录逐帧耗时，不能只看平均FPS。工具`evidence/desktop_stutter_20261007/perf_probe.gd`的`--fixed`模式在真实起床卧室和商店街记录480帧，截图回读放在计时之后；使用固定引擎、置顶原生窗口和独立存档。运动清晰度检查在固定镜头距离下核对人物与镜头的渲染插值位置，镜头避障另跑`--only=camera-body`。桌面缓存用晚会专项检查移动、旋转后的实际食物支撑；方法与结果见[卡顿修复](DESKTOP_STUTTER_20261008.md)。
 - 自动演示：普通标题入口`--autoplay`沿实际碰撞路径、Story交互、摆放控制器、料理面板、灯笼输入、日历赴约和拍照完成新夏季至Q15，检查控制与保存恢复。本轮解压包205项通过，最终报告及关键截图在本轮证据目录。自动对白与阶段暂停明确记录，不作为自然四小时；`--showcase`是节日展示夹具。打印的AP mark/frame用于录像剪辑。
 - 录制时游戏窗口不能被别的窗口完全挡住：macOS 会停止给被挡住的窗口画帧，演示就停在原地。本会话按用户要求只使用现有显示器，不创建或启动虚拟屏幕；实测屏幕编号与 Godot 像素坐标后设置 `--screen`、`-t --position`，并在测试进程使用 `--audio-driver Dummy`。以下历史命令中的机位须按当前可见屏幕调整。

@@ -141,10 +141,10 @@ static func record(who: String, result: Dictionary, application: bool = false) -
 	var actual: Dictionary = result.get("position", {})
 	var position := Vector3(float(actual.get("x", INF)), float(actual.get("y", INF)), float(actual.get("z", INF)))
 	if not target.is_finite() or position.distance_to(target) > .7: return "还没到这一次选的停点。"
-	if who == "haru" and not result.get("visible_demo", false): return "春在这里看不到示范点，挪一下观看处，再看看视线。"
+	if who == "haru" and not result.get("visible_demo", false): return "春婆婆在这里看不到示范点，挪一下观看处，再看看视线。"
 	if who == "ren" and p.style == "plate" and stop_for("bench").distance_to(target) > 5.0: return "放盘子的桌子离长椅超过5米，往近处挪一点。"
 	if application and who != "mio" and result.get("crossed_dance", false): return "这条路穿过跳舞的地方。先不动桌椅，试试从外边绕。"
-	if not LayoutValidity.measured(result.get("path",[]),result.get("sight",{}),who=="haru"):return "先把这一趟走完，春的观看处也要亲眼看看。"
+	if not LayoutValidity.measured(result.get("path",[]),result.get("sight",{}),who=="haru"):return "先把这一趟走完，春婆婆的观看处也要亲眼看看。"
 	if LayoutValidity.point(result.path[-1]).distance_to(position)>.2:return "这趟还没走到选好的位置，先把剩下的一小段走完。"
 	if not LayoutValidity.path_clear(result.get("path",[])) or not LayoutValidity.sight_clear(result.get("sight",{})):return "这一处刚被挡住了。原来的经历留着，先把眼前的障碍挪开。"
 	if application:
@@ -177,9 +177,9 @@ static func ready() -> bool:
 static func check_footprint(center: Vector2, fp: Vector2) -> String:
 	var r := Rect2(center - fp / 2.0, fp)
 	for rect: Rect2 in FUTURE_RECTS:
-		if r.grow(-.01).intersects(rect): return "这里预留给舞台或夏祭屋台；占地已经显示在地上。"
+		if r.grow(-.01).intersects(rect): return "这里预留给舞台或夜市小吃摊；占地已经显示在地上。"
 	var nearest := Vector2(clampf(DANCE_CENTER.x, r.position.x, r.end.x), clampf(DANCE_CENTER.y, r.position.y, r.end.y))
-	if nearest.distance_to(DANCE_CENTER) < DANCE_RADIUS + .1: return "给盆舞圈留出完整空地，桌椅放在圈外。"
+	if nearest.distance_to(DANCE_CENTER) < DANCE_RADIUS + .1: return "给围圈舞圈留出完整空地，桌椅放在圈外。"
 	var views: Array[Node] = GameState.get_tree().get_nodes_in_group("summer_space_views")
 	if not views.is_empty():
 		var world: Node3D = views[0].get("world") as Node3D
@@ -196,9 +196,9 @@ static func check_footprint(center: Vector2, fp: Vector2) -> String:
 	return ""
 
 static func hint() -> String:
-	if state().phase == "invitation": return "带图纸找田中。他和街坊搭台子，你来安排长椅和餐桌。"
-	if ready(): return "摆法记下了。跟田中说说，等夏祭再请三位一起试。"
-	return "庭院南侧场地纸签：安排长椅与桌面，当面约澪、春和莲，分别看入场、观看与供餐。"
+	if state().phase == "invitation": return "带图纸找岩伯。他和街坊搭台子，你来安排长椅和餐桌。"
+	if ready(): return "摆法记下了。跟岩伯说说，等夜市再请三位一起试。"
+	return "庭院南侧场地纸签：安排长椅与桌面，当面约玉香、春婆婆和阿松，分别看入场、观看与供餐。"
 
 static func _commit() -> void:
 	GameState.state_changed.emit()

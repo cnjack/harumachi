@@ -10,8 +10,8 @@ config_version=5
 
 [application]
 
-config/name="明年夏祭"
-config/description="回到晴町的这个夏天，把停了十五年的夏祭办回来。种菜、做饭、摆摊、过节的日式小镇生活游戏。"
+config/name="榕下等你"
+config/description="回到云南德宏的榕湾寨，和邻居们一起把停了十五年的榕下夜市办回来。"
 config/version="0.6.0"
 run/main_scene="res://scenes/title.tscn"
 config/use_custom_user_dir=true

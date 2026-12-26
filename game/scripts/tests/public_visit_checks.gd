@@ -47,7 +47,7 @@ func run() -> void:
 	check("the selected gift waits in the flower shop until it is actually delivered",florist_gift.visible and not haru_gift.visible)
 	ResidentVisits.followup("flower_delivered","white")
 	await use("visit_florist_memory",[0])
-	check("a delivered flower is remembered as delivered rather than still waiting in the basket",m.ui.dlg_text.text.contains("春家") and not m.ui.dlg_text.text.contains("留在篮里"))
+	check("a delivered flower is remembered as delivered rather than still waiting in the basket",m.ui.dlg_text.text.contains("春婆婆家") and not m.ui.dlg_text.text.contains("留在篮里"))
 	check("the same delivered gift now appears only in Haru's home",haru_gift.visible and not florist_gift.visible)
 	await use("visit_florist_exit")
 	await use("visit_library_door")

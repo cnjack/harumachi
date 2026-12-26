@@ -1,6 +1,6 @@
 class_name InteriorBuilder
 extends Node3D
-## v0.6 shop interiors: 晴町商店 (the general store, Kazuko) and 莲的面包店 (the bakery, Ren).
+## v0.6 shop interiors: 榕湾小卖部 (the general store, Kazuko) and 阿松的面包店 (the bakery, Ren).
 ## Each is a small cut-away room seen from a fixed diorama camera like the player's house: full back
 ## and side walls, a low front wall with the door, painted walls and floors (house shaders, toon
 ## lighting), furniture models, shelves stocked with goods, pendant lamps and interaction points.
@@ -11,7 +11,7 @@ extends Node3D
 ## used to hug a wall still hug the new, farther-out wall.
 const BASE_SPECS := {
 	"store": {
-		"name": "晴町商店", "origin": Vector3(50, 0, 400), "size": Vector2(11.0, 8.0), "floor": "wood", "wall": "plaster",
+		"name": "榕湾小卖部", "origin": Vector3(50, 0, 400), "size": Vector2(11.0, 8.0), "floor": "wood", "wall": "plaster",
 		"back_wall": "plaster", "exit": Vector3(-36.0, 0.1, -13.2), "exit_yaw": 0.0, "door_x": 0.0,
 		"furniture": [
 			["I04_shop_counter", -4.05, -.60, 90.0, 1.0, true],
@@ -29,7 +29,7 @@ const BASE_SPECS := {
 		"keeper": Vector3(-5.0, 0.0, -.60), "keeper_yaw": 90.0, "work_at": Vector3(-3.506,0,-2.55), "work_station":"G10_store_shelf", "work_hand":Vector3(-.25,1.05,.28),
 	},
 	"bakery": {
-		"name": "莲的面包店", "origin": Vector3(80, 0, 400), "size": Vector2(11.0, 8.0), "floor": "kitchen", "wall": "plaster",
+		"name": "阿松的面包店", "origin": Vector3(80, 0, 400), "size": Vector2(11.0, 8.0), "floor": "kitchen", "wall": "plaster",
 		"back_wall": "kitchen_tile", "exit": Vector3(-25.6, 0.1, -13.2), "exit_yaw": 0.0, "door_x": 2.2,
 		"furniture": [
 			["I05_bread_shelf", -4.991, -1.467, 90.0, 1.0, true],    # backs against the west wall
@@ -45,7 +45,7 @@ const BASE_SPECS := {
 		"keeper": Vector3(2.10, 0.0, -1.15), "keeper_yaw": 0.0, "work_at": Vector3(4.8,0,-2.50), "work_station":"PublicPlaceArt/EspressoStation", "work_hand":Vector3(-.29,1.075,.28),
 	},
 	"workroom": {
-		"name": "社区活动中心", "ceiling_height": 3.2, "origin": Vector3(110, 0, 400), "size": Vector2(12, 9), "floor": "wood", "wall": "plaster", "back_wall": "plaster",
+		"name": "村活动室", "ceiling_height": 3.2, "origin": Vector3(110, 0, 400), "size": Vector2(12, 9), "floor": "wood", "wall": "plaster", "back_wall": "plaster",
 		"exit": Vector3(-23.2, .1, -7.1), "exit_yaw": 180.0, "door_x": 0.0, "furniture": [["W13_cedar_worktable", -2.8, -1.5, 0.0, 1.0, true]],
 		"lamps": [Vector3(-2.2, 2.55, .4), Vector3(2.2, 2.55, -1.6)],
 		"points": [["workroom_exit", 0, .9, 4.35, 1.4], ["workroom_archive", -4.35, 1.0, -2.5, 1.5],

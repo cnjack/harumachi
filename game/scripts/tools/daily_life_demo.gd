@@ -77,7 +77,7 @@ func _ready() -> void:
 		await frames(12)
 		var inspected := false
 		for button: Button in main.ui.modal_layer.find_children("*","Button",true,false):
-			if button.is_visible_in_tree() and "春的麦茶" in button.text:
+			if button.is_visible_in_tree() and "春婆婆的麦茶" in button.text:
 				await click(button.get_global_rect().get_center())
 				await frames(8)
 				await shot("05_return_journal")

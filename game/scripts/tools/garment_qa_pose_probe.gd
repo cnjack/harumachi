@@ -127,9 +127,9 @@ func prepare(model: Node3D) -> void:
 			shape_z_amplitudes[support_vertex] += absf(support_delta.z)
 		support_amplitudes[side] = shape_amplitudes
 		body_local_support[side] = shape_z_amplitudes
-	var material: BaseMaterial3D = mesh.get_active_material(0) as BaseMaterial3D
-	if material == null or material.albedo_texture == null: return
-	var atlas: Image = material.albedo_texture.get_image()
+	var atlas_texture := preload("res://scripts/characters/rongwan_cloth.gd").original_atlas(mesh)
+	if atlas_texture == null: return
+	var atlas: Image = atlas_texture.get_image()
 	if atlas.is_compressed(): atlas.decompress()
 	var colours: Array[Color] = []
 	var height := 0.0

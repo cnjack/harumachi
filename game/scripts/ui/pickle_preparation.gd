@@ -17,7 +17,7 @@ func run(story: Story) -> void:
 	var box:=VBoxContainer.new();box.custom_minimum_size=Vector2(410,0);box.add_theme_constant_override("separation",10);panel.add_child(box)
 	box.add_child(UITheme.label("杯边的一小碗",30))
 	var source: Dictionary=NeighbourMeals.current()
-	box.add_child(UITheme.label("黄瓜：空 %d 根，春 %d 根\n盐：春留的一撮"%[int(source.player_materials.get("cucumber",0)),int(source.haru_materials.get("cucumber",0))],21))
+	box.add_child(UITheme.label("黄瓜：林川 %d 根，春婆婆 %d 根\n盐：春婆婆留的一撮"%[int(source.player_materials.get("cucumber",0)),int(source.haru_materials.get("cucumber",0))],21))
 	box.add_child(UITheme.label("薄片入味快，脆块留着配饭。\nA / D 换切法 · 空格切一段\nS 撒盐 · W 沥汁 · Esc 收好半成品",21))
 	status=UITheme.label("",22);status.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;box.add_child(status)
 	for option: Array in [["薄片","thin"],["脆块","chunk"],["切一段","cut"],["撒一撮盐","salt"],["沥汁 / 留汁","drain"],["分成两小份","finish"],["收好，之后接着做","leave"]]:

@@ -19,8 +19,10 @@ static func build(world: WorldBuilder) -> void:
 			var wall:=WorldBuilder.add_wall(Vector3(24.2 if east else -.2,0,z+sign_z),Vector3(38.4 if east else 14.3,0,z+sign_z),.5,garden.duplicate(),world)
 			wall.name="GardenWall_%d_%d"%[index,int(sign_z*10)]
 			JapaneseArchitecture.courtyard_coping(wall,14.2 if east else 14.5,.5)
-		var mail: Node3D=world.spawn("H07",Vector3(x,0,z-1.9),-90 if east else 90,2,null,.8)
-		if mail:mail.name="NeighbourMailbox_%d"%index
+		var mail: Node3D=world.spawn("Y04_postbox",Vector3(x,0,z-1.9),-90 if east else 90,2,null,.8)
+		if mail:
+			mail.name="NeighbourMailbox_%d"%index
+			mail.get_node("GrandmasEnvelope").hide()
 	for index in 4:
 		var z: float=38+13*index
 		var tree:=world.spawn("T03_round_ginkgo",Vector3(-1.7,0,z),index*72,0,null,.46)

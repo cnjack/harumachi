@@ -11,12 +11,18 @@ uniform float shadow_fill = 0.16;
 void fragment() {
 	vec2 p = UV * size;
 	float edge = min(min(p.x, size.x - p.x), min(p.y, size.y - p.y));
-	float stripe = smoothstep(0.45, 0.55, fract(p.x * 2.2));
-	vec3 c = mix(color_a.rgb, mix(color_a.rgb, color_b.rgb, 0.45), stripe);
-	c = mix(c, color_b.rgb, step(edge, 0.09) * step(0.035, edge));
-	c = mix(c, color_a.rgb * 0.8, step(edge, 0.035));
-	float weave = 0.5 + 0.5 * sin(p.x * 180.0) * sin(p.y * 180.0);
-	c *= 0.94 + 0.06 * weave;
+	// Diamonds laid out in local fabric metres. Turn the edging at corners.
+	float ex = min(p.x, size.x-p.x);
+	float ey = min(p.y, size.y-p.y);
+	float run = ex < ey ? p.y : p.x;
+	float grain = 0.5 + 0.5 * sin(p.x * 180.0) * sin(p.y * 180.0);
+	vec3 c = mix(color_a.rgb, color_b.rgb, .10+.09*sin(p.x*24.0));
+	float diamond = abs(fract(run/.155)-.5) + abs(edge-.099)/.142;
+	float line = 1.0-smoothstep(.025,.098,abs(diamond-.38));
+	c = mix(c, color_b.rgb, max(line,1.-smoothstep(.075,.137,diamond)));
+	float seam = min(abs(edge-.029),abs(edge-.166));
+	c = mix(c,color_b.rgb,1.0-smoothstep(.003,.012,seam));
+	c *= (.855+.145*grain)*(.66+.34*smoothstep(.016,.022,edge));
 	ALBEDO = c;
 	ROUGHNESS = 1.0;
 }

@@ -46,7 +46,7 @@ static func create(source: String,player_cucumbers: int=0,receipt: String="") ->
 	return entry
 
 static func invite(present: bool) -> String:
-	if not present: return "等春在场，再商量这碗小菜。"
+	if not present: return "等春婆婆在场，再商量这碗小菜。"
 	if not can_offer(): return "这次回请还留着，先按当前安排继续。"
 	state().starter_offered=true
 	create("haru_pantry")
@@ -66,7 +66,7 @@ static func defer() -> void:
 
 static func start(role: String,style: String,present: bool) -> String:
 	var entry: Dictionary=current()
-	if entry.is_empty() or not present: return "春这会儿没在这里，小菜和材料先留着。"
+	if entry.is_empty() or not present: return "春婆婆这会儿没在这里，小菜和材料先留着。"
 	if role not in ["prepare","watch","rice","serve"] or style not in STYLES: return "先选这顿要用的分工和切法。"
 	if role=="rice" and not GameState.recipe_known("plain_onigiri"):return "先在自家饭桌学会盐饭团；这次也可以负责小菜或分装。"
 	if entry.stage!="invited": return "同一碗已经开始，继续原来的半成品就好。"
@@ -94,7 +94,7 @@ static func drain(value: bool) -> void:
 
 static func finish(present: bool) -> String:
 	var entry: Dictionary=current()
-	if entry.is_empty() or entry.stage!="preparing" or not present: return "春不在近处，半成品先收好，之后接着做。"
+	if entry.is_empty() or entry.stage!="preparing" or not present: return "春婆婆不在近处，半成品先收好，之后接着做。"
 	if int(entry.cuts)<3 or not entry.salted: return "还没切好、撒盐，先看看桌上这一碗。"
 	entry.stage="portioning" if entry.role=="serve" else "prepared";entry.remaining=2;entry.prepared_day=GameState.day
 	entry["author"]="player_and_haru" if entry.role=="prepare" else "haru"
@@ -110,15 +110,15 @@ static func observe_step(step: int,present: bool) -> bool:
 
 static func eat_haru(present: bool) -> String:
 	var entry: Dictionary=current()
-	if entry.is_empty() or entry.stage!="prepared" or not present: return "先等春回到杯边。"
-	if entry.npc_ate: return "春自己的那份已经吃过，不再添一份。"
+	if entry.is_empty() or entry.stage!="prepared" or not present: return "先等春婆婆回到杯边。"
+	if entry.npc_ate: return "春婆婆自己的那份已经吃过，不再添一份。"
 	entry.npc_ate=true;entry.npc_eaten_day=GameState.day;entry.remaining=int(entry.remaining)-1
 	commit();return ""
 
 static func take(mode: String,present: bool) -> String:
 	var entry: Dictionary=current()
 	if entry.is_empty() or entry.stage!="prepared" or entry.player_received or not entry.npc_ate or not present: return "先一起尝过，再决定自己的那一小份。"
-	if entry.role=="rice" and int(entry.rice_given)==0:return "春的饭团还没带来，这一顿先留着。"
+	if entry.role=="rice" and int(entry.rice_given)==0:return "春婆婆的饭团还没带来，这一顿先留着。"
 	if mode not in ["eat","pack"]: return "可以现在吃，也可以先留着。"
 	var iid: String=gift_id(entry)
 	if mode=="pack" and not GameState.can_add_bundle({iid:1}): return "背包满了，那一小份还留在杯边。"
@@ -144,13 +144,13 @@ static func register() -> void:
 			G.recipes_db[rid]={"name":NAMES[style]+" · 两份","station":"kitchen","inputs":{"cucumber":1 if style=="thin" else 2,"salt":1},"output":{rid:2},"minutes":10 if style=="thin" else 20,"unlock":{}}
 			G.recipes_known[rid]=true
 	for entry: Dictionary in state().sessions:
-		G.items_db[gift_id(entry)]={"name":"春回请的"+str(NAMES.get(str(entry.style),"浅渍小碗")),"icon":"dish_pickles","dish":true,"sell":0,"key":false,"desc":"第%d天，%s分出的一小份。吃或收好都可以。"%[int(entry.get("prepared_day",entry.day)),"和春一起切拌" if entry.role=="prepare" else "春切拌后"]}
+		G.items_db[gift_id(entry)]={"name":"春婆婆回请的"+str(NAMES.get(str(entry.style),"浅渍小碗")),"icon":"dish_pickles","dish":true,"sell":0,"key":false,"desc":"第%d天，%s分出的一小份。吃或收好都可以。"%[int(entry.get("prepared_day",entry.day)),"和春婆婆一起切拌" if entry.role=="prepare" else "春婆婆切拌后"]}
 		var portion_id: String=rice_id(entry)
 		G.recipes_db.erase(portion_id);G.recipes_known.erase(portion_id)
-		G.items_db[portion_id]={"name":"和春这一顿的盐饭团","icon":"onigiri","dish":true,"key":false,"sell":0,"desc":"自己用米和盐做的两份，春的一份先留着；自己的可以现在吃或带回家。"}
+		G.items_db[portion_id]={"name":"和春婆婆这一顿的盐饭团","icon":"onigiri","dish":true,"key":false,"sell":0,"desc":"自己用米和盐做的两份，春婆婆的一份先留着；自己的可以现在吃或带回家。"}
 		if entry.role=="rice" and int(entry.rice_made)==0 and entry.stage not in ["received","eaten"] and G.recipe_known("plain_onigiri"):
 			var recipe: Dictionary=G.recipe("plain_onigiri").duplicate(true)
-			recipe.name="和春这一顿 · 两份饭团";recipe.output={portion_id:2}
+			recipe.name="和春婆婆这一顿 · 两份饭团";recipe.output={portion_id:2}
 			G.recipes_db[portion_id]=recipe;G.recipes_known[portion_id]=true
 
 static func move_bowl(index: int,at: Vector3) -> void:
@@ -167,7 +167,7 @@ static func reset_bowls() -> void:
 
 static func retain_layout(reason: String,present: bool) -> String:
 	var entry: Dictionary=current()
-	if entry.is_empty() or entry.stage!="portioning" or not present:return "等春在杯边再看这一摆法。"
+	if entry.is_empty() or entry.stage!="portioning" or not present:return "等春婆婆在杯边再看这一摆法。"
 	if reason!="":return reason
 	entry.arranged=true;entry.stage="prepared";entry.author="haru_cooked_player_portioned";commit();return ""
 
@@ -186,8 +186,8 @@ static func held(iid: String) -> int:
 
 static func give_rice(present: bool) -> String:
 	var entry: Dictionary=current()
-	if entry.is_empty() or entry.role!="rice" or not present:return "春的一份先留着，等她在杯边再一起吃。"
-	if int(entry.rice_given)>0:return "春的饭团已经递过，不再添一份。"
+	if entry.is_empty() or entry.role!="rice" or not present:return "春婆婆的一份先留着，等她在杯边再一起吃。"
+	if int(entry.rice_given)>0:return "春婆婆的饭团已经递过，不再添一份。"
 	if int(entry.rice_made)!=2 or not entry.rice_brought or GameState.count(rice_id(entry))<1:return "这一顿的饭团还没带来；收进箱子的也可以取回来。"
 	GameState.remove_item(rice_id(entry),1);entry.rice_given=1;entry["rice_given_day"]=GameState.day
 	commit();return ""
@@ -224,8 +224,8 @@ static func notes() -> Array[String]:
 	var lines: Array[String]=[]
 	var entry: Dictionary=current()
 	if not entry.is_empty():
-		lines.append("春的回请："+{"invited":"麦茶旁一起备一碗小菜，也可以改天。","preparing":"桌上还有半成品，下次接着做。","portioning":"两只碗放好后，可直接保留安排。","prepared":"同一碗分两份；自己的可以吃或带回家。"}.get(str(entry.stage),"杯边歇脚。"))
-		if entry.role=="rice" and int(entry.rice_made)==0:lines.append("自家灶台，用米2、盐1做这一顿的两份饭团；春备小菜。")
+		lines.append("春婆婆的回请："+{"invited":"麦茶旁一起备一碗小菜，也可以改天。","preparing":"桌上还有半成品，下次接着做。","portioning":"两只碗放好后，可直接保留安排。","prepared":"同一碗分两份；自己的可以吃或带回家。"}.get(str(entry.stage),"杯边歇脚。"))
+		if entry.role=="rice" and int(entry.rice_made)==0:lines.append("自家灶台，用米2、盐1做这一顿的两份饭团；春婆婆备小菜。")
 	for style: String in state().learned: lines.append("学过%s，家里灶台可用自己的黄瓜和盐做。" % NAMES[style])
 	return lines
 

@@ -3,31 +3,31 @@
     "name": "新家钥匙",
     "key": true,
     "icon": "house_key",
-    "desc": "晴町 3 丁目 2 号的钥匙，挂着一块刻着叶子的小木牌。"
+    "desc": "榕湾寨三组 2 号的钥匙，挂着一块刻着叶子的小木牌。"
   },
   "welcome_note": {
     "name": "欢迎便笺",
     "key": true,
     "icon": "welcome_note",
-    "desc": "澪写的便笺：“欢迎搬来晴町！方便的时候，来庭院门口的公告栏找我。”"
+    "desc": "玉香写的便笺：“雨大，我帮你把窗掩上了。安顿好了，来榕树院门口的公告栏找我。”"
   },
   "bread_basket": {
     "name": "面包篮",
     "key": true,
     "icon": "bread_basket",
-    "desc": "莲刚烤好的试做面包。要送到庭院的集市摊位。"
+    "desc": "阿松刚烤好的试做面包。要送到庭院的集市摊位。"
   },
   "seeds": {
     "name": "番茄种子",
     "key": true,
     "icon": "seeds",
-    "desc": "春给的种子袋，写着“迷你番茄 · 耐晒”。"
+    "desc": "春婆婆给的种子袋，写着“迷你番茄 · 耐晒”。"
   },
   "watering_can": {
     "name": "洒水壶",
     "key": true,
     "icon": "watering_can",
-    "desc": "春借给你的绿色洒水壶。"
+    "desc": "春婆婆借给你的绿色洒水壶。"
   },
   "event_sign": {
     "name": "活动标牌",
@@ -45,7 +45,7 @@
     "name": "集市准备清单",
     "key": true,
     "icon": "checklist",
-    "desc": "澪整理的准备事项。"
+    "desc": "玉香整理的准备事项。"
   },
   "melon_pan": {
     "name": "菠萝包",
@@ -65,7 +65,7 @@
     "name": "绣球花盆",
     "key": false,
     "icon": "flower_pot",
-    "desc": "可放置的装饰。春很喜欢花。",
+    "desc": "可放置的装饰。春婆婆很喜欢花。",
     "placeable": "decor",
     "price": 25,
     "model": "A14_hydrangea_pot",
@@ -79,7 +79,7 @@
     "name": "彩旗串",
     "key": false,
     "icon": "bunting",
-    "desc": "可放置的装饰。两根木杆拉起一串三角彩旗，澪一直想要。",
+    "desc": "可放置的装饰。两根木杆拉起一串三角彩旗，玉香一直想要。",
     "placeable": "decor",
     "price": 30,
     "model": "bunting",
@@ -93,7 +93,7 @@
     "name": "纸灯笼",
     "key": false,
     "icon": "lantern",
-    "desc": "可放置的装饰。傍晚会亮起来，莲说像老家的夏祭。",
+    "desc": "可放置的装饰。傍晚会亮起来，阿松说像老家的夜市。",
     "placeable": "decor",
     "price": 20,
     "model": "A07_lantern",
@@ -133,7 +133,7 @@
     "name": "萝卜种子",
     "key": false,
     "icon": "seed_radish",
-    "desc": "白白胖胖的萝卜。3 天成熟，田中爷爷最爱。",
+    "desc": "白白胖胖的萝卜。3 天成熟，岩伯最爱。",
     "seed": "radish",
     "price": 20,
     "sell": 10
@@ -147,19 +147,19 @@
     "sell": 50
   },
   "seed_komatsuna": {
-    "name": "小松菜种子",
+    "name": "青菜种子",
     "key": false,
     "icon": "seed_komatsuna",
-    "desc": "长得最快的小松菜。2 天成熟，一次收 2 把。",
+    "desc": "长得最快的青菜。2 天成熟，一次收 2 把。",
     "seed": "komatsuna",
     "price": 15,
     "sell": 7
   },
   "komatsuna": {
-    "name": "小松菜",
+    "name": "青菜",
     "key": false,
     "icon": "crop_komatsuna",
-    "desc": "一把水灵灵的小松菜。",
+    "desc": "一把水灵灵的青菜。",
     "crop": "komatsuna",
     "sell": 16
   },
@@ -265,31 +265,31 @@
     "name": "锄头",
     "key": true,
     "icon": "hoe",
-    "desc": "田中爷爷借给你的锄头，木柄被磨得很光滑。用来翻开荒地。"
+    "desc": "岩伯借给你的锄头，木柄被磨得很光滑。用来翻开荒地。"
   },
   "farm_can": {
     "name": "旧洒水壶",
     "key": true,
     "icon": "farm_can",
-    "desc": "田中爷爷的旧洒水壶，能装 5 次水。在手压泵、饮水台或家里的水龙头装满。"
+    "desc": "岩伯的旧洒水壶，能装 5 次水。在手压泵、饮水台或家里的水龙头装满。"
   },
   "letter_haru": {
-    "name": "春的信",
+    "name": "春婆婆的信",
     "key": true,
     "icon": "letter",
-    "desc": "春托你带给河边农园田中爷爷的信，信封上压着一朵干花。"
+    "desc": "春婆婆托你带给河边农园岩伯的信，信封上压着一朵干花。"
   },
   "hairclip": {
     "name": "向日葵发夹",
     "key": true,
     "icon": "hairclip",
-    "desc": "小葵送你的向日葵发夹。“这是谢礼！要一直戴着哦。”"
+    "desc": "豆豆送你的向日葵发夹。“这是谢礼！要一直戴着哦。”"
   },
   "flour": {
     "name": "面粉",
     "key": false,
     "icon": "ing_flour",
-    "desc": "一袋中筋面粉。做面包、可乐饼和天妇罗都要用。",
+    "desc": "一袋中筋面粉。做面包、土豆饼和炸菜叶都要用。",
     "price": 20,
     "sell": 10,
     "ingredient": true
@@ -322,10 +322,10 @@
     "ingredient": true
   },
   "miso": {
-    "name": "味噌",
+    "name": "豆酱",
     "key": false,
     "icon": "ing_miso",
-    "desc": "田中家送来的自制味噌也是这个味道。",
+    "desc": "岩伯家送来的自制豆酱也是这个味道。",
     "price": 15,
     "sell": 7,
     "ingredient": true
@@ -352,7 +352,7 @@
     "name": "黄油",
     "key": false,
     "icon": "ing_butter",
-    "desc": "一块黄油。莲说好面包的秘密就在这里。",
+    "desc": "一块黄油。阿松说好面包的秘密就在这里。",
     "price": 30,
     "sell": 15,
     "ingredient": true
@@ -387,7 +387,7 @@
     ]
   },
   "miso_soup": {
-    "name": "小松菜味噌汤",
+    "name": "青菜豆酱汤",
     "key": false,
     "icon": "dish_miso_soup",
     "desc": "早饭的味道。",
@@ -409,7 +409,7 @@
     ]
   },
   "pickles": {
-    "name": "浅渍黄瓜",
+    "name": "酸黄瓜",
     "key": false,
     "icon": "dish_pickles",
     "desc": "腌一个下午就好，脆生生的。",
@@ -420,10 +420,10 @@
     ]
   },
   "kinpira": {
-    "name": "金平胡萝卜",
+    "name": "炒胡萝卜丝",
     "key": false,
     "icon": "dish_kinpira",
-    "desc": "胡萝卜丝炒得甜辣，便当里的常客。",
+    "desc": "胡萝卜丝炒得甜辣，盒饭里的常客。",
     "sell": 90,
     "dish": "kitchen",
     "liked_by": [
@@ -443,10 +443,10 @@
     ]
   },
   "korokke": {
-    "name": "土豆可乐饼",
+    "name": "土豆土豆饼",
     "key": false,
     "icon": "dish_korokke",
-    "desc": "外脆里软，商店街的味道。",
+    "desc": "外脆里软，老街的味道。",
     "sell": 145,
     "dish": "kitchen",
     "liked_by": [
@@ -454,10 +454,10 @@
     ]
   },
   "nasu_dengaku": {
-    "name": "味噌烤茄子",
+    "name": "豆酱烤茄子",
     "key": false,
     "icon": "dish_nasu_dengaku",
-    "desc": "茄子抹上甜味噌烤得油亮。",
+    "desc": "茄子抹上甜豆酱烤得油亮。",
     "sell": 110,
     "dish": "kitchen",
     "liked_by": [
@@ -468,7 +468,7 @@
     "name": "玉米浓汤",
     "key": false,
     "icon": "dish_corn_soup",
-    "desc": "小葵最爱的甜甜的汤。",
+    "desc": "豆豆最爱的甜甜的汤。",
     "sell": 130,
     "dish": "kitchen",
     "liked_by": [
@@ -476,7 +476,7 @@
     ]
   },
   "tempura": {
-    "name": "蔬菜天妇罗",
+    "name": "脆炸菜叶",
     "key": false,
     "icon": "dish_tempura",
     "desc": "夏天的蔬菜，裹一层薄衣炸得酥脆。",
@@ -490,7 +490,7 @@
     "name": "夏日蔬菜咖喱",
     "key": false,
     "icon": "dish_curry",
-    "desc": "澪家的配方：土豆要切得大块一点。",
+    "desc": "玉香家的配方：土豆要切得大块一点。",
     "sell": 185,
     "dish": "kitchen",
     "liked_by": [
@@ -501,7 +501,7 @@
     "name": "草莓果酱",
     "key": false,
     "icon": "dish_strawberry_jam",
-    "desc": "温室草莓熬的果酱，小葵教的。",
+    "desc": "温室草莓熬的果酱，豆豆教的。",
     "sell": 180,
     "dish": "kitchen",
     "liked_by": [
@@ -524,7 +524,7 @@
     "name": "西瓜切块",
     "key": false,
     "icon": "dish_watermelon_slice",
-    "desc": "切成三角形，夏祭和花火大会最受欢迎。",
+    "desc": "切成三角形，夜市和烟花夜最受欢迎。",
     "sell": 70,
     "dish": "kitchen",
     "liked_by": [
@@ -532,10 +532,10 @@
     ]
   },
   "dango": {
-    "name": "月见团子",
+    "name": "糯米粑粑",
     "key": false,
     "icon": "fest_dango",
-    "desc": "白白的团子，赏月的时候吃。",
+    "desc": "白白的糯米粑粑，赏月的时候吃。",
     "sell": 55,
     "dish": "kitchen",
     "liked_by": [
@@ -546,7 +546,7 @@
     "name": "番茄佛卡夏",
     "key": false,
     "icon": "bread_focaccia",
-    "desc": "莲的烤箱烤出来的，香草和番茄的味道。",
+    "desc": "阿松的烤箱烤出来的，香草和番茄的味道。",
     "sell": 95,
     "dish": "oven",
     "liked_by": [
@@ -568,7 +568,7 @@
     "name": "街坊三明治",
     "key": false,
     "icon": "bread_sandwich",
-    "desc": "莲说：用街坊种的菜，才叫街坊三明治。",
+    "desc": "阿松说：用街坊种的菜，才叫街坊三明治。",
     "sell": 145,
     "dish": "oven",
     "liked_by": [
@@ -613,7 +613,7 @@
     "name": "草莓奶油蛋糕",
     "key": false,
     "icon": "cake_shortcake",
-    "desc": "晴町最受欢迎的蛋糕。",
+    "desc": "榕湾最受欢迎的蛋糕。",
     "sell": 255,
     "dish": "oven",
     "liked_by": [
@@ -749,7 +749,7 @@
     "name": "南瓜",
     "key": false,
     "icon": "crop_pumpkin",
-    "desc": "沉甸甸的日本南瓜。",
+    "desc": "沉甸甸的老南瓜。",
     "crop": "pumpkin",
     "sell": 170
   },
@@ -757,7 +757,7 @@
     "name": "西瓜种子",
     "key": false,
     "icon": "seed_watermelon",
-    "desc": "西瓜种子。8 天成熟，夏祭的主角。",
+    "desc": "西瓜种子。8 天成熟，夜市的主角。",
     "seed": "watermelon",
     "price": 90,
     "sell": 45
@@ -781,17 +781,17 @@
     "cap": 10
   },
   "tanzaku": {
-    "name": "短册",
+    "name": "心愿笺",
     "key": false,
     "icon": "fest_tanzaku",
-    "desc": "七夕写愿望用的彩色纸条。",
+    "desc": "许愿夜写愿望用的彩色纸条。",
     "sell": 0
   },
   "toro": {
     "name": "纸灯笼（灯笼流用）",
     "key": false,
     "icon": "fest_toro",
-    "desc": "盂兰盆的晚上，从河边木桥放进河里。",
+    "desc": "河灯夜的晚上，从河边木桥放进河里。",
     "price": 30,
     "sell": 0
   },
@@ -799,14 +799,14 @@
     "name": "团扇",
     "key": false,
     "icon": "fest_uchiwa",
-    "desc": "夏祭发的团扇，印着晴町的向日葵。",
+    "desc": "夜市发的团扇，印着榕湾的向日葵。",
     "sell": 0
   },
   "candy_apple": {
     "name": "苹果糖",
     "key": false,
     "icon": "fest_candy_apple",
-    "desc": "夏祭摊位上买的苹果糖。送给小葵她会跳起来。",
+    "desc": "夜市摊位上买的苹果糖。送给豆豆她会跳起来。",
     "price": 40,
     "sell": 0
   },
@@ -822,13 +822,13 @@
     "name": "品评会金奖绶带",
     "key": true,
     "icon": "fest_ribbon",
-    "desc": "晴町蔬菜品评会的金奖。"
+    "desc": "榕湾蔬菜品评会的金奖。"
   },
   "card_focaccia": {
     "name": "配方卡：番茄佛卡夏",
     "key": true,
     "icon": "recipe_card",
-    "desc": "莲手写的配方。学会以后就能用面包店的烤箱做「番茄佛卡夏」。",
+    "desc": "阿松手写的配方。学会以后就能用面包店的烤箱做「番茄佛卡夏」。",
     "price": 120,
     "recipe": "focaccia"
   },
@@ -836,7 +836,7 @@
     "name": "配方卡：葵花籽面包",
     "key": true,
     "icon": "recipe_card",
-    "desc": "莲手写的配方。学会以后就能用面包店的烤箱做「葵花籽面包」。",
+    "desc": "阿松手写的配方。学会以后就能用面包店的烤箱做「葵花籽面包」。",
     "price": 150,
     "recipe": "sunflower_bread"
   },
@@ -844,7 +844,7 @@
     "name": "配方卡：街坊三明治",
     "key": true,
     "icon": "recipe_card",
-    "desc": "莲手写的配方。学会以后就能用面包店的烤箱做「街坊三明治」。",
+    "desc": "阿松手写的配方。学会以后就能用面包店的烤箱做「街坊三明治」。",
     "price": 150,
     "recipe": "veg_sandwich"
   },
@@ -852,7 +852,7 @@
     "name": "配方卡：胡萝卜蛋糕",
     "key": true,
     "icon": "recipe_card",
-    "desc": "莲手写的配方。学会以后就能用面包店的烤箱做「胡萝卜蛋糕」。",
+    "desc": "阿松手写的配方。学会以后就能用面包店的烤箱做「胡萝卜蛋糕」。",
     "price": 200,
     "recipe": "carrot_cake"
   },
@@ -860,7 +860,7 @@
     "name": "配方卡：咖喱面包",
     "key": true,
     "icon": "recipe_card",
-    "desc": "莲手写的配方。学会以后就能用面包店的烤箱做「咖喱面包」。",
+    "desc": "阿松手写的配方。学会以后就能用面包店的烤箱做「咖喱面包」。",
     "price": 220,
     "recipe": "curry_pan"
   },
@@ -868,7 +868,7 @@
     "name": "配方卡：玉米面包",
     "key": true,
     "icon": "recipe_card",
-    "desc": "莲手写的配方。学会以后就能用面包店的烤箱做「玉米面包」。",
+    "desc": "阿松手写的配方。学会以后就能用面包店的烤箱做「玉米面包」。",
     "price": 250,
     "recipe": "corn_bread"
   },
@@ -876,7 +876,7 @@
     "name": "配方卡：草莓奶油蛋糕",
     "key": true,
     "icon": "recipe_card",
-    "desc": "莲手写的配方。学会以后就能用面包店的烤箱做「草莓奶油蛋糕」。",
+    "desc": "阿松手写的配方。学会以后就能用面包店的烤箱做「草莓奶油蛋糕」。",
     "price": 300,
     "recipe": "shortcake"
   },
@@ -884,7 +884,7 @@
     "name": "配方卡：南瓜面包",
     "key": true,
     "icon": "recipe_card",
-    "desc": "莲手写的配方。学会以后就能用面包店的烤箱做「南瓜面包」。",
+    "desc": "阿松手写的配方。学会以后就能用面包店的烤箱做「南瓜面包」。",
     "price": 350,
     "recipe": "pumpkin_bread"
   },
@@ -921,7 +921,7 @@
     "name": "小院扩建",
     "key": true,
     "icon": "level_badge",
-    "desc": "田中爷爷帮你在家的小院再开两块菜地。需要种植等级 3。",
+    "desc": "岩伯帮你在家的小院再开两块菜地。需要种植等级 3。",
     "price": 600,
     "level": 3,
     "upgrade": "yard"
@@ -936,36 +936,36 @@
     "upgrade": "gh"
   },
   "washi": {
-    "name": "和纸",
+    "name": "棉纸",
     "key": false,
     "icon": "washi",
     "price": 12,
     "sell": 5,
-    "desc": "糊灯笼用的白和纸，杂货铺的阿健说这是他仓库里最后一批。"
+    "desc": "糊灯笼用的白棉纸，杂货铺的阿健说这是他仓库里最后一批。"
   },
   "bamboo_strip": {
     "name": "竹篾",
     "key": true,
     "icon": "bamboo_strip",
-    "desc": "田中爷爷削好的细竹篾，泡过水，一弯就成圈。"
+    "desc": "岩伯削好的细竹篾，泡过水，一弯就成圈。"
   },
   "chochin_hand": {
     "name": "手糊的灯笼",
     "key": true,
     "icon": "chochin",
-    "desc": "和春一起糊的纸灯笼。夏祭那晚要挂在庭院里。"
+    "desc": "和春婆婆一起糊的纸灯笼。夜市那晚要挂在庭院里。"
   },
   "wood": {
     "name": "木料",
     "key": true,
     "icon": "wood",
-    "desc": "农园柴堆里挑出来的干木料，搭盆舞台用。"
+    "desc": "农园柴堆里挑出来的干木料，搭木舞台用。"
   },
   "bakery_sample": {
     "name": "街坊三明治试吃小份",
     "key": true,
     "icon": "bread_sandwich",
-    "desc": "莲把试做的三明治切成小份。请澪、春或和子阿姨中的两个人尝尝，剩下的一份留给自己。"
+    "desc": "阿松把试做的三明治切成小份。请玉香、春婆婆或兰姨中的两个人尝尝，剩下的一份留给自己。"
   },
   "fish_crucian": {
     "name": "鲫鱼",
@@ -989,7 +989,7 @@
     "name": "香鱼",
     "key": false,
     "icon": "fish_ayu",
-    "desc": "晴川清澈水流里的夏日滋味，撒一点盐烤就很好吃。",
+    "desc": "榕湾河清澈水流里的夏日滋味，撒一点盐烤就很好吃。",
     "sell": 38,
     "fish": true,
     "ingredient": true
@@ -1022,10 +1022,10 @@
     "ingredient": true
   },
   "fishing_rod": {
-    "name": "晴川钓竿",
+    "name": "榕湾河钓竿",
     "key": true,
     "icon": "fish_ayu",
-    "desc": "町内会借给居民的轻钓竿。到有浮漂标记的河岸或湖岸按 E 使用。"
+    "desc": "村小组借给居民的轻钓竿。到有浮漂标记的河岸或湖岸按 E 使用。"
   },
   "fishing_bait": {
     "name": "鱼饵",
@@ -1044,7 +1044,7 @@
     "desc": "用自己钓到的鲜鱼做成的家常料理，也可以带去商店或周六集市出售。"
   },
   "crucian_soup": {
-    "name": "鲫鱼味噌汤",
+    "name": "鲫鱼豆酱汤",
     "key": false,
     "icon": "dish_crucian_soup",
     "dish": "kitchen",
@@ -1076,7 +1076,7 @@
     "desc": "把自己的鱼获带回厨房，慢慢做成一餐。商店和湖畔补给处也收购成品料理。"
   },
   "eel_rice": {
-    "name": "蒲烧鳗鱼饭",
+    "name": "炭烤鳗鱼饭",
     "key": false,
     "icon": "dish_eel_rice",
     "dish": "kitchen",
@@ -1087,13 +1087,13 @@
     "name": "碗柜旁的米料包",
     "key": true,
     "icon": "rice",
-    "desc": "给空留的一小包米和盐，够做两份饭团。便笺署名：和子。"
+    "desc": "给林川留的一小包米和盐，够做两份饭团。便笺署名：兰姨。"
   },
   "life_bread_sample": {
-    "name": "莲留的试吃小份",
+    "name": "阿松留的试吃小份",
     "key": true,
     "icon": "melon_pan",
-    "desc": "莲切好的一小份菠萝包；留在纸牌这次的试吃中。"
+    "desc": "阿松切好的一小份菠萝包；留在纸牌这次的试吃中。"
   },
   "donut": {
     "name": "草莓甜甜圈",
@@ -1123,10 +1123,10 @@
     ]
   },
   "sushi_box": {
-    "name": "六味寿司",
+    "name": "六味饭卷",
     "key": false,
     "icon": "shop_sushi",
-    "desc": "店里当日准备的一份六味寿司。",
+    "desc": "店里当日准备的一份六味饭卷。",
     "price": 80,
     "sell": 30,
     "dish": "stove",
@@ -1136,10 +1136,10 @@
     ]
   },
   "bento": {
-    "name": "晴町便当",
+    "name": "榕湾盒饭",
     "key": false,
     "icon": "shop_bento",
-    "desc": "店里当日准备的一份晴町便当。",
+    "desc": "店里当日准备的一份榕湾盒饭。",
     "price": 78,
     "sell": 32,
     "dish": "stove",
@@ -1182,7 +1182,7 @@
     "name": "现磨咖啡",
     "key": false,
     "icon": "shop_coffee",
-    "desc": "莲店里的深焙咖啡，可以带走或坐下来喝。",
+    "desc": "阿松店里的深焙咖啡，可以带走或坐下来喝。",
     "price": 120,
     "sell": 60,
     "drink": true
@@ -1200,7 +1200,7 @@
     "name": "可颂",
     "key": false,
     "icon": "shop_croissant",
-    "desc": "莲店里当日烘焙的可颂，可以带走，也可以坐下来吃。",
+    "desc": "阿松店里当日烘焙的可颂，可以带走，也可以坐下来吃。",
     "price": 60,
     "sell": 25,
     "dish": "oven",
@@ -1210,7 +1210,7 @@
     "name": "法棍",
     "key": false,
     "icon": "shop_baguette",
-    "desc": "莲店里当日烘焙的法棍，可以带走，也可以坐下来吃。",
+    "desc": "阿松店里当日烘焙的法棍，可以带走，也可以坐下来吃。",
     "price": 85,
     "sell": 35,
     "dish": "oven",
@@ -1220,7 +1220,7 @@
     "name": "吐司",
     "key": false,
     "icon": "shop_shokupan",
-    "desc": "莲店里当日烘焙的吐司，可以带走，也可以坐下来吃。",
+    "desc": "阿松店里当日烘焙的吐司，可以带走，也可以坐下来吃。",
     "price": 90,
     "sell": 40,
     "dish": "oven",
@@ -1230,7 +1230,7 @@
     "name": "红豆包",
     "key": false,
     "icon": "shop_anpan",
-    "desc": "莲店里当日烘焙的红豆包，可以带走，也可以坐下来吃。",
+    "desc": "阿松店里当日烘焙的红豆包，可以带走，也可以坐下来吃。",
     "price": 45,
     "sell": 20,
     "dish": "oven",

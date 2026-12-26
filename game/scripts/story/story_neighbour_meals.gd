@@ -20,7 +20,7 @@ func visit(explicit: bool=false) -> bool:
 	var entry: Dictionary=NeighbourMeals.current()
 	if entry.is_empty() and not NeighbourMeals.can_offer():
 		if explicit and NeighbourMeals.can_offer(true) and NeighbourMeals.state().deferred_day==GameState.day:
-			var resume: int=await s.ui.choose(["现在看看春的一碗小菜","这会儿先不看","聊其他事"])
+			var resume: int=await s.ui.choose(["现在看看春婆婆的一碗小菜","这会儿先不看","聊其他事"])
 			if resume==2:return false
 			if resume==1:return true
 			NeighbourMeals.state().deferred_day=-1;NeighbourMeals.commit()
@@ -64,7 +64,7 @@ func visit_inner() -> bool:
 				var prep:=PicklePreparation.new();s.main.add_child(prep);await prep.run(s);prep.queue_free()
 			else:
 				await s.say("haru","neutral","我切给你看。薄片沥点汁，脆块留汁。你下回想配茶还是配饭，就照着切。")
-				if not await view.watch_prepare():await s.say("narrator","","春去忙别的了。这碗还没拌完，下次接着做。") ;return true
+				if not await view.watch_prepare():await s.say("narrator","","春婆婆去忙别的了。这碗还没拌完，下次接着做。") ;return true
 				var finish_error: String=NeighbourMeals.finish(at_table())
 				if finish_error!="":await s.say("narrator","",finish_error);return true
 			if entry.stage not in ["prepared","portioning"]:return true
@@ -95,7 +95,7 @@ func reach_table() -> bool:
 		else:arrived=await actor.walk_safe(route.path)
 		var aborted: bool=s.space.view.aborted
 		s.space.view.end_walk();actor.speed=speed;s.ui.dialogue_begin()
-		if not arrived or aborted:await s.say("narrator","","春先停下来。小菜的半成品留着，下次接着走到杯边。") ;return false
+		if not arrived or aborted:await s.say("narrator","","春婆婆先停下来。小菜的半成品留着，下次接着走到杯边。") ;return false
 	if not at_table():await s.say("haru","neutral","我在杯边等你。你慢慢走过来，咱们再开始。") ;return false
 	return true
 
@@ -178,5 +178,5 @@ func finish_table(iid: String) -> String:
 	return DailyLife.eat_food(iid)
 
 func finish_own(iid: String) -> String:
-	if not at_table():return "春先去忙了。这份小菜还留着，之后再决定。"
+	if not at_table():return "春婆婆先去忙了。这份小菜还留着，之后再决定。"
 	return DailyLife.eat_food(iid,true)

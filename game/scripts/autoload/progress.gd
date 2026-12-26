@@ -1,5 +1,5 @@
 extends Node
-## v0.6 achievements (data/achievements.json) and 晴町旧物 keepsakes (data/collection.json).
+## v0.6 achievements (data/achievements.json) and 榕湾旧物 keepsakes (data/collection.json).
 ## GameState keeps what was earned (achievements / collection / zukan, saved in v4); this node knows
 ## the rules. Conditions are re-checked (at most once a frame) whenever the game state changes.
 

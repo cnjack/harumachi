@@ -50,11 +50,11 @@ func prepare(model: Node3D) -> void:
 	var weights: PackedFloat32Array = arrays[Mesh.ARRAY_WEIGHTS]
 	var shapes: Array = geometry.surface_get_blend_shape_arrays(0)
 	var relative: bool = geometry.blend_shape_mode == Mesh.BLEND_SHAPE_MODE_RELATIVE
-	var material: BaseMaterial3D = mesh.get_active_material(0) as BaseMaterial3D
-	if material == null or material.albedo_texture == null:
+	var atlas_texture := preload("res://scripts/characters/rongwan_cloth.gd").original_atlas(mesh)
+	if atlas_texture == null:
 		result = {"error": "original apron texture missing"}
 		return
-	var atlas: Image = material.albedo_texture.get_image()
+	var atlas: Image = atlas_texture.get_image()
 	if atlas.is_compressed(): atlas.decompress()
 	var height := 0.0
 	for point: Vector3 in positions: height = maxf(height, point.y)

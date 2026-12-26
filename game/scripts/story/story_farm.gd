@@ -40,7 +40,7 @@ func prompt(id: String) -> Variant:
 			if G.plots.court.open:
 				return plot_prompt("court")
 			if G.qstate("Q03") == "done" and G.crop_stage >= 3:
-				return "摘下春的番茄"
+				return "摘下春婆婆的番茄"
 			return null
 		"tap":
 			if G.has("farm_can") and not G.at_step("Q03", "fill_can"):
@@ -57,15 +57,15 @@ func prompt(id: String) -> Variant:
 				return "把杂草放进堆肥箱"
 			return "看看堆肥箱"
 		"farm_shed":
-			return "田中的种子铺" if G.qstate("Q06") == "done" or G.qstep("Q06") > 2 else "看看工具棚"
+			return "岩伯的种子铺" if G.qstate("Q06") == "done" or G.qstep("Q06") > 2 else "看看工具棚"
 		"shop_store":
-			return "进「晴町商店」"
+			return "进「榕湾小卖部」"
 		"bakery":
-			return "进莲的面包店"
+			return "进阿松的面包店"
 		"store_counter":
-			return "和和子阿姨说话（买东西 / 卖东西）"
+			return "和兰姨说话（买东西 / 卖东西）"
 		"kazuko":
-			return "和和子阿姨说话"
+			return "和兰姨说话"
 		"store_exit", "bakery_exit":
 			return "出门"
 		"store_fridge":
@@ -81,9 +81,9 @@ func prompt(id: String) -> Variant:
 		"cake_showcase":
 			return "看看蛋糕柜"
 		"shop_florist":
-			return "进花店「千代花坊」"
+			return "进花店「缅桂花坊」"
 		"shop_zakka":
-			return "进杂货铺「小町」"
+			return "进杂货铺「竹街」"
 		"house_stove":
 			return "在厨房做料理"
 		"house_chest":
@@ -93,7 +93,7 @@ func prompt(id: String) -> Variant:
 		"farm_bench":
 			return "在河边坐一会儿"
 		"farm_exit":
-			return "回晴町"
+			return "回榕湾"
 		"farm_sign":
 			return "看看农园告示"
 		"scarecrow":
@@ -106,7 +106,7 @@ func prompt(id: String) -> Variant:
 			return "睡觉（到第二天早上）" if G.hour() >= 18.0 else "躺一会儿（存档 / 午睡）"
 		"stall":
 			if G.phase == "market" and G.qstate("Q05") == "done" and not _market_goods().is_empty():
-				return "在夏祭摊位卖料理（2 倍价）" if G.festival_now() == "natsumatsuri" else "在集市摊位卖菜和料理"
+				return "在夜市摊位卖料理（2 倍价）" if G.festival_now() == "natsumatsuri" else "在集市摊位卖菜和料理"
 			return null
 	return null
 
@@ -195,14 +195,14 @@ func handle(id: String) -> void:
 		"store_fridge":
 			await _say("narrator", "", "冷饮柜里排着弹珠汽水、麦茶和瓶装牛奶，玻璃门上凝着一层细细的水珠。")
 		"store_freezer":
-			await _say("narrator", "", "冰柜里是一根根冰棍和雪糕。和子阿姨说，小葵每天下午都来挑一根。")
+			await _say("narrator", "", "冰柜里是一根根冰棍和雪糕。兰姨说，豆豆每天下午都来挑一根。")
 		"bakery_counter":
 			if await _counter_unstaffed("bakery"):return
 			await _ren_counter()
 		"bakery_oven", "bakery_mill":
 			await _oven()
 		"cake_showcase":
-			await _say("narrator", "", "玻璃柜里摆着草莓蛋糕、泡芙和小小的水果挞。莲说蛋糕是周末才做的。")
+			await _say("narrator", "", "玻璃柜里摆着草莓蛋糕、泡芙和小小的水果挞。阿松说蛋糕是周末才做的。")
 		"shop_florist":
 			await _open_shop("florist")
 		"shop_zakka":
@@ -229,18 +229,18 @@ func handle(id: String) -> void:
 			s.ui.dialogue_begin()
 			if GameState.at_step("Q06", "go_farm"):
 				GameState.advance("Q06", "go_farm")
-				_toast("到了河边的市民农园。去找田中爷爷吧")
+				_toast("到了河边的河边菜园。去找岩伯吧")
 		"farm_sign":
-			await s.ui.show_notice("晴町 市民农园", [
-				"· 一块地一个季度 150 生活币起（请找管理员田中）",
+			await s.ui.show_notice("榕湾 河边菜园", [
+				"· 一块地一个季度 150 生活币起（请找管理员岩伯）",
 				"· 工具可以借，用完请放回工具棚",
 				"· 手压泵的水随便用。堆肥箱只放杂草和菜叶",
 				"· 无人菜摊：请把钱放进木箱，谢谢",
 				"今日天气：%s　明日：%s" % [GameState.weather_name(), GameState.WEATHERS.get(GameState.weather_for(GameState.day + 1), "晴")],
-			], "—— 晴町町内会")
+			], "—— 榕湾村小组")
 		"scarecrow":
-			var lines := ["稻草人穿着一件褪了色的法被，脸上画着一个笑。据说是小葵画的。", "稻草人的帽檐上停着一只麻雀。好像一点也不怕它。",
-					"稻草人的袖子里塞着一张纸条：“辛苦了。——田中”"]
+			var lines := ["稻草人穿着一件褪了色的法被，脸上画着一个笑。据说是豆豆画的。", "稻草人的帽檐上停着一只麻雀。好像一点也不怕它。",
+					"稻草人的袖子里塞着一张纸条：“辛苦了。——岩伯”"]
 			await _say("narrator", "", lines[GameState.day % lines.size()])
 		"room_bed":
 			await _bed()
@@ -258,9 +258,9 @@ func plot_act(pid: String) -> void:
 				"yard":
 					await _say("narrator", "", "院子里有一小片空地，长满了杂草。要是有把锄头，就能开出一块小菜地了。")
 				"greenhouse":
-					await _say("narrator", "", "温室里整整齐齐的两块地。田中爷爷说，等你第一次收获以后再用。")
+					await _say("narrator", "", "温室里整整齐齐的两块地。岩伯说，等你第一次收获以后再用。")
 				_:
-					await _say("narrator", "", "这块地还没有租给你。插着一块小牌子：“空地 · 请洽管理员田中”。")
+					await _say("narrator", "", "这块地还没有租给你。插着一块小牌子：“空地 · 请洽管理员岩伯”。")
 		"wild":
 			var r := G.till(pid)
 			if r != "":
@@ -277,7 +277,7 @@ func plot_act(pid: String) -> void:
 				if region == "greenhouse":
 					await _say("narrator", "", "温室的地是留给草莓苗的。背包里没有草莓苗。")
 				else:
-					await _say("narrator", "", "背包里没有能种的种子。田中爷爷的工具棚和主街的花店都有卖。")
+					await _say("narrator", "", "背包里没有能种的种子。岩伯的工具棚和主街的花店都有卖。")
 				return
 			seeds.sort_custom(func(a, b): return G.count(a) > G.count(b))
 			var opts: Array = seeds.map(func(i): return "%s（%d）" % [G.item_name(i), G.count(i)])
@@ -432,7 +432,7 @@ func _kazuko() -> void:
 	var G := GameState
 	if not G.flags.get("met_kazuko", false):
 		G.flags["met_kazuko"] = true
-		await _say("kazuko", "happy", "哎呀，是新搬来的那家孩子吧！我是和子，这家店开了四十年啦。")
+		await _say("kazuko", "happy", "你喊我兰姨就成。我这小铺子开了四十年了，连门口那丛芭蕉都换了好几茬。")
 		await _say("kazuko", "neutral", "种子、调料、日用品，还有你种的菜我也收。缺什么就跟我说！")
 	else:
 		var e := Dialogue.pick("kazuko", s.CONVERSATION.context(s, "kazuko"))
@@ -481,7 +481,7 @@ func _bakery() -> void:
 			await s.ui.panels.open_craft("oven")
 			s.ui.dialogue_begin()
 		_:
-			await _say("narrator", "", "橱窗里摆着刚出炉的菠萝包和吐司。莲在门口招呼客人。")
+			await _say("narrator", "", "橱窗里摆着刚出炉的菠萝包和吐司。阿松在门口招呼客人。")
 
 
 func _sell(rate: float, where: String) -> void:
@@ -490,7 +490,7 @@ func _sell(rate: float, where: String) -> void:
 	var goods := _market_goods() if where == "集市摊位" else G.produce_owned()
 	if goods.is_empty():
 		if where == "无人菜摊":
-			await _say("narrator", "", "木架上摆着几个空竹篮，木箱上写着：“一个 50 円，请自觉投币”。")
+			await _say("narrator", "", "木架上摆着几个空竹篮，木箱上写着：“一个 50 枚，请自觉投币”。")
 		else:
 			await _say("narrator", "", "摊位前排着小队。可惜你手上没有能卖的菜。")
 		return

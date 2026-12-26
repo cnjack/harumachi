@@ -139,7 +139,7 @@ func create_certified_actor() -> NPC:
 	fixture.set_physics_process(false)
 	main.add_child(fixture)
 	fixture.player = main.player
-	fixture.setup("ren", {"name": "莲", "model": cache_key})
+	fixture.setup("ren", {"name": "阿松", "model": cache_key})
 	if cache_present: WorldBuilder._cache[cache_key] = previous_scene
 	else: WorldBuilder._cache.erase(cache_key)
 	fixture.name = "CertifiedRenRevision2Fixture"

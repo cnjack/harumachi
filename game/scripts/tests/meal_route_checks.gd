@@ -33,7 +33,7 @@ func run() -> void:
 	main.ui.close_modal(false);main.ui.instant=true
 	check("the meal recipe is limited to one real batch of two",multi_blocked and G.count(rice)==2 and G.count("rice")==0 and G.count("salt")==0)
 	check("successful cooking closes only this meal recipe and retains ordinary rice cooking",not G.recipes_db.has(rice) and G.recipe_known("plain_onigiri") and G.craft(rice)!="")
-	check("one actual rice ball is protected for Haru",G.reserved_count(rice)==1 and G.unreserved_count(rice)==1 and G.reservation_note(rice).contains("春"))
+	check("one actual rice ball is protected for Haru",G.reserved_count(rice)==1 and G.unreserved_count(rice)==1 and G.reservation_note(rice).contains("春婆婆"))
 	main.story.neighbours.view.sync_state()
 	check("cooked rice is not falsely shown as already brought to the tea table",not entry.rice_brought and main.story.neighbours.view.dish.get_node_or_null("Rice_0")==null)
 	G.store_in(rice,2)

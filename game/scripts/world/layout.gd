@@ -1,5 +1,5 @@
 class_name Layout
-## Static layout of 晴町 (Hare-machi). Godot axes: +X east, +Z south, +Y up.
+## Static layout of 榕湾寨 (Rongwan). Godot axes: +X east, +Z south, +Y up.
 ## Models face +Z by default, so yaw 180 faces north (-Z), yaw -90 faces west (-X), yaw 90 faces east.
 ##
 ##   north row shops     fronts at z = -15.5 (face south onto the street)
@@ -27,14 +27,14 @@ const BUILDINGS := [
 	["H03", -35.0, -3.0, 180, 1],
 	["S06", -23.2, -0.1, 180, 1],    # community centre (event sign)
 	# lane, east side (face west)
-	["H01", 26.8, 5.5, -90, 1],      # player's house
+	["Y03_stilt_home", 26.8, 5.5, -90, 1],      # player's house
 	["H03", 24.9, 16.0, -90, 1],
 	["M03_gable_house", 24.2, 26.5, -90, 1],
 	["H04", 32.0, -3.9, 180, 1],     # garden gate on the street's south side, east of the lane
 	# South residential street, with independent plots on both sides.
 	["H03", 28.4, 43.0, -90, 1],
-	["M03_gable_house", 6.4, 43.0, 90, 1],
-	["M03_gable_house", 28.4, 60.0, -90, 1],
+	["Y03_stilt_home", 6.4, 43.0, 90, 1],
+	["Y03_stilt_home", 28.4, 60.0, -90, 1],
 	["M05_residential", 6.4, 60.0, 90, 1],
 	["M05_residential", 28.4, 77.0, -90, 1],
 	["H03", 6.4, 77.0, 90, 1],
@@ -52,7 +52,7 @@ const PROPS := [
 	["A16_planter_box", -14.3, -14.95, 0, 2], ["A16_planter_box", -9.7, -14.95, 0, 2],
 	["A15_potted_plant", -4.0, -15.0, 0, 2], ["A15_potted_plant", 4.1, -15.0, 0, 2],
 	["A14_hydrangea_pot", 21.8, 8.6, -90, 2], ["A14_hydrangea_pot", 21.9, 3.4, -90, 2],
-	["H07", 21.86, 1.4, -90, 2],     # mailbox at the player's gate (v0.7.3: off the wall end)
+	["Y04_postbox", 21.86, 1.4, -90, 2],     # mailbox at the player's gate (v0.7.3: off the wall end)
 	["R09", 22.6, -6.2, -90, 2],     # direction sign at the lane mouth
 	# The old end bollards are removed; the lane continues to South Town.       # chain bollards closing the lane end
 	["H05", -30.0, -21.9, 0, 0],     # bicycle shelter tucked between shops
@@ -79,14 +79,14 @@ const PROPS := [
 	["G10_store_shelf", -33.8, -15.2, 0, 1], ["D03_veg_crates", -38.4, -15.15, 10, 1],
 	["G11_bread_cart", -21.4, -15.4, -12, 1], ["D07_kei_truck", 33.8, -12.85, 90, 1],
 	["D12_flower_planter", -11.1, -5.82, 180, 1], ["D12_flower_planter", 2.6, -5.82, 180, 1],
-	["D04_stone_lantern", 15.9, 12.6, -90, 1], ["D10_rocks", 16.0, 11.0, 30, 1], # beside the garden lantern, clear of the side gate
-	["D05_hokora", 21.3, 31.2, -90, 1], ["D02_rain_barrel", 23.4, 12.3, -90, 1], # in the house garden, not on the lane
+	["Y09_path_lamp", 15.9, 12.6, -90, 1], ["D10_rocks", 16.0, 11.0, 30, 1], # beside the garden lantern, clear of the side gate
+	["D02_rain_barrel", 23.4, 12.3, -90, 1], # in the house garden, not on the lane
 	["D10_rocks", -12.3, 5.2, 30, 1], ["P_signpost", 40.0, -7.2, 0, 2],
 ]
 
 ## Trees / shrubs: [model, x, z, yaw, scale]
 const PLANTS := [
-	["T05_old_shade_tree", 4.0, 7.0, 20, 1.0],   # courtyard centre zelkova (no-build circle)
+	["T05_old_shade_tree", 4.0, 7.0, 20, 1.0],   # courtyard banyan (no-build circle)
 	["T01_courtyard_tree", -11.4, 22.6, 140, 0.52], ["T01_courtyard_tree", 15.6, 22.8, 250, 0.48],
 	["T01_courtyard_tree", -47.5, -2.6, 90, 0.66], ["T01_courtyard_tree", 40.6, -3.6, 0, 0.62],
 	["T01_courtyard_tree", 24.0, 10.8, 220, 0.46], ["T01_courtyard_tree", 24.2, 20.4, 30, 0.5],
@@ -192,25 +192,25 @@ const AOI_SWING := Vector3(-8.85, 0, 1.35)
 
 ## NPC stations and walking routes.
 const NPC := {
-	"mio": {"name": "澪", "model": "CH_mio", "prep": Vector3(-6.4, 0, -6.6), "prep_yaw": 20.0,
+	"mio": {"name": "玉香", "model": "CH_mio", "prep": Vector3(-6.4, 0, -6.6), "prep_yaw": 20.0,
 		"market": Vector3(-1.2, 0, 13.8), "market_yaw": 160.0,
 		"route": [Vector3(-3.0, 0, -6.2), Vector3(-2.2, 0, 8.0), Vector3(-1.2, 0, 13.8)]},
-	"ren": {"name": "莲", "model": "CH_ren", "prep": Vector3(-22.3, 0, -14.4), "prep_yaw": 0.0,
+	"ren": {"name": "阿松", "model": "CH_ren", "prep": Vector3(-22.3, 0, -14.4), "prep_yaw": 0.0,
 		"market": Vector3(3.9, 0, 13.8), "market_yaw": 200.0,
 		"route_start": Vector3(-3.0, 0, -3.0),
 		"route": [Vector3(-2.0, 0, 9.0), Vector3(1.0, 0, 12.2), Vector3(3.9, 0, 13.8)]},
-	"haru": {"name": "春", "model": "CH_haru", "prep": Vector3(13.6, 0, 16.5), "prep_yaw": -120.0,
+	"haru": {"name": "春婆婆", "model": "CH_haru", "prep": Vector3(13.6, 0, 16.5), "prep_yaw": -120.0,
 		"market": Vector3(7.4, 0, 13.6), "market_yaw": 200.0,
 		"route": [Vector3(10.2, 0, 13.4), Vector3(7.4, 0, 13.6)]},
-	"tanaka": {"name": "田中爷爷", "model": "CH_tanaka", "prep": FarmBuilder.ORIGIN + Vector3(-10.3, 0, -5.2), "prep_yaw": 0.0,
+	"tanaka": {"name": "岩伯", "model": "CH_tanaka", "prep": FarmBuilder.ORIGIN + Vector3(-10.3, 0, -5.2), "prep_yaw": 0.0,
 		"market": Vector3(10.8, 0, 11.2), "market_yaw": 230.0,
 		"route_start": Vector3(16.2, 0, 8.6), "route": [Vector3(12.0, 0, 10.2), Vector3(10.8, 0, 11.2)]},
-	"aoi": {"name": "小葵", "model": "CH_aoi", "prep": Vector3(12.2, 0, 18.2), "prep_yaw": -140.0,
+	"aoi": {"name": "豆豆", "model": "CH_aoi", "prep": Vector3(12.2, 0, 18.2), "prep_yaw": -140.0,
 		"market": Vector3(5.9, 0, 11.3), "market_yaw": 170.0,
 		"route_start": Vector3(10.6, 0, 16.0), "route": [Vector3(8.4, 0, 11.8), Vector3(5.9, 0, 11.3)]},
 	# v0.7.2: the general store's keeper stands behind her counter inside the shop (main.gd enter_interior
 	# force-places her via InteriorBuilder "store" keeper spot); outside interior hours she's out front.
-	"kazuko": {"name": "和子阿姨", "model": "CH_kazuko", "prep": Vector3(-35.2, 0, -14.4), "prep_yaw": 0.0,
+	"kazuko": {"name": "兰姨", "model": "CH_kazuko", "prep": Vector3(-35.2, 0, -14.4), "prep_yaw": 0.0,
 		"market": Vector3(-5.0, 0, 13.8), "market_yaw": 110.0,
 		"route_start": Vector3(-3.0, 0, -3.0), "route": [Vector3(-2.6, 0, 6.0), Vector3(-3.4, 0, 11.4), Vector3(-5.0, 0, 13.8)]},
 }
@@ -302,9 +302,9 @@ const LAWNS := [
 ]
 const AREAS := [
 	["公交站", -52.2, -15.5, -38.0, 8.0],
-	["晴町商店街", -52.2, -25.2, 42.7, -5.5],
-	["共享庭院", -13.2, -5.5, 17.2, 24.2],
-	["南町住宅街", -4.0, 32.2, 42.7, 85.2],
+	["榕湾老街", -52.2, -25.2, 42.7, -5.5],
+	["榕树院", -13.2, -5.5, 17.2, 24.2],
+	["寨南民居", -4.0, 32.2, 42.7, 85.2],
 	["住宅支巷", 17.2, -5.5, 42.7, 32.2],
 ]
 

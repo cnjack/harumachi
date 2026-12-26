@@ -24,19 +24,19 @@ static func introduce(story: Node, who: String) -> void:
 	if int(data.get("version",0)) != 1 or not data.has("presented") or GameState.qstate("Q00") != "done" or data.presented.has(who) or GameState.flags.get("met_"+who,false): return
 	if who not in ["mio","ren","haru","tanaka","kazuko"]: return
 	if who == "mio":
-		await story.say("mio","happy","你就是三丁目的新邻居吧？我是澪，负责社区活动的联络。钥匙合用吗？")
-		await story.say("mio","neutral","信箱里的便笺是我写的。这里有事就往公告栏留张纸，我每天都会来看。")
+		await story.say("mio","happy","老屋那把锁还好开吗？我叫玉香，就住在榕树院边上。")
+		await story.say("mio","neutral","便笺是我写的。寨里谁家缺人搭把手，就在这块板上留张纸。下雨记得塞进玻璃后头。")
 	elif who == "ren":
-		await story.say("ren","happy","我是莲，街北边那家面包店是我的。你闻着香味来，通常就能找着。")
+		await story.say("ren","happy","我叫阿松。街北边那家面包店是我的。要是闻见烤香蕉的味道，你就快到了。")
 		await story.say("ren","neutral","我总把自己的早饭烤得最深。忙起来一走神，就晚了半分钟。")
 	elif who == "haru":
-		await story.say("haru","neutral","哎呀，新来的孩子？我是春。庭院里的花都是我照看的。")
+		await story.say("haru","neutral","叫我春婆婆吧。院里的花归我管。你奶奶以前还跟我换过一兜缅桂花。")
 		await story.say("haru","neutral","你奶奶以前也在这里歇脚。累了就坐一会儿，不用每回都带什么来。")
 	elif who == "tanaka":
-		await story.say("tanaka","neutral","田中。要找我，先看看菜圃，再看看工具棚。")
+		await story.say("tanaka","neutral","叫我岩伯。找我就顺着水沟走，先看菜地，再看工具棚。")
 		await story.say("tanaka","neutral","苗袋放在干的那层。下过雨，湿木板容易把字洇掉。认不清，就来问。")
 	elif who == "kazuko":
-		await story.say("kazuko","happy","哎呀，是新搬来的那家孩子吧！我是和子，这家店开了四十年啦。")
+		await story.say("kazuko","happy","你喊我兰姨就成。我这小铺子开了四十年了，连门口那丛芭蕉都换了好几茬。")
 		await story.say("kazuko","neutral","要是忘了东西叫什么，就形容给我听。街上好几家都是这么来买东西的。")
 	data.presented[who] = {"day":GameState.day,"place":context(story,who).place}
 	GameState.flags["met_"+who] = true

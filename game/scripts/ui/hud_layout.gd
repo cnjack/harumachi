@@ -29,7 +29,7 @@ static func build(ui: GameUI) -> void:
 	ui.clock_panel.custom_minimum_size=Vector2(318,0);ui.clock_panel.mouse_filter=Control.MOUSE_FILTER_IGNORE;ui.hud.add_child(ui.clock_panel)
 	ui.clock_panel.add_theme_stylebox_override("panel",UITheme.paper("hud",26))
 	var time_column:=VBoxContainer.new();time_column.add_theme_constant_override("separation",3);ui.clock_panel.add_child(time_column)
-	ui.area_label=UITheme.label("晴町",23);time_column.add_child(ui.area_label)
+	ui.area_label=UITheme.label("榕湾",23);time_column.add_child(ui.area_label)
 	var time_row:=HBoxContainer.new();time_row.add_theme_constant_override("separation",14);time_column.add_child(time_row)
 	ui.weather_icon=UITheme.icon("w_sunny",39);time_row.add_child(ui.weather_icon);ui.clock_label=UITheme.label("",35);time_row.add_child(ui.clock_label)
 	ui.date_label=UITheme.label("",18,UITheme.INK_SOFT);time_column.add_child(ui.date_label)

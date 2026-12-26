@@ -145,7 +145,7 @@ func run() -> void:
 	await ui.say(fixture_who,"happy","我把三明治放在这边。你想带走，还是现在尝？")
 	var current_texture: Texture2D=ui.dlg_portrait.texture
 	ui.instant=false;record_choice();await t.frames(3)
-	check("a choice after a line in the same conversation retains its current speaker and question",ui.dlg_name.text=="莲" and ui.dlg_text.text=="我把三明治放在这边。你想带走，还是现在尝？" and ui.dlg_portrait.texture==current_texture and ui.dlg_portrait.visible)
+	check("a choice after a line in the same conversation retains its current speaker and question",ui.dlg_name.text=="阿松" and ui.dlg_text.text=="我把三明治放在这边。你想带走，还是现在尝？" and ui.dlg_portrait.texture==current_texture and ui.dlg_portrait.visible)
 	await key(KEY_2);await t.frames(2)
 	ui.dialogue_end();ui.set_hud_visible(false);ui.panels.set_cards_visible(false)
 	ui.dialogue_begin();ui.dialogue_end()

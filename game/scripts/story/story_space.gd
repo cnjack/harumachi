@@ -18,7 +18,7 @@ func handles(id: String) -> bool:
 
 func prompt(id: String) -> Variant:
 	if not handles(id): return null
-	if id == "space_plan": return "看场地纸签 · 观看、供餐与盆舞"
+	if id == "space_plan": return "看场地纸签 · 观看、供餐与围圈舞"
 	return "和%s商量场地，也可以聊别的" % GameState.npc_display(id)
 
 func _present(who: String) -> bool:
@@ -45,25 +45,25 @@ func _other(who: String) -> void:
 func _tanaka() -> void:
 	if GameState.at_step("Q13", "ask_tanaka") and SummerSpace.state().phase == "invitation":
 		await s.say("tanaka", "neutral", "……图纸给我。台子我们来搭，你看看桌椅放哪儿，留好进出的路。")
-		await s.say("tanaka", "neutral", "现在能聊怎么摆。健一的事，等我傍晚收工再说。")
+		await s.say("tanaka", "neutral", "现在能聊怎么摆。老梁的事，等我傍晚收工再说。")
 		var mode: int = await s.ui.choose(["我来摆，再请大家走走", "先看看两种摆法", "之后再来"])
 		if mode == 2: return
-		var source: int = await s.ui.choose(["借一组夏祭桌椅", "用已有的桌椅", "先不领"])
+		var source: int = await s.ui.choose(["借一组夜市桌椅", "用已有的桌椅", "先不领"])
 		if source == 2: return
 		var why: String = SummerSpace.start("manual" if mode == 0 else "light", "loan" if source == 0 else "own")
-		await s.say("narrator", "", why if why != "" else "纸签放在庭院南侧。舞台和屋台的位置先空出来，再放长椅和桌子。")
+		await s.say("narrator", "", why if why != "" else "纸签放在庭院南侧。舞台和小吃摊的位置先空出来，再放长椅和桌子。")
 		return
 	if SummerSpace.ready() and GameState.at_step("Q13", "give_wood"):
 		await s.say("tanaka", "neutral", "……他们都试过了？就照这样摆吧。台子这头有我。")
 		GameState.advance("Q13", "give_wood")
 		return
-	var choice: int = await s.ui.choose(["看看还要挪什么", "听听健一与花火的那晚", "聊别的事"])
+	var choice: int = await s.ui.choose(["看看还要挪什么", "听听老梁与烟花的那晚", "聊别的事"])
 	if choice == 0: await s.say("narrator", "", SummerSpace.hint()); return
 	if choice == 2: await _other("tanaka"); return
 	if GameState.hour() < 17.0:
-		await s.say("tanaka", "neutral", "……还没收工。健一的事晚点说，桌椅现在能看。")
+		await s.say("tanaka", "neutral", "……还没收工。老梁的事晚点说，桌椅现在能看。")
 		return
-	await s.say("tanaka", "neutral", "那年最后一发花火，是我和他一起点的。点完他说：明年换你点，我在台子上看。")
+	await s.say("tanaka", "neutral", "那年最后一发烟花，是我和他一起点的。点完他说：明年换你点，我在台子上看。")
 	await s.say("tanaka", "neutral", "……后来就没有明年了。")
 	SummerSpace.state().past_heard = true
 	GameState.save_game()
@@ -78,7 +78,7 @@ func _plan() -> void:
 				if started != "": await s.say("narrator", "", started)
 		else: await s.say("narrator", "", SummerSpace.hint())
 		return
-	await s.say("narrator", "", "蓝色块留给舞台和屋台，圆圈留给盆舞。长椅要看得见示范；用盘子的话，桌子放在长椅5米以内。")
+	await s.say("narrator", "", "蓝色块留给舞台和小吃摊，圆圈留给围圈舞。长椅要看得见示范；用盘子的话，桌子放在长椅5米以内。")
 	var pick: int = await s.ui.choose(["自己布置桌椅", "看看两种摆法", "选坐着看舞的长椅和放饭菜的桌子", "改用纸包或盘子", "请三位街坊来试试", "就按试好的摆", "看看跳舞时怎么绕路", "先收好"])
 	match pick:
 		0:
@@ -94,7 +94,7 @@ func _plan() -> void:
 		4: await trial(false)
 		5:
 			var why: String = SummerSpace.retain()
-			await s.say("narrator", "", why if why != "" else "这份摆法记下了，去跟田中说吧。夏祭人多时，再看看能不能走开。")
+			await s.say("narrator", "", why if why != "" else "这份摆法记下了，去跟岩伯说吧。夜市人多时，再看看能不能走开。")
 		6:
 			if not SummerSpace.ready(): await s.say("narrator", "", "先试好桌椅的摆法，再看看跳舞时怎么走。")
 			else: await trial(true)
@@ -243,7 +243,7 @@ func trial(application: bool) -> void:
 			s.npcs.mio.set_pose("idle")
 			await s.say("narrator", "", why)
 			return
-		var response: String={"mio":"澪从入口走到示范的位置。","haru":"春在长椅边看清了澪的动作。","ren":"莲走了一遍取餐的路。"}[who]
+		var response: String={"mio":"玉香从入口走到示范的位置。","haru":"春婆婆在长椅边看清了玉香的动作。","ren":"阿松走了一遍取餐的路。"}[who]
 		if result.crossed_dance and who!="mio":response+="跳舞的时候，这段路得绕外边走。"
 		await s.say("narrator","",response)
 	s.npcs.mio.set_pose("idle")

@@ -179,11 +179,11 @@ func run() -> void:
 	main.ui.open_quests()
 	await t.frames(3)
 	var quest_text: String = _text(main.ui.modal_layer)
-	t.check("FUN_LOOP", "J shows the street request before the player owns its materials", quest_text.contains("田中") and quest_text.contains("萝卜") and quest_text.contains("2"))
+	t.check("FUN_LOOP", "J shows the street request before the player owns its materials", quest_text.contains("岩伯") and quest_text.contains("萝卜") and quest_text.contains("2"))
 	main.ui.close_modal(false)
 	if G.has_method("request_lines"):
 		var notice: String = "\n".join(G.request_lines())
-		t.check("FUN_LOOP", "the notice-board request explains the recipient and recoverable timing", notice.contains("田中") and notice.contains("萝卜") and notice.contains("改天"))
+		t.check("FUN_LOOP", "the notice-board request explains the recipient and recoverable timing", notice.contains("岩伯") and notice.contains("萝卜") and notice.contains("改天"))
 	else:
 		t.check("FUN_LOOP", "the notice-board request explains the recipient and recoverable timing", false)
 	var hearts_before: Dictionary = G.affinity.duplicate(true)

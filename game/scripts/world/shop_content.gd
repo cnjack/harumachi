@@ -26,7 +26,7 @@ func _group(room: InteriorBuilder,root: Node3D,support: Node3D,id: String,count:
 		var product:=stock(room,root,support,id,at,ceiling,scale_value,kind,index,facing+shelf_turn+turn)
 		if product:
 			product.set_meta("stock_category",category);product.set_meta("back_row",back_row)
-			var names: Dictionary={"W24_sugar_pack":"砂糖","W25_salt_box":"塩","W26_miso_tub":"味噌","W27_curry_box":"咖喱","W28_seed_packets":"种子"}
+			var names: Dictionary={"W24_sugar_pack":"砂糖","W25_salt_box":"塩","W26_miso_tub":"豆酱","W27_curry_box":"咖喱","W28_seed_packets":"种子"}
 			if names.has(id) and not back_row:
 				var bounds: AABB=WorldBuilder.local_aabb(product)
 				var title:=ClearSignage.label(names[id],Vector3(0,bounds.size.y*.58,bounds.end.z+.004),0,.027 if id!="W28_seed_packets" else .018)
@@ -74,7 +74,7 @@ func _store(room: InteriorBuilder,root: Node3D) -> void:
 	var tools:=world.spawn("W16_handtools_board",Vector3(-5.03,0,1.05),90,0,root,.78);tools.name="GardeningTools";HouseBuilder.toonify(tools)
 	var seeds:=PublicPlaceArt.bench(root,"SeedDisplay",Vector3(-4.35,0,3.35),.58,.34,.72)
 	_group(room,root,seeds,"W28_seed_packets",5,.48,.73,0,"store",1,0,"seeds")
-	poster(room,root,"store_poster","晴町商店\n本日鲜蔬",Vector3(2.2,2.20,-3.975),0)
+	poster(room,root,"store_poster","榕湾小卖部\n本日鲜蔬",Vector3(2.2,2.20,-3.975),0)
 	poster(room,root,"tools_poster","园艺与种子",Vector3(-5.465,2.45,1.05),PI*.5)
 	ClearSignage.paper_tag(fridge,"ColdTitle","冷藏 · 牛奶与鸡蛋",Vector3(0,1.85,.405),Vector2(1.2,.13),0,.075)
 	_television(room,root)
@@ -93,7 +93,7 @@ func _bakery(room: InteriorBuilder,root: Node3D) -> void:
 			var baguette: bool=id=="B03_baguette"
 			_group(room,root,rack,id,4 if id=="B04_shokupan" else (3 if baguette else 5),.91,[.28,.62,.95,1.27][row],0 if baguette else .15,"bakery",.94,90 if baguette else 0,"bread")
 			if not baguette:_group(room,root,rack,id,4,.82,[.28,.62,.95,1.27][row],-.12,"bakery",.94,0,"bread",true)
-		ModularProps.engrave(rack,"焼きたて",Vector4(0,.23,.22,.045),false,.38)
+		ModularProps.engrave(rack,"现烤",Vector4(0,.23,.22,.045),false,.38)
 		rack_index+=1
 	var cake_case: Node3D=_piece(room,"I02_cake_showcase")
 	for glass_node: MeshInstance3D in WorldBuilder.find_meshes(cake_case):
@@ -112,8 +112,8 @@ func _bakery(room: InteriorBuilder,root: Node3D) -> void:
 	for wall_shelf: Node3D in room.wall_shelves:
 		var levels: Array=wall_shelf.get_meta("levels")
 		for row in levels.size():_group(room,root,wall_shelf,"W19_flour_bag",6,1.4,float(levels[row])+.01,-.01,"bakery",.82,0,"pantry")
-	poster(room,root,"bakery_poster","莲的面包店\n每日烘焙",Vector3(5.465,2.05,.8),-PI*.5)
-	ModularProps.engrave(shelf,"焼菓子",Vector4(0,.31,.22,.045),false,.38)
+	poster(room,root,"bakery_poster","阿松的面包店\n每日烘焙",Vector3(5.465,2.05,.8),-PI*.5)
+	ModularProps.engrave(shelf,"点心",Vector4(0,.31,.22,.045),false,.38)
 
 func _piece(room: InteriorBuilder,id: String) -> Node3D:
 	for piece: Node3D in room.pieces:
@@ -169,7 +169,7 @@ func _television(room: InteriorBuilder,parent: Node3D) -> void:
 	var bounds: AABB=WorldBuilder.local_aabb(television)
 	var screen:=ShopTelevision.make_screen()
 	television.add_child(screen)
-	var title:=_label("晴町小记",Vector3(-bounds.size.x*.105,.073,.195),television)
+	var title:=_label("榕湾小记",Vector3(-bounds.size.x*.105,.073,.195),television)
 	title.pixel_size=.00075;title.font_size=30;title.modulate=Color.WHITE
 	televisions.append({"node":television,"screen":screen,"title":title,"kind":"store"})
 
@@ -186,7 +186,7 @@ func update(elapsed: float) -> void:
 	for television: Dictionary in televisions:
 		var channel: int=int(elapsed/12.0)%2
 		ShopTelevision.update(television.screen,elapsed,bool(open[television.kind]),GameState.weather=="rain")
-		var title: String=("晴町小记" if channel==0 else "晴町天气 · "+GameState.weather_name()) if bool(open[television.kind]) else ""
+		var title: String=("榕湾小记" if channel==0 else "榕湾天气 · "+GameState.weather_name()) if bool(open[television.kind]) else ""
 		if television.title.text!=title:television.title.text=title
 	for label: Dictionary in labels:
 		var text: String=("午后少量烘焙" if hour>=14 else "当日烘焙") if label.kind=="bakery" else "米粮 · 日用"

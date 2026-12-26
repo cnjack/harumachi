@@ -114,7 +114,7 @@ func run() -> void:
 	# Exact old source recipe, measured before changing TransitStop. Run the
 	# same geometric checks first so the old screenshot defect cannot pass.
 	var predecessor: Node3D = ClearSignage.plate(shelter, "RejectedStopNameFixture", Vector2(2.4, .28), Vector3(0, 2.13, 1.02), 0, Color(.19, .40, .36))
-	predecessor.add_child(ClearSignage.label("晴町  HARUMACHI", Vector3(0, 0, .02), 0, .21, Color(.99, .96, .83)))
+	predecessor.add_child(ClearSignage.label("榕湾  RONGWAN", Vector3(0, 0, .02), 0, .21, Color(.99, .96, .83)))
 	var old_depths: Array[float] = _thickness(predecessor)
 	var old_gaps: Array[float] = _ink_gaps(predecessor)
 	check("the previous 18 mm sheet fails the solid sign casing depth check", not _range(old_depths, .045, .11, 9), str(old_depths))
@@ -136,7 +136,7 @@ func run() -> void:
 	for ink: Label3D in header.find_children("*", "Label3D", true, false):
 		caption += ink.text
 		painted = painted and ink.shaded and not ink.no_depth_test and ink.billboard == BaseMaterial3D.BILLBOARD_DISABLED and ink.global_basis.z.normalized().dot(normal) > .999
-	check("station name and romanization use shaded surface-aligned lettering", painted and caption.contains("晴町") and caption.contains("HARUMACHI"))
+	check("station name and romanization use shaded surface-aligned lettering", painted and caption.contains("榕湾") and caption.contains("RONGWAN"))
 	var local_box: AABB = shelter.global_transform.affine_inverse() * header.global_transform * WorldBuilder.local_aabb(header)
 	check("the sign and its fixings leave at least two metres below the eave", local_box.position.y >= 2.0 and header.find_children("*", "CollisionObject3D", true, false).is_empty(), str(local_box))
 	var timetable: Node3D = shelter.get_node("Timetable")
@@ -144,7 +144,7 @@ func run() -> void:
 	var route_text := ""
 	for panel: Node3D in [timetable, route]:
 		for line: Label3D in panel.find_children("*", "Label3D", true, false): route_text += line.text
-	check("route destinations and all departure times remain on the original timetable", route_text.contains("晴町 → 青海駅") and route_text.contains("08:10") and route_text.contains("10:40") and route_text.contains("13:20") and route_text.contains("16:50") and route_text.contains("18:30") and route_text.contains("山下橋"))
+	check("route destinations and all departure times remain on the original timetable", route_text.contains("榕湾 → 瑞丽") and route_text.contains("08:10") and route_text.contains("10:40") and route_text.contains("13:20") and route_text.contains("16:50") and route_text.contains("18:30") and route_text.contains("水沟桥"))
 
 	var left_mount := header.get_node_or_null("RoofMount_Left") as Node3D
 	var rejects_detachment := false

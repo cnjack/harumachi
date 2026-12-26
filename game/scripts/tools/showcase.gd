@@ -93,7 +93,7 @@ func play() -> void:
 		await shot("contest_result")
 		await wait(1.0)
 	if _want("natsu"):
-		# 夏祭 — the yagura, the stalls and the bon-odori
+		# 夜市 — the yagura, the stalls and the bon-odori
 		await jump(17, 19.2)
 		main.story.lore._on_day(17)
 		G.phase = "market"
@@ -118,7 +118,7 @@ func play() -> void:
 		await shot("natsu_promise")
 		G.phase = "prep"
 	if _want("hanabi"):
-		# 花火 — the riverbank at the allotment
+		# 烟花 — the riverbank at the allotment
 		await jump(24, 19.55)
 		await to_farm(Vector2(6.0, 10.4), 180.0)
 		await look(170.0, 6.0, 8.0, 0.01)
@@ -148,7 +148,7 @@ func play() -> void:
 		await shot("obon_lanterns")
 		await wait(1.0)
 	if _want("tsukimi"):
-		# 月见 — dango on the offering stand under the full moon
+		# 月下茶会 — dango on the offering stand under the full moon
 		await jump(76, 19.6)
 		G.add_item("dango", 1, true)
 		await to_town(Vector2(-1.0, 3.0), 193.0)
