@@ -202,11 +202,26 @@ func prepare(source: Node3D, player: AnimationPlayer) -> void:
 					var bind: int = bones[vertex * influences + influence]
 					chain.append({"bone": binds[bind], "inverse_bind": mesh.skin.get_bind_pose(bind), "weight": weight})
 				candidates[side].append({"position": vertices[vertex], "chain": chain})
-	# Only startup reads the full original mesh. Runtime skins these directional extrema.
+	# Bind-space points survive vertex reordering on import. Keep the XZ
+	# envelope for ledges and use the remaining 18 samples for sole flexion.
+	var landmarks: Dictionary = extras.get("sole_landmarks", {})
 	for side: String in ["L", "R"]:
 		var selected: Dictionary = {}
+		var contacts: Array = landmarks.get(side, [])
+		for xyz: Array in contacts.slice(0, 18):
+			var target := Vector3(xyz[0], xyz[1], xyz[2])
+			var nearest := INF
+			var match_index := -1
+			for index: int in (candidates[side] as Array).size():
+				var position: Vector3 = candidates[side][index].position
+				var distance := target.distance_squared_to(position)
+				if distance < nearest:
+					nearest = distance
+					match_index = index
+			if match_index >= 0: selected[match_index] = true
 		for x: int in [-1, 0, 1]:
 			for y: int in [-1, 0, 1]:
+				if not contacts.is_empty() and y != 0: continue
 				for z: int in [-1, 0, 1]:
 					if x == 0 and y == 0 and z == 0: continue
 					var direction := Vector3(x, y, z).normalized()
@@ -268,6 +283,11 @@ static func visible_town_height(point: Vector2) -> float:
 		return float(patch.height)
 	return -INF
 
+func sole_envelope(minimum: Vector2, maximum: Vector2) -> Rect2:
+	# At an oblique toe roll the closest of the 26 cached sole landmarks
+	# can be just inside the edge of the new round-toed cloth shoes.
+	return Rect2(minimum, maximum - minimum).grow(.018 if model.has_meta("village_rig") else .002)
+
 func rise_required(sk: Skeleton3D, side: String, floor: Dictionary) -> float:
 	var normal: Vector3 = floor.normal
 	if normal.y < .5: return 0.0
@@ -277,7 +297,7 @@ func rise_required(sk: Skeleton3D, side: String, floor: Dictionary) -> float:
 	for shoe_point: Vector3 in shoe_points:
 		minimum = Vector2(minf(minimum.x, shoe_point.x), minf(minimum.y, shoe_point.z))
 		maximum = Vector2(maxf(maximum.x, shoe_point.x), maxf(maximum.y, shoe_point.z))
-	var footprint := Rect2(minimum, maximum - minimum).grow(.002)
+	var footprint := sole_envelope(minimum, maximum)
 	var curb_top := -INF
 	# A narrow curb can pass through the sole between the sparse outer landmarks.
 	# Use the shoe's projected envelope, keeping feet already above the step untouched.
@@ -314,7 +334,7 @@ func flat_ground_rise(sk: Skeleton3D) -> float:
 			var height: float = maxf((floor.position as Vector3).y, painted)
 			minimum_height = minf(minimum_height, height)
 			maximum_height = maxf(maximum_height, height)
-		var footprint := Rect2(minimum, maximum - minimum).grow(.002)
+		var footprint := sole_envelope(minimum, maximum)
 		for curb: Dictionary in town_curbs:
 			if footprint.intersects(curb.rect): maximum_height = maxf(maximum_height, float(curb.height))
 		required = maxf(required, rise_required(sk, side, floor))
@@ -380,7 +400,7 @@ func _qa_snapshot(sk: Skeleton3D, side: String, floor: Dictionary) -> Dictionary
 		maximum = Vector2(maxf(maximum.x, extent_point.x), maxf(maximum.y, extent_point.z))
 	var gap := INF
 	if not floor.is_empty() and (floor.normal as Vector3).y >= .5:
-		var footprint := Rect2(minimum, maximum - minimum).grow(.002)
+		var footprint := sole_envelope(minimum, maximum)
 		var curb_top := -INF
 		for curb: Dictionary in town_curbs:
 			if footprint.intersects(curb.rect): curb_top = maxf(curb_top, float(curb.height))

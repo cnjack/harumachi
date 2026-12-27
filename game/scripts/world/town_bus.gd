@@ -22,15 +22,14 @@ func build(world: WorldBuilder) -> void:
 		var leaf:=model.find_child("DoorLeaf_%d"%i,true,false) as Node3D
 		if leaf:doors.append(leaf)
 	_glazing(model)
-	var occupant:=world.spawn("CH_tanaka",Vector3(1.30,.40,-.28),90,0,model,.72)
+	var occupant:=world.spawn("RV_tanaka",Vector3(1.30,.40,-.28),90,0,model,.72)
 	if occupant:
 		occupant.name="SeatedDriver"
-		var skeleton:=occupant.find_child("Skeleton3D",true,false) as Skeleton3D
-		if skeleton:
-			for side: String in ["L","R"]:
-				var thigh:=skeleton.find_bone("thigh."+side);var shin:=skeleton.find_bone("shin."+side)
-				if thigh>=0:skeleton.set_bone_pose_rotation(thigh,Quaternion(Vector3.RIGHT,-PI*.45))
-				if shin>=0:skeleton.set_bone_pose_rotation(shin,Quaternion(Vector3.RIGHT,PI*.45))
+		var driver := occupant.find_child("AnimationPlayer",true,false) as AnimationPlayer
+		if driver and driver.has_animation("sit"):
+			driver.play("sit")
+			driver.seek(.4,true)
+			driver.pause()
 	# The source model supplies the formed housing, inset rollsign and roof mounts.
 	# Only the readable ink is dynamic; no detached board is placed over the glass.
 	var route:=ClearSignage.label("07 榕湾",Vector3(2.184,2.02,0),PI*.5,.105,Color(.98,.96,.80))

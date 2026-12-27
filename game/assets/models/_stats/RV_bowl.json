@@ -1,0 +1,16 @@
+{
+  "id": "RV_bowl",
+  "src": "raw/rongwan_village/exports/RV_bowl.glb",
+  "provider": "Hyper3D Rodin + Rongwan Blender workshop",
+  "tris": 16000,
+  "bytes": 1129108,
+  "sha256": "d41610669f3e48181feb53ddc6e860df92861e8793209d8faaadeb58097cdbe6",
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 2048,
+  "godot_size_m_xyz": [
+    0.67,
+    0.338,
+    0.67
+  ]
+}

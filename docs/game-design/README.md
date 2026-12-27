@@ -2,6 +2,8 @@
 
 ## 榕湾寨（2026-12-27）
 
+[竹街、人物和节日](RONGWAN_VILLAGE.md)记录七位居民的独立骨架、街屋和相册。看[十二组同机位对照](../../evidence/rongwan_village_20261227/index.html)或直接[旋转模型、看动作](../../evidence/rongwan_village_20261227/cast.html)。
+
 [选址和制作记录](YUNNAN.md)包含故事线索、服装、语音、Hyper3D 根干与芭蕉、榕树分件、木楼和夜市。看[本机滑动对照和独白试听](../../evidence/yunnan_20261227/index.html)可比较改造前后的场景。下方以日期标记的段落记录各次交付。
 
 ## 镜波湖、木牌与邻里分食（2026-12-13）
@@ -51,15 +53,16 @@
 ## 工程与交付
 
 - 游戏：`game/`；素材、原稿与工具：`art/`；测试、截图与录像：`evidence/`。
-- 最新已验收桌面包 `builds/HareMachi.zip` 含 arm64 和 x86_64 两种架构。本轮在 Apple Silicon 运行。2923 项独占全量和解压应用的 211 项夏季演示通过。
+- 最新已验收桌面包 `builds/HareMachi.zip` 含 arm64 和 x86_64 两种架构。本轮在 Apple Silicon 运行。单独运行的 2979 项功能回归和解压应用的 211 项夏季演示通过。
 - `builds/`最多保留桌面ZIP和一个Web目录，不再保留日期包、备份包、解压应用或冻结工程。
 - 2026-10-08历史验收为1359项独占全量0失败，解压包200项完整夏季演示通过，结果见`evidence/scene_quality_delivery_20261008/delivery.json`。4.8迁移阶段的1329项记录保留在`evidence/godot48_docs_20261007/delivery.json`；迁移前4.7.2的1329项基线见`evidence/first_meal_route_20261007/delivery.json`。
-- 游戏包含15种作物、32条配方、6种鱼、6项节日；`game/assets/models/`有303个GLB文件，配音登记438条。数量来自当前文件/数据，不代表自然时长。
+- 游戏包含15种作物、32条配方、6种鱼、6项日历活动和2项节日相册活动。`game/assets/models/`有335个GLB文件（含旧版回归素材），配音登记438条。数量来自当前文件/数据，不代表自然时长。
 
 ## 文档入口
 
 | 文档 | 用途 |
 | --- | --- |
+| [竹街与节日](RONGWAN_VILLAGE.md) | 角色生成与绑定、街屋、节日相册和复查命令 |
 | [榕湾寨](YUNNAN.md) | 云南取材、树下故事、造型、组装与实测 |
 | [CURRENT_STATUS](CURRENT_STATUS.md) | 当前事实、交付与待验范围 |
 | [PLAN](PLAN.md) | 已实现工作、下一步与验收门槛 |

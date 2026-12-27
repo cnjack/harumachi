@@ -62,13 +62,12 @@ func run() -> void:
 	main.player.global_position = original_position
 	main.player.set_facing(original_facing)
 	main.player.reset_physics_interpolation()
-	hand_tone_contract()
 	await foot_support_contract()
 	await dance_transition_contract()
 	await bon_dancer_visibility_contract()
-	road_paint_contract()
+	street_paving_contract()
 	await fishing_pose_contract()
-	await apron_clearance_contract()
+	await run_apron_only()
 
 func fishing_pose_contract() -> void:
 	var player: Player = main.player
@@ -146,19 +145,14 @@ func visible_floor_height(at: Vector3) -> float:
 		height = maxf(height, float(audit.call("vertical_hit", mesh, Vector2(at.x, at.z), .10)))
 	return height
 
-func road_paint_contract() -> void:
-	var count := 0
-	var valid := true
+func street_paving_contract() -> void:
+	# The former 15 painted fragments were above this layer. Check the
+	# actual exposed stone at each of the same locations, including seams.
 	var gaps: Array[float] = []
-	for mesh: MeshInstance3D in WorldBuilder.find_meshes(main.world):
-		if not mesh.mesh is PlaneMesh: continue
-		var size: Vector2 = (mesh.mesh as PlaneMesh).size
-		if not size.is_equal_approx(Vector2(2.6, .14)): continue
-		count += 1
-		var gap: float = mesh.global_position.y - visible_floor_height(mesh.global_position)
-		gaps.append(gap)
-		valid = valid and gap >= -.0001 and gap <= .002
-	t.check("CHARACTER_VISUAL", "real road paint PlaneMesh fragments stay within two millimetres of visible paving", valid and count > 10, "%d fragments; offsets %s" % [count, gaps])
+	for x in range(-49,41,6):
+		var at := Vector3(x,.01,Layout.STREET_Z)
+		gaps.append(absf(visible_floor_height(at)-at.y))
+	t.check("CHARACTER_VISUAL", "every former centre marking has level exposed paving underfoot", gaps.size()==15 and gaps.max()<=.002, str(gaps))
 
 func bon_dancer_visibility_contract() -> void:
 	var saved: Dictionary = GameState.to_dict().duplicate(true)
@@ -337,6 +331,8 @@ func foot_support_contract() -> void:
 					samples_fresh = samples_fresh and bool(standing_sample.fresh)
 					var standing_left: float = float(standing_sample.soles.get("ground_gap_L", float(standing_sample.soles.L) - float(fixture.height))) if fixture.name == "curb" else float(standing_sample.soles.L) - float(fixture.height)
 					var standing_right: float = float(standing_sample.soles.get("ground_gap_R", float(standing_sample.soles.R) - float(fixture.height))) if fixture.name == "curb" else float(standing_sample.soles.R) - float(fixture.height)
+					if minf(standing_left,standing_right)<-.005:
+						print("STANDING_CLEARANCE ",id," ",fixture.name," ",clip," ",phase," ",standing_left," ",standing_right)
 					standing_lowest = minf(standing_lowest, minf(standing_left, standing_right))
 			standing_ok = standing_ok and standing_lowest >= -.005
 			standing_details.append("%s/%s %.4fm" % [id, fixture.name, standing_lowest])
@@ -586,7 +582,11 @@ func apron_clearance_contract() -> void:
 	main.world.set_indoor_look(bool(context.in_room), "" if context.room_kind == "house" else str(context.room_kind))
 
 func run_apron_only() -> void:
+	var fixture := preload("res://scripts/tests/wardrobe_fixture.gd").new()
+	fixture.mount(main,["kazuko","aoi"])
+	hand_tone_contract()
 	await apron_clearance_contract()
+	fixture.restore()
 
 func apron_mesh_preserved(actual: ArrayMesh, original: ArrayMesh) -> bool:
 	if actual == null or original == null or actual.get_surface_count() != original.get_surface_count(): return false

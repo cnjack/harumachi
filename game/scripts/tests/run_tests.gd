@@ -50,7 +50,9 @@ func _ready() -> void:
 	main.ui.instant = true
 	main.ui.auto_work_priority = true # this suite follows its declared work route; the topic-choice suite overrides it
 	await frames(10)
-	if OS.get_cmdline_user_args().has("--only=rongwan"):
+	if OS.get_cmdline_user_args().has("--only=village"):
+		await load("res://scripts/tests/festival_album_checks.gd").new(self).run()
+	elif OS.get_cmdline_user_args().has("--only=rongwan"):
 		await load("res://scripts/tests/rongwan_checks.gd").new(self).run()
 	elif OS.get_cmdline_user_args().has("--only=performance-mode"):
 		await load("res://scripts/tests/performance_mode_checks.gd").new(self).run()
@@ -150,7 +152,7 @@ func _ready() -> void:
 	elif OS.get_cmdline_user_args().has("--only=character-visual"):
 		await load("res://scripts/tests/character_visual_checks.gd").new(self).run()
 		await load("res://scripts/tests/character_gait_checks.gd").new(self).run()
-		await load("res://scripts/tests/garment_local_checks.gd").new(self).run()
+		await preload("res://scripts/tests/wardrobe_fixture.gd").new().exercise(self,load("res://scripts/tests/garment_local_checks.gd"))
 	elif OS.get_cmdline_user_args().has("--only=character-gait"):
 		await load("res://scripts/tests/character_gait_checks.gd").new(self).run()
 	elif OS.get_cmdline_user_args().has("--only=character-running-arms"):
@@ -158,17 +160,17 @@ func _ready() -> void:
 	elif OS.get_cmdline_user_args().has("--only=character-gestures"):
 		await load("res://scripts/tests/character_gesture_checks.gd").new(self).run()
 	elif OS.get_cmdline_user_args().has("--only=garment-local"):
-		await load("res://scripts/tests/garment_local_checks.gd").new(self).run()
+		await preload("res://scripts/tests/wardrobe_fixture.gd").new().exercise(self,load("res://scripts/tests/garment_local_checks.gd"))
 	elif OS.get_cmdline_user_args().has("--only=garment-steady-surface"):
-		await load("res://scripts/tests/garment_steady_surface_checks.gd").new(self).run()
+		await preload("res://scripts/tests/wardrobe_fixture.gd").new().exercise(self,load("res://scripts/tests/garment_steady_surface_checks.gd"))
 	elif OS.get_cmdline_user_args().has("--only=garment-steady-guards"):
-		await load("res://scripts/tests/garment_steady_guard_checks.gd").new(self).run()
+		await preload("res://scripts/tests/wardrobe_fixture.gd").new().exercise(self,load("res://scripts/tests/garment_steady_guard_checks.gd"))
 	elif OS.get_cmdline_user_args().has("--only=garment-authored-shapes"):
-		await load("res://scripts/tests/garment_authored_shape_checks.gd").new(self).run()
+		await preload("res://scripts/tests/wardrobe_fixture.gd").new().exercise(self,load("res://scripts/tests/garment_authored_shape_checks.gd"))
 	elif OS.get_cmdline_user_args().has("--only=garment-global-policy"):
-		await load("res://scripts/tests/garment_global_policy_checks.gd").new(self).run()
+		await preload("res://scripts/tests/wardrobe_fixture.gd").new().exercise(self,load("res://scripts/tests/garment_global_policy_checks.gd"))
 	elif OS.get_cmdline_user_args().has("--only=garment-source-domains"):
-		await load("res://scripts/tests/garment_source_domain_checks.gd").new(self).run()
+		await preload("res://scripts/tests/wardrobe_fixture.gd").new().exercise(self,load("res://scripts/tests/garment_source_domain_checks.gd"))
 	elif OS.get_cmdline_user_args().has("--only=apron-clearance"):
 		await load("res://scripts/tests/character_visual_checks.gd").new(self).run_apron_only()
 	elif OS.get_cmdline_user_args().has("--only=animal-visual"):
@@ -317,6 +319,7 @@ func _ready() -> void:
 		await load("res://scripts/tests/scene_polish_checks.gd").new(self).run()
 		await load("res://scripts/tests/save_slot_checks.gd").new(self).run()
 		await load("res://scripts/tests/foliage_library_checks.gd").new(self).run()
+		await load("res://scripts/tests/festival_album_checks.gd").new(self).run()
 		await load("res://scripts/tests/rongwan_checks.gd").new(self).run()
 		await load("res://scripts/tests/hero_tree_checks.gd").new(self).run()
 		await load("res://scripts/tests/fun_contract_checks.gd").new(self).run()
@@ -357,10 +360,10 @@ func _ready() -> void:
 		await load("res://scripts/tests/character_gait_checks.gd").new(self).run()
 		await load("res://scripts/tests/character_running_arm_checks.gd").new(self).run()
 		await load("res://scripts/tests/character_gesture_checks.gd").new(self).run()
-		await load("res://scripts/tests/garment_local_checks.gd").new(self).run()
+		await preload("res://scripts/tests/wardrobe_fixture.gd").new().exercise(self,load("res://scripts/tests/garment_local_checks.gd"))
 		await load("res://scripts/tests/animal_visual_checks.gd").new(self).run()
-		await load("res://scripts/tests/garment_authored_shape_checks.gd").new(self).run()
-		await load("res://scripts/tests/garment_global_policy_checks.gd").new(self).run()
+		await preload("res://scripts/tests/wardrobe_fixture.gd").new().exercise(self,load("res://scripts/tests/garment_authored_shape_checks.gd"))
+		await preload("res://scripts/tests/wardrobe_fixture.gd").new().exercise(self,load("res://scripts/tests/garment_global_policy_checks.gd"))
 		await load("res://scripts/tests/environment_visual_checks.gd").new(self).run()
 		await load("res://scripts/tests/tree_locomotion_checks.gd").new(self).run()
 	if not Array(OS.get_cmdline_user_args()).any(func(arg: String)->bool:return arg.begins_with("--only=")):
@@ -2267,7 +2270,7 @@ func architecture_checks() -> void:
 func building_life_checks() -> void:
 	var bakery_door := Vector3.INF
 	for candidate in main.world.get_children():
-		if candidate is Node3D and str(candidate.get_meta("model_id", "")) == "S02":
+		if candidate is Node3D and str(candidate.get_meta("street_address", "")) == "S02":
 			var door_pane: Array = ShopWindows.WINDOWS["S02"][1]
 			bakery_door = candidate.global_transform * Vector3((float(door_pane[0]) + float(door_pane[1])) * 0.5, 1.0, float(door_pane[4]))
 	var bakery_point := point("bakery")
@@ -2282,7 +2285,7 @@ func building_life_checks() -> void:
 			home_lamps.assign(item.lamps)
 	for building in main.world.get_children():
 		if building is Node3D and int(building.get_meta("summer_cloth_surfaces", 0)) > 0:
-			cloth_ids.append(str(building.get_meta("model_id", "")))
+			cloth_ids.append(str(building.get_meta("street_address", "")))
 	check("PROPS", "summer cloth is active on the house, apartment and zakka", cloth_ids.has("Y03_stilt_home") and cloth_ids.has("H02") and cloth_ids.has("S08"), str(cloth_ids))
 	var old_day: int = GameState.day
 	GameState.day = 4
@@ -2376,7 +2379,8 @@ func _arm_cloth_checks() -> void:
 	var bad: Array = []
 	var worst := ""
 	for f in DirAccess.get_files_at("res://assets/models"):
-		if not (f.begins_with("CH_") and f.ends_with(".glb")):
+		var cast_member := f.get_basename().trim_prefix("RV_") in ["sora","ren","mio","kazuko","aoi","tanaka","haru"]
+		if not ((cast_member or f.begins_with("CH_")) and f.ends_with(".glb")):
 			continue
 		var n: Node3D = (load("res://assets/models/" + f) as PackedScene).instantiate()
 		add_child(n)

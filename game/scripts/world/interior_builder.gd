@@ -154,7 +154,7 @@ func build(world: WorldBuilder, k: String) -> void:
 	var right := (w / 2.0) - (dx + 0.8)
 	_wall(Vector3(left, FRONT_H, 0.16), Vector3(-w / 2.0 + left / 2.0, FRONT_H / 2.0, d / 2.0 + 0.08), wm)
 	_wall(Vector3(right, FRONT_H, 0.16), Vector3(w / 2.0 - right / 2.0, FRONT_H / 2.0, d / 2.0 + 0.08), wm)
-	# door frame posts and a noren over the door
+	# Front doorway posts
 	var wood := house.wood_mat(true)
 	for x in [dx - 0.85, dx + 0.85]:
 		_box(Vector3(0.1, FRONT_H + 0.3, 0.2), Vector3(x, (FRONT_H + 0.3) / 2.0, d / 2.0 + 0.08), wood)
@@ -166,15 +166,12 @@ func build(world: WorldBuilder, k: String) -> void:
 	roof.position = Vector3(0, ceiling_height + 0.05, -0.2)
 	roof.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 	add_child(roof)
-	# a back-room doorway with a noren on the back wall
-	var noren := house.flat_mat(Color(0.18, 0.28, 0.46) if k == "store" else Color(0.72, 0.36, 0.22), "noren_" + k)
 	var back_door_x := -0.275 if k == "store" else (0.0 if k=="workroom" else -.825)
-	for strip in 4:
-		_box(Vector3(0.255, 0.5, 0.035), Vector3(back_door_x - 0.411 + strip * 0.274, 1.85, -d / 2.0 + 0.07), noren, false)
-	_box(Vector3(1.1, 1.62, 0.02), Vector3(back_door_x, 0.81, -d / 2.0 + 0.01), house.flat_mat(Color(0.2, 0.17, 0.15), "doorway"), false)
-	for jamb_x: float in [back_door_x - 0.6, back_door_x + 0.6]:
-		_box(Vector3(0.08, 2.17, 0.1), Vector3(jamb_x, 1.085, -d / 2.0 + 0.075), wood)
-	_box(Vector3(1.28, 0.09, 0.12), Vector3(back_door_x, 2.17, -d / 2.0 + 0.07), wood)
+	PublicPlaceArt.bamboo_blind(self,Vector3(back_door_x,0,-d*.5))
+	_box(Vector3(1.24,2.12,.02),Vector3(back_door_x,1.06,-d*.5-.095),house.flat_mat(Color("332821"),"doorway"),false)
+	for jamb_x: float in [back_door_x - .621, back_door_x + .621]:
+		_box(Vector3(.142, 2.17, .23), Vector3(jamb_x, 1.085, -d*.5 + .01), wood)
+	_box(Vector3(1.40, .09, .12), Vector3(back_door_x, 2.17, -d / 2.0 + 0.07), wood)
 	JapaneseArchitecture.shop_frames(self)
 	# furniture
 	for f in spec.furniture:

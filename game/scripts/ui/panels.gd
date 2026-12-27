@@ -686,6 +686,7 @@ func open_calendar() -> void:
 		grid.add_child(_cal_cell(d))
 		d += 1
 	v.add_child(grid)
+	v.add_child(UITheme.label("村活动室门廊 · 翻开节日相册，回到四月泼水节，或参加七月十九的篝火节。",21,UITheme.INK))
 	var nf := G.next_festival()
 	if nf != "":
 		var f := G.festival(nf)
@@ -743,6 +744,8 @@ func _cal_cell(d: int) -> PanelContainer:
 	var note := ""
 	if fid != "":
 		note = str(G.festival(fid).name)
+	elif d==G.VILLAGE_FIRE_DAY:
+		note = "篝火节 · 活动室"
 	elif _calendar_weekday(d) == G.SATURDAY:
 		note = "傍晚集市"
 	elif _calendar_weekday(d) == 2:

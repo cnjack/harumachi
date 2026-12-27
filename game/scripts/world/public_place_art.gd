@@ -59,6 +59,93 @@ static func side_walls(room: InteriorBuilder,material: Material) -> void:
    cursor=finish
   if cursor<half_d:room._wall(Vector3(.16,room.ceiling_height,half_d-cursor),Vector3(side*(half_w+.08),room.ceiling_height*.5,(cursor+half_d)*.5),material)
 
+# Keep the roof pitch and tree proportions intact on every window shape.
+# Downstairs faces the courtyard. From the upper floor we see over the eaves.
+static func window_view(size: Vector2,upper := false,focus := .42) -> ShaderMaterial:
+ var image := load(TEX+("rongwan_upper.png" if upper else "rongwan_view.png")) as Texture2D
+ var frame := ShaderMaterial.new()
+ frame.shader=preload("res://shaders/public_window_view.gdshader")
+ frame.set_shader_parameter("view_tex",image)
+ var ratio := (size.x/size.y)*float(image.get_height())/float(image.get_width())
+ var crop := Vector2(minf(1.,ratio),minf(1.,1./ratio))
+ frame.set_shader_parameter("uv_scale",crop)
+ frame.set_shader_parameter("uv_offset",(Vector2.ONE-crop)*Vector2(focus,.4))
+ frame.set_shader_parameter("daylight",1.)
+ return frame
+
+static func woven(size: Vector2,ground: Color,edge: Color) -> ShaderMaterial:
+ var mat := ShaderMaterial.new()
+ mat.shader=preload("res://shaders/house_rug.gdshader")
+ mat.set_shader_parameter("size",size)
+ mat.set_shader_parameter("color_a",ground)
+ mat.set_shader_parameter("color_b",edge)
+ return mat
+
+static func bamboo_blind(room: InteriorBuilder,at: Vector3) -> void:
+ var root:=Node3D.new()
+ root.name="BambooBlind"
+ root.position=at
+ room.add_child(root)
+ var thread: Color={"store":Color("176e69"),"bakery":Color("b54431"),"workroom":Color("385478")}[room.kind]
+ # The header rests on the timber lintel. Two dyed ties hold the roll
+ # above the full-height opening to the family's room.
+ # A box atlas clips the woven edge. Use a full-UV face over the header.
+ var width:=1.395
+ box(root,"Lintel",Vector3(width,.264,.14),Vector3(0,2.28,.07),wood(Color("885337")))
+ var cloth:=MeshInstance3D.new()
+ cloth.name="WovenBand"
+ var face:=QuadMesh.new()
+ face.size=Vector2(width,.26)
+ cloth.mesh=face
+ cloth.position=Vector3(0,2.28,.142)
+ cloth.material_override=woven(face.size,thread,Color("ffe09c"))
+ root.add_child(cloth)
+ var split:=wood(Color("f2cc85"))
+ var honey:=wood(Color("d5a153"))
+ var cord:=matte(thread)
+ for r in 4:
+  box(root,"Slat_%d"%r,Vector3(1.10,.029,.029),Vector3(0,2.141-r*.031,.134),split if r%2==0 else honey,false)
+ var roll:=cylinder(root,"ReedRoll",Vector3(0,2.018,.158),.067,1.15,split)
+ roll.rotation.z=PI*.5
+ (roll.mesh as CylinderMesh).top_radius=.067
+ for side: int in [-1,1]:
+  var x:=side*.39
+  box(root,"Tie_%d"%side,Vector3(.04,.174,.024),Vector3(x,2.083,.153),cord,false)
+  var band:=cylinder(root,"Binding_%d"%side,Vector3(x,2.018,.158),.071,.054,cord)
+  (band.mesh as CylinderMesh).top_radius=.071
+  band.rotation.z=PI*.5
+ _door_leaves(root)
+
+# The transition volume and door points remain in the original wall.
+static func _door_leaves(root: Node3D) -> void:
+ var grain:=wood(Color("ad7143"))
+ var frame:=wood(Color("74472e"))
+ var brass:=matte(Color("d29a46"))
+ for side: int in [-1,1]:
+  var x:=side*.282
+  for i in 5:
+   var board_x:=x+float(i-2)*.108
+   box(root,"Board_%d_%d"%[side,i],Vector3(.106,2.08,.03),Vector3(board_x,1.045,-.065),grain)
+  for jamb: int in [-1,1]:
+   box(root,"Stile_%d_%d"%[side,jamb],Vector3(.048,2.09,.042),Vector3(x+.247*jamb,1.045,-.04),frame)
+  for i in 4:
+   var y: float=[.08,.66,1.74,2.02][i]
+   box(root,"Rail_%d_%d"%[side,i],Vector3(.45,.063,.034),Vector3(x,y,-.036),frame)
+  var pin:=cylinder(root,"Pin_%d"%side,Vector3(side*.128,1.15,-.025),.021,.069,brass)
+  pin.rotation.x=PI*.5
+  var ring:=MeshInstance3D.new()
+  ring.name="Pull_%d"%side
+  var hoop:=TorusMesh.new()
+  hoop.inner_radius=.031
+  hoop.outer_radius=.046
+  hoop.rings=20
+  hoop.ring_segments=8
+  ring.mesh=hoop
+  ring.material_override=brass
+  ring.rotation.x=PI*.5
+  ring.position=Vector3(side*.128,1.113,-.003)
+  root.add_child(ring)
+
 static func _window(room: InteriorBuilder,side: float,z: float,width: float,index: int,sill: float,head: float) -> void:
  var root:=Node3D.new();root.name="PublicWindow_%s_%d"%["West" if side<0 else "East",index];room.add_child(root)
  var height: float=head-sill
@@ -72,7 +159,8 @@ static func _window(room: InteriorBuilder,side: float,z: float,width: float,inde
  box(root,"Crossbar",Vector3(width,.027,.07),Vector3(0,-.08,.035),timber)
  var quad:=QuadMesh.new();quad.size=Vector2(width,height)
  var view:=MeshInstance3D.new();view.name="SummerView";view.mesh=quad;view.position.z=-.16;view.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
- var image:=ShaderMaterial.new();image.shader=load("res://shaders/public_window_view.gdshader");image.set_shader_parameter("view_tex",load(TEX+"summer_window_view.png"));image.set_shader_parameter("daylight",1.0);view.material_override=image;root.add_child(view)
+ view.material_override=window_view(quad.size,false,.24 if side<0 else .71)
+ root.add_child(view)
  var glass:=MeshInstance3D.new();glass.name="Glass";glass.mesh=quad;glass.position.z=.018;glass.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
  var clear:=matte(Color(.72,.85,.91,.07));clear.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA;clear.cull_mode=BaseMaterial3D.CULL_DISABLED;glass.material_override=clear;root.add_child(glass)
  # Curtain stays at the top so the real opening and its cast lattice shadows remain visible.
@@ -228,7 +316,7 @@ static func street(world: WorldBuilder) -> void:
   var root:=Node3D.new();root.name="PublicStreetArt";building.add_child(root)
   var kind: int=["S06","S02","S01"].find(id)
   for mesh: MeshInstance3D in WorldBuilder.find_meshes(building):
-   if not str(mesh.name).begins_with("Rodin_"):continue
+   if str(mesh.name) not in ["Street_joinery","Canvas_pergola"]:continue
    for surface in mesh.mesh.get_surface_count():
     var original:=mesh.get_active_material(surface) as StandardMaterial3D
     if original==null or original.albedo_texture==null:continue

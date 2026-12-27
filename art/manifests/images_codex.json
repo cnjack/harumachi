@@ -5098,6 +5098,212 @@
       ],
       "sha256": "9b2f30f7824607c1bd0cb6715d266660f5192b687b7eab3bb880173782448f50",
       "source_sha256": "cc874e7f68adcb792f04a6eafb82ecc17c0b8301047be565bfcafe5eaa906d24"
+    },
+    {
+      "file": "art/references/rongwan_village/sora.png",
+      "exists": true,
+      "series": "rongwan_village",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/rongwan_village/sora.txt",
+      "prompt_key": "sora",
+      "references": [
+        "game/assets/ui/portraits/sora_neutral.png"
+      ],
+      "status": "Hyper3D modelling reference",
+      "size": [
+        1024,
+        1536
+      ],
+      "sha256": "91a276e98112d073371023a942e7e51a0638b52f9680f3a8c393658e96b29872"
+    },
+    {
+      "file": "art/references/rongwan_village/mio.png",
+      "exists": true,
+      "series": "rongwan_village",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/rongwan_village/mio.txt",
+      "prompt_key": "mio",
+      "references": [
+        "game/assets/ui/portraits/mio_neutral.png"
+      ],
+      "status": "Hyper3D modelling reference",
+      "size": [
+        1024,
+        1536
+      ],
+      "sha256": "cafccdbf2887396516b3bac199264b369722a6778003a39172aa7cdfa8ba838b"
+    },
+    {
+      "file": "art/references/rongwan_village/ren.png",
+      "exists": true,
+      "series": "rongwan_village",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/rongwan_village/ren.txt",
+      "prompt_key": "ren",
+      "references": [
+        "game/assets/ui/portraits/ren_neutral.png"
+      ],
+      "status": "Hyper3D modelling reference",
+      "size": [
+        1024,
+        1536
+      ],
+      "sha256": "0be237fcb38c941f2eb72edc4fca9c4ba28896215b0a7bd6ddba1bbffb1eda4d"
+    },
+    {
+      "file": "art/references/rongwan_village/haru.png",
+      "exists": true,
+      "series": "rongwan_village",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/rongwan_village/haru.txt",
+      "prompt_key": "haru",
+      "references": [
+        "game/assets/ui/portraits/haru_neutral.png"
+      ],
+      "status": "Hyper3D modelling reference",
+      "size": [
+        1024,
+        1536
+      ],
+      "sha256": "b69f8c5d3de05456445c855614a9a1468df736e84777b188b42603d056307e62"
+    },
+    {
+      "file": "art/references/rongwan_village/kazuko.png",
+      "exists": true,
+      "series": "rongwan_village",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/rongwan_village/kazuko.txt",
+      "prompt_key": "kazuko",
+      "references": [
+        "game/assets/ui/portraits/kazuko_neutral.png"
+      ],
+      "status": "Hyper3D modelling reference",
+      "size": [
+        1024,
+        1536
+      ],
+      "sha256": "a4142fa2e0df86ca2b93707cac6f7139dacb3e9e9da29db481b644539613cc9b"
+    },
+    {
+      "file": "art/references/rongwan_village/tanaka.png",
+      "exists": true,
+      "series": "rongwan_village",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/rongwan_village/tanaka.txt",
+      "prompt_key": "tanaka",
+      "references": [
+        "game/assets/ui/portraits/tanaka_neutral.png"
+      ],
+      "status": "Hyper3D modelling reference",
+      "size": [
+        1024,
+        1536
+      ],
+      "sha256": "e1cd91f617d5eff082004a538051c969a75342ce13e2959b9a50b8828a80100b"
+    },
+    {
+      "file": "art/references/rongwan_village/aoi.png",
+      "exists": true,
+      "series": "rongwan_village",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/rongwan_village/aoi.txt",
+      "prompt_key": "aoi",
+      "references": [
+        "game/assets/ui/portraits/aoi_neutral.png"
+      ],
+      "status": "Hyper3D modelling reference",
+      "size": [
+        1024,
+        1536
+      ],
+      "sha256": "59bd57b2695e42335e79cee0aada87fa0354002b8383592f28933821d2dfea30"
+    },
+    {
+      "file": "art/references/rongwan_village/entry.png",
+      "exists": true,
+      "series": "rongwan_village",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/rongwan_village/entry.txt",
+      "prompt_key": "entry",
+      "references": [],
+      "status": "Hyper3D modelling reference",
+      "size": [
+        1586,
+        992
+      ],
+      "sha256": "fc6ba6d59245e4d1be4b400ada4ec6469b9677c13ce230df758e8bc80dd9c69b"
+    },
+    {
+      "file": "art/references/rongwan_village/teahouse.png",
+      "exists": true,
+      "series": "rongwan_village",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/rongwan_village/teahouse.txt",
+      "prompt_key": "teahouse",
+      "references": [],
+      "status": "Hyper3D modelling reference",
+      "size": [
+        1347,
+        1167
+      ],
+      "sha256": "174cf6817842da76297e8f75c51f45b66c23c053ff60d494f3db873686804947"
+    },
+    {
+      "file": "art/references/rongwan_village/granary.png",
+      "exists": true,
+      "series": "rongwan_village",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/rongwan_village/granary.txt",
+      "prompt_key": "granary",
+      "references": [],
+      "status": "Hyper3D modelling reference",
+      "size": [
+        1222,
+        1287
+      ],
+      "sha256": "f220bcd18a27bf4b56f04fa78dc4c22b33d1e29f72e10eb957361b421a4b88aa"
+    },
+    {
+      "file": "game/assets/textures/three_places/rongwan_view.png",
+      "exists": true,
+      "series": "rongwan_windows",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/rongwan_village/rongwan_view.txt",
+      "prompt_key": "rongwan_view",
+      "references": [],
+      "status": "in game",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "64fbcfa9ab73135cdaf4cdd5a6cd8b75baf98e425ffdf041c6c1bbdeddcb4e59"
+    },
+    {
+      "file": "game/assets/textures/three_places/rongwan_upper.png",
+      "exists": true,
+      "series": "rongwan_windows",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/rongwan_village/rongwan_upper.txt",
+      "prompt_key": "rongwan_upper",
+      "references": [],
+      "status": "in game",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "7604b2b23abc23b6a0f04783bebb40d03d6d6c851166fb2a328a779e2842c705"
     }
   ]
 }

@@ -2,6 +2,44 @@ extends Node
 ## Evidence camera: `-- --shots=<dir> [--views=a,b]` renders predefined views to PNG and quits.
 
 const VIEWS := {
+ "village_store_inside":{"interior":"store","time":11.3,"inside_camera":Vector3(.42,1.67,-1.44),"inside_focus":Vector3(-.27,1.60,-4.),"fov":44.},
+ "village_bakery_inside":{"interior":"bakery","time":10.3,"inside_camera":Vector3(-1.66,1.48,-1.04),"inside_focus":Vector3(-.8,1.48,-4.),"fov":46.},
+ "village_hall_inside":{"interior":"workroom","time":11.3,"inside_camera":Vector3(.86,1.58,-1.),"inside_focus":Vector3(0.,1.55,-4.5),"fov":41.},
+ "village_haru_mat":{"interior":"home_haru","time":10.7,"inside_camera":Vector3(.36,3.48,.95),"inside_focus":Vector3(-1.73,.05,-1.48),"fov":54.},
+ "village_window_low":{"interior":"workroom","time":10.2,"inside_camera":Vector3(-4.25,1.69,.50),"inside_focus":Vector3(-6.,1.78,.7),"fov":46.},
+ "village_window_high":{"house":Vector3(2.,0,-1.),"time":11.5,"face":90.,"pitch":40.,"dist":5.8,"house_camera":Vector3(4.72,1.52,-2.53),"house_focus":Vector3(6.5,1.44,-2.2),"fov":45.},
+ "village_cycle":{"player":Vector3(-28,.1,-13),"time":10.4,"camera_at":Vector3(-29.66,2.09,-16.38),"camera_focus":Vector3(-30,1.33,-21.9),"fov":37.0},
+ "village_read":{"player":Vector3(5,.1,-11),"time":13.4,"camera_at":Vector3(4.94,1.68,-8.02),"camera_focus":Vector3(4.,1.11,-4.7),"fov":43.0},
+ "village_tea":{"player":Vector3(6,.1,-10),"time":10.7,"camera_at":Vector3(7.23,1.43,-12.49),"camera_focus":Vector3(5.9,1.19,-15.95),"fov":41.0},
+ "village_sort":{"player":Vector3(4,.1,17),"time":11.3,"camera_at":Vector3(4.65,1.64,19.26),"camera_focus":Vector3(3.4,1.1,23.3),"fov":41.0},
+ "village_shed":{"player":Vector3(8,.1,1),"time":11.7,"camera_at":Vector3(10.61,2.27,-.29),"camera_focus":Vector3(15.4,1.42,1.),"fov":43.0},
+ "village_shade":{"player":Vector3(-33,.1,-9),"time":20.46,"camera_at":Vector3(-32.23,3.06,-8.72),"camera_focus":Vector3(-31.,3.5,-6.),"fov":43.0},
+ "village_album":{"player":Vector3(-27.46,.04,-8.55),"time":12.5,"camera_at":Vector3(-28,1.82,-9.05),"camera_focus":Vector3(-27.46,1.33,-5.25)},
+ "village_night":{"player":Vector3(-29.36,.04,-10.44),"time":20.45,"camera_at":Vector3(-33.56,2.65,-8.05),"camera_focus":Vector3(-22,2.73,-12.26)},
+ "album_water":{"festival_album":"water"},
+ "album_return":{"festival_album":"return"},
+ "album_gift":{"festival_album":"gift"},
+ "album_drum":{"festival_album":"drum"},
+ "album_fire":{"festival_album":"fire"},
+ "album_dance":{"festival_album":"dance"},
+ "album_steps":{"festival_album":"steps"},
+ "village_east": {"player":Vector3(2.8, 0.1, -7.3),"time":11.5,"camera_at":Vector3(2.8, 3.15, -7.3),"camera_focus":Vector3(21.5, 2.6, -17.4)},
+ "village_south": {"player":Vector3(-40.3, 0.1, -13.3),"time":11.5,"camera_at":Vector3(-40.3, 3.45, -13.3),"camera_focus":Vector3(-20, 2.37, -2.4)},
+ "village_store": {"player":Vector3(-34.65, 0.1, -8.1),"time":11.5,"camera_at":Vector3(-34.65, 3.21, -8.1),"camera_focus":Vector3(-36, 3.36, -16.9)},
+ "village_bakery": {"player":Vector3(-26.8, 0.1, -8.5),"time":11.5,"camera_at":Vector3(-26.8, 3.25, -8.5),"camera_focus":Vector3(-24, 3.52, -16.55)},
+ "village_flowers": {"player":Vector3(-10, 0.1, -9.1),"time":11.5,"camera_at":Vector3(-10, 2.6, -9.1),"camera_focus":Vector3(-12, 2.56, -16.43)},
+ "village_weaving": {"player":Vector3(-1.64, 0.1, -8.12),"time":11.5,"camera_at":Vector3(-1.64, 3.4, -8.12),"camera_focus":Vector3(0, 3.56, -16.75)},
+ "village_post": {"player":Vector3(14, 0.1, -8.8),"time":11.5,"camera_at":Vector3(14, 3.24, -8.8),"camera_focus":Vector3(12.5, 3.01, -16.56)},
+ "village_hall": {"player":Vector3(-22.5, 0.1, -14.19),"time":11.5,"camera_at":Vector3(-22.5, 4.1, -14.19),"camera_focus":Vector3(-23.2, 3.55, -4.7)},
+ "village_library": {"player":Vector3(-33.1, 0.1, -11.2),"time":11.5,"camera_at":Vector3(-33.1, 2.6, -11.2),"camera_focus":Vector3(-35, 2.47, -5)},
+ "village_rental": {"player":Vector3(23, 0.1, -7.2),"time":11.5,"camera_at":Vector3(23, 3.82, -7.2),"camera_focus":Vector3(25.5, 3.39, -16.1)},
+ "village_gate": {"player":Vector3(33.5, 0.1, -10.3),"time":11.5,"camera_at":Vector3(33.5, 2.28, -10.3),"camera_focus":Vector3(32, 1.48, -4.2)},
+ "village_stilt": {"player":Vector3(36.6, 0.1, -10.04),"time":11.5,"camera_at":Vector3(36.6, 3.48, -10.04),"camera_focus":Vector3(37.2, 2.6, -16.3)},
+ "village_garden": {"player":Vector3(16.54, 0.1, 14.2),"time":11.5,"camera_at":Vector3(16.54, 2.88, 14.2),"camera_focus":Vector3(23.15, 2.74, 16)},
+ "village_photo": {"player":Vector3(14.88, 0.1, 24.9),"time":11.5,"camera_at":Vector3(14.88, 3.11, 24.9),"camera_focus":Vector3(21.63, 3.15, 26.5)},
+ "village_granary": {"player":Vector3(13.18, 0.1, 58.8),"time":11.5,"camera_at":Vector3(13.18, 2.33, 58.8),"camera_focus":Vector3(7.42, 2.21, 60)},
+ "village_sunset": {"player":Vector3(-9.8, 0.1, -8.5),"time":18.9,"camera_at":Vector3(-9.8, 2.8, -8.5),"camera_focus":Vector3(-32, 2.86, -16.84)},
+ "village_back": {"player":Vector3(15, 0.1, -9),"time":11.5,"camera_at":Vector3(15, 2.06, -14.6),"camera_focus":Vector3(15, 1.08, -10),"gesture":"idle","include_player":true,"actors":true},
  "rongwan_old_home": {"player":Vector3(19.3,.1,5.9),"time":16.3,"camera_at":Vector3(13.2,3.25,8.6),"camera_focus":Vector3(26.4,3.19,5.4),"fov":40.0},
  "rongwan_mail": {"player":Vector3(20,.1,2.8),"time":10.5,"camera_at":Vector3(20.63,1.32,.72),"camera_focus":Vector3(21.81,1.08,1.41),"fov":41.0},
  "rongwan_path_lamp": {"farm":true,"player":Vector3(-6.36,.10,24),"time":19.8,"camera_at":Vector3(-3.65,1.25,23.5),"camera_focus":Vector3(-4.67,1.09,25.96),"fov":37.0},
@@ -381,6 +419,14 @@ func _run() -> void:
 		if v.get("group", "") in ["environments", "activities"] and v.get("weather", "sunny") == "rain":
 			v["settle_seconds"] = maxf(float(v.get("settle_seconds", 0.0)), .8)
 		manifest.append({"name": n, "file": n + ".png", "configuration": v})
+		if v.has("festival_album"):
+			await _album_shot(v.festival_album)
+			get_viewport().get_texture().get_image().save_png("%s/%s.png"%[dir,n])
+			manifest[-1]["render_frame"] = Engine.get_frames_drawn()
+			main.story.get_node("VillageAlbum").leave()
+			await get_tree().process_frame
+			print("SHOT ", n)
+			continue
 		main.story.public_life.stand(true)
 		main.player.process_mode = Node.PROCESS_MODE_INHERIT
 		for actor_id in main.npcs:
@@ -508,6 +554,7 @@ func _run() -> void:
 				await get_tree().process_frame
 				await RenderingServer.frame_post_draw
 			get_viewport().get_texture().get_image().save_png("%s/%s.png" % [dir, n])
+			manifest[-1]["render_frame"] = Engine.get_frames_drawn()
 			print("SHOT ", n)
 			if sip_action!=null:sip_action.queue_free()
 			main.story.public_life.stand(true)
@@ -559,6 +606,7 @@ func _run() -> void:
 				await get_tree().process_frame
 			var im := get_viewport().get_texture().get_image()
 			im.save_png("%s/%s.png" % [dir, n])
+			manifest[-1]["render_frame"] = Engine.get_frames_drawn()
 			if main.photo.active:main.photo.finish()
 			print("SHOT ", n)
 			if sip_action != null:
@@ -712,3 +760,37 @@ func _demo_farm() -> void:
 	for id in ["tanaka", "aoi"]:
 		G.flags["met_" + id] = true
 	G.day = 2
+
+func _album_shot(which: String) -> void:
+	var night := which in ["drum","fire","dance","steps"]
+	var album := preload("res://scripts/ui/festival_album.gd").new()
+	main.story.add_child(album)
+	album.begin(main.story,night)
+	album.frozen = true
+	if night:
+		album.advance(.78)
+		album.action(KEY_E)
+		if which=="dance":
+			for key: int in [KEY_E,KEY_SPACE,KEY_E,KEY_SPACE,KEY_SPACE]:
+				album.advance(album.pulse)
+				album.action(key)
+			album.advance(.516)
+		elif which=="steps":
+			album.advance(.46)
+		else:
+			album.advance(.11)
+	else:
+		album.action(KEY_E)
+		album.advance(1.44)
+		album.action(KEY_E if which=="gift" else KEY_SPACE)
+		album.advance(.87 if which=="gift" else .70)
+		album.advance(.379)
+		if which=="return":
+			album.advance(.45)
+			album.advance(.84)
+			album.advance(.30)
+	if which in ["fire","dance","return"]:
+		album.hud.hide()
+		album.clearing.detail=true
+		album.advance(.0)
+	for i in 12: await get_tree().process_frame

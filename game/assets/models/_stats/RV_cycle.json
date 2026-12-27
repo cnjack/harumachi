@@ -1,0 +1,16 @@
+{
+  "id": "RV_cycle",
+  "src": "raw/rongwan_village/exports/RV_cycle.glb",
+  "provider": "Rongwan Blender workshop",
+  "tris": 5384,
+  "bytes": 3701640,
+  "sha256": "af1d8e463a347e6b6e8a54a67d5a90bdccb468048083c10f8beea4171efe1762",
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1254,
+  "godot_size_m_xyz": [
+    4.3512,
+    3.1832,
+    2.2126
+  ]
+}

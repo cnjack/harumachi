@@ -1,0 +1,1397 @@
+{
+  "date": "2026-12-27",
+  "basis": "29eb2967",
+  "units": "metres, Y-up, front +Z",
+  "sources": {
+    "sora": {
+      "op": "generate_agentic",
+      "status": "completed",
+      "generation_id": "002a9b2a-29cc-4576-af0d-8bd7eb54da76",
+      "display_url": "https://hyper3d.ai/workspace/rodin/002a9b2a-29cc-4576-af0d-8bd7eb54da76",
+      "producer": "high-poly",
+      "args": {
+        "tier": "standard",
+        "export_type": "glb",
+        "prompt": "Single anime game character for humanoid skeletal rigging. Match reference, A pose, complete separate limbs, clean modeled face with painted open eyes, detailed fabric textures and flat shoes. No bag, no straps, no carried objects, no base. Lin Chuan, a 25-year-old young adult Chinese man of lean athletic build, 6.8 heads tall. Friendly bright eyes and short tousled dark espresso hair, a faint tan. An indigo short-sleeve shirt worn open, narrow ochre and teal woven diamond piping along the two front edges, plain cream cotton T-shirt underneath. Tapered light khaki work trousers rolled just above the ankles, navy and white l"
+      },
+      "reference": "art/references/rongwan_village/sora.png",
+      "reference_sha256": "91a276e98112d073371023a942e7e51a0638b52f9680f3a8c393658e96b29872",
+      "downloaded": [
+        {
+          "name": "base_high_shaded.glb",
+          "role": "model",
+          "size": 29031612,
+          "sha256": "58fe45c1d0962be192481a1b330f74f86bd8cef521091eb78ec4abbb1de3fccd"
+        },
+        {
+          "name": "base_high_pbr.glb",
+          "role": "model",
+          "size": 43766916,
+          "sha256": "b8e9e57578fac554ed15436c838de16f19d0dd0bda3b2840853db9318713bb0a"
+        }
+      ]
+    },
+    "sora-rig": {
+      "op": "generate_rigging",
+      "status": "completed",
+      "generation_id": "92b7a808-c256-4e21-9a86-beb5796ba9bf",
+      "display_url": "https://hyper3d.ai/workspace/rodin/92b7a808-c256-4e21-9a86-beb5796ba9bf",
+      "args": {
+        "asset_id": "002a9b2a-29cc-4576-af0d-8bd7eb54da76",
+        "bone_template": "human",
+        "skinning_method": "shell",
+        "geometry_file_format": "glb",
+        "in_place": true,
+        "animation_preset": [
+          "human_000093",
+          "human_000089",
+          "human_000200",
+          "human_000085",
+          "human_000025",
+          "human_000009",
+          "human_000129",
+          "human_000041",
+          "human_000016",
+          "human_000064"
+        ]
+      },
+      "downloaded": [
+        {
+          "name": "base_basic_shaded.glb",
+          "role": "model",
+          "size": 45776092,
+          "sha256": "5a5bf2ae567e42c3ed89d15aebcbefe7534506313e48cee98552181338532336"
+        },
+        {
+          "name": "base_basic_pbr.glb",
+          "role": "model",
+          "size": 50215100,
+          "sha256": "0e827b57b33f327e839e25eb06f2d3d63f9ad7a8508f9dbb3b0e995b6030ff3a"
+        }
+      ]
+    },
+    "mio": {
+      "op": "generate_agentic",
+      "status": "completed",
+      "generation_id": "32bce1ab-812d-4c9f-adec-949a36018313",
+      "display_url": "https://hyper3d.ai/workspace/rodin/32bce1ab-812d-4c9f-adec-949a36018313",
+      "producer": "high-poly",
+      "args": {
+        "tier": "standard",
+        "export_type": "glb",
+        "prompt": "Single anime game character for humanoid skeletal rigging. Match reference, A pose, complete separate limbs, clean modeled face with painted open eyes, detailed fabric textures and flat shoes. No bag, no straps, no carried objects, no base. Yu Xiang, a friendly 25-year-old Chinese Dai woman, 6.6 heads tall, delicate near-black chin-length bob and a single large white five-petal frangipani with a yellow center above her left ear. Short ivory waist-length cotton jacket with fitted three-quarter sleeves, narrow turquoise and warm ochre woven trim along the straight front opening. Jade turquoise high-necked button-front cotton "
+      },
+      "reference": "art/references/rongwan_village/mio.png",
+      "reference_sha256": "cafccdbf2887396516b3bac199264b369722a6778003a39172aa7cdfa8ba838b",
+      "downloaded": [
+        {
+          "name": "base_high_shaded.glb",
+          "role": "model",
+          "size": 32971344,
+          "sha256": "10bb7ef6aedf5177c3a7f6f034d056b4bcfd88307f002c6f677a7e62bb69c2c2"
+        },
+        {
+          "name": "base_high_pbr.glb",
+          "role": "model",
+          "size": 55944756,
+          "sha256": "53866416172f1d359ef14e4d8d87815477b2c8a6cef2a26e683657fc2318f105"
+        }
+      ]
+    },
+    "mio-rig": {
+      "op": "generate_rigging",
+      "status": "completed",
+      "generation_id": "a31d7dd1-2931-4ea6-959b-0a5f015cc4e1",
+      "display_url": "https://hyper3d.ai/workspace/rodin/a31d7dd1-2931-4ea6-959b-0a5f015cc4e1",
+      "args": {
+        "asset_id": "32bce1ab-812d-4c9f-adec-949a36018313",
+        "bone_template": "human",
+        "skinning_method": "shell",
+        "geometry_file_format": "glb",
+        "in_place": true,
+        "animation_preset": [
+          "human_000093",
+          "human_000089",
+          "human_000200",
+          "human_000085",
+          "human_000025",
+          "human_000009",
+          "human_000030",
+          "human_000041",
+          "human_000016",
+          "human_000065"
+        ]
+      },
+      "downloaded": [
+        {
+          "name": "base_basic_shaded.glb",
+          "role": "model",
+          "size": 40288544,
+          "sha256": "39ae7c4c413993baa1820434d1dcc9e155ee9474d437af75e74c4b3b6995fa19"
+        },
+        {
+          "name": "base_basic_pbr.glb",
+          "role": "model",
+          "size": 47090664,
+          "sha256": "9409c5796162f58077aeefd47541bd9707cfe7f450fc6218e55b4b4cabf54e17"
+        }
+      ]
+    },
+    "ren": {
+      "op": "generate_agentic",
+      "status": "completed",
+      "generation_id": "6c397014-b371-4b16-a2f8-10abc099e041",
+      "display_url": "https://hyper3d.ai/workspace/rodin/6c397014-b371-4b16-a2f8-10abc099e041",
+      "producer": "high-poly",
+      "args": {
+        "tier": "standard",
+        "export_type": "glb",
+        "prompt": "Single anime game character for humanoid skeletal rigging. Match reference, A pose, complete separate limbs, clean modeled face with painted open eyes, detailed fabric textures and flat shoes. No bag, no straps, no carried objects, no base. A Song, a broad-shouldered young adult Chinese baker, 6.7 heads tall. Black hair under a forest-teal head kerchief tied behind, rich reddish-clay collared short sleeve shirt, warm sand-colored bib apron ending at mid-thigh with a horizontal dark teal and golden diamond woven stripe across the top and one low flat patch pocket. Moss green straight work trousers and chocolate brown slip-on"
+      },
+      "reference": "art/references/rongwan_village/ren.png",
+      "reference_sha256": "0be237fcb38c941f2eb72edc4fca9c4ba28896215b0a7bd6ddba1bbffb1eda4d",
+      "downloaded": [
+        {
+          "name": "base_high_shaded.glb",
+          "role": "model",
+          "size": 29246500,
+          "sha256": "f6f876b8d2eb486bd599e4d950bd8c0b237e184275c3a83c21c78fd4ca9f2da6"
+        },
+        {
+          "name": "base_high_pbr.glb",
+          "role": "model",
+          "size": 45833920,
+          "sha256": "038dab0099d458777b68d3d29e7888eec635ab338668aaa3ac537ab747ee7359"
+        }
+      ]
+    },
+    "ren-rig": {
+      "op": "generate_rigging",
+      "status": "completed",
+      "generation_id": "95096601-2d03-41c0-b198-409be384e56b",
+      "display_url": "https://hyper3d.ai/workspace/rodin/95096601-2d03-41c0-b198-409be384e56b",
+      "args": {
+        "asset_id": "6c397014-b371-4b16-a2f8-10abc099e041",
+        "bone_template": "human",
+        "skinning_method": "shell",
+        "geometry_file_format": "glb",
+        "in_place": true,
+        "animation_preset": [
+          "human_000093",
+          "human_000089",
+          "human_000200",
+          "human_000085",
+          "human_000025",
+          "human_000114",
+          "human_000030",
+          "human_000041",
+          "human_000129",
+          "human_000064"
+        ]
+      },
+      "downloaded": [
+        {
+          "name": "base_basic_shaded.glb",
+          "role": "model",
+          "size": 38612772,
+          "sha256": "07730903c55f91ac5cf0b4aa0039a441eb27d8300ea45872413e2420c51910db"
+        },
+        {
+          "name": "base_basic_pbr.glb",
+          "role": "model",
+          "size": 43685052,
+          "sha256": "adc306a427bcac70be42db6e947b66a24685e100ff3afe75669dea20ce262595"
+        }
+      ]
+    },
+    "haru": {
+      "op": "generate_agentic",
+      "status": "completed",
+      "generation_id": "40a3e5a9-5a3f-4729-ab13-9469bdd45339",
+      "display_url": "https://hyper3d.ai/workspace/rodin/40a3e5a9-5a3f-4729-ab13-9469bdd45339",
+      "producer": "high-poly",
+      "args": {
+        "tier": "standard",
+        "export_type": "glb",
+        "prompt": "Single anime game character for humanoid skeletal rigging. Match reference, A pose, complete separate limbs, clean modeled face with painted open eyes, detailed fabric textures and flat shoes. No bag, no straps, no carried objects, no base. Grandma Chun, a short elderly Chinese Dai gardener, 6 heads tall. A kind lined face, silver white hair in a small low bun, silver stud earrings. Dark teal waist-length sleeveless waistcoat edged with golden woven diamonds, antique silver buttons, over a dusty rose-purple blouse with fitted full sleeves. Soft deep plum calf length wrap skirt with a wide band of indigo and dusty pink geome"
+      },
+      "reference": "art/references/rongwan_village/haru.png",
+      "reference_sha256": "b69f8c5d3de05456445c855614a9a1468df736e84777b188b42603d056307e62",
+      "downloaded": [
+        {
+          "name": "base_high_shaded.glb",
+          "role": "model",
+          "size": 31108788,
+          "sha256": "04289049cf679467c139dbf63b2786f0c288fddcc8aa00c78a1a33bf359431d5"
+        },
+        {
+          "name": "base_high_pbr.glb",
+          "role": "model",
+          "size": 52726992,
+          "sha256": "28931b7e7013a20be7738997de1e48c85eed190b09691aadd555ecc9a76c1a2b"
+        }
+      ]
+    },
+    "haru-rig": {
+      "op": "generate_rigging",
+      "status": "completed",
+      "generation_id": "5a0b42fc-9557-4af6-b7ba-f70616ee6bc4",
+      "display_url": "https://hyper3d.ai/workspace/rodin/5a0b42fc-9557-4af6-b7ba-f70616ee6bc4",
+      "args": {
+        "asset_id": "40a3e5a9-5a3f-4729-ab13-9469bdd45339",
+        "bone_template": "human",
+        "skinning_method": "shell",
+        "geometry_file_format": "glb",
+        "in_place": true,
+        "animation_preset": [
+          "human_000093",
+          "human_000089",
+          "human_000200",
+          "human_000085",
+          "human_000025",
+          "human_000114",
+          "human_000030",
+          "human_000041",
+          "human_000129",
+          "human_000064"
+        ]
+      },
+      "downloaded": [
+        {
+          "name": "base_basic_shaded.glb",
+          "role": "model",
+          "size": 49630516,
+          "sha256": "6a722981be9610e7b790019745db646586b4337f04e506a081354579aa226252"
+        },
+        {
+          "name": "base_basic_pbr.glb",
+          "role": "model",
+          "size": 56052436,
+          "sha256": "b0a64a9b92be6e4041ae717ade4815775f6bbf47306518874b1e5a80d352bee9"
+        }
+      ]
+    },
+    "kazuko": {
+      "op": "generate_agentic",
+      "status": "completed",
+      "generation_id": "0ae51a87-006d-43ca-bde0-d0bcfad69d38",
+      "display_url": "https://hyper3d.ai/workspace/rodin/0ae51a87-006d-43ca-bde0-d0bcfad69d38",
+      "producer": "high-poly",
+      "args": {
+        "tier": "standard",
+        "export_type": "glb",
+        "prompt": "Single anime game character for humanoid skeletal rigging. Match reference, A pose, complete separate limbs, clean modeled face with painted open eyes, detailed fabric textures and flat shoes. No bag, no straps, no carried objects, no base. Auntie Lan, a cheerful, plump Chinese shopkeeper in her mid fifties, 6.1 heads tall. Round friendly face, wavy dark chocolate bob with a distinctive silver lock. Salmon pink cardigan with elbow-length sleeves and a white collared blouse. Rust red work apron with a narrow ochre diamond trim and a roomy patch pocket ending just above her knees. Charcoal navy tapered cotton trousers and dar"
+      },
+      "reference": "art/references/rongwan_village/kazuko.png",
+      "reference_sha256": "a4142fa2e0df86ca2b93707cac6f7139dacb3e9e9da29db481b644539613cc9b",
+      "downloaded": [
+        {
+          "name": "base_high_shaded.glb",
+          "role": "model",
+          "size": 28752692,
+          "sha256": "370eb35422cfbcdf421aa1b26d5a832e1507391b0138e34a4d2d1a977c44386b"
+        },
+        {
+          "name": "base_high_pbr.glb",
+          "role": "model",
+          "size": 43172416,
+          "sha256": "0e254d711c38a110bf7392f0fd2c84e912364422908530aacebcb74427285277"
+        }
+      ]
+    },
+    "kazuko-rig": {
+      "op": "generate_rigging",
+      "status": "completed",
+      "generation_id": "c8dcfb01-cc9b-4d80-a53a-650c7f48bf2a",
+      "display_url": "https://hyper3d.ai/workspace/rodin/c8dcfb01-cc9b-4d80-a53a-650c7f48bf2a",
+      "args": {
+        "asset_id": "0ae51a87-006d-43ca-bde0-d0bcfad69d38",
+        "bone_template": "human",
+        "skinning_method": "shell",
+        "geometry_file_format": "glb",
+        "in_place": true,
+        "animation_preset": [
+          "human_000093",
+          "human_000089",
+          "human_000200",
+          "human_000085",
+          "human_000025",
+          "human_000066",
+          "human_000030",
+          "human_000041",
+          "human_000129",
+          "human_000064"
+        ]
+      },
+      "downloaded": [
+        {
+          "name": "base_basic_shaded.glb",
+          "role": "model",
+          "size": 45112980,
+          "sha256": "8e35805d3aebc37779040ab4f9d16192dfd167c59d6d00dd7fe0a0d076312b13"
+        },
+        {
+          "name": "base_basic_pbr.glb",
+          "role": "model",
+          "size": 49405616,
+          "sha256": "cf418aab6d4e7de3134d834bf3319439625554ac3260c55ec81957272187c5d2"
+        }
+      ]
+    },
+    "tanaka": {
+      "op": "generate_agentic",
+      "status": "completed",
+      "generation_id": "cba156fb-9779-4028-9bd9-a985d5203708",
+      "display_url": "https://hyper3d.ai/workspace/rodin/cba156fb-9779-4028-9bd9-a985d5203708",
+      "producer": "high-poly",
+      "args": {
+        "tier": "standard",
+        "export_type": "glb",
+        "prompt": "Single anime game character for humanoid skeletal rigging. Match reference, A pose, complete separate limbs, clean modeled face with painted open eyes, detailed fabric textures and flat shoes. No bag, no straps, no carried objects, no base. Uncle Yan, a lean elderly Chinese farmer of 74, 6.4 heads tall. Deep sun-tan, kind wrinkles, thick white hair and neatly trimmed white moustache. Faded charcoal teal short sleeved work shirt, short cream towel draped neatly around neck with two burnt orange stripes at the ends against chest as shown. Faded olive brown work pants with rolled cuffs just above ankles, dark brown work shoes "
+      },
+      "reference": "art/references/rongwan_village/tanaka.png",
+      "reference_sha256": "e1cd91f617d5eff082004a538051c969a75342ce13e2959b9a50b8828a80100b",
+      "downloaded": [
+        {
+          "name": "base_high_shaded.glb",
+          "role": "model",
+          "size": 31190948,
+          "sha256": "c4fa8a4d56265d0bc8c6a29f063d82a4b3c172a75cc071067e46a0bcc428b39f"
+        },
+        {
+          "name": "base_high_pbr.glb",
+          "role": "model",
+          "size": 50293240,
+          "sha256": "89602c382137352cdbde5fc3f50d337c4e7b1282af8a21c953aba1f2675085c5"
+        }
+      ]
+    },
+    "tanaka-rig": {
+      "op": "generate_rigging",
+      "status": "completed",
+      "generation_id": "2561ae43-665d-49a4-81d1-5d885592c6df",
+      "display_url": "https://hyper3d.ai/workspace/rodin/2561ae43-665d-49a4-81d1-5d885592c6df",
+      "args": {
+        "asset_id": "cba156fb-9779-4028-9bd9-a985d5203708",
+        "bone_template": "human",
+        "skinning_method": "shell",
+        "geometry_file_format": "glb",
+        "in_place": true,
+        "animation_preset": [
+          "human_000093",
+          "human_000089",
+          "human_000200",
+          "human_000085",
+          "human_000025",
+          "human_000009",
+          "human_000030",
+          "human_000041",
+          "human_000016",
+          "human_000064"
+        ]
+      },
+      "downloaded": [
+        {
+          "name": "base_basic_shaded.glb",
+          "role": "model",
+          "size": 46401472,
+          "sha256": "f1da37e991eb634368f9468d22c833ad6cad49d999c01d0b4344f6b10992bde7"
+        },
+        {
+          "name": "base_basic_pbr.glb",
+          "role": "model",
+          "size": 52028292,
+          "sha256": "07f4c5c0e337603723fd46c6a410fbb0365df562a715f941f4807addca99bd90"
+        }
+      ]
+    },
+    "aoi": {
+      "op": "generate_agentic",
+      "status": "completed",
+      "generation_id": "08183bea-6acb-4c5b-9907-8ff1e7b5151a",
+      "display_url": "https://hyper3d.ai/workspace/rodin/08183bea-6acb-4c5b-9907-8ff1e7b5151a",
+      "producer": "high-poly",
+      "args": {
+        "tier": "standard",
+        "export_type": "glb",
+        "prompt": "Single anime game character for humanoid skeletal rigging. Match reference, A pose, complete separate limbs, clean modeled face with painted open eyes, detailed fabric textures and flat shoes. No bag, no straps, no carried objects, no base. Dou Dou, a little Chinese girl of nine with childlike proportions, 5 heads tall. Round cheeks, chin-length brown bob and a bright yellow sunflower hair clip. Butter yellow short-sleeved cotton T-shirt under full length jade green cotton dungarees with a thin golden diamond woven band across the bib and two brass bib buttons. Rolled cuffs, white socks and sunny yellow canvas sneakers with"
+      },
+      "reference": "art/references/rongwan_village/aoi.png",
+      "reference_sha256": "59bd57b2695e42335e79cee0aada87fa0354002b8383592f28933821d2dfea30",
+      "downloaded": [
+        {
+          "name": "base_high_shaded.glb",
+          "role": "model",
+          "size": 31938964,
+          "sha256": "1a426e157975f4925d55574898a24d8f63442073826b8a580ee245bdd2721be9"
+        },
+        {
+          "name": "base_high_pbr.glb",
+          "role": "model",
+          "size": 52571044,
+          "sha256": "370203f379685663542a0cc5bcbb872acee497497ab2407974ee6a8d28d26343"
+        }
+      ]
+    },
+    "aoi-rig": {
+      "op": "generate_rigging",
+      "status": "completed",
+      "generation_id": "552f8698-421f-4e03-bc47-bc3a54080e29",
+      "display_url": "https://hyper3d.ai/workspace/rodin/552f8698-421f-4e03-bc47-bc3a54080e29",
+      "args": {
+        "asset_id": "08183bea-6acb-4c5b-9907-8ff1e7b5151a",
+        "bone_template": "human",
+        "skinning_method": "shell",
+        "geometry_file_format": "glb",
+        "in_place": true,
+        "animation_preset": [
+          "human_000093",
+          "human_000089",
+          "human_000200",
+          "human_000085",
+          "human_000025",
+          "human_000066",
+          "human_000030",
+          "human_000041",
+          "human_000129",
+          "human_000064"
+        ]
+      },
+      "downloaded": [
+        {
+          "name": "base_basic_shaded.glb",
+          "role": "model",
+          "size": 48058488,
+          "sha256": "37dbb28dfdf0282fe9046386af33f678816d821988853145eb9d54f78c588abe"
+        },
+        {
+          "name": "base_basic_pbr.glb",
+          "role": "model",
+          "size": 54222648,
+          "sha256": "81d0a227c11d9387df96a64c63306cf2bb8761d2a00fe736d1391770cf4bb0f6"
+        }
+      ]
+    },
+    "entry": {
+      "op": "generate_agentic",
+      "status": "completed",
+      "generation_id": "cd4fb26f-f7a4-43d7-bb36-224d79f16548",
+      "display_url": "https://hyper3d.ai/workspace/rodin/cd4fb26f-f7a4-43d7-bb36-224d79f16548",
+      "producer": "n-gons",
+      "args": {
+        "tier": "standard",
+        "export_type": "glb",
+        "prompt": "Reproduce the single building as a detailed cel shaded game asset, face straight forward, vertical posts, flat level footing. One freestanding low wide timber and bamboo garden gate of a family home in a tropical Yunnan Dai village. Silhouette width about 1.6 x height. Single miniature four-slope hipped roof of warmly sunlit golden bundled straw thatch on bamboo rafters with tied ridge. Two thick dark teak pillars on two small square river rock footings. Between them is one closed waist-high double leaf timber gate infilled with honey yellow woven herringbone bamboo panels in a dark frame. Cut-out g"
+      },
+      "reference": "art/references/rongwan_village/entry.png",
+      "reference_sha256": "fc6ba6d59245e4d1be4b400ada4ec6469b9677c13ce230df758e8bc80dd9c69b",
+      "downloaded": [
+        {
+          "name": "model.glb",
+          "role": "model",
+          "size": 5009560,
+          "sha256": "b907670f2724979d9460898fc6f2f7a838d8a3f49152f8f2034e5b54321334f8"
+        }
+      ]
+    },
+    "teahouse": {
+      "op": "generate_agentic",
+      "status": "completed",
+      "generation_id": "c89d79ca-642e-4bd7-921a-7054a804bb4e",
+      "display_url": "https://hyper3d.ai/workspace/rodin/c89d79ca-642e-4bd7-921a-7054a804bb4e",
+      "producer": "n-gons",
+      "args": {
+        "tier": "standard",
+        "export_type": "glb",
+        "prompt": "Reproduce the single building as a detailed cel shaded game asset, face straight forward, vertical posts, flat level footing. A single modest authentic Dehong Dai family home in a tropical Yunnan village. A freestanding two-storey raised timber stilt dwelling with an almost square footprint. The upper enclosed floor has golden woven split bamboo herringbone mat walls set in an espresso teak post-and-beam frame. A full width open shaded upper balcony with baluster railings carries one hanging jade and burnt orange striped handwoven textile. Dark rosewood stairs on the front LEFT rise from ground to u"
+      },
+      "reference": "art/references/rongwan_village/teahouse.png",
+      "reference_sha256": "174cf6817842da76297e8f75c51f45b66c23c053ff60d494f3db873686804947",
+      "downloaded": [
+        {
+          "name": "model.glb",
+          "role": "model",
+          "size": 9926600,
+          "sha256": "8582f1de355c369a06ed6452f6c43ada3f6aaef4bd334182ded8c792cbb22b08"
+        }
+      ]
+    },
+    "granary-sculpt": {
+      "op": "generate",
+      "status": "completed",
+      "generation_id": "485161f6-6f04-4a00-b29a-982417821ebf",
+      "display_url": "https://hyper3d.ai/workspace/rodin/485161f6-6f04-4a00-b29a-982417821ebf",
+      "args": {
+        "tier": "Gen-2.5-Medium",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "quality_override": 82000,
+        "prompt": "Single thatched Yunnan Dai village raised granary with woven bamboo walls and timber stairs, original reference roof silhouette. Clean cel shaded video game asset, squared upright walls and level footings, no base."
+      },
+      "reference": "art/references/rongwan_village/granary.png",
+      "reference_sha256": "f220bcd18a27bf4b56f04fa78dc4c22b33d1e29f72e10eb957361b421a4b88aa",
+      "downloaded": [
+        {
+          "name": "base_basic_shaded.glb",
+          "role": "model",
+          "size": 8543888,
+          "sha256": "a0069777b304a5770f9eccd657e7fad0a0a60ccc1b5b2f34dc8cfca58158a8d7"
+        },
+        {
+          "name": "base_basic_pbr.glb",
+          "role": "model",
+          "size": 16086044,
+          "sha256": "e7cc2d38bcd3d33d48a4e06a00353dccdf816ed0776ee740943e4d0f1eb03efa"
+        }
+      ]
+    },
+    "bowl": {
+      "op": "generate",
+      "status": "completed",
+      "generation_id": "3479f04b-5490-4471-8085-98adb8dff55b",
+      "display_url": "https://hyper3d.ai/workspace/rodin/3479f04b-5490-4471-8085-98adb8dff55b",
+      "args": {
+        "prompt": "Single wide, low, round, OPEN TOP silver water basin from a Yunnan Dai village, empty inside, metallic hand hammered pewter with a soft blue patina, richly embossed ornamental floral and peacock bands around the outside, broad rolled lip. Width three times height. Circular low foot, rim horizontal, resting upright. No handle, no water, no flowers inside. Isolated, full object, highly detailed hand-painted anime game prop, matte clean colors, no floor or environment, no lettering or people.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "quality_override": 16000,
+        "tier": "Gen-2.5-Medium"
+      },
+      "downloaded": [
+        {
+          "name": "base_basic_shaded.glb",
+          "role": "model",
+          "size": 1352828,
+          "sha256": "469eb5a92b35fb08d86f63bbfa671333e1d02d6f1bcb6150496bd1dc15e8b41a"
+        },
+        {
+          "name": "base_basic_pbr.glb",
+          "role": "model",
+          "size": 2075800,
+          "sha256": "87252c25b63e5599fb6181be586984fd4330062c89ed0485a11f97767b82400c"
+        }
+      ]
+    },
+    "drum": {
+      "op": "generate",
+      "status": "completed",
+      "generation_id": "4ceaec77-12f9-4b95-adc3-dd9e77dcbbaa",
+      "display_url": "https://hyper3d.ai/workspace/rodin/4ceaec77-12f9-4b95-adc3-dd9e77dcbbaa",
+      "args": {
+        "prompt": "One single standing Yunnan Dai elephant foot hand drum, tall elongated single-headed goblet shape. Tan buffalo hide circular drum head facing UP on a red-brown bulbous wooden resonator with cream rope lacing. Slender long tapered carved wood stem below flaring into an even wider flat fluted foot at bottom. Teal, golden yellow, deep red painted diamond band around waist. Height 3 times head diameter. Upright, no stand or drumsticks. Isolated, full object, highly detailed hand-painted anime game prop, matte clean colors, no floor or environment, no lettering or people.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "quality_override": 16000,
+        "tier": "Gen-2.5-Medium"
+      },
+      "downloaded": [
+        {
+          "name": "base_basic_shaded.glb",
+          "role": "model",
+          "size": 1189396,
+          "sha256": "b5669f5c4987b2c36aa0207c404166f6fc66dee060d6afe5cedd196bf124f85f"
+        },
+        {
+          "name": "base_basic_pbr.glb",
+          "role": "model",
+          "size": 2154128,
+          "sha256": "625cff4beef994ea5e9fce188b354c61ee699f44711cc39659fa5bcf7d6fced4"
+        }
+      ]
+    },
+    "finial": {
+      "op": "generate",
+      "status": "completed",
+      "generation_id": "8b336be4-2319-45f3-9b13-9d62f4fa3661",
+      "display_url": "https://hyper3d.ai/workspace/rodin/8b336be4-2319-45f3-9b13-9d62f4fa3661",
+      "args": {
+        "prompt": "One small fine hardwood CARVING, a Yunnan green peafowl bird standing tall in profile with folded wings, narrow upright curved neck, short three-feather crest, and long sweeping tail feathers with hand-carved relief detail, as a handmade shop emblem. Hand-painted dark jade, gold, warm turquoise and burnt ochre wood. Single integrated wooden horizontal narrow base beneath feet. Narrow silhouette. No backplate. Isolated, full object, highly detailed hand-painted anime game prop, matte clean colors, no floor or environment, no lettering or people.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "quality_override": 24000,
+        "tier": "Gen-2.5-Medium"
+      },
+      "downloaded": [
+        {
+          "name": "base_basic_shaded.glb",
+          "role": "model",
+          "size": 5839740,
+          "sha256": "752b3062badb382c5d8cd83210db6fec9bd57ff5f3cb5d4a27e16213dfa8406d"
+        },
+        {
+          "name": "base_basic_pbr.glb",
+          "role": "model",
+          "size": 12665180,
+          "sha256": "eb112c442e21bb55b683f0ffb4526a7b3aef7dae5f5ed36aa993e110822bd516"
+        }
+      ]
+    },
+    "shade": {
+      "op": "generate",
+      "status": "completed",
+      "generation_id": "51b3c5c8-99a7-4c45-87b5-4d1325d97e10",
+      "display_url": "https://hyper3d.ai/workspace/rodin/51b3c5c8-99a7-4c45-87b5-4d1325d97e10",
+      "args": {
+        "prompt": "One complete large tiered hanging pendant light, intricately woven of honey-colored split rattan in a tropical Dai bamboo village. Spherical open lattice woven bell shade with smaller pointed woven cap and a short red tassel below, ivory opaque paper lining, a narrow teal diamond painted rim. Decorative hanging loop right at the very top, no cord. Vertical axis aligned straight up. Isolated, full object, highly detailed hand-painted anime game prop, matte clean colors, no floor or environment, no lettering or people.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "quality_override": 16000,
+        "tier": "Gen-2.5-Medium"
+      },
+      "downloaded": [
+        {
+          "name": "base_basic_shaded.glb",
+          "role": "model",
+          "size": 1666540,
+          "sha256": "efe1934ab01f07ed8bd77c0acfc649d4c812d63726c8bac5e3825f684f7e59c0"
+        },
+        {
+          "name": "base_basic_pbr.glb",
+          "role": "model",
+          "size": 2948568,
+          "sha256": "9cafd1787a24892e349a76facebc5825d05a02e21ed90701622304735497cb01"
+        }
+      ]
+    }
+  },
+  "assets": {
+    "RV_sora": {
+      "file": "game/assets/models/RV_sora.glb",
+      "sha256": "5887fec31e9f9a943ca40115bdc695dd48851be921b304391580608bcb2ba902",
+      "triangles": 87000,
+      "dimensions_m": [
+        0.8718,
+        1.62,
+        0.2923
+      ],
+      "tool": "cast.py",
+      "sources": [
+        "sora",
+        "sora-rig"
+      ],
+      "reduction": "reduce_cast.py",
+      "animation_tools": [
+        "gait.py",
+        "gestures.py"
+      ],
+      "bones": 52,
+      "animations": [
+        "dance",
+        "cast",
+        "happy",
+        "point",
+        "throw",
+        "sit",
+        "walk",
+        "idle",
+        "collect",
+        "run",
+        "wave",
+        "bow",
+        "talk",
+        "look",
+        "stretch",
+        "cheer",
+        "tend",
+        "scoop",
+        "splash",
+        "sprinkle",
+        "beat",
+        "circle"
+      ],
+      "presets": {
+        "dance": "human_000009",
+        "cast": "human_000016",
+        "happy": "human_000025",
+        "point": "human_000041",
+        "throw": "human_000064",
+        "sit": "human_000085",
+        "walk": "human_000089",
+        "idle": "human_000093",
+        "collect": "human_000129",
+        "run": "human_000200"
+      }
+    },
+    "RV_mio": {
+      "file": "game/assets/models/RV_mio.glb",
+      "sha256": "0085b5e79181a39038600b66af9c50c7dab87efa03d062184d1043792913d7e7",
+      "triangles": 87000,
+      "dimensions_m": [
+        0.7655,
+        1.58,
+        0.316
+      ],
+      "tool": "cast.py",
+      "sources": [
+        "mio",
+        "mio-rig"
+      ],
+      "reduction": "reduce_cast.py",
+      "animation_tools": [
+        "gait.py",
+        "gestures.py"
+      ],
+      "bones": 52,
+      "animations": [
+        "dance",
+        "cast",
+        "happy",
+        "jump",
+        "point",
+        "throw",
+        "sit",
+        "walk",
+        "idle",
+        "run",
+        "wave",
+        "bow",
+        "talk",
+        "look",
+        "stretch",
+        "cheer",
+        "tend",
+        "scoop",
+        "splash",
+        "sprinkle",
+        "beat",
+        "circle"
+      ],
+      "presets": {
+        "dance": "human_000009",
+        "cast": "human_000016",
+        "happy": "human_000025",
+        "jump": "human_000030",
+        "point": "human_000041",
+        "throw": "human_000065",
+        "sit": "human_000085",
+        "walk": "human_000089",
+        "idle": "human_000093",
+        "run": "human_000200"
+      }
+    },
+    "RV_ren": {
+      "file": "game/assets/models/RV_ren.glb",
+      "sha256": "6bdb25aa1a6faf6db1770ec1e3de48e6ae0580ccec334f89a01e6d54863c9787",
+      "triangles": 87000,
+      "dimensions_m": [
+        0.9304,
+        1.76,
+        0.3138
+      ],
+      "tool": "cast.py",
+      "sources": [
+        "ren",
+        "ren-rig"
+      ],
+      "reduction": "reduce_cast.py",
+      "animation_tools": [
+        "gait.py",
+        "gestures.py"
+      ],
+      "bones": 52,
+      "animations": [
+        "happy",
+        "jump",
+        "point",
+        "throw",
+        "sit",
+        "walk",
+        "idle",
+        "dance",
+        "collect",
+        "run",
+        "wave",
+        "bow",
+        "talk",
+        "look",
+        "stretch",
+        "cheer",
+        "tend",
+        "scoop",
+        "splash",
+        "sprinkle",
+        "beat",
+        "circle"
+      ],
+      "presets": {
+        "happy": "human_000025",
+        "jump": "human_000030",
+        "point": "human_000041",
+        "throw": "human_000064",
+        "sit": "human_000085",
+        "walk": "human_000089",
+        "idle": "human_000093",
+        "dance": "human_000114",
+        "collect": "human_000129",
+        "run": "human_000200"
+      }
+    },
+    "RV_haru": {
+      "file": "game/assets/models/RV_haru.glb",
+      "sha256": "fe287bd432c8b2bf1549cebacc3779c5ccc55c0092a2572afe5eb3e8dc39cc71",
+      "triangles": 87000,
+      "dimensions_m": [
+        0.8294,
+        1.52,
+        0.3063
+      ],
+      "tool": "cast.py",
+      "sources": [
+        "haru",
+        "haru-rig"
+      ],
+      "reduction": "reduce_cast.py",
+      "animation_tools": [
+        "gait.py",
+        "gestures.py"
+      ],
+      "bones": 52,
+      "animations": [
+        "happy",
+        "jump",
+        "point",
+        "throw",
+        "sit",
+        "walk",
+        "idle",
+        "dance",
+        "collect",
+        "run",
+        "wave",
+        "bow",
+        "talk",
+        "look",
+        "stretch",
+        "cheer",
+        "tend",
+        "scoop",
+        "splash",
+        "sprinkle",
+        "beat",
+        "circle"
+      ],
+      "presets": {
+        "happy": "human_000025",
+        "jump": "human_000030",
+        "point": "human_000041",
+        "throw": "human_000064",
+        "sit": "human_000085",
+        "walk": "human_000089",
+        "idle": "human_000093",
+        "dance": "human_000114",
+        "collect": "human_000129",
+        "run": "human_000200"
+      }
+    },
+    "RV_kazuko": {
+      "file": "game/assets/models/RV_kazuko.glb",
+      "sha256": "4434dde49e9e0f66e3d8843a2e1a994da3e7d9c0acce955eb69cde354c9de7e6",
+      "triangles": 87000,
+      "dimensions_m": [
+        0.9987,
+        1.56,
+        0.4084
+      ],
+      "tool": "cast.py",
+      "sources": [
+        "kazuko",
+        "kazuko-rig"
+      ],
+      "reduction": "reduce_cast.py",
+      "animation_tools": [
+        "gait.py",
+        "gestures.py"
+      ],
+      "bones": 52,
+      "animations": [
+        "happy",
+        "jump",
+        "point",
+        "throw",
+        "dance",
+        "sit",
+        "walk",
+        "idle",
+        "collect",
+        "run",
+        "wave",
+        "bow",
+        "talk",
+        "look",
+        "stretch",
+        "cheer",
+        "tend",
+        "scoop",
+        "splash",
+        "sprinkle",
+        "beat",
+        "circle"
+      ],
+      "presets": {
+        "happy": "human_000025",
+        "jump": "human_000030",
+        "point": "human_000041",
+        "throw": "human_000064",
+        "dance": "human_000066",
+        "sit": "human_000085",
+        "walk": "human_000089",
+        "idle": "human_000093",
+        "collect": "human_000129",
+        "run": "human_000200"
+      }
+    },
+    "RV_tanaka": {
+      "file": "game/assets/models/RV_tanaka.glb",
+      "sha256": "fc8c43ff630a2499207db2237e5df02d3b1c287dae888f9b2002b3c158b1afd8",
+      "triangles": 87000,
+      "dimensions_m": [
+        0.9736,
+        1.6,
+        0.3353
+      ],
+      "tool": "cast.py",
+      "sources": [
+        "tanaka",
+        "tanaka-rig"
+      ],
+      "reduction": "reduce_cast.py",
+      "animation_tools": [
+        "gait.py",
+        "gestures.py"
+      ],
+      "bones": 52,
+      "animations": [
+        "dance",
+        "cast",
+        "happy",
+        "jump",
+        "point",
+        "throw",
+        "sit",
+        "walk",
+        "idle",
+        "run",
+        "wave",
+        "bow",
+        "talk",
+        "look",
+        "stretch",
+        "cheer",
+        "tend",
+        "scoop",
+        "splash",
+        "sprinkle",
+        "beat",
+        "circle"
+      ],
+      "presets": {
+        "dance": "human_000009",
+        "cast": "human_000016",
+        "happy": "human_000025",
+        "jump": "human_000030",
+        "point": "human_000041",
+        "throw": "human_000064",
+        "sit": "human_000085",
+        "walk": "human_000089",
+        "idle": "human_000093",
+        "run": "human_000200"
+      }
+    },
+    "RV_aoi": {
+      "file": "game/assets/models/RV_aoi.glb",
+      "sha256": "a687b94f8936af728a3e109040ca3bcb9d1cf8e118d17afa841fb33dfbec0dc4",
+      "triangles": 87000,
+      "dimensions_m": [
+        0.702,
+        1.3,
+        0.3211
+      ],
+      "tool": "cast.py",
+      "sources": [
+        "aoi",
+        "aoi-rig"
+      ],
+      "reduction": "reduce_cast.py",
+      "animation_tools": [
+        "gait.py",
+        "gestures.py"
+      ],
+      "bones": 52,
+      "animations": [
+        "happy",
+        "jump",
+        "point",
+        "throw",
+        "dance",
+        "sit",
+        "walk",
+        "idle",
+        "collect",
+        "run",
+        "wave",
+        "bow",
+        "talk",
+        "look",
+        "stretch",
+        "cheer",
+        "tend",
+        "scoop",
+        "splash",
+        "sprinkle",
+        "beat",
+        "circle"
+      ],
+      "presets": {
+        "happy": "human_000025",
+        "jump": "human_000030",
+        "point": "human_000041",
+        "throw": "human_000064",
+        "dance": "human_000066",
+        "sit": "human_000085",
+        "walk": "human_000089",
+        "idle": "human_000093",
+        "collect": "human_000129",
+        "run": "human_000200"
+      }
+    },
+    "RV_store": {
+      "file": "game/assets/models/RV_store.glb",
+      "sha256": "6196d6b2bac1cff062e4f1c44811e4ca7a5a452956020bbf267ce419c68b9c15",
+      "triangles": 132156,
+      "dimensions_m": [
+        7.4512,
+        7.48,
+        5.15
+      ],
+      "tool": "street.py",
+      "sources": [
+        "teahouse"
+      ],
+      "reused": "S01 outdoor goods tables only"
+    },
+    "RV_bakery": {
+      "file": "game/assets/models/RV_bakery.glb",
+      "sha256": "e5b5d708c05ef75de7345317df6d99708313270c401e8ca49d741e70909dea08",
+      "triangles": 84758,
+      "dimensions_m": [
+        4.6712,
+        8.14,
+        7.75
+      ],
+      "tool": "street.py",
+      "sources": [
+        "teahouse"
+      ]
+    },
+    "RV_flowers": {
+      "file": "game/assets/models/RV_flowers.glb",
+      "sha256": "db6fed5dff4cacea2b3330b901ad0048da099154cad327923f2116257117def1",
+      "triangles": 78676,
+      "dimensions_m": [
+        6.1312,
+        5.4,
+        6.1
+      ],
+      "tool": "street.py",
+      "sources": [
+        "teahouse"
+      ]
+    },
+    "RV_weaving": {
+      "file": "game/assets/models/RV_weaving.glb",
+      "sha256": "11d6aa5913f88b19da1e2b2e0854dbb0d1dcf4a2a53a8f2b20ba1e3bec16d48e",
+      "triangles": 89254,
+      "dimensions_m": [
+        7.18,
+        8.28,
+        6.74
+      ],
+      "tool": "street.py",
+      "sources": [
+        "teahouse"
+      ]
+    },
+    "RV_post": {
+      "file": "game/assets/models/RV_post.glb",
+      "sha256": "4026605a39be572555d45b7ec8c7afa4ed8385a40e5aaaaf7a07546f203b7597",
+      "triangles": 82614,
+      "dimensions_m": [
+        9.76,
+        6.63,
+        9.05
+      ],
+      "tool": "street.py",
+      "sources": [
+        "teahouse"
+      ]
+    },
+    "RV_hall": {
+      "file": "game/assets/models/RV_hall.glb",
+      "sha256": "491f2e2aa0dcbbdf37aa915918c48dda1784cf3fd03a6f5cf72aa4dbde15cc05",
+      "triangles": 164364,
+      "dimensions_m": [
+        12.9,
+        8.481,
+        13.97
+      ],
+      "tool": "street.py",
+      "sources": [
+        "teahouse"
+      ]
+    },
+    "RV_rental": {
+      "file": "game/assets/models/RV_rental.glb",
+      "sha256": "a7f0895c64602e41338e811d89a6803db2d07c8b188d0e987a804dd6de94838a",
+      "triangles": 102178,
+      "dimensions_m": [
+        12.18,
+        7.8302,
+        6.47
+      ],
+      "tool": "street.py",
+      "sources": [
+        "teahouse"
+      ]
+    },
+    "RV_library": {
+      "file": "game/assets/models/RV_library.glb",
+      "sha256": "b0f74a677c73cf28b0336cf34411c8b12d45e08d69d8f125d3f0db0357912bdb",
+      "triangles": 80484,
+      "dimensions_m": [
+        5.7,
+        5.46,
+        4.05
+      ],
+      "tool": "street.py",
+      "sources": [
+        "teahouse"
+      ]
+    },
+    "RV_photo": {
+      "file": "game/assets/models/RV_photo.glb",
+      "sha256": "0dfdfbfbec6eb259b2cf5232723b87e24f140bbc6fd10c67a02621d61cf7ce0d",
+      "triangles": 90264,
+      "dimensions_m": [
+        7.52,
+        7.59,
+        6.28
+      ],
+      "tool": "street.py",
+      "sources": [
+        "teahouse"
+      ]
+    },
+    "RV_garden": {
+      "file": "game/assets/models/RV_garden.glb",
+      "sha256": "0756b007dd28d881b2930e74dc345c684897080498291ebd0ab54183f5355398",
+      "triangles": 85622,
+      "dimensions_m": [
+        5.7,
+        6.35,
+        4.05
+      ],
+      "tool": "street.py",
+      "sources": [
+        "teahouse"
+      ]
+    },
+    "RV_gate": {
+      "file": "game/assets/models/RV_gate.glb",
+      "sha256": "39a956dfeaa5ac59a2735d3fa98a6acd9b6a54dce469f5aced1eeef2a2741230",
+      "triangles": 202868,
+      "dimensions_m": [
+        5.0,
+        3.09,
+        2.14
+      ],
+      "tool": "rodin_parts.py",
+      "sources": [
+        "entry"
+      ]
+    },
+    "RV_stilt": {
+      "file": "game/assets/models/RV_stilt.glb",
+      "sha256": "404251ab2a08974cbc35c6d1b04b4ad0346637da81707747c385ee46de76f685",
+      "triangles": 266754,
+      "dimensions_m": [
+        4.7,
+        5.74,
+        4.8
+      ],
+      "tool": "rodin_parts.py",
+      "sources": [
+        "teahouse"
+      ]
+    },
+    "RV_granary": {
+      "file": "game/assets/models/RV_granary.glb",
+      "sha256": "41c62236d7ddb3ef0594f5e1c90431a1e2afb9d552ca96c459e7480de70ca0ae",
+      "triangles": 82000,
+      "dimensions_m": [
+        3.17,
+        4.47,
+        3.28
+      ],
+      "tool": "rodin_parts.py",
+      "sources": [
+        "granary-sculpt"
+      ]
+    },
+    "RV_bowl": {
+      "file": "game/assets/models/RV_bowl.glb",
+      "sha256": "d41610669f3e48181feb53ddc6e860df92861e8793209d8faaadeb58097cdbe6",
+      "triangles": 16000,
+      "dimensions_m": [
+        0.67,
+        0.338,
+        0.67
+      ],
+      "tool": "rodin_parts.py",
+      "sources": [
+        "bowl"
+      ]
+    },
+    "RV_drum": {
+      "file": "game/assets/models/RV_drum.glb",
+      "sha256": "48428543acc009d3f554ed237a44db13714110e4de898f875e5559b388cde433",
+      "triangles": 16000,
+      "dimensions_m": [
+        0.436,
+        0.916,
+        0.45
+      ],
+      "tool": "rodin_parts.py",
+      "sources": [
+        "drum"
+      ]
+    },
+    "RV_finial": {
+      "file": "game/assets/models/RV_finial.glb",
+      "sha256": "3ae80eb87c5cfb3704f87387de94df5146155aa8fca2e4a6f161040bd05388f8",
+      "triangles": 24000,
+      "dimensions_m": [
+        0.284,
+        0.8,
+        0.62
+      ],
+      "tool": "rodin_parts.py",
+      "sources": [
+        "finial"
+      ]
+    },
+    "RV_shade": {
+      "file": "game/assets/models/RV_shade.glb",
+      "sha256": "a11dbea6d370cb9646628aa4c76e36de4f32e6c75a15306ae63b17f9309d831f",
+      "triangles": 16000,
+      "dimensions_m": [
+        0.324,
+        0.671,
+        0.32
+      ],
+      "tool": "rodin_parts.py",
+      "sources": [
+        "shade"
+      ]
+    },
+    "RV_cycle": {
+      "file": "game/assets/models/RV_cycle.glb",
+      "sha256": "af1d8e463a347e6b6e8a54a67d5a90bdccb468048083c10f8beea4171efe1762",
+      "triangles": 5384,
+      "dimensions_m": [
+        4.3512,
+        3.1832,
+        2.2126
+      ],
+      "tool": "lane.py",
+      "sources": []
+    },
+    "RV_shed": {
+      "file": "game/assets/models/RV_shed.glb",
+      "sha256": "496ff360c5dce029f2a3475073a39350c6f74a965f67a438932a19607901593e",
+      "triangles": 4518,
+      "dimensions_m": [
+        2.7112,
+        3.2954,
+        2.5926
+      ],
+      "tool": "lane.py",
+      "sources": []
+    },
+    "RV_recycle": {
+      "file": "game/assets/models/RV_recycle.glb",
+      "sha256": "8b3b09f5afd31231a194d0ecf67cec4404ebd408b8e31f631951a81b17eac268",
+      "triangles": 3858,
+      "dimensions_m": [
+        3.2912,
+        2.4554,
+        1.5726
+      ],
+      "tool": "lane.py",
+      "sources": []
+    },
+    "RV_books": {
+      "file": "game/assets/models/RV_books.glb",
+      "sha256": "9efd7bad0cca44f2fd91bf31601a6729ae5e5ee799d5868c842cc95120c20c37",
+      "triangles": 3232,
+      "dimensions_m": [
+        1.8042,
+        2.5797,
+        1.1382
+      ],
+      "tool": "lane.py",
+      "sources": []
+    },
+    "RV_tea": {
+      "file": "game/assets/models/RV_tea.glb",
+      "sha256": "29fec27eb2abd0deede480e91020a19020ff8ad47ad2b42f27bb69336b135ed6",
+      "triangles": 5816,
+      "dimensions_m": [
+        1.436,
+        2.5385,
+        1.104
+      ],
+      "tool": "lane.py",
+      "sources": []
+    },
+    "RV_lamppost": {
+      "file": "game/assets/models/RV_lamppost.glb",
+      "sha256": "84d6c2d626f3af2dcedfbe8674fd508f0839284689d64d708d8cb3ea4c4e7c3e",
+      "triangles": 1808,
+      "dimensions_m": [
+        1.144,
+        4.5471,
+        0.6296
+      ],
+      "tool": "lane.py",
+      "sources": [],
+      "children": [
+        "RV_shade",
+        "RV_shade"
+      ]
+    },
+    "RV_pennant": {
+      "file": "game/assets/models/RV_pennant.glb",
+      "sha256": "e1240a6cd6ee17b577f7382318231996e68c1d256bfc2b07faa9a6c06953feb9",
+      "triangles": 2434,
+      "dimensions_m": [
+        1.2,
+        4.54,
+        0.361
+      ],
+      "tool": "lane.py",
+      "sources": []
+    },
+    "RV_canopy": {
+      "file": "game/assets/models/RV_canopy.glb",
+      "sha256": "91fd2d5a994bda23c3c96f8134ed62843f4ad51d117eb4271b441db46b694de5",
+      "triangles": 3242,
+      "dimensions_m": [
+        3.1912,
+        3.4461,
+        3.151
+      ],
+      "tool": "lane.py",
+      "sources": []
+    }
+  }
+}

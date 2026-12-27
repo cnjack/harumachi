@@ -27,7 +27,7 @@ void fragment(){
  float mortar=step(.035,f.x)*step(f.x,.965)*step(.07,f.y)*step(f.y,.93);
  vec3 c=mix(mortar_color.rgb,block_color.rgb*(.94+.08*hash(vec2(floor(uu),row))),mortar);
  if(plaster){
-  c=vec3(.90,.87,.78)*(.985+.025*noise(vec2(u*.55,v*1.7)));
+  c=vec3(.81,.649,.461)*(.945+.078*noise(vec2(u*.55,v*1.7)));
   if(has_plaster_tex){vec3 painted=texture(plaster_tex,vec2(u,v)/2.4).rgb;c=mix(c,c*(.86+.22*painted),.38);}
  }
  if(footing_only)c=vec3(.70,.69,.64)*stone_tone.rgb*(.96+.055*noise(vec2(u*3.1,v*8.)));

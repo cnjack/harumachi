@@ -69,7 +69,7 @@ func run() -> void:
 	GameState.phase = "prep"; GameState.minute = 23 * 60.0; _sync()
 	check("market closure removes the frame, stock and collision without waiting for another day", not stall.is_visible_in_tree() and not main.world.stall_bread.is_visible_in_tree() and _solid(stall) == 0)
 	_fresh()
-	check("permanent pergola bicycle shelter and recycling shelter remain in place", main.world.get_node("P01").is_visible_in_tree() and main.world.get_node("H05").is_visible_in_tree() and main.world.get_node("R10").is_visible_in_tree())
+	check("permanent pergola bicycle shelter and recycling shelter remain in place", main.world.get_node("P01").is_visible_in_tree() and main.world.get_node("RV_cycle").is_visible_in_tree() and main.world.get_node("RV_recycle").is_visible_in_tree())
 	var helper: Node = main.world.lifecycle.get("stalls") as Node
 	if helper != null:
 		await _use_checks(helper, stall)

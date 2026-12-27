@@ -1,0 +1,16 @@
+{
+  "id": "RV_weaving",
+  "src": "raw/rongwan_village/exports/RV_weaving.glb",
+  "provider": "Hyper3D Rodin + Rongwan Blender workshop",
+  "tris": 89254,
+  "bytes": 6057540,
+  "sha256": "11d6aa5913f88b19da1e2b2e0854dbb0d1dcf4a2a53a8f2b20ba1e3bec16d48e",
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1254,
+  "godot_size_m_xyz": [
+    7.18,
+    8.28,
+    6.74
+  ]
+}

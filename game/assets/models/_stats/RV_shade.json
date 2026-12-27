@@ -1,0 +1,16 @@
+{
+  "id": "RV_shade",
+  "src": "raw/rongwan_village/exports/RV_shade.glb",
+  "provider": "Hyper3D Rodin + Rongwan Blender workshop",
+  "tris": 16000,
+  "bytes": 1484140,
+  "sha256": "a11dbea6d370cb9646628aa4c76e36de4f32e6c75a15306ae63b17f9309d831f",
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 2048,
+  "godot_size_m_xyz": [
+    0.324,
+    0.671,
+    0.32
+  ]
+}

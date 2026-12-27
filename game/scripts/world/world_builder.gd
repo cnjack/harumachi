@@ -134,7 +134,7 @@ func spawn(id: String, pos: Vector3, yaw_deg: float, collide: int = 1, parent: N
 		TruckGlazing.apply(n)
 	if id == "T05_old_shade_tree":
 		preload("res://scripts/world/old_tree_lower_foliage.gd").attach(n)
-	if id in ["P_farm_gate", "P_signpost", "P_bridge", "P_yagura", "Y06_market_stage", "Y03_stilt_home", "Y04_postbox", "Y05_shelter", "H01", "H02", "H03", "S06", "S01", "S02", "S03", "S05", "S08", "M01_timber_machiya", "M03_gable_house", "M05_residential"]:
+	if id.begins_with("RV_") or id in ["P_farm_gate", "P_signpost", "P_bridge", "P_yagura", "Y06_market_stage", "Y03_stilt_home", "Y04_postbox", "Y05_shelter", "H01", "H02", "H03", "S06", "S01", "S02", "S03", "S05", "S08", "M01_timber_machiya", "M03_gable_house", "M05_residential"]:
 		HouseBuilder.toonify(n)
 	if id.begins_with("T0"):
 		n.set_meta("tree_geometry_version",2)
@@ -148,6 +148,8 @@ func spawn(id: String, pos: Vector3, yaw_deg: float, collide: int = 1, parent: N
 	if SWAY.has(id):
 		make_sway(n, SWAY[id][0], SWAY[id][1])
 	preload("res://scripts/world/farm_timber.gd").apply(n, id)
+	if id in ["RV_lamppost","RV_recycle","RV_tea"]:
+		preload("res://scripts/world/rongwan.gd").street_prop(self,n,id)
 	if collide > 0:
 		add_box_collider(n, 0.9 if collide == 1 else 0.6, L_SOLID)
 	return n
@@ -362,6 +364,7 @@ func _build_detail_signs() -> void:
 		clock_face=VillageClock.new();clock_face.build(clock_model)
 	TransitStop.build(self)
 	PublicPlaceArt.street(self)
+	preload("res://scripts/world/rongwan.gd").weave_street(self)
 	StreetMaintenance.build(self)
 	ReviewedLibrary.build(self)
 	set_meta("clear_sign_count",ClearSignage.upgrade_existing(self))
@@ -369,10 +372,13 @@ func _build_detail_signs() -> void:
 func _spawn_building(spec: Array) -> void:
 	var building := spawn(spec[0], Vector3(spec[1], 0, spec[2]), spec[3], spec[4])
 	if building:
+		var address: String = Layout.ADDRESS.get(spec[0],spec[0])
+		building.set_meta("street_address",address)
 		if float(spec[2])>32:building.name="SouthHome_%d_%d"%[int(spec[1]),int(spec[2])]
-		preload("res://scripts/world/rongwan.gd").letter(building, spec[0])
-		window_mats.append_array(ShopWindows.add(building, spec[0], self))
-		building_life.append(BuildingLife.add(building, spec[0]))
+		elif address != spec[0]:building.name=address
+		preload("res://scripts/world/rongwan.gd").letter(self,building,address)
+		window_mats.append_array(ShopWindows.add(building,address,self))
+		building_life.append(BuildingLife.add(building,address))
 
 
 func _spawn_plant(spec: Array) -> void:
@@ -465,7 +471,7 @@ func _build_ground() -> void:
 		i += 1
 	# curbs between street and sidewalks (visual only)
 	var curb := StandardMaterial3D.new()
-	curb.albedo_color = Color(0.74, 0.73, 0.7)
+	curb.albedo_color = Color("aa9679")
 	curb.roughness = 1.0
 	for z in [Layout.STREET_Z - Layout.STREET_HALF, Layout.STREET_Z + Layout.STREET_HALF]:
 		var c := MeshInstance3D.new()
@@ -475,21 +481,6 @@ func _build_ground() -> void:
 		c.material_override = curb
 		c.position = Vector3(-4.75, 0.03, z)
 		add_child(c)
-	# painted street centre line fragments
-	var paint := StandardMaterial3D.new()
-	paint.albedo_color = Color(0.93, 0.9, 0.82)
-	paint.roughness = 1.0
-	for x in range(-49, 41, 6):
-		var d := MeshInstance3D.new()
-		var pm := PlaneMesh.new()
-		pm.size = Vector2(2.6, 0.14)
-		d.mesh = pm
-		d.material_override = paint
-		# The asphalt patch is the sixth ground layer (.010m). Keep paint just
-		# above that visible surface, so a white floating strip cannot cut shoes.
-		d.position = Vector3(x, 0.0104, Layout.STREET_Z)
-		d.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		add_child(d)
 	# far ground that runs under the backdrop
 	var far := ShaderMaterial.new()
 	far.shader = load("res://shaders/distant_meadow.gdshader")
@@ -848,13 +839,13 @@ func _build_board_poster() -> void:
 
 func _build_lamps() -> void:
 	for p in Layout.PROPS:
-		if p[0] == "R08a":
+		if p[0] == "RV_lamppost":
 			var l := OmniLight3D.new()
 			l.light_color = Color(1.0, 0.78, 0.5)
 			l.light_energy = 0.0
 			l.omni_range = 7.0
 			l.shadow_enabled = false
-			l.position = Vector3(p[1], 3.9, p[2])
+			l.position = Vector3(p[1], 3.36, p[2])
 			add_child(l)
 			lamp_lights.append(l)
 

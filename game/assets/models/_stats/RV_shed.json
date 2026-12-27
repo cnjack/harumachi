@@ -1,0 +1,16 @@
+{
+  "id": "RV_shed",
+  "src": "raw/rongwan_village/exports/RV_shed.glb",
+  "provider": "Rongwan Blender workshop",
+  "tris": 4518,
+  "bytes": 3650984,
+  "sha256": "496ff360c5dce029f2a3475073a39350c6f74a965f67a438932a19607901593e",
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1254,
+  "godot_size_m_xyz": [
+    2.7112,
+    3.2954,
+    2.5926
+  ]
+}

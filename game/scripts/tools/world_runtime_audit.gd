@@ -56,7 +56,7 @@ func _category(node: Node3D) -> String:
 			if script != null and script.resource_path.ends_with("grass_field.gd"): return "plant_field"
 			parent = parent.get_parent()
 	var id: String = str(node.get_meta("model_id", ""))
-	if id.begins_with("CH_"): return "character_visual"
+	if node.has_meta("village_rig") or id.begins_with("CH_"): return "character_visual"
 	if id.begins_with("AN_") or id.begins_with("A20") or id.begins_with("A21") or id.begins_with("A22"): return "animal"
 	if id.begins_with("T0") or id.begins_with("V0") or id.begins_with("C0") or id.begins_with("C1"): return "plant"
 	return "prop" if id != "" else "scene_geometry"

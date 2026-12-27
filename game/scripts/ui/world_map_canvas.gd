@@ -24,7 +24,7 @@ func _ready() -> void:
 		var mask:=ShaderMaterial.new();mask.shader=load("res://shaders/minimap_softmask.gdshader")
 		mask.set_shader_parameter("surface_size",size);material=mask
 	for child: Node in main.world.get_children():
-		if child is Node3D and str(child.get_meta("model_id", "")) in ["S01","S02","S03","S05","S08","S06","H01","H02","H03","M01_timber_machiya","M03_gable_house","M05_residential"]:
+		if child is Node3D and child.has_meta("street_address"):
 			var house:=child as Node3D
 			var box: AABB=house.global_transform*WorldBuilder.local_aabb(house)
 			_roofs.append(Rect2(Vector2(box.position.x,box.position.z),Vector2(box.size.x,box.size.z)))

@@ -3,10 +3,10 @@ extends RefCounted
 ## Actual addresses and visiting rooms. Workplaces never stand in for private homes.
 const LEGACY_DOORS := {"shop_florist":"florist","shop_zakka":"zakka"}
 const HOMES := {
-	"haru":{"room":"home_haru","model":"H03","building_at":Vector3(24.9,0,16),"yaw":-90.0},
-	"aoi":{"room":"home_haru","model":"H03","building_at":Vector3(24.9,0,16),"yaw":-90.0},
-	"mio":{"room":"home_mio","model":"M03_gable_house","building_at":Vector3(24.2,0,26.5),"yaw":-90.0},
-	"tanaka":{"room":"home_tanaka","model":"H03","building_at":Vector3(28.4,0,43),"yaw":-90.0},
+	"haru":{"room":"home_haru","model":"RV_garden","building_at":Vector3(24.9,0,16),"yaw":-90.0},
+	"aoi":{"room":"home_haru","model":"RV_garden","building_at":Vector3(24.9,0,16),"yaw":-90.0},
+	"mio":{"room":"home_mio","model":"RV_photo","building_at":Vector3(24.2,0,26.5),"yaw":-90.0},
+	"tanaka":{"room":"home_tanaka","model":"RV_garden","building_at":Vector3(28.4,0,43),"yaw":-90.0},
 	"ren":{"room":"home_ren","parent_room":"bakery"},
 	"kazuko":{"room":"home_kazuko","parent_room":"store"},
 }
@@ -117,13 +117,13 @@ static func build_doors(world: WorldBuilder) -> void:
 	for building: Node in world.get_children():
 		if not building is Node3D:continue
 		var model: String=str(building.get_meta("model_id",""))
-		if model not in ["H02","H03","M03_gable_house","M05_residential","M01_timber_machiya"]:continue
+		if model not in ["RV_library","RV_rental","RV_garden","RV_photo","RV_granary","RV_stilt"]:continue
 		if building.get_node_or_null("VisitDoorPlaque")!=null:continue
 		var at: Vector3=(building as Node3D).position
 		var assigned: String=str(building.get_meta("resident_room",""))
 		var title: String="普通民居 · 无来访约定"
 		if assigned!="":title=str(SPECS[assigned].name)+" · 先约后访"
-		elif model=="H02":title="普通公寓 · 无来访约定"
+		elif model=="RV_rental":title="临街合院 · 无来访约定"
 		elif at.distance_to(Vector3(-35,0,-3))<.05:
 			title="榕湾小阅览室 · 09–20时";building.set_meta("public_room","library")
 		# Visiting rules are shown when interacting with the actual door.
@@ -132,4 +132,4 @@ static func build_doors(world: WorldBuilder) -> void:
 static func _bind_mio_door(added: Node,owned_proxy: StaticBody3D) -> void:
 	if added is Interactable and added.id=="visit_home_mio_door":
 		added.body=owned_proxy
-		added.set_meta("door_proxy_owner","M03_gable_house")
+		added.set_meta("door_proxy_owner","RV_photo")

@@ -662,20 +662,10 @@ func _window(parent: Node3D, ew: bool, fixed: float, o0: float, o1: float, sill:
 		var ch := h + 0.3
 		qm.size = Vector2(cw, ch)
 		card.mesh = qm
-		var m := ShaderMaterial.new()
-		m.shader = load("res://shaders/public_window_view.gdshader")
-		m.set_shader_parameter("view_tex", _tex("card_window"))
+		var m := PublicPlaceArt.window_view(qm.size,true,.62)
 		m.set_shader_parameter("day_gain", 1.0)
 		m.set_shader_parameter("front_only", true)
 		m.set_shader_parameter("view_tint", Vector3(1.04, 1.04, 1.04))
-		var ta := 1536.0 / 1024.0
-		var ca := cw / ch
-		if ca < ta:
-			m.set_shader_parameter("uv_scale", Vector2(ca / ta, 1.0))
-			m.set_shader_parameter("uv_offset", Vector2((1.0 - ca / ta) * 0.62, 0.0))
-		else:
-			m.set_shader_parameter("uv_scale", Vector2(1.0, ta / ca))
-			m.set_shader_parameter("uv_offset", Vector2(0.0, (1.0 - ta / ca) * 0.4))
 		card.material_override = m
 		wb.home_window_mats.append(m)
 		card.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

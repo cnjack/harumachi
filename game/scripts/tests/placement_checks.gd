@@ -50,14 +50,14 @@ func run() -> void:
 		var id: String=model.get_meta("model_id")
 		if id=="D02_rain_barrel" and model.global_position.x<200:barrel=model
 		if id=="D10_rocks" and model.global_position.x>14 and model.global_position.x<18:stone=model
-		if id=="H02":apartment=model
+		if id=="RV_rental":apartment=model
 		if id in ["AN_cat_orange_walk","AN_cat_calico_walk"]:cats.append(model)
 		if id.begins_with("T0"):trees.append(model)
 	check("deep census includes nested shop stock and AmbientLife",all.size()>550 and cats.size()==2,"%d tagged models; %d cats"%[all.size(),cats.size()])
 	check("rain barrel stands in the garden clear of the residential lane",barrel!=null and bounds(barrel).position.x>=22.35)
 	var barrel_clear:=barrel!=null
 	for model: Node3D in all:
-		if model.get_meta("model_id")=="H03" and model.global_position.x>22 and model.global_position.x<30:barrel_clear=barrel_clear and not bounds(barrel).intersects(bounds(model))
+		if model.get_meta("model_id")=="RV_garden" and model.global_position.x>22 and model.global_position.x<30:barrel_clear=barrel_clear and not bounds(barrel).intersects(bounds(model))
 	check("relocated barrel does not enter the neighbouring house",barrel_clear)
 	check("moss rocks leave the full side-gate approach open",stone!=null and not rectangle(bounds(stone)).intersects(Rect2(15.6,7.0,1.6,3.0)))
 	check("rocks belong to the garden lantern group",stone!=null and Vector2(stone.global_position.x-15.9,stone.global_position.z-12.6).length()<2.0)

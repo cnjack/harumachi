@@ -101,6 +101,11 @@ void fragment() {
 		vec3 pigment=texture(street_paint,uv).rgb;
 		float light=dot(pigment,vec3(.2126,.7152,.0722));
 		c*=.96+.08*light;
+		// Warm earth caught in the unpainted village paving near both kerbs.
+		float shoulder=abs(abs(wpos.z+11.)-3.);
+		float silt=1.-smoothstep(.13,.65+1.4*n,shoulder);
+		float patina=.28+.40*noise(wpos.xz*.57+8.)+.32*n;
+		c*=mix(vec3(.93,.84,.74), vec3(.75,.64,.51),silt*patina);
 		vec2 slab=floor(wpos.xz/vec2(.72,.48));
 		float replace=step(.977,hash(slab+7.));
 		c=mix(c,c*vec3(1.025,1.035,1.04),replace*.7);

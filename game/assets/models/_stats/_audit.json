@@ -11761,6 +11761,2742 @@
       "inherited_pbr_maps": 0,
       "metallic_max": 0
     },
+    "RV_aoi": {
+      "id": "RV_aoi",
+      "sha256": "a687b94f8936af728a3e109040ca3bcb9d1cf8e118d17afa841fb33dfbec0dc4",
+      "source_mtime": 1798341244.2107897,
+      "triangles": 87000,
+      "bounds_godot": {
+        "min": [
+          -0.3510452210903168,
+          0.0,
+          -0.18083259463310242
+        ],
+        "max": [
+          0.3509337604045868,
+          1.2999999523162842,
+          0.14022395014762878
+        ]
+      },
+      "size_m": [
+        0.7019789814949036,
+        1.2999999523162842,
+        0.3210565447807312
+      ],
+      "surface_area_m2": 1.555,
+      "albedo_image_sizes": [
+        [
+          2048,
+          2048
+        ]
+      ],
+      "topology": {
+        "components": 13,
+        "largest_component_area_fraction": 1.0,
+        "boundary_edge_fraction": 0.0
+      },
+      "uv_density_px_m": {
+        "p10": 1158.4,
+        "median": 1308.8
+      },
+      "material_density_px_m": {
+        "Village_aoi": {
+          "p10": 1158.4,
+          "median": 1308.8
+        }
+      },
+      "node_density_px_m": {
+        "Rodin_aoi": 1308.8
+      },
+      "untextured_area_fraction": 0.0,
+      "inherited_pbr_maps": 0,
+      "metallic_max": 0.0
+    },
+    "RV_bakery": {
+      "id": "RV_bakery",
+      "sha256": "e5b5d708c05ef75de7345317df6d99708313270c401e8ca49d741e70909dea08",
+      "source_mtime": 1798338039.993544,
+      "triangles": 84758,
+      "bounds_godot": {
+        "min": [
+          -2.3358066082000732,
+          0.0,
+          -3.930000066757202
+        ],
+        "max": [
+          2.335413932800293,
+          8.139999389648438,
+          3.819999933242798
+        ]
+      },
+      "size_m": [
+        4.671220541000366,
+        8.139999389648438,
+        7.75
+      ],
+      "surface_area_m2": 984.483,
+      "albedo_image_sizes": [
+        [
+          1254,
+          1254
+        ]
+      ],
+      "topology": {
+        "components": 2377,
+        "largest_component_area_fraction": 0.0631,
+        "boundary_edge_fraction": 0.0283
+      },
+      "uv_density_px_m": {
+        "p10": 833.98,
+        "median": 1254.0
+      },
+      "material_density_px_m": {
+        "Stone footing": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Split bamboo": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Timber": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Oiled hardwood": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Split reeds": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Ironwood": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "cloth_towel_gold": {
+          "p10": 1254.0,
+          "median": 1646.24
+        },
+        "Agentic_Smoke": {
+          "p10": 791.96,
+          "median": 860.58
+        },
+        "Agentic_Rosewood": {
+          "p10": 803.48,
+          "median": 900.29
+        },
+        "Agentic_Teak": {
+          "p10": 806.8,
+          "median": 869.75
+        },
+        "Agentic_Slate": {
+          "p10": 792.0,
+          "median": 867.02
+        },
+        "Agentic_Ash": {
+          "p10": 791.94,
+          "median": 869.3
+        },
+        "Wet reeds": {
+          "p10": 1254.0,
+          "median": 14261.81
+        },
+        "cloth_towel_jade": {
+          "p10": 17349.67,
+          "median": 17944.16
+        }
+      },
+      "node_density_px_m": {
+        "Bamboo_loft": 1254.0,
+        "Canvas_pergola": 1254.0,
+        "Painted_fascia": 1254.0,
+        "Rodin_hip_tiles": 871.52,
+        "Shaded_veranda": 1254.0,
+        "Street_joinery": 1254.0,
+        "Upper_gallery": 1254.0,
+        "Veranda_weaving": 1705.35
+      },
+      "untextured_area_fraction": 0.0197,
+      "inherited_pbr_maps": 0,
+      "metallic_max": 0
+    },
+    "RV_books": {
+      "id": "RV_books",
+      "sha256": "9efd7bad0cca44f2fd91bf31601a6729ae5e5ee799d5868c842cc95120c20c37",
+      "source_mtime": 1798338430.662817,
+      "triangles": 3232,
+      "bounds_godot": {
+        "min": [
+          -0.9021199941635132,
+          0.0,
+          -0.5691199898719788
+        ],
+        "max": [
+          0.9021199941635132,
+          2.579742193222046,
+          0.5691199898719788
+        ]
+      },
+      "size_m": [
+        1.8042399883270264,
+        2.579742193222046,
+        1.1382399797439575
+      ],
+      "surface_area_m2": 36.86,
+      "albedo_image_sizes": [
+        [
+          1254,
+          1254
+        ]
+      ],
+      "topology": {
+        "components": 151,
+        "largest_component_area_fraction": 0.0806,
+        "boundary_edge_fraction": 0.0624
+      },
+      "uv_density_px_m": {
+        "p10": 1254.0,
+        "median": 1254.0
+      },
+      "material_density_px_m": {
+        "Grey tile": {
+          "p10": 1183.55,
+          "median": 1313.41
+        },
+        "Ridge cap": {
+          "p10": 1635.19,
+          "median": 1646.4
+        },
+        "Oiled hardwood": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Rattan": {
+          "p10": 2779.21,
+          "median": 2779.21
+        },
+        "Timber": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Stone footing": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Split bamboo": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Wet reeds": {
+          "p10": 14286.41,
+          "median": 14286.41
+        },
+        "Split reeds": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Ironwood": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Painted reed": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Lime plaster": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Rainy indigo": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Lacquer red": {
+          "p10": 1254.0,
+          "median": 1254.0
+        }
+      },
+      "node_density_px_m": {
+        "Reedwork_books": 1254.0
+      },
+      "untextured_area_fraction": 0.0,
+      "inherited_pbr_maps": 0,
+      "metallic_max": 0
+    },
+    "RV_bowl": {
+      "id": "RV_bowl",
+      "sha256": "d41610669f3e48181feb53ddc6e860df92861e8793209d8faaadeb58097cdbe6",
+      "source_mtime": 1798337665.6011713,
+      "triangles": 16000,
+      "bounds_godot": {
+        "min": [
+          -0.33500000834465027,
+          0.0,
+          -0.33500000834465027
+        ],
+        "max": [
+          0.3349999785423279,
+          0.33799999952316284,
+          0.3349999785423279
+        ]
+      },
+      "size_m": [
+        0.6699999868869781,
+        0.33799999952316284,
+        0.6699999868869781
+      ],
+      "surface_area_m2": 1.585,
+      "albedo_image_sizes": [
+        [
+          2048,
+          2048
+        ]
+      ],
+      "topology": {
+        "components": 1,
+        "largest_component_area_fraction": 1.0,
+        "boundary_edge_fraction": 0.0
+      },
+      "uv_density_px_m": {
+        "p10": 1225.29,
+        "median": 1264.76
+      },
+      "material_density_px_m": {
+        "Hyper3D_Craft_bowl": {
+          "p10": 1225.29,
+          "median": 1264.76
+        }
+      },
+      "node_density_px_m": {
+        "Craft_bowl": 1264.76
+      },
+      "untextured_area_fraction": 0.0,
+      "inherited_pbr_maps": 0,
+      "metallic_max": 0
+    },
+    "RV_canopy": {
+      "id": "RV_canopy",
+      "sha256": "91fd2d5a994bda23c3c96f8134ed62843f4ad51d117eb4271b441db46b694de5",
+      "source_mtime": 1798338431.0081513,
+      "triangles": 3242,
+      "bounds_godot": {
+        "min": [
+          -1.5958067178726196,
+          0.0,
+          -1.5754799842834473
+        ],
+        "max": [
+          1.5954140424728394,
+          3.4460880756378174,
+          1.5754799842834473
+        ]
+      },
+      "size_m": [
+        3.191220760345459,
+        3.4460880756378174,
+        3.1509599685668945
+      ],
+      "surface_area_m2": 43.218,
+      "albedo_image_sizes": [
+        [
+          1254,
+          1254
+        ]
+      ],
+      "topology": {
+        "components": 103,
+        "largest_component_area_fraction": 0.2788,
+        "boundary_edge_fraction": 0.0008
+      },
+      "uv_density_px_m": {
+        "p10": 1147.68,
+        "median": 1350.93
+      },
+      "material_density_px_m": {
+        "Grey tile": {
+          "p10": 1137.41,
+          "median": 1229.24
+        },
+        "Ridge cap": {
+          "p10": 1229.23,
+          "median": 1430.67
+        },
+        "Oiled hardwood": {
+          "p10": 1147.68,
+          "median": 1475.68
+        },
+        "Rattan": {
+          "p10": 2417.69,
+          "median": 2417.69
+        },
+        "Timber": {
+          "p10": 1648.06,
+          "median": 2555.95
+        },
+        "Stone footing": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Ironwood": {
+          "p10": 1087.86,
+          "median": 1087.86
+        },
+        "Meadow lacquer": {
+          "p10": 1087.86,
+          "median": 1087.86
+        },
+        "cloth_towel_gold": {
+          "p10": 1087.86,
+          "median": 1087.86
+        }
+      },
+      "node_density_px_m": {
+        "Reedwork_canopy": 1350.93
+      },
+      "untextured_area_fraction": 0.0,
+      "inherited_pbr_maps": 0,
+      "metallic_max": 0
+    },
+    "RV_cycle": {
+      "id": "RV_cycle",
+      "sha256": "af1d8e463a347e6b6e8a54a67d5a90bdccb468048083c10f8beea4171efe1762",
+      "source_mtime": 1798338430.3503184,
+      "triangles": 5384,
+      "bounds_godot": {
+        "min": [
+          -2.175806760787964,
+          -0.007770058698952198,
+          -1.1062999963760376
+        ],
+        "max": [
+          2.1754140853881836,
+          3.1754150390625,
+          1.1062999963760376
+        ]
+      },
+      "size_m": [
+        4.3512208461761475,
+        3.183185097761452,
+        2.212599992752075
+      ],
+      "surface_area_m2": 68.943,
+      "albedo_image_sizes": [
+        [
+          1254,
+          1254
+        ]
+      ],
+      "topology": {
+        "components": 153,
+        "largest_component_area_fraction": 0.1733,
+        "boundary_edge_fraction": 0.1469
+      },
+      "uv_density_px_m": {
+        "p10": 1194.77,
+        "median": 1254.0
+      },
+      "material_density_px_m": {
+        "Grey tile": {
+          "p10": 1181.21,
+          "median": 1432.75
+        },
+        "Ridge cap": {
+          "p10": 1254.0,
+          "median": 1524.88
+        },
+        "Oiled hardwood": {
+          "p10": 1147.69,
+          "median": 1254.0
+        },
+        "Rattan": {
+          "p10": 2579.64,
+          "median": 2579.64
+        },
+        "Timber": {
+          "p10": 1254.0,
+          "median": 1648.06
+        },
+        "Stone footing": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Ironwood": {
+          "p10": 1087.86,
+          "median": 1087.86
+        },
+        "cloth_towel_jade": {
+          "p10": 1087.86,
+          "median": 1087.86
+        },
+        "cloth_towel_gold": {
+          "p10": 1087.86,
+          "median": 1087.86
+        },
+        "Split bamboo": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Wet reeds": {
+          "p10": 14331.66,
+          "median": 14331.66
+        },
+        "Split reeds": {
+          "p10": 14331.66,
+          "median": 14331.66
+        }
+      },
+      "node_density_px_m": {
+        "Reedwork_cycle": 1254.0
+      },
+      "untextured_area_fraction": 0.0,
+      "inherited_pbr_maps": 0,
+      "metallic_max": 0
+    },
+    "RV_drum": {
+      "id": "RV_drum",
+      "sha256": "48428543acc009d3f554ed237a44db13714110e4de898f875e5559b388cde433",
+      "source_mtime": 1798337665.6500084,
+      "triangles": 16000,
+      "bounds_godot": {
+        "min": [
+          -0.21799999475479126,
+          0.0,
+          -0.22499999403953552
+        ],
+        "max": [
+          0.21799999475479126,
+          0.9160000085830688,
+          0.22500000894069672
+        ]
+      },
+      "size_m": [
+        0.4359999895095825,
+        0.9160000085830688,
+        0.45000000298023224
+      ],
+      "surface_area_m2": 1.184,
+      "albedo_image_sizes": [
+        [
+          2048,
+          2048
+        ]
+      ],
+      "topology": {
+        "components": 1,
+        "largest_component_area_fraction": 1.0,
+        "boundary_edge_fraction": 0.0
+      },
+      "uv_density_px_m": {
+        "p10": 1505.34,
+        "median": 1533.89
+      },
+      "material_density_px_m": {
+        "Hyper3D_Craft_drum": {
+          "p10": 1505.34,
+          "median": 1533.89
+        }
+      },
+      "node_density_px_m": {
+        "Craft_drum": 1533.89
+      },
+      "untextured_area_fraction": 0.0,
+      "inherited_pbr_maps": 0,
+      "metallic_max": 0
+    },
+    "RV_finial": {
+      "id": "RV_finial",
+      "sha256": "3ae80eb87c5cfb3704f87387de94df5146155aa8fca2e4a6f161040bd05388f8",
+      "source_mtime": 1798337665.805711,
+      "triangles": 24000,
+      "bounds_godot": {
+        "min": [
+          -0.1420000046491623,
+          0.0,
+          -0.3099999725818634
+        ],
+        "max": [
+          0.1420000046491623,
+          0.800000011920929,
+          0.3100000023841858
+        ]
+      },
+      "size_m": [
+        0.2840000092983246,
+        0.800000011920929,
+        0.6199999749660492
+      ],
+      "surface_area_m2": 0.998,
+      "albedo_image_sizes": [
+        [
+          2048,
+          2048
+        ]
+      ],
+      "topology": {
+        "components": 1,
+        "largest_component_area_fraction": 1.0,
+        "boundary_edge_fraction": 0.0
+      },
+      "uv_density_px_m": {
+        "p10": 1478.1,
+        "median": 1623.59
+      },
+      "material_density_px_m": {
+        "Hyper3D_Craft_finial": {
+          "p10": 1478.1,
+          "median": 1623.59
+        }
+      },
+      "node_density_px_m": {
+        "Craft_finial": 1623.59
+      },
+      "untextured_area_fraction": 0.0,
+      "inherited_pbr_maps": 0,
+      "metallic_max": 0
+    },
+    "RV_flowers": {
+      "id": "RV_flowers",
+      "sha256": "db6fed5dff4cacea2b3330b901ad0048da099154cad327923f2116257117def1",
+      "source_mtime": 1798338040.6471982,
+      "triangles": 78676,
+      "bounds_godot": {
+        "min": [
+          -3.0658066272735596,
+          0.0,
+          -1.8700000047683716
+        ],
+        "max": [
+          3.0654139518737793,
+          5.399999618530273,
+          4.230000019073486
+        ]
+      },
+      "size_m": [
+        6.131220579147339,
+        5.399999618530273,
+        6.100000023841858
+      ],
+      "surface_area_m2": 618.39,
+      "albedo_image_sizes": [
+        [
+          1254,
+          1254
+        ]
+      ],
+      "topology": {
+        "components": 2203,
+        "largest_component_area_fraction": 0.0818,
+        "boundary_edge_fraction": 0.0075
+      },
+      "uv_density_px_m": {
+        "p10": 848.38,
+        "median": 1254.0
+      },
+      "material_density_px_m": {
+        "Oiled hardwood": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Timber": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Ironwood": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Lacquer red": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Stone footing": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "cloth_towel_gold": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Agentic_Smoke": {
+          "p10": 785.05,
+          "median": 873.2
+        },
+        "Agentic_Rosewood": {
+          "p10": 828.24,
+          "median": 887.14
+        },
+        "Agentic_Teak": {
+          "p10": 832.63,
+          "median": 871.47
+        },
+        "Agentic_Slate": {
+          "p10": 833.23,
+          "median": 878.1
+        },
+        "Agentic_Ash": {
+          "p10": 835.5,
+          "median": 878.8
+        },
+        "Wet reeds": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Split reeds": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Split bamboo": {
+          "p10": 1254.0,
+          "median": 1254.0
+        }
+      },
+      "node_density_px_m": {
+        "DoorFrame_1": 1254.0,
+        "Painted_fascia": 1254.0,
+        "Rodin_hip_tiles": 876.03,
+        "Shaded_veranda": 1254.0,
+        "Street_joinery": 1254.0
+      },
+      "untextured_area_fraction": 0.0188,
+      "inherited_pbr_maps": 0,
+      "metallic_max": 0
+    },
+    "RV_garden": {
+      "id": "RV_garden",
+      "sha256": "0756b007dd28d881b2930e74dc345c684897080498291ebd0ab54183f5355398",
+      "source_mtime": 1798338044.6446958,
+      "triangles": 85622,
+      "bounds_godot": {
+        "min": [
+          -2.8499999046325684,
+          0.0,
+          -1.6500000953674316
+        ],
+        "max": [
+          2.8499999046325684,
+          6.34999942779541,
+          2.4000000953674316
+        ]
+      },
+      "size_m": [
+        5.699999809265137,
+        6.34999942779541,
+        4.050000190734863
+      ],
+      "surface_area_m2": 633.011,
+      "albedo_image_sizes": [
+        [
+          1254,
+          1254
+        ]
+      ],
+      "topology": {
+        "components": 2294,
+        "largest_component_area_fraction": 0.0599,
+        "boundary_edge_fraction": 0.0333
+      },
+      "uv_density_px_m": {
+        "p10": 821.1,
+        "median": 1254.0
+      },
+      "material_density_px_m": {
+        "Stone footing": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Split bamboo": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Timber": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Oiled hardwood": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Ironwood": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Meadow lacquer": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Agentic_Smoke": {
+          "p10": 787.58,
+          "median": 843.92
+        },
+        "Agentic_Rosewood": {
+          "p10": 808.87,
+          "median": 880.75
+        },
+        "Agentic_Teak": {
+          "p10": 794.35,
+          "median": 824.19
+        },
+        "Agentic_Slate": {
+          "p10": 792.71,
+          "median": 853.36
+        },
+        "Agentic_Ash": {
+          "p10": 791.69,
+          "median": 853.22
+        },
+        "cloth_towel_gold": {
+          "p10": 1087.86,
+          "median": 1707.89
+        },
+        "Wet reeds": {
+          "p10": 1254.0,
+          "median": 14124.54
+        },
+        "Split reeds": {
+          "p10": 1254.0,
+          "median": 14124.54
+        },
+        "cloth_towel_jade": {
+          "p10": 1642.25,
+          "median": 1698.91
+        },
+        "cloth_towel_pomegranate": {
+          "p10": 17349.62,
+          "median": 17944.14
+        }
+      },
+      "node_density_px_m": {
+        "Bamboo_loft": 1254.0,
+        "DoorFrame_1": 1254.0,
+        "Rodin_hip_tiles": 840.14,
+        "Shaded_veranda": 1254.0,
+        "Street_joinery": 1254.0,
+        "Upper_gallery": 1254.0,
+        "Veranda_weaving": 1705.36
+      },
+      "untextured_area_fraction": 0.029,
+      "inherited_pbr_maps": 0,
+      "metallic_max": 0
+    },
+    "RV_gate": {
+      "id": "RV_gate",
+      "sha256": "39a956dfeaa5ac59a2735d3fa98a6acd9b6a54dce469f5aced1eeef2a2741230",
+      "source_mtime": 1798337665.2991939,
+      "triangles": 202868,
+      "bounds_godot": {
+        "min": [
+          -2.5,
+          0.0,
+          -1.0700000524520874
+        ],
+        "max": [
+          2.5,
+          3.0900001525878906,
+          1.0700000524520874
+        ]
+      },
+      "size_m": [
+        5.0,
+        3.0900001525878906,
+        2.140000104904175
+      ],
+      "surface_area_m2": 148.279,
+      "albedo_image_sizes": [
+        [
+          1254,
+          1254
+        ]
+      ],
+      "topology": {
+        "components": 1060,
+        "largest_component_area_fraction": 0.1878,
+        "boundary_edge_fraction": 0.0
+      },
+      "uv_density_px_m": {
+        "p10": 391.42,
+        "median": 1090.25
+      },
+      "material_density_px_m": {
+        "Agentic_Jade": {
+          "p10": 6371.45,
+          "median": 11017.44
+        },
+        "Agentic_Ruby": {
+          "p10": 6371.45,
+          "median": 11017.44
+        },
+        "Agentic_Cane": {
+          "p10": 369.81,
+          "median": 1121.72
+        },
+        "Agentic_Stone.002": {
+          "p10": null,
+          "median": null
+        },
+        "Agentic_Stone.001": {
+          "p10": null,
+          "median": null
+        },
+        "Agentic_Stone.003": {
+          "p10": 635.32,
+          "median": 654.58
+        },
+        "Agentic_Stone": {
+          "p10": null,
+          "median": null
+        },
+        "Agentic_Cord": {
+          "p10": 2658.43,
+          "median": 6268.6
+        },
+        "Agentic_Iron": {
+          "p10": 2242.91,
+          "median": 2981.36
+        },
+        "Agentic_Rails": {
+          "p10": 971.16,
+          "median": 973.44
+        },
+        "Agentic_Teak": {
+          "p10": 336.05,
+          "median": 448.89
+        },
+        "Agentic_Straw.001": {
+          "p10": null,
+          "median": null
+        },
+        "Agentic_Straw.002": {
+          "p10": null,
+          "median": null
+        },
+        "Agentic_Straw": {
+          "p10": null,
+          "median": null
+        },
+        "Agentic_Straw.003": {
+          "p10": null,
+          "median": null
+        }
+      },
+      "node_density_px_m": {
+        "Woven_garden_gate": 1090.25
+      },
+      "untextured_area_fraction": 0.0,
+      "inherited_pbr_maps": 0,
+      "metallic_max": 0
+    },
+    "RV_granary": {
+      "id": "RV_granary",
+      "sha256": "41c62236d7ddb3ef0594f5e1c90431a1e2afb9d552ca96c459e7480de70ca0ae",
+      "source_mtime": 1798338039.0766554,
+      "triangles": 82000,
+      "bounds_godot": {
+        "min": [
+          -1.5850000381469727,
+          0.0,
+          -1.970000147819519
+        ],
+        "max": [
+          1.5850000381469727,
+          4.470000267028809,
+          1.3100000619888306
+        ]
+      },
+      "size_m": [
+        3.1700000762939453,
+        4.470000267028809,
+        3.2800002098083496
+      ],
+      "surface_area_m2": 134.129,
+      "albedo_image_sizes": [
+        [
+          2048,
+          2048
+        ]
+      ],
+      "topology": {
+        "components": 6,
+        "largest_component_area_fraction": 0.9778,
+        "boundary_edge_fraction": 0.0
+      },
+      "uv_density_px_m": {
+        "p10": 100.46,
+        "median": 109.17
+      },
+      "material_density_px_m": {
+        "Hyper3D_Winnowing_loft": {
+          "p10": 100.46,
+          "median": 109.17
+        }
+      },
+      "node_density_px_m": {
+        "Winnowing_loft": 109.17
+      },
+      "untextured_area_fraction": 0.0,
+      "inherited_pbr_maps": 0,
+      "metallic_max": 0
+    },
+    "RV_hall": {
+      "id": "RV_hall",
+      "sha256": "491f2e2aa0dcbbdf37aa915918c48dda1784cf3fd03a6f5cf72aa4dbde15cc05",
+      "source_mtime": 1798338043.2619898,
+      "triangles": 164364,
+      "bounds_godot": {
+        "min": [
+          -6.449999809265137,
+          -0.0010000020265579224,
+          -8.520000457763672
+        ],
+        "max": [
+          6.4499993324279785,
+          8.480000495910645,
+          5.450000286102295
+        ]
+      },
+      "size_m": [
+        12.899999141693115,
+        8.481000497937202,
+        13.970000743865967
+      ],
+      "surface_area_m2": 2690.365,
+      "albedo_image_sizes": [
+        [
+          1254,
+          1254
+        ]
+      ],
+      "topology": {
+        "components": 4158,
+        "largest_component_area_fraction": 0.0981,
+        "boundary_edge_fraction": 0.0378
+      },
+      "uv_density_px_m": {
+        "p10": 857.62,
+        "median": 927.95
+      },
+      "material_density_px_m": {
+        "Oiled hardwood": {
+          "p10": 1224.82,
+          "median": 1254.0
+        },
+        "Timber": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Ironwood": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Lacquer red": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Stone footing": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "cloth_towel_gold": {
+          "p10": 1087.86,
+          "median": 1254.0
+        },
+        "Agentic_Smoke": {
+          "p10": 809.25,
+          "median": 891.41
+        },
+        "Agentic_Rosewood": {
+          "p10": 834.1,
+          "median": 900.07
+        },
+        "Agentic_Teak": {
+          "p10": 860.74,
+          "median": 890.6
+        },
+        "Agentic_Slate": {
+          "p10": 859.64,
+          "median": 894.57
+        },
+        "Agentic_Ash": {
+          "p10": 860.97,
+          "median": 894.97
+        },
+        "Wet reeds": {
+          "p10": 1254.0,
+          "median": 14258.67
+        },
+        "Split reeds": {
+          "p10": 1254.0,
+          "median": 14258.67
+        },
+        "Split bamboo": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Agentic_Smoke.001": {
+          "p10": 784.58,
+          "median": 872.46
+        },
+        "Agentic_Rosewood.001": {
+          "p10": 828.34,
+          "median": 886.6
+        },
+        "Agentic_Teak.001": {
+          "p10": 831.48,
+          "median": 870.77
+        },
+        "Agentic_Slate.001": {
+          "p10": 832.13,
+          "median": 877.54
+        },
+        "Agentic_Ash.001": {
+          "p10": 834.47,
+          "median": 878.18
+        }
+      },
+      "node_density_px_m": {
+        "DoorFrame_1": 1254.0,
+        "Painted_fascia": 1254.0,
+        "Rodin_hip_tiles": 893.33,
+        "Shaded_veranda": 1254.0,
+        "Street_joinery": 1254.0,
+        "Upper_lantern_roof": 875.56
+      },
+      "untextured_area_fraction": 0.0147,
+      "inherited_pbr_maps": 0,
+      "metallic_max": 0
+    },
+    "RV_haru": {
+      "id": "RV_haru",
+      "sha256": "fe287bd432c8b2bf1549cebacc3779c5ccc55c0092a2572afe5eb3e8dc39cc71",
+      "source_mtime": 1798339720.5340726,
+      "triangles": 87000,
+      "bounds_godot": {
+        "min": [
+          -0.413331538438797,
+          0.0,
+          -0.15087425708770752
+        ],
+        "max": [
+          0.41610342264175415,
+          1.5199999809265137,
+          0.15539230406284332
+        ]
+      },
+      "size_m": [
+        0.8294349610805511,
+        1.5199999809265137,
+        0.30626656115055084
+      ],
+      "surface_area_m2": 2.721,
+      "albedo_image_sizes": [
+        [
+          2048,
+          2048
+        ]
+      ],
+      "topology": {
+        "components": 2,
+        "largest_component_area_fraction": 0.9999,
+        "boundary_edge_fraction": 0.0
+      },
+      "uv_density_px_m": {
+        "p10": 868.05,
+        "median": 984.22
+      },
+      "material_density_px_m": {
+        "Village_haru": {
+          "p10": 868.05,
+          "median": 984.22
+        }
+      },
+      "node_density_px_m": {
+        "Rodin_haru": 984.22
+      },
+      "untextured_area_fraction": 0.0,
+      "inherited_pbr_maps": 0,
+      "metallic_max": 0.0
+    },
+    "RV_kazuko": {
+      "id": "RV_kazuko",
+      "sha256": "4434dde49e9e0f66e3d8843a2e1a994da3e7d9c0acce955eb69cde354c9de7e6",
+      "source_mtime": 1798339720.7489102,
+      "triangles": 87000,
+      "bounds_godot": {
+        "min": [
+          -0.49913275241851807,
+          0.0,
+          -0.2114238142967224
+        ],
+        "max": [
+          0.49955496191978455,
+          1.559999942779541,
+          0.1969919353723526
+        ]
+      },
+      "size_m": [
+        0.9986877143383026,
+        1.559999942779541,
+        0.408415749669075
+      ],
+      "surface_area_m2": 2.551,
+      "albedo_image_sizes": [
+        [
+          2048,
+          2048
+        ]
+      ],
+      "topology": {
+        "components": 4,
+        "largest_component_area_fraction": 0.999,
+        "boundary_edge_fraction": 0.0
+      },
+      "uv_density_px_m": {
+        "p10": 929.46,
+        "median": 1035.8
+      },
+      "material_density_px_m": {
+        "Village_kazuko": {
+          "p10": 929.46,
+          "median": 1035.8
+        }
+      },
+      "node_density_px_m": {
+        "Rodin_kazuko": 1035.8
+      },
+      "untextured_area_fraction": 0.0,
+      "inherited_pbr_maps": 0,
+      "metallic_max": 0.0
+    },
+    "RV_lamppost": {
+      "id": "RV_lamppost",
+      "sha256": "84d6c2d626f3af2dcedfbe8674fd508f0839284689d64d708d8cb3ea4c4e7c3e",
+      "source_mtime": 1798338430.8613431,
+      "triangles": 1808,
+      "bounds_godot": {
+        "min": [
+          -0.5720000267028809,
+          0.0,
+          -0.3147999942302704
+        ],
+        "max": [
+          0.5720000267028809,
+          4.5471014976501465,
+          0.3147999942302704
+        ]
+      },
+      "size_m": [
+        1.1440000534057617,
+        4.5471014976501465,
+        0.6295999884605408
+      ],
+      "surface_area_m2": 7.263,
+      "albedo_image_sizes": [
+        [
+          1254,
+          1254
+        ]
+      ],
+      "topology": {
+        "components": 49,
+        "largest_component_area_fraction": 0.3517,
+        "boundary_edge_fraction": 0.0015
+      },
+      "uv_density_px_m": {
+        "p10": 1116.34,
+        "median": 1414.24
+      },
+      "material_density_px_m": {
+        "Stone footing": {
+          "p10": 901.34,
+          "median": 914.3
+        },
+        "Ironwood": {
+          "p10": 1116.34,
+          "median": 1116.34
+        },
+        "Oiled hardwood": {
+          "p10": 1877.53,
+          "median": 2007.14
+        },
+        "Grey tile": {
+          "p10": 1131.6,
+          "median": 1188.57
+        },
+        "Ridge cap": {
+          "p10": 1921.84,
+          "median": 1948.72
+        },
+        "Rattan": {
+          "p10": 3288.4,
+          "median": 3288.4
+        },
+        "Timber": {
+          "p10": 3476.46,
+          "median": 3476.47
+        }
+      },
+      "node_density_px_m": {
+        "Reedwork_lamppost": 1414.24
+      },
+      "untextured_area_fraction": 0.0969,
+      "inherited_pbr_maps": 0,
+      "metallic_max": 0
+    },
+    "RV_library": {
+      "id": "RV_library",
+      "sha256": "b0f74a677c73cf28b0336cf34411c8b12d45e08d69d8f125d3f0db0357912bdb",
+      "source_mtime": 1798338045.3089693,
+      "triangles": 80484,
+      "bounds_godot": {
+        "min": [
+          -2.8499999046325684,
+          0.0,
+          -1.6500000953674316
+        ],
+        "max": [
+          2.8499999046325684,
+          5.460000038146973,
+          2.4000000953674316
+        ]
+      },
+      "size_m": [
+        5.699999809265137,
+        5.460000038146973,
+        4.050000190734863
+      ],
+      "surface_area_m2": 496.079,
+      "albedo_image_sizes": [
+        [
+          1254,
+          1254
+        ]
+      ],
+      "topology": {
+        "components": 2141,
+        "largest_component_area_fraction": 0.0702,
+        "boundary_edge_fraction": 0.0231
+      },
+      "uv_density_px_m": {
+        "p10": 816.01,
+        "median": 1254.0
+      },
+      "material_density_px_m": {
+        "Oiled hardwood": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Timber": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Ironwood": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Split reeds": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Stone footing": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "cloth_towel_gold": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Agentic_Smoke": {
+          "p10": 787.7,
+          "median": 845.81
+        },
+        "Agentic_Rosewood": {
+          "p10": 811.32,
+          "median": 880.75
+        },
+        "Agentic_Teak": {
+          "p10": 796.28,
+          "median": 826.4
+        },
+        "Agentic_Slate": {
+          "p10": 793.42,
+          "median": 854.97
+        },
+        "Agentic_Ash": {
+          "p10": 793.42,
+          "median": 854.71
+        },
+        "Split bamboo": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Wet reeds": {
+          "p10": 1254.0,
+          "median": 14236.59
+        }
+      },
+      "node_density_px_m": {
+        "DoorFrame_1": 1254.0,
+        "Painted_fascia": 1254.0,
+        "Rodin_hip_tiles": 841.98,
+        "Shaded_veranda": 1254.0,
+        "Street_joinery": 1254.0
+      },
+      "untextured_area_fraction": 0.0316,
+      "inherited_pbr_maps": 0,
+      "metallic_max": 0
+    },
+    "RV_mio": {
+      "id": "RV_mio",
+      "sha256": "0085b5e79181a39038600b66af9c50c7dab87efa03d062184d1043792913d7e7",
+      "source_mtime": 1798341243.9247124,
+      "triangles": 87000,
+      "bounds_godot": {
+        "min": [
+          -0.3863627016544342,
+          0.0,
+          -0.16039332747459412
+        ],
+        "max": [
+          0.3791444003582001,
+          1.5800000429153442,
+          0.1555871069431305
+        ]
+      },
+      "size_m": [
+        0.7655071020126343,
+        1.5800000429153442,
+        0.3159804344177246
+      ],
+      "surface_area_m2": 2.014,
+      "albedo_image_sizes": [
+        [
+          2048,
+          2048
+        ]
+      ],
+      "topology": {
+        "components": 3,
+        "largest_component_area_fraction": 0.996,
+        "boundary_edge_fraction": 0.0
+      },
+      "uv_density_px_m": {
+        "p10": 1014.98,
+        "median": 1145.99
+      },
+      "material_density_px_m": {
+        "Village_mio": {
+          "p10": 1014.98,
+          "median": 1145.99
+        }
+      },
+      "node_density_px_m": {
+        "Rodin_mio": 1145.99
+      },
+      "untextured_area_fraction": 0.0,
+      "inherited_pbr_maps": 0,
+      "metallic_max": 0.0
+    },
+    "RV_pennant": {
+      "id": "RV_pennant",
+      "sha256": "e1240a6cd6ee17b577f7382318231996e68c1d256bfc2b07faa9a6c06953feb9",
+      "source_mtime": 1798338430.9035902,
+      "triangles": 2434,
+      "bounds_godot": {
+        "min": [
+          -0.6000000238418579,
+          0.0,
+          -0.17773035168647766
+        ],
+        "max": [
+          0.6000000238418579,
+          4.539999961853027,
+          0.18329982459545135
+        ]
+      },
+      "size_m": [
+        1.2000000476837158,
+        4.539999961853027,
+        0.361030176281929
+      ],
+      "surface_area_m2": 5.9,
+      "albedo_image_sizes": [
+        [
+          1254,
+          1254
+        ]
+      ],
+      "topology": {
+        "components": 111,
+        "largest_component_area_fraction": 0.3438,
+        "boundary_edge_fraction": 0.174
+      },
+      "uv_density_px_m": {
+        "p10": 1134.3,
+        "median": 1424.64
+      },
+      "material_density_px_m": {
+        "Stone footing": {
+          "p10": 938.65,
+          "median": 942.52
+        },
+        "Oiled hardwood": {
+          "p10": 1388.81,
+          "median": 1388.81
+        },
+        "Timber": {
+          "p10": 1962.91,
+          "median": 1962.92
+        },
+        "cloth_towel_pomegranate": {
+          "p10": 1270.82,
+          "median": 1393.27
+        },
+        "cloth_towel_gold": {
+          "p10": 1373.64,
+          "median": 3708.09
+        },
+        "cloth_towel_jade": {
+          "p10": 1444.69,
+          "median": 1588.07
+        }
+      },
+      "node_density_px_m": {
+        "Reedwork_pennant": 1424.64
+      },
+      "untextured_area_fraction": 0.0757,
+      "inherited_pbr_maps": 0,
+      "metallic_max": 0
+    },
+    "RV_photo": {
+      "id": "RV_photo",
+      "sha256": "0dfdfbfbec6eb259b2cf5232723b87e24f140bbc6fd10c67a02621d61cf7ce0d",
+      "source_mtime": 1798338046.0051677,
+      "triangles": 90264,
+      "bounds_godot": {
+        "min": [
+          -3.7599997520446777,
+          0.0,
+          -2.1499998569488525
+        ],
+        "max": [
+          3.759999990463257,
+          7.590000152587891,
+          4.130000114440918
+        ]
+      },
+      "size_m": [
+        7.519999742507935,
+        7.590000152587891,
+        6.2799999713897705
+      ],
+      "surface_area_m2": 1105.067,
+      "albedo_image_sizes": [
+        [
+          1254,
+          1254
+        ]
+      ],
+      "topology": {
+        "components": 2397,
+        "largest_component_area_fraction": 0.0747,
+        "boundary_edge_fraction": 0.0519
+      },
+      "uv_density_px_m": {
+        "p10": 837.05,
+        "median": 1254.0
+      },
+      "material_density_px_m": {
+        "Stone footing": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Split bamboo": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Timber": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Oiled hardwood": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Ironwood": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Rainy indigo": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Agentic_Smoke": {
+          "p10": 786.45,
+          "median": 859.08
+        },
+        "Agentic_Rosewood": {
+          "p10": 823.55,
+          "median": 882.3
+        },
+        "Agentic_Teak": {
+          "p10": 809.04,
+          "median": 844.76
+        },
+        "Agentic_Slate": {
+          "p10": 812.53,
+          "median": 867.02
+        },
+        "Agentic_Ash": {
+          "p10": 812.53,
+          "median": 867.02
+        },
+        "cloth_towel_gold": {
+          "p10": 1632.26,
+          "median": 1704.58
+        },
+        "Wet reeds": {
+          "p10": 1254.0,
+          "median": 14175.03
+        },
+        "Split reeds": {
+          "p10": 1254.0,
+          "median": 14175.04
+        },
+        "cloth_towel_jade": {
+          "p10": 1642.35,
+          "median": 1701.35
+        },
+        "cloth_towel_pomegranate": {
+          "p10": 17349.61,
+          "median": 17944.13
+        }
+      },
+      "node_density_px_m": {
+        "Bamboo_loft": 1254.0,
+        "DoorFrame_1": 1254.0,
+        "Rodin_hip_tiles": 851.47,
+        "Shaded_veranda": 1254.0,
+        "Street_joinery": 1254.0,
+        "Upper_gallery": 1254.0,
+        "Veranda_weaving": 1705.35
+      },
+      "untextured_area_fraction": 0.0239,
+      "inherited_pbr_maps": 0,
+      "metallic_max": 0
+    },
+    "RV_post": {
+      "id": "RV_post",
+      "sha256": "4026605a39be572555d45b7ec8c7afa4ed8385a40e5aaaaf7a07546f203b7597",
+      "source_mtime": 1798338041.9903626,
+      "triangles": 82614,
+      "bounds_godot": {
+        "min": [
+          -4.880000114440918,
+          0.0,
+          -4.220000267028809
+        ],
+        "max": [
+          4.87999963760376,
+          6.630000114440918,
+          4.829999923706055
+        ]
+      },
+      "size_m": [
+        9.759999752044678,
+        6.630000114440918,
+        9.050000190734863
+      ],
+      "surface_area_m2": 1244.596,
+      "albedo_image_sizes": [
+        [
+          1254,
+          1254
+        ]
+      ],
+      "topology": {
+        "components": 2230,
+        "largest_component_area_fraction": 0.1113,
+        "boundary_edge_fraction": 0.0374
+      },
+      "uv_density_px_m": {
+        "p10": 857.05,
+        "median": 927.96
+      },
+      "material_density_px_m": {
+        "Oiled hardwood": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Timber": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Ironwood": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Meadow lacquer": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Stone footing": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "cloth_towel_gold": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Agentic_Smoke": {
+          "p10": 791.9,
+          "median": 882.51
+        },
+        "Agentic_Rosewood": {
+          "p10": 826.67,
+          "median": 892.06
+        },
+        "Agentic_Teak": {
+          "p10": 845.45,
+          "median": 874.62
+        },
+        "Agentic_Slate": {
+          "p10": 844.68,
+          "median": 887.83
+        },
+        "Agentic_Ash": {
+          "p10": 844.96,
+          "median": 887.28
+        },
+        "Wet reeds": {
+          "p10": 1254.0,
+          "median": 14115.97
+        },
+        "Split reeds": {
+          "p10": 1254.0,
+          "median": 14115.97
+        },
+        "Split bamboo": {
+          "p10": 1254.0,
+          "median": 1254.0
+        }
+      },
+      "node_density_px_m": {
+        "DoorFrame_1": 1254.0,
+        "Painted_fascia": 1254.0,
+        "Rodin_hip_tiles": 880.46,
+        "Shaded_veranda": 1254.0,
+        "Street_joinery": 1254.0
+      },
+      "untextured_area_fraction": 0.019,
+      "inherited_pbr_maps": 0,
+      "metallic_max": 0
+    },
+    "RV_recycle": {
+      "id": "RV_recycle",
+      "sha256": "8b3b09f5afd31231a194d0ecf67cec4404ebd408b8e31f631951a81b17eac268",
+      "source_mtime": 1798338430.5607681,
+      "triangles": 3858,
+      "bounds_godot": {
+        "min": [
+          -1.6458067893981934,
+          0.0,
+          -0.786300003528595
+        ],
+        "max": [
+          1.645414113998413,
+          2.4554150104522705,
+          0.786300003528595
+        ]
+      },
+      "size_m": [
+        3.2912209033966064,
+        2.4554150104522705,
+        1.57260000705719
+      ],
+      "surface_area_m2": 59.062,
+      "albedo_image_sizes": [
+        [
+          1254,
+          1254
+        ]
+      ],
+      "topology": {
+        "components": 131,
+        "largest_component_area_fraction": 0.1154,
+        "boundary_edge_fraction": 0.1116
+      },
+      "uv_density_px_m": {
+        "p10": 1224.78,
+        "median": 1254.0
+      },
+      "material_density_px_m": {
+        "Grey tile": {
+          "p10": 1181.22,
+          "median": 1451.31
+        },
+        "Ridge cap": {
+          "p10": 1520.07,
+          "median": 1526.3
+        },
+        "Oiled hardwood": {
+          "p10": 1147.68,
+          "median": 1254.0
+        },
+        "Rattan": {
+          "p10": 2579.64,
+          "median": 2579.64
+        },
+        "Timber": {
+          "p10": 1254.0,
+          "median": 1648.06
+        },
+        "Stone footing": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Ironwood": {
+          "p10": 1087.86,
+          "median": 1254.0
+        },
+        "Meadow lacquer": {
+          "p10": 1087.86,
+          "median": 1254.0
+        },
+        "cloth_towel_gold": {
+          "p10": 1087.86,
+          "median": 1087.86
+        },
+        "Split bamboo": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Wet reeds": {
+          "p10": 13959.86,
+          "median": 13959.87
+        },
+        "Split reeds": {
+          "p10": 13959.86,
+          "median": 13959.87
+        },
+        "Rainy indigo": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Lime plaster": {
+          "p10": 1254.0,
+          "median": 1254.0
+        }
+      },
+      "node_density_px_m": {
+        "Reedwork_recycle": 1254.0
+      },
+      "untextured_area_fraction": 0.0054,
+      "inherited_pbr_maps": 0,
+      "metallic_max": 0
+    },
+    "RV_ren": {
+      "id": "RV_ren",
+      "sha256": "6bdb25aa1a6faf6db1770ec1e3de48e6ae0580ccec334f89a01e6d54863c9787",
+      "source_mtime": 1798339720.3035204,
+      "triangles": 87000,
+      "bounds_godot": {
+        "min": [
+          -0.465476930141449,
+          0.0,
+          -0.1457190215587616
+        ],
+        "max": [
+          0.4648822844028473,
+          1.7599999904632568,
+          0.1680709570646286
+        ]
+      },
+      "size_m": [
+        0.9303592145442963,
+        1.7599999904632568,
+        0.3137899786233902
+      ],
+      "surface_area_m2": 2.365,
+      "albedo_image_sizes": [
+        [
+          2048,
+          2048
+        ]
+      ],
+      "topology": {
+        "components": 1,
+        "largest_component_area_fraction": 1.0,
+        "boundary_edge_fraction": 0.0
+      },
+      "uv_density_px_m": {
+        "p10": 957.82,
+        "median": 1068.99
+      },
+      "material_density_px_m": {
+        "Village_ren": {
+          "p10": 957.82,
+          "median": 1068.99
+        }
+      },
+      "node_density_px_m": {
+        "Rodin_ren": 1068.99
+      },
+      "untextured_area_fraction": 0.0,
+      "inherited_pbr_maps": 0,
+      "metallic_max": 0.0
+    },
+    "RV_rental": {
+      "id": "RV_rental",
+      "sha256": "a7f0895c64602e41338e811d89a6803db2d07c8b188d0e987a804dd6de94838a",
+      "source_mtime": 1798338043.9788315,
+      "triangles": 102178,
+      "bounds_godot": {
+        "min": [
+          -6.090000152587891,
+          -0.040197666734457016,
+          -3.5799999237060547
+        ],
+        "max": [
+          6.090000152587891,
+          7.789999961853027,
+          2.8899998664855957
+        ]
+      },
+      "size_m": [
+        12.180000305175781,
+        7.830197628587484,
+        6.46999979019165
+      ],
+      "surface_area_m2": 1643.528,
+      "albedo_image_sizes": [
+        [
+          1254,
+          1254
+        ]
+      ],
+      "topology": {
+        "components": 2671,
+        "largest_component_area_fraction": 0.0743,
+        "boundary_edge_fraction": 0.0866
+      },
+      "uv_density_px_m": {
+        "p10": 862.21,
+        "median": 1254.0
+      },
+      "material_density_px_m": {
+        "Stone footing": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Split bamboo": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Timber": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Oiled hardwood": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Ironwood": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Split reeds": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Agentic_Smoke": {
+          "p10": 801.35,
+          "median": 881.72
+        },
+        "Agentic_Rosewood": {
+          "p10": 831.29,
+          "median": 895.45
+        },
+        "Agentic_Teak": {
+          "p10": 836.78,
+          "median": 881.12
+        },
+        "Agentic_Slate": {
+          "p10": 840.58,
+          "median": 886.05
+        },
+        "Agentic_Ash": {
+          "p10": 840.58,
+          "median": 885.43
+        },
+        "cloth_towel_gold": {
+          "p10": 1087.86,
+          "median": 1704.12
+        },
+        "Wet reeds": {
+          "p10": 1254.0,
+          "median": 14304.28
+        },
+        "cloth_towel_jade": {
+          "p10": 1644.64,
+          "median": 1703.46
+        },
+        "cloth_towel_pomegranate": {
+          "p10": 1642.35,
+          "median": 1701.35
+        }
+      },
+      "node_density_px_m": {
+        "Bamboo_loft": 1254.0,
+        "DoorFrame_1": 1254.0,
+        "Rodin_hip_tiles": 885.77,
+        "Shaded_veranda": 1254.0,
+        "Street_joinery": 1254.0,
+        "Upper_gallery": 1254.0,
+        "Veranda_weaving": 1705.36
+      },
+      "untextured_area_fraction": 0.0225,
+      "inherited_pbr_maps": 0,
+      "metallic_max": 0
+    },
+    "RV_shade": {
+      "id": "RV_shade",
+      "sha256": "a11dbea6d370cb9646628aa4c76e36de4f32e6c75a15306ae63b17f9309d831f",
+      "source_mtime": 1798337665.705817,
+      "triangles": 16000,
+      "bounds_godot": {
+        "min": [
+          -0.16200000047683716,
+          0.0,
+          -0.1600000113248825
+        ],
+        "max": [
+          0.16200000047683716,
+          0.6710000038146973,
+          0.1600000113248825
+        ]
+      },
+      "size_m": [
+        0.3240000009536743,
+        0.6710000038146973,
+        0.320000022649765
+      ],
+      "surface_area_m2": 0.388,
+      "albedo_image_sizes": [
+        [
+          2048,
+          2048
+        ]
+      ],
+      "topology": {
+        "components": 1,
+        "largest_component_area_fraction": 1.0,
+        "boundary_edge_fraction": 0.0
+      },
+      "uv_density_px_m": {
+        "p10": 2575.51,
+        "median": 2613.82
+      },
+      "material_density_px_m": {
+        "Hyper3D_Craft_shade": {
+          "p10": 2575.51,
+          "median": 2613.82
+        }
+      },
+      "node_density_px_m": {
+        "Craft_shade": 2613.82
+      },
+      "untextured_area_fraction": 0.0,
+      "inherited_pbr_maps": 0,
+      "metallic_max": 0
+    },
+    "RV_shed": {
+      "id": "RV_shed",
+      "sha256": "496ff360c5dce029f2a3475073a39350c6f74a965f67a438932a19607901593e",
+      "source_mtime": 1798338430.4568992,
+      "triangles": 4518,
+      "bounds_godot": {
+        "min": [
+          -1.3558067083358765,
+          0.0,
+          -1.2963000535964966
+        ],
+        "max": [
+          1.3554140329360962,
+          3.295414924621582,
+          1.2963000535964966
+        ]
+      },
+      "size_m": [
+        2.7112207412719727,
+        3.295414924621582,
+        2.592600107192993
+      ],
+      "surface_area_m2": 95.636,
+      "albedo_image_sizes": [
+        [
+          1254,
+          1254
+        ]
+      ],
+      "topology": {
+        "components": 176,
+        "largest_component_area_fraction": 0.194,
+        "boundary_edge_fraction": 0.0993
+      },
+      "uv_density_px_m": {
+        "p10": 1218.47,
+        "median": 1254.0
+      },
+      "material_density_px_m": {
+        "Oiled hardwood": {
+          "p10": 1147.69,
+          "median": 1254.0
+        },
+        "Timber": {
+          "p10": 1254.0,
+          "median": 1648.06
+        },
+        "Ironwood": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "cloth_towel_jade": {
+          "p10": 1087.86,
+          "median": 1254.0
+        },
+        "Stone footing": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Grey tile": {
+          "p10": 1144.74,
+          "median": 1185.35
+        },
+        "Ridge cap": {
+          "p10": 1519.15,
+          "median": 1526.76
+        },
+        "Rattan": {
+          "p10": 2579.64,
+          "median": 2579.64
+        },
+        "cloth_towel_gold": {
+          "p10": 1087.86,
+          "median": 1087.86
+        },
+        "Split bamboo": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Wet reeds": {
+          "p10": 1254.0,
+          "median": 14310.94
+        },
+        "Split reeds": {
+          "p10": 1254.0,
+          "median": 14310.93
+        }
+      },
+      "node_density_px_m": {
+        "DoorFrame_1": 1254.0,
+        "Reedwork_shed": 1254.0
+      },
+      "untextured_area_fraction": 0.0453,
+      "inherited_pbr_maps": 0,
+      "metallic_max": 0
+    },
+    "RV_sora": {
+      "id": "RV_sora",
+      "sha256": "5887fec31e9f9a943ca40115bdc695dd48851be921b304391580608bcb2ba902",
+      "source_mtime": 1798339720.0983732,
+      "triangles": 87000,
+      "bounds_godot": {
+        "min": [
+          -0.43373730778694153,
+          0.0,
+          -0.13934090733528137
+        ],
+        "max": [
+          0.438109815120697,
+          1.6200000047683716,
+          0.15294280648231506
+        ]
+      },
+      "size_m": [
+        0.8718471229076385,
+        1.6200000047683716,
+        0.29228371381759644
+      ],
+      "surface_area_m2": 2.061,
+      "albedo_image_sizes": [
+        [
+          2048,
+          2048
+        ]
+      ],
+      "topology": {
+        "components": 1,
+        "largest_component_area_fraction": 1.0,
+        "boundary_edge_fraction": 0.0
+      },
+      "uv_density_px_m": {
+        "p10": 1019.68,
+        "median": 1136.0
+      },
+      "material_density_px_m": {
+        "Village_sora": {
+          "p10": 1019.68,
+          "median": 1136.0
+        }
+      },
+      "node_density_px_m": {
+        "Rodin_sora": 1136.0
+      },
+      "untextured_area_fraction": 0.0,
+      "inherited_pbr_maps": 0,
+      "metallic_max": 0.0
+    },
+    "RV_stilt": {
+      "id": "RV_stilt",
+      "sha256": "404251ab2a08974cbc35c6d1b04b4ad0346637da81707747c385ee46de76f685",
+      "source_mtime": 1798337663.8407733,
+      "triangles": 266754,
+      "bounds_godot": {
+        "min": [
+          -2.3499999046325684,
+          0.0,
+          -3.6500000953674316
+        ],
+        "max": [
+          2.3500001430511475,
+          5.739999771118164,
+          1.149999976158142
+        ]
+      },
+      "size_m": [
+        4.700000047683716,
+        5.739999771118164,
+        4.800000071525574
+      ],
+      "surface_area_m2": 435.881,
+      "albedo_image_sizes": [
+        [
+          1254,
+          1254
+        ]
+      ],
+      "topology": {
+        "components": 3783,
+        "largest_component_area_fraction": 0.0282,
+        "boundary_edge_fraction": 0.0001
+      },
+      "uv_density_px_m": {
+        "p10": 797.34,
+        "median": 927.96
+      },
+      "material_density_px_m": {
+        "Agentic_Rosewood": {
+          "p10": 833.92,
+          "median": 927.96
+        },
+        "Agentic_Gold": {
+          "p10": 858.37,
+          "median": 927.96
+        },
+        "Agentic_Bamboo": {
+          "p10": 858.37,
+          "median": 927.96
+        },
+        "Agentic_Walnut": {
+          "p10": 927.96,
+          "median": 927.96
+        },
+        "Agentic_Smoke": {
+          "p10": 782.96,
+          "median": 827.99
+        },
+        "Agentic_Reed": {
+          "p10": 927.96,
+          "median": 927.96
+        },
+        "Agentic_Jade": {
+          "p10": 902.19,
+          "median": 926.61
+        },
+        "Agentic_Madder": {
+          "p10": 863.81,
+          "median": 914.86
+        },
+        "Agentic_Saffron": {
+          "p10": 902.14,
+          "median": 924.5
+        },
+        "Agentic_Teak": {
+          "p10": 791.22,
+          "median": 927.96
+        },
+        "Agentic_Sandstone": {
+          "p10": 925.77,
+          "median": 926.12
+        },
+        "Agentic_Slate": {
+          "p10": 785.92,
+          "median": 833.06
+        },
+        "Agentic_Ash": {
+          "p10": 783.94,
+          "median": 832.81
+        }
+      },
+      "node_density_px_m": {
+        "Raised_gallery": 927.96
+      },
+      "untextured_area_fraction": 0.0,
+      "inherited_pbr_maps": 0,
+      "metallic_max": 0
+    },
+    "RV_store": {
+      "id": "RV_store",
+      "sha256": "6196d6b2bac1cff062e4f1c44811e4ca7a5a452956020bbf267ce419c68b9c15",
+      "source_mtime": 1798338039.3199525,
+      "triangles": 132156,
+      "bounds_godot": {
+        "min": [
+          -3.725806713104248,
+          0.0,
+          -1.339999794960022
+        ],
+        "max": [
+          3.7254140377044678,
+          7.480000019073486,
+          3.809999942779541
+        ]
+      },
+      "size_m": [
+        7.451220750808716,
+        7.480000019073486,
+        5.149999737739563
+      ],
+      "surface_area_m2": 1002.756,
+      "albedo_image_sizes": [
+        [
+          1254,
+          1254
+        ],
+        [
+          2048,
+          2048
+        ]
+      ],
+      "topology": {
+        "components": 2630,
+        "largest_component_area_fraction": 0.0665,
+        "boundary_edge_fraction": 0.0341
+      },
+      "uv_density_px_m": {
+        "p10": 841.95,
+        "median": 1254.0
+      },
+      "material_density_px_m": {
+        "Stone footing": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Split bamboo": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Timber": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Oiled hardwood": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Split reeds": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "cedar": {
+          "p10": 1083.88,
+          "median": 1087.18
+        },
+        "cedar_dark": {
+          "p10": 1579.89,
+          "median": 4519.11
+        },
+        "paper": {
+          "p10": 895.71,
+          "median": 895.71
+        },
+        "produce_cucumber_pixal__display": {
+          "p10": 693.2,
+          "median": 759.71
+        },
+        "produce_cucumber_pixal__display.001": {
+          "p10": 693.2,
+          "median": 759.71
+        },
+        "produce_cabbage": {
+          "p10": 1157.71,
+          "median": 1665.66
+        },
+        "produce_cabbage_light": {
+          "p10": 2031.42,
+          "median": 2155.85
+        },
+        "produce_tomato": {
+          "p10": 1349.34,
+          "median": 1458.06
+        },
+        "sign_cream": {
+          "p10": 895.71,
+          "median": 895.71
+        },
+        "steel": {
+          "p10": 7199.24,
+          "median": 7199.24
+        },
+        "Ironwood": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Meadow lacquer": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "cloth_towel_gold": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Agentic_Smoke": {
+          "p10": 785.22,
+          "median": 859.98
+        },
+        "Agentic_Rosewood": {
+          "p10": 823.97,
+          "median": 878.62
+        },
+        "Agentic_Teak": {
+          "p10": 807.69,
+          "median": 845.73
+        },
+        "Agentic_Slate": {
+          "p10": 810.48,
+          "median": 867.72
+        },
+        "Agentic_Ash": {
+          "p10": 810.97,
+          "median": 867.76
+        },
+        "Wet reeds": {
+          "p10": 1254.0,
+          "median": 14221.6
+        },
+        "cloth_towel_jade": {
+          "p10": 1642.35,
+          "median": 1701.35
+        },
+        "cloth_towel_pomegranate": {
+          "p10": 1642.35,
+          "median": 1701.35
+        }
+      },
+      "node_density_px_m": {
+        "Bamboo_loft": 1254.0,
+        "Canvas_pergola": 1254.0,
+        "Fruit_cedar__display": 1087.18,
+        "Fruit_cedar_dark__display": 4519.11,
+        "Fruit_paper__display": 895.71,
+        "Fruit_Pixal_whole_cucumbers_0__display": 759.71,
+        "Fruit_Pixal_whole_cucumbers_1__display": 759.71,
+        "Fruit_produce_cabbage__display": 1665.66,
+        "Fruit_produce_cabbage_light__display": 2155.85,
+        "Fruit_produce_tomato__display": 1458.06,
+        "Fruit_sign_cream__display": 895.71,
+        "Fruit_steel__display": 7199.24,
+        "Painted_fascia": 1254.0,
+        "Rodin_hip_tiles": 855.38,
+        "Shaded_veranda": 1254.0,
+        "Street_joinery": 1254.0,
+        "Upper_gallery": 1254.0,
+        "Veranda_weaving": 1705.35
+      },
+      "untextured_area_fraction": 0.0375,
+      "inherited_pbr_maps": 0,
+      "metallic_max": 0
+    },
+    "RV_tanaka": {
+      "id": "RV_tanaka",
+      "sha256": "fc8c43ff630a2499207db2237e5df02d3b1c287dae888f9b2002b3c158b1afd8",
+      "source_mtime": 1798339720.958296,
+      "triangles": 87000,
+      "bounds_godot": {
+        "min": [
+          -0.4849580228328705,
+          0.0,
+          -0.1433384120464325
+        ],
+        "max": [
+          0.4886309802532196,
+          1.600000023841858,
+          0.19196388125419617
+        ]
+      },
+      "size_m": [
+        0.9735890030860901,
+        1.600000023841858,
+        0.33530229330062866
+      ],
+      "surface_area_m2": 2.614,
+      "albedo_image_sizes": [
+        [
+          2048,
+          2048
+        ]
+      ],
+      "topology": {
+        "components": 2,
+        "largest_component_area_fraction": 0.9995,
+        "boundary_edge_fraction": 0.0
+      },
+      "uv_density_px_m": {
+        "p10": 895.22,
+        "median": 1017.17
+      },
+      "material_density_px_m": {
+        "Village_tanaka": {
+          "p10": 895.22,
+          "median": 1017.17
+        }
+      },
+      "node_density_px_m": {
+        "Rodin_tanaka": 1017.17
+      },
+      "untextured_area_fraction": 0.0,
+      "inherited_pbr_maps": 0,
+      "metallic_max": 0.0
+    },
+    "RV_tea": {
+      "id": "RV_tea",
+      "sha256": "29fec27eb2abd0deede480e91020a19020ff8ad47ad2b42f27bb69336b135ed6",
+      "source_mtime": 1798338430.7705297,
+      "triangles": 5816,
+      "bounds_godot": {
+        "min": [
+          -0.7180200219154358,
+          0.0,
+          -0.5520200133323669
+        ],
+        "max": [
+          0.7180200219154358,
+          2.5384795665740967,
+          0.5520200133323669
+        ]
+      },
+      "size_m": [
+        1.4360400438308716,
+        2.5384795665740967,
+        1.1040400266647339
+      ],
+      "surface_area_m2": 25.853,
+      "albedo_image_sizes": [
+        [
+          1254,
+          1254
+        ]
+      ],
+      "topology": {
+        "components": 181,
+        "largest_component_area_fraction": 0.3055,
+        "boundary_edge_fraction": 0.0005
+      },
+      "uv_density_px_m": {
+        "p10": 1254.0,
+        "median": 1480.69
+      },
+      "material_density_px_m": {
+        "Meadow lacquer": {
+          "p10": 2017.67,
+          "median": 2017.68
+        },
+        "Lime plaster": {
+          "p10": 1986.15,
+          "median": 1986.15
+        },
+        "lamp": {
+          "p10": 2627.42,
+          "median": 2627.43
+        },
+        "cloth_towel_gold": {
+          "p10": 2017.67,
+          "median": 2017.68
+        },
+        "Lacquer red": {
+          "p10": 2017.67,
+          "median": 2017.68
+        },
+        "cloth_towel_jade": {
+          "p10": 2017.67,
+          "median": 2017.68
+        },
+        "Timber": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Ironwood": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Split bamboo": {
+          "p10": 1918.8,
+          "median": 1918.8
+        },
+        "Oiled hardwood": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Grey tile": {
+          "p10": 1183.05,
+          "median": 1259.49
+        },
+        "Ridge cap": {
+          "p10": 1713.33,
+          "median": 1725.51
+        },
+        "Rattan": {
+          "p10": 2912.26,
+          "median": 2912.27
+        }
+      },
+      "node_density_px_m": {
+        "Reedwork_tea": 1480.69
+      },
+      "untextured_area_fraction": 0.3919,
+      "inherited_pbr_maps": 0,
+      "metallic_max": 0
+    },
+    "RV_weaving": {
+      "id": "RV_weaving",
+      "sha256": "11d6aa5913f88b19da1e2b2e0854dbb0d1dcf4a2a53a8f2b20ba1e3bec16d48e",
+      "source_mtime": 1798338041.3237076,
+      "triangles": 89254,
+      "bounds_godot": {
+        "min": [
+          -3.5899999141693115,
+          0.0,
+          -2.4900002479553223
+        ],
+        "max": [
+          3.5900001525878906,
+          8.279999732971191,
+          4.25
+        ]
+      },
+      "size_m": [
+        7.180000066757202,
+        8.279999732971191,
+        6.740000247955322
+      ],
+      "surface_area_m2": 1178.299,
+      "albedo_image_sizes": [
+        [
+          1254,
+          1254
+        ]
+      ],
+      "topology": {
+        "components": 2570,
+        "largest_component_area_fraction": 0.0718,
+        "boundary_edge_fraction": 0.0402
+      },
+      "uv_density_px_m": {
+        "p10": 838.53,
+        "median": 1254.0
+      },
+      "material_density_px_m": {
+        "Stone footing": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Split bamboo": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Timber": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Oiled hardwood": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Split reeds": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Ironwood": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "Rainy indigo": {
+          "p10": 1254.0,
+          "median": 1254.0
+        },
+        "cloth_towel_gold": {
+          "p10": 1254.0,
+          "median": 1672.69
+        },
+        "Agentic_Smoke": {
+          "p10": 787.68,
+          "median": 861.09
+        },
+        "Agentic_Rosewood": {
+          "p10": 827.54,
+          "median": 880.81
+        },
+        "Agentic_Teak": {
+          "p10": 811.16,
+          "median": 852.63
+        },
+        "Agentic_Slate": {
+          "p10": 815.97,
+          "median": 867.95
+        },
+        "Agentic_Ash": {
+          "p10": 816.5,
+          "median": 867.95
+        },
+        "Wet reeds": {
+          "p10": 1254.0,
+          "median": 14393.57
+        },
+        "cloth_towel_pomegranate": {
+          "p10": 1642.35,
+          "median": 1701.35
+        },
+        "cloth_towel_jade": {
+          "p10": 1644.63,
+          "median": 1703.46
+        }
+      },
+      "node_density_px_m": {
+        "Bamboo_loft": 1254.0,
+        "Canvas_pergola": 1254.0,
+        "DoorFrame_1": 1254.0,
+        "Painted_fascia": 1254.0,
+        "Rodin_hip_tiles": 859.54,
+        "Shaded_veranda": 1254.0,
+        "Street_joinery": 1254.0,
+        "Upper_gallery": 1254.0,
+        "Veranda_weaving": 1705.35
+      },
+      "untextured_area_fraction": 0.0183,
+      "inherited_pbr_maps": 0,
+      "metallic_max": 0
+    },
     "S01": {
       "id": "S01",
       "sha256": "31a5cfcd15cacc157f71585ebc9e7fe19507bab17287f88d60479549fef4dc87",

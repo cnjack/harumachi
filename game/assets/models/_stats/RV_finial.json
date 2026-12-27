@@ -1,0 +1,16 @@
+{
+  "id": "RV_finial",
+  "src": "raw/rongwan_village/exports/RV_finial.glb",
+  "provider": "Hyper3D Rodin + Rongwan Blender workshop",
+  "tris": 24000,
+  "bytes": 5391972,
+  "sha256": "3ae80eb87c5cfb3704f87387de94df5146155aa8fca2e4a6f161040bd05388f8",
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 2048,
+  "godot_size_m_xyz": [
+    0.284,
+    0.8,
+    0.62
+  ]
+}

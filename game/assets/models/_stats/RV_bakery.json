@@ -1,0 +1,16 @@
+{
+  "id": "RV_bakery",
+  "src": "raw/rongwan_village/exports/RV_bakery.glb",
+  "provider": "Hyper3D Rodin + Rongwan Blender workshop",
+  "tris": 84758,
+  "bytes": 5792268,
+  "sha256": "e5b5d708c05ef75de7345317df6d99708313270c401e8ca49d741e70909dea08",
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1254,
+  "godot_size_m_xyz": [
+    4.6712,
+    8.14,
+    7.75
+  ]
+}

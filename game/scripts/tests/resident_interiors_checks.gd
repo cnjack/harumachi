@@ -59,7 +59,7 @@ func run() -> void:
 		var address: Dictionary=ResidentPlaces.HOMES[who];var door_spec: Dictionary=ResidentPlaces.SPECS[address.room]
 		var actual_door: Vector3=Vector3.INF
 		for building: Node in main.world.get_children():
-			if not building is Node3D or building.get_meta("model_id","")!="H03" or (building as Node3D).position.distance_to(address.building_at)>.05:continue
+			if not building is Node3D or building.get_meta("model_id","")!="RV_garden" or (building as Node3D).position.distance_to(address.building_at)>.05:continue
 			for mesh: MeshInstance3D in WorldBuilder.find_meshes(building):
 				if str(mesh.name).begins_with("DoorFrame_1"):
 					actual_door=mesh.global_transform*mesh.get_aabb().get_center();break

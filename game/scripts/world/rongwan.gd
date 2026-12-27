@@ -13,6 +13,14 @@ const GARDENS := [
 	# stems must clear the whole festival layout when seen from above.
 	[2.6, 28.4, 1.08], [10.4, 29.1, 1.37], [-10.1, 28.8, 1.23],
 	[23.7, 21.31, .93], [35.4, -23.7, 1.35],
+	# Leave a full arcade in front of each door. Plant in the deep side
+	# courts and the north ends of the neighbours' plots.
+	[-41.3,-17.72,1.37],[-31.04,-17.61,1.17],[-28.41,-19.22,1.44],
+	[-19.62,-19.82,1.20],[-16.44,-17.97,.88],[-7.91,-18.67,1.43],
+	[-5.61,-16.92,1.04],[5.91,-18.41,1.45],[18.42,-18.03,1.22],
+	[-30.94,-2.82,1.24],[-15.3,-3.94,1.23],[26.88,-3.61,1.18],
+	[36.67,-4.1,1.4],[33.68,38.61,1.22],[10.93,38.81,1.28],
+	[24.83,55.62,1.09],[11.56,55.9,1.39],[34.64,72.83,1.42],[12.13,72.49,.96],
 ]
 
 static func grow(world: WorldBuilder, tree: Node3D) -> void:
@@ -93,36 +101,46 @@ static func gardens(world: WorldBuilder) -> void:
 				plant.add_child(body)
 
 const FACADES := {
-	"S01": ["榕湾小卖部", .279],
-	"S05": ["榕湾邮局", .272],
-	"S06": ["村活动室", .206],
+	"S01": "榕湾小卖部", "S02": "阿松的面包店", "S03": "缅桂花坊",
+	"S08": "竹街杂货铺", "S05": "榕湾邮局", "S06": "村活动室", "RV_library":"榕湾小阅览室",
+}
+# Hook points under the actual verandas, in local x, height and distance from
+# centre. The top loop of each bamboo shade is .671 m above its tassel.
+const SHADE_HOOK := {
+	"S01":Vector3(2.52,2.62,3.51), "S02":Vector3(1.48,2.62,3.51),
+	"S03":Vector3(2.25,3.39,3.81), "S08":Vector3(2.69,2.63,3.57),
+	"S05":Vector3(3.94,3.79,4.44), "S06":Vector3(2.84,4.25,5.06),
+	"RV_library":Vector3(1.91,3.40,2.00), "RV_photo":Vector3(2.69,2.52,3.72)
 }
 
-## Reuse each actual board's position, even on the south row facing north.
-## Retain marketplace displays with their independent opening-hour controls.
-static func letter(building: Node3D, id: String) -> void:
-	if not FACADES.has(id): return
-	if id == "S05": postal_emblem(building)
-	for part in WorldBuilder.find_meshes(building):
-		if not str(part.name).begins_with("Lettering_") or "__display" in part.name: continue
-		var board: AABB = (building.global_transform.affine_inverse() * part.global_transform) * part.get_aabb()
-		var point := board.get_center()
-		point.z = board.end.z + .002
-		var ink := ClearSignage.label(FACADES[id][0],point,0,FACADES[id][1],Color("ffdda2") if id == "S06" else Color("493424"))
-		ink.name = "RongwanName"
-		ink.shaded = true
-		building.add_child(ink)
-		part.hide()
-		break
-
-static func postal_emblem(building: Node3D) -> void:
-	var backing := ClearSignage.plate(building,"MailboxSign",Vector2(.91,.824),Vector3(3.155,3.22,3.895),0,Color("166454"))
-	var cream := PublicPlaceArt.matte(Color("ffe7a8"))
-	for s: int in [-1, 1]:
-		PublicPlaceArt.box(backing,"EnvelopeSide",Vector3(.032,.41,.021),Vector3(s*.305,0,.024),cream)
-		PublicPlaceArt.box(backing,"EnvelopeEdge",Vector3(.625,.032,.021),Vector3(0,s*.19,.024),cream)
-		var flap := PublicPlaceArt.box(backing,"EnvelopeFold",Vector3(.371,.032,.023),Vector3(s*.151,.074,.03),cream)
-		flap.rotation.z = s*.592
+static func letter(world: WorldBuilder, building: Node3D, address: String) -> void:
+	if SHADE_HOOK.has(address):
+		var hook: Vector3 = SHADE_HOOK[address]
+		for d in [-1,1]:
+			var lamp := world.spawn("RV_shade",Vector3(d*hook.x,hook.y-.671,hook.z),0,0,building)
+			if lamp: lamp.name = "BasketLamp_%s"%d
+	if address=="S06":
+		# A two-tone album on the veranda rail, accessible even on the
+		# day when the centre doorway is reserved for a quest pickup.
+		var easel := ClearSignage.plate(building,"AlbumOak",Vector2(1.56,.87),Vector3(4.28,1.21,5.186),0,Color("774435"))
+		for sign_x in [-.63,.63]:
+			ClearSignage.plate(easel,"Upright",Vector2(.106,1.68),Vector3(sign_x,-.37,-.05),0.,Color("754e39"))
+		var page := ClearSignage.plate(easel,"AlbumPage",Vector2(1.44,.76),Vector3(0,.0,.018),0,Color("ffdf97"))
+		page.add_child(ClearSignage.label("节 日 相 册",Vector3(0,.137,.018),0,.213,Color("653124")))
+		page.add_child(ClearSignage.label("泼水节  ·  篝火节",Vector3(0,-.164,.018),0,.136,Color("1a6155")))
+		for side in [-1,1]:
+			var bird := world.spawn("RV_finial",Vector3(side*2.5,.703,4.2),side*-42.,0,building,.80)
+			if bird: bird.name="CarvedPeafowl_%s"%side
+	if not FACADES.has(address): return
+	var board := building.find_child("Painted_fascia",true,false) as MeshInstance3D
+	if board == null:return
+	var bounds := board.transform * board.get_aabb()
+	var point := Vector3(0,bounds.position.y+.337,bounds.end.z+.004)
+	var ink := ClearSignage.label(FACADES[address],point,0,.325,Color("fff1bd"))
+	ink.name = "RongwanName"
+	ink.shaded = true
+	ClearSignage.fit(ink,Vector2(bounds.size.x-.98,.51))
+	building.add_child(ink)
 
 static func light_lantern(lamp: Node3D, ruby := false) -> void:
 	for basket in WorldBuilder.find_meshes(lamp):
@@ -155,3 +173,97 @@ static func path_lamp(world: WorldBuilder, lamp: Node3D) -> void:
 			bulb.set_meta("outdoor_energy_scale",.32)
 			lamp.add_child(bulb)
 			world.lamp_lights.append(bulb)
+
+static func street_prop(world: WorldBuilder, prop: Node3D, id: String) -> void:
+	if id == "RV_lamppost":
+		for direction in [-1,1]:
+			var pendant := world.spawn("RV_shade",Vector3(.434*direction,3.095,0),0,0,prop)
+			if not pendant: continue
+			for mesh in WorldBuilder.find_meshes(pendant):
+				var cover := mesh.get_active_material(0) as StandardMaterial3D
+				if not cover: continue
+				var lamp := cover.duplicate() as StandardMaterial3D
+				lamp.emission_enabled = true
+				lamp.emission = Color("ff9d41")
+				lamp.emission_energy_multiplier = 0.
+				mesh.set_surface_override_material(0,lamp)
+				world.garden_lamp_cores.append(lamp)
+	elif id == "RV_recycle":
+		for i in 3:
+			prop.add_child(ClearSignage.label(["可回收","厨余","其他"][i],Vector3((i-1)*.64,.584,.371),0,.097,Color("383326")))
+	else:
+		prop.add_child(ClearSignage.label("冰茶  ·  凉饮",Vector3(0,1.732,.425),0,.125,Color("ffeec1")))
+
+# A single double-sided surface per span. Both ends are tied to the actual
+# poles so moving a light or the end of the street cannot leave a loose end.
+static func _triangle(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, colour: Color) -> void:
+	st.set_color(colour)
+	st.add_vertex(a)
+	st.add_vertex(b)
+	st.add_vertex(c)
+
+static func _sag(a: Vector3, b: Vector3, t: float) -> Vector3:
+	return a.lerp(b,t) + Vector3.DOWN * (1.64 * t * (1. - t))
+
+static func _span(start: Vector3, end: Vector3, seed_index: int) -> MeshInstance3D:
+	var palette := [Color("d15642"), Color("efac3d"), Color("2a9787"), Color("fff1b7"), Color("df7140"), Color("266581")]
+	var count := floori(start.distance_to(end)/.64)
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var normal := (end-start).cross(Vector3.UP).normalized()
+	var cord := Color("643925")
+	for i in count:
+		var a := _sag(start,end,float(i)/count)
+		var b := _sag(start,end,float(i+1)/count)
+		var rise := Vector3.UP*.024
+		_triangle(st,a,b,b+rise,cord)
+		_triangle(st,a,b+rise,a+rise,cord)
+		_triangle(st,a,b,b+normal*.021,cord)
+		_triangle(st,a,b+normal*.021,a+normal*.021,cord)
+		if i == 0 or i == count-1: continue
+		var mid := (a+b)*.5
+		var wing := (b-a)*.29
+		var down := Vector3.DOWN*(.48 if i%3==0 else .36)+normal*(.065+.07*sin(i*2.2))
+		var tip := mid+down
+		var left := mid-wing
+		var right := mid+wing
+		var ridge := mid+down*.48+normal*.042
+		var colour: Color = palette[(i+seed_index*2)%palette.size()]
+		# A pale selvedge, two pleats and a woven gold tip.
+		var hem := down*.057
+		_triangle(st,left,right,right+hem,Color("f7daa0"))
+		_triangle(st,left,right+hem,left+hem,Color("f7daa0"))
+		_triangle(st,left+hem,right+hem,ridge,colour)
+		_triangle(st,ridge,left+hem,tip,colour.darkened(.09))
+		_triangle(st,ridge,right+hem,tip,colour.lightened(.06))
+		if i%3==0:
+			var thread := down*.17
+			_triangle(st,tip-wing*.10-down*.034,tip+wing*.10-down*.034,tip+thread,Color("ffc953"))
+	st.generate_normals()
+	var cloth := MeshInstance3D.new()
+	cloth.name = "WovenSpan_%d"%seed_index
+	cloth.mesh = st.commit()
+	var mat := StandardMaterial3D.new()
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	mat.vertex_color_use_as_albedo = true
+	mat.vertex_color_is_srgb = true
+	mat.roughness = 1.
+	cloth.material_override = mat
+	cloth.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_DOUBLE_SIDED
+	return cloth
+
+static func weave_street(world: WorldBuilder) -> void:
+	var poles: Array[Node3D] = []
+	var lamps: Array[Node3D] = []
+	for prop in world.get_children():
+		if prop.get_meta("model_id","")=="RV_pennant": poles.append(prop)
+		if prop.get_meta("model_id","")=="RV_lamppost" and prop.position.z<0: lamps.append(prop)
+	var group := Node3D.new()
+	group.name = "StreetWeaving"
+	world.add_child(group)
+	for i in mini(poles.size(),lamps.size()):
+		var start := poles[i].position+Vector3.UP*4.31
+		var end := lamps[i].position+Vector3.UP*4.02
+		var span := _span(Vector3.ZERO,end-start,i)
+		group.add_child(span)
+		span.position = start

@@ -29,7 +29,7 @@ static func build(world: WorldBuilder) -> void:
 		if tree:WorldBuilder.rest_on_terrain(tree,.008)
 	for index in 3:
 		var z: float=38+19*index
-		world.spawn("R08a",Vector3(17,0,z),90,2)
+		world.spawn("RV_lamppost",Vector3(17,0,z),90,2)
 		var light:=OmniLight3D.new();light.position=Vector3(17,2.5,z);light.omni_range=6;light.light_color=Color(1,.70,.39);light.light_energy=0
 		world.add_child(light);world.lamp_lights.append(light)
 

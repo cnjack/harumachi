@@ -1,6 +1,7 @@
 class_name Story
 extends Node
 const CONVERSATION = preload("res://scripts/story/neighbour_conversation.gd")
+const COMMUNITY_OPTIONS := ["走进社区工作间", "借大鼓，到庭院练一会儿", "借水槽和纸网，到庭院试试", "节日相册 · 泼水和围舞", "之后再来"]
 var personal_event_skipped := ""
 ## Everything the player can do with the world: prompts, dialogue, quest steps, shops, the
 ## market sequence and the ending. Rules and rewards stay in GameState; this node decides
@@ -74,8 +75,11 @@ func prompt_for(id: String) -> String:
 	var hp: Variant = homage.prompt(id)
 	if hp != null:
 		return str(hp)
+	if id=="festival_album":
+		if G.day==G.VILLAGE_FIRE_DAY and G.minute>=1140.: return "今晚的篝火节 · 围舞与拍鼓"
+		return "翻开节日相册 · 泼水节和篝火节"
 	if id == "center_door" and not lore.pending(id) and not G.at_step("Q04", "get_sign"):
-		return "社区工作间 · 借用活动用具"
+		return "社区工作间 · 借用活动用具 · 节日相册"
 	var workshop_prompt: Variant = workshop.prompt(id)
 	if workshop_prompt != null: return str(workshop_prompt)
 	var space_prompt: Variant = space.prompt(id)
@@ -1037,6 +1041,20 @@ func _i_taiko_drum() -> void:
 	world.lifecycle.end_practice("taiko", loan)
 
 
+func _i_festival_album() -> void:
+	var book: Dictionary = GameState.flags.get("village_album",{})
+	var water := "四月泼水节   ·   给三位街坊送祝福"
+	var drum := "七月篝火节   ·   拍鼓与围舞"
+	if GameState.day==GameState.VILLAGE_FIRE_DAY and GameState.minute>=1140.: drum="今晚的篝火节   ·   拍鼓与围舞"
+	if book.has("water"): water+="   ✓"
+	if book.has("bonfire"): drum+="   最佳 %d / 6"%int(book.bonfire.best)
+	var page := await ui.choose([water,drum,"合上相册"])
+	if page not in [0,1]: return
+	var album := preload("res://scripts/ui/festival_album.gd").new()
+	add_child(album)
+	album.begin(self,page==1)
+	await album.finished
+
 ## The existing community doorway is also the return point for portable activity gear.
 ## Quest pickups keep their direct route; ordinary visits can borrow one actual setup.
 func _i_festival_storage() -> void:
@@ -1045,7 +1063,10 @@ func _i_festival_storage() -> void:
 		elif lore.pending("center_door"): await lore.handle("center_door")
 		else: await _i_center_door()
 		return
-	var choice: int = await ui.choose(["走进社区工作间", "借大鼓，到庭院练一会儿", "借水槽和纸网，到庭院试试", "之后再来"])
+	var choice: int = await ui.choose(COMMUNITY_OPTIONS)
+	if choice==3:
+		await _i_festival_album()
+		return
 	if choice == 0:
 		await workshop.handle("center_door")
 		return

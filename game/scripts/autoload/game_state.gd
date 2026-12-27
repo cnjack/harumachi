@@ -973,6 +973,9 @@ func take_out(iid: String, n: int) -> bool:
 
 
 # ================================================================ calendar and festivals
+## The community bonfire does not replace an existing summer festival.
+const VILLAGE_FIRE_DAY := 16
+
 ## Day 1 is 7月4日 (a Thursday).
 static func date_of(d: int) -> Vector2i:
 	var m := 7

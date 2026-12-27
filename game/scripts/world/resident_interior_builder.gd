@@ -138,7 +138,8 @@ static func _outer(room: InteriorBuilder,wall: Material) -> void:
 	for bar: int in 3:PublicPlaceArt.box(room,"WindowLattice_%d"%bar,Vector3(.025,1.1,.05),Vector3(wx-width*.5+float(bar+1)*width*.25,1.7,-d*.5+.075),timber)
 	var view:=MeshInstance3D.new();view.name="SummerView";var quad:=QuadMesh.new();quad.size=Vector2(width,1.1);view.mesh=quad
 	view.position=Vector3(wx,1.7,-d*.5-.16);view.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	var painted:=ShaderMaterial.new();painted.shader=load("res://shaders/public_window_view.gdshader");painted.set_shader_parameter("view_tex",load(PublicPlaceArt.TEX+"summer_window_view.png"));view.material_override=painted;room.add_child(view)
+	view.material_override=PublicPlaceArt.window_view(quad.size)
+	room.add_child(view)
 	for side: float in [-1.0,1.0]:
 		var width_front: float=w*.5-.85
 		room._wall(Vector3(width_front,.60,.14),Vector3(side*(.85+width_front*.5),.30,d*.5+.07),wall)
@@ -160,11 +161,16 @@ static func _floor(room: InteriorBuilder,label: String,rect: Array,tint: Color) 
 		plane.size=Vector2(float(rect[2])-float(rect[0]),float(rect[3])-float(rect[1]));stone.mesh=plane;stone.material_override=PublicPlaceArt.matte(Color(.69,.72,.66))
 		stone.position=Vector3((float(rect[0])+float(rect[2]))*.5,.002,(float(rect[1])+float(rect[3]))*.5);stone.set_meta("floor_zone",label);room.add_child(stone);return
 	if room.kind=="home_haru" and label=="living":
-		var painted:=room.wb.house.floor_mat("tatami" if label=="living" else "genkan",rect)
-		painted.set_shader_parameter("house_origin",room.origin)
-		var panel:=MeshInstance3D.new();panel.name="Floor_"+label;var tatami_plane:=PlaneMesh.new()
-		tatami_plane.size=Vector2(float(rect[2])-float(rect[0]),float(rect[3])-float(rect[1]));panel.mesh=tatami_plane;panel.material_override=painted
-		panel.position=Vector3((float(rect[0])+float(rect[2]))*.5,.002,(float(rect[1])+float(rect[3]))*.5);panel.set_meta("floor_zone",label);room.add_child(panel)
+		var mat_size := Vector2(float(rect[2])-float(rect[0]),float(rect[3])-float(rect[1]))
+		var mat_plane := PlaneMesh.new()
+		mat_plane.size = mat_size
+		var panel := MeshInstance3D.new()
+		panel.name = "Floor_"+label
+		panel.mesh = mat_plane
+		panel.material_override = PublicPlaceArt.woven(mat_size,Color("d5ac77"),Color("256860"))
+		panel.position = Vector3((float(rect[0])+float(rect[2]))*.5,.002,(float(rect[1])+float(rect[3]))*.5)
+		panel.set_meta("floor_zone",label)
+		room.add_child(panel)
 		return
 	var mat:=ShaderMaterial.new();mat.shader=load("res://shaders/public_planks.gdshader")
 	mat.set_shader_parameter("grain_tex",load(PublicPlaceArt.TEX+"quiet_pine_grain.png"));mat.set_shader_parameter("room_origin",room.origin);mat.set_shader_parameter("tint",tint)

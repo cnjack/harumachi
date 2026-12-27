@@ -57,8 +57,8 @@ func _ready() -> void:
 	add_child(cs)
 	add_child(model_root)
 	ears=AudioListener3D.new();ears.name="PlayerEar";ears.position.y=1.5;add_child(ears);ears.make_current()
-	set_meta("audit_model", "CH_sora")
-	var ps := WorldBuilder.model_scene("CH_sora")
+	set_meta("audit_model", "RV_sora")
+	var ps := WorldBuilder.model_scene("RV_sora")
 	if ps:
 		model = ps.instantiate()
 	else:

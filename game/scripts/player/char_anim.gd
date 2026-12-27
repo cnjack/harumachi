@@ -38,18 +38,23 @@ func _init(model: Node) -> void:
 	if model == null:
 		return
 	_filter_materials(model)
-	HAND_TONE.apply(model)
 	ap = model.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	if ap == null or not ap.has_animation("walk") or not ap.has_animation("idle"):
 		ap = null
 		return
 	var rig := model.find_child("Rig", true, false)
+	var village := false
 	if rig and rig.has_meta("extras"):
 		var ex: Dictionary = rig.get_meta("extras")
+		village = ex.has("rig_task")
+		if village:
+			model.set_meta("village_rig",ex.rig_task)
+			model.set_meta("rongwan_wardrobe",ex.character_id)
 		walk_speed = float(ex.get("walk_speed", walk_speed))
 		run_speed = float(ex.get("run_speed", run_speed))
 		rebuilt_clips=(ex.get("locomotion_rebuild",{}) as Dictionary).get("rebuilt_clips",[])
-	for n in ["walk", "run", "idle", "tend", "talk", "dance"]:
+	if not village: HAND_TONE.apply(model)
+	for n in ["walk", "run", "idle", "tend", "talk", "dance", "happy", "sit", "circle", "beat"]:
 		if ap.has_animation(n):
 			ap.get_animation(n).loop_mode = Animation.LOOP_LINEAR
 	for n in ["wave", "bow", "look", "stretch", "cheer"]:
@@ -60,8 +65,9 @@ func _init(model: Node) -> void:
 	if natural!=null and str(natural.get("profile"))=="mio" and "walk" not in rebuilt_clips:walk_speed*=.85
 	clothing = CharacterClothing.attach(model)
 	_foot_support = FOOT_SUPPORT.attach(model as Node3D, ap)
-	APRON_SUPPORT.attach(model as Node3D, ap)
-	preload("res://scripts/characters/rongwan_cloth.gd").fit(model as Node3D)
+	if not village:
+		APRON_SUPPORT.attach(model as Node3D, ap)
+		preload("res://scripts/characters/rongwan_cloth.gd").fit(model as Node3D)
 	_go("idle", 1.0)
 	# desynchronise characters that share the same clips
 	ap.seek(randf() * ap.get_animation("idle").length, true)

@@ -1,0 +1,169 @@
+"""Fit the motion takes to each Rodin rig before export. No runtime pose overrides."""
+import numpy as np
+from scipy.spatial.transform import Rotation
+from scipy.optimize import brentq
+from cast import SIDES, align, norm, unit, mix
+
+
+def put(c,q,mats,joint,basis):
+    i = c.index[joint]
+    parent = c.r.parents[i]
+    local = mats[:,parent,:3,:3].transpose(0,2,1) @ basis if parent>=0 else basis
+    q[:,i] = Rotation.from_matrix(local).as_quat()
+
+
+def leg_planes(c,t,q,stand=False,lift=None):
+    # Preserve the provider's ankle path and toe roll. Keep each flexion
+    # plane forward, including at full extension, throughout the shoe flight.
+    m = c.joints(t,q)
+    for side,sign in SIDES:
+        i,j,k = [c.index[side+s] for s in ('UpLeg','Leg','Foot')]
+        hip,knee,heel = (m[:,idx,:3,3] for idx in (i,j,k))
+        a,b = norm(knee-hip),norm(heel-knee)
+        track = sign*heel[:,0]
+        heel[:,0] = sign*np.maximum(track,.066 if c.who=='mio' else .037)
+        if stand and c.who=='aoi':
+            heel[:,0] = sign*.081
+        if lift is not None:
+            heel[:,1] += lift[side]
+        axis = unit(heel-hip)
+        distance = np.minimum(norm(heel-hip), (a+b)*(.9987 if stand else .9995))
+        along = (a*a-b*b+distance**2)/(2.*distance)
+        pole = unit(np.array([0.,0.,1.])-axis*axis[:,2:3])
+        offset = np.sqrt(np.maximum(a*a-along*along,0.))
+        upper = along*axis+offset*pole
+        lower = axis*distance-upper
+        c.align_chain(t,q,side+'UpLeg',side+'Leg',upper.T)
+        c.align_chain(t,q,side+'Leg',side+'Foot',lower.T)
+        put(c,q,c.joints(t,q),side+'Foot',m[:,k,:3,:3])
+
+
+def level_shoulders(c,t,q,running):
+    # Remove excess lateral lean, preserving forward pitch and the yaw of
+    # each step. Work in deformation space, independent of bone roll.
+    for name in ('Spine2','Head'):
+        i = c.index[name]
+        m = c.joints(t,q)
+        now = m[:,i,:3,:3]
+        delta = now @ c.rest[i,:3,:3].T
+        # Keep the neck upright while twisting. A large tilt combined
+        # with yaw otherwise tips the spine to the side in model space.
+        z = delta[:,:,2]
+        # A shorter stride needs less axial twist to let the arms
+        # counterbalance the feet, particularly with a narrow shoulder span.
+        yaw_weight = .53 if running and c.who=='mio' else 1.
+        front = unit(z*np.array([yaw_weight,0,1]))
+        horizontal = np.cross([0,1,0],front)
+        lean = np.arctan2(-z[:,1],norm(z*np.array([1,0,1])).ravel())
+        # Bound lateral deviation of the up-vector even at peak yaw.
+        limit = (.034 if name=='Spine2' else .012)/np.maximum(abs(front[:,0]),.01)
+        tilt = np.clip(lean,-limit,limit)[:,None]
+        aim = front*np.cos(tilt)-np.array([0,1,0])*np.sin(tilt)
+        basis = np.stack((horizontal,np.cross(aim,horizontal),aim),axis=-1)
+        put(c,q,m,name,basis @ c.rest[i,:3,:3])
+    for side,_ in SIDES:
+        i = c.index[side+'Shoulder']
+        q[:,i] = mix(c.r.q[i],q[:,i],.24)
+
+
+def compact_arms(c,t,q,original):
+    # Same physical target as author_crossbody_running_style.py, with the
+    # Humanoid rest transforms and the actual timing of Rodin take 200.
+    m = c.joints(t,q)
+    ids = c.index
+    def p(name):
+        return m[:,ids[name],:3,3]
+    up = unit(p('Neck')-p('Hips'))
+    across = p('LeftArm')-p('RightArm')
+    right = unit(across-up*(across*up).sum(-1,keepdims=True))
+    forward = np.cross(right,up)
+    chest = p('Spine2')
+    for side,s in SIDES:
+        a,b,d = [ids[side+k] for k in ('Arm','ForeArm','Hand')]
+        old = original[:,b,:3,3]-original[:,a,:3,3]
+        swing = np.arctan2(old[:,2],-old[:,1])
+        stride = -p(side+'Foot')[:,2]
+        weight = .8 if c.skirt else .46
+        phase = (1-weight)*(swing-swing.min())/np.ptp(swing)+weight*(stride-stride.min())/np.ptp(stride)
+        phase = ((phase-phase.min())/np.ptp(phase))[:,None]
+        if c.skirt:
+            # A shorter skirted stride dwells a little longer at the end
+            # of the forward swing. Ease the shoulder into that reversal.
+            phase = phase+.7*phase**3*(1-phase)
+        # Forward elbow near the waist, forearm turned across the chest.
+        target = 94.5
+        high = np.deg2rad(16)
+        yaw = np.deg2rad(49)
+        flat = unit(forward*np.array([1,0,1]))
+        outward = np.cross([0,1,0],flat)
+        raised = np.cos(high)*(np.cos(yaw)*flat-s*np.sin(yaw)*outward)+np.array([0,np.sin(high),0])
+        front = []
+        for j in range(len(t)):
+            def bearing(lift):
+                return unit(-up[j]-s*.144*right[j]+lift*forward[j])
+            pitch = brentq(lambda f: bearing(f)@raised[j]-np.cos(np.deg2rad(target)),-3,3)
+            front.append(bearing(pitch))
+        back = unit(-up+s*.255*right-.61*forward)
+        rear = unit(s*.31*right-.64*up+.60*forward)
+        upper = unit(back*(1.-phase)+np.asarray(front)*phase)
+        preferred = unit(rear*(1.-phase)+raised*phase)
+        perp = unit(preferred-upper*(upper*preferred).sum(-1,keepdims=True))
+        flex = np.deg2rad(87.5+(target-87.5)*phase)
+        lower = upper*np.cos(flex)+perp*np.sin(flex)
+        c.align_chain(t,q,side+'Arm',side+'ForeArm',upper.T)
+        c.align_chain(t,q,side+'ForeArm',side+'Hand',lower.T)
+        # Keep the original closed fingers. Aim the whole metacarpal plane
+        # slightly inward instead of bending the wrist toward the shoulder.
+        final = c.joints(t,q)
+        wrist = final[:,d,:3,3]
+        tips = [ids[side+'Hand'+f+'1'] for f in ('Index','Middle','Ring','Pinky')]
+        palm = final[:,tips][:,:,:3,3].mean(1)-wrist
+        inward = unit(chest-wrist-lower*((chest-wrist)*lower).sum(-1,keepdims=True))
+        put(c,q,final,side+'Hand',align(palm,lower+.087*inward)@final[:,d,:3,:3])
+
+
+def skirt_step(c,times,t,q):
+    # Reducing the stride for the long skirt also reduces knee flexion. At
+    # transfer, the trailing shoe was staying down as the new heel landed.
+    # Measure the two deformed soles, preserving foot pitch and stride. Lift
+    # only the lower ankle and solve the knee again for a smooth handover.
+    ids, coeff = c.sole
+    mats = c.joints(t,q)[:,ids] @ c.inverse[ids]
+    heights = mats[:,:,1,:].reshape(len(t),-1) @ coeff
+    soles = {}
+    for side,_ in SIDES:
+        bones = [c.index[side+name] for name in ('Foot','ToeBase')]
+        verts = c.shoe_vertices
+        weight = (c.weights[verts]*np.isin(c.ids[verts],bones)).sum(1)
+        soles[side] = heights[:,weight>.35].min(1)
+    phase = times/times[-1]
+    swing = .034*np.sin(2*np.pi*phase)**3
+    correction = swing-(soles['Right']-soles['Left'])
+    leg_planes(c,t,q,lift={'Left':np.maximum(-correction,0.),
+                           'Right':np.maximum(correction,0.)})
+
+
+def refine(c,name,times,t,q):
+    original = c.joints(t,q)
+    leg_planes(c,t,q)
+    if c.who=='mio' and name=='walk':
+        skirt_step(c,times,t,q)
+    level_shoulders(c,t,q,name=="run")
+    if name=='run':
+        compact_arms(c,t,q,original)
+    else:
+        # Keep hands clear of the shirt even as the torso levels.
+        for side,sign in SIDES:
+            upper = original[:,c.index[side+'ForeArm'],:3,3]-original[:,c.index[side+'Arm'],:3,3]
+            upper[:,0] = sign*np.maximum(.047,upper[:,0]*sign)
+            c.align_chain(t,q,side+'Arm',side+'ForeArm',upper.T)
+    return dense(times,t,q)
+
+
+def dense(times,t,q):
+    # Check the curved shoe path between stock frames at 120 Hz.
+    n = 4*(len(times)-1)
+    frame = np.arange(n+1)/4
+    i = np.minimum(frame.astype(int),len(times)-2)
+    f = (frame-i)[:,None,None]
+    return np.linspace(0.,times[-1],n+1),t[i]+(t[i+1]-t[i])*f,mix(q[i],q[i+1],f)

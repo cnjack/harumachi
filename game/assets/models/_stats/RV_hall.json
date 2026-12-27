@@ -1,0 +1,16 @@
+{
+  "id": "RV_hall",
+  "src": "raw/rongwan_village/exports/RV_hall.glb",
+  "provider": "Hyper3D Rodin + Rongwan Blender workshop",
+  "tris": 164364,
+  "bytes": 9795728,
+  "sha256": "491f2e2aa0dcbbdf37aa915918c48dda1784cf3fd03a6f5cf72aa4dbde15cc05",
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1254,
+  "godot_size_m_xyz": [
+    12.9,
+    8.481,
+    13.97
+  ]
+}

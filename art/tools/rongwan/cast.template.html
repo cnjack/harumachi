@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>榕下等你 · 七人动作册</title>
+<!-- {{license}} -->
+<style>
+:root{--pine:#174c46;--ink:#163f39;--soft:#58776e;--rule:#c8d6c8;--paper:#fcfaef;--red:#a53921;--song:"Songti SC","STSong","Noto Serif CJK SC",serif}
+*{box-sizing:border-box}html{background:var(--paper);color:var(--ink);font:15px/1.55 "PingFang SC","Microsoft Yahei",sans-serif}
+body,p,h1,h2{margin:0}a{color:var(--pine);text-underline-offset:4px}a:hover{color:var(--red)}
+button,select{appearance:none;background:none;font:inherit;border:0;color:inherit;cursor:pointer;padding:0}
+button:focus-visible,input:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid #cb5430;outline-offset:2px}
+main{display:grid;grid-template-columns:1fr clamp(350px,31vw,454px);min-height:100svh}
+#stage{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 40%,#fffbdf 0%,#e9eedc 43%,#c8e0d2 96%);overflow:hidden}
+#stage:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,#214f4205,#214f4205 1px,transparent 1px,transparent 5px);pointer-events:none}
+#screen{position:relative;flex:auto;min-height:0}
+canvas{width:100%;height:100%;position:absolute;inset:0;display:block;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+#mark{position:absolute;left:30px;top:26px;font:600 21px/1.15 var(--song);letter-spacing:.1em;pointer-events:none;display:flex;gap:12px;align-items:center}
+#mark b{background:var(--red);color:var(--paper);font-size:14px;padding:7px 4px;writing-mode:vertical-rl}
+#mark small{display:block;color:var(--soft);font:12px/2.1 "PingFang SC",sans-serif}
+.views{position:absolute;right:26px;top:29px;display:flex;gap:14px}
+.views button{font-size:14px;border-bottom:1px solid var(--soft)}
+.views button:hover,.views button[aria-pressed=true]{color:var(--red);border-color:currentColor}
+#hint{position:absolute;inset:auto auto 18px 32px;color:#426b61;letter-spacing:.07em;font-size:13px;pointer-events:none}
+#info{position:absolute;top:45%;left:5%;right:5%;text-align:center;color:var(--pine);background:#fcfaefed;padding:12px}
+.strip{position:relative;padding:0 clamp(16px,3vw,56px) 24px}
+.transport{border-top:1px solid #8bb0a4;padding-top:16px;display:flex;align-items:center;gap:16px}
+#play{width:40px;height:40px;border-radius:50%;background:var(--pine);color:white;display:grid;place-items:center}
+#play svg{width:20px;height:20px;fill:currentColor}#play:hover{background:#21675d}
+#action{font-weight:600;min-width:3em}
+input[type=range]{accent-color:var(--red);flex:1;min-width:50px;cursor:ew-resize}
+#elapsed,#rate{font:13px/1.5 "SF Mono",Menlo,monospace;font-variant-numeric:tabular-nums}
+#rate{padding:3px 4px;min-width:45px;border:1px solid #799787;border-radius:4px}
+#people{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:17px auto 0;max-width:760px}
+#people button{display:flex;flex-direction:column;align-items:center;gap:3px;color:#3d6256;font-size:14px}
+#people img{width:clamp(44px,4.8vw,69px);border-radius:50%;aspect-ratio:1;object-fit:cover;object-position:center top;display:block;background:#fff9e291;box-shadow:0 0 0 1px #99b1a6;transition:transform .16s ease}
+#people button:hover img{transform:translateY(-3px)}
+#people [aria-pressed=true]{color:var(--red);font-weight:600}
+#people [aria-pressed=true] img{box-shadow:0 0 0 2px #ffefc2,0 0 0 4px var(--red);background:#f4d9a8}
+aside{position:relative;padding:clamp(25px,4vh,56px) clamp(24px,2.5vw,44px) 24px;display:flex;flex-direction:column;border-left:1px solid var(--rule)}
+.band{height:12px;margin-bottom:24px;background:linear-gradient(135deg,var(--paper) 25%,transparent 25%,transparent 75%,var(--paper) 75%),linear-gradient(45deg,var(--paper) 25%,transparent 25%,transparent 75%,var(--paper) 75%),repeating-linear-gradient(90deg,#18584c 0 16px,#d77c35 16px 32px,#a4422b 32px 48px);background-size:16px 12px,16px 12px,48px 12px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+h1{font:700 42px/1.15 var(--song);letter-spacing:.08em}
+#figure{font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
+#description{min-height:3.25em;font-size:14px;margin:9px 0 0;line-height:1.65}
+section{margin-top:22px}h2{font:600 17px/1.4 var(--song);display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+h2 small{font:13px/1.3 "PingFang SC",sans-serif;color:var(--soft)}
+.moves{display:grid;gap:6px;grid-template-columns:repeat(4,minmax(0,1fr))}.moves.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.moves button{border:1px solid var(--rule);border-radius:4px;height:38px;font-size:14px}
+.moves button:hover{background:#ecf2e7;border-color:#85ac95}
+.moves button[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:#fffcef}
+footer{margin-top:auto;padding-top:24px;color:var(--soft);font-size:13px}
+#source{border-top:1px solid var(--rule);font-weight:500;color:var(--red);padding-top:14px}
+footer p{margin:6px 0 12px}footer a+a{margin-left:16px}
+@media(max-height:760px) and (min-width:761px){aside{padding-top:18px}.band{margin-bottom:12px}section{margin-top:14px}.moves button{height:34px}h1{font-size:36px}#people img{width:46px}.strip{padding-bottom:12px}.transport{padding-top:9px}footer{padding-top:14px}}
+@media(max-width:760px){
+ main{display:block}#stage{height:54svh;z-index:3;box-shadow:0 3px 20px #24443312}aside{display:block;padding:20px 20px 28px}#mark{top:14px;left:14px;font-size:15px;gap:6px}#mark small,#hint,.band{display:none}#mark b{font-size:11px}
+ .views{top:12px;right:12px;gap:9px}.views button{font-size:12px}.strip{padding:0 12px 8px}.transport{padding-top:7px;gap:8px}
+ #play{width:29px;height:29px}#play svg{width:15px;height:15px}#rate,#elapsed{font-size:11px}#rate{min-width:35px}
+ #action{min-width:2em;font-size:13px}#people{gap:0;margin-top:12px}#people img{width:min(9.4vw,46px)}#people button{font-size:12px;gap:4px}
+ h1{font-size:32px}#description{min-height:0;font-size:14px}section{margin-top:16px}.moves button{height:40px}h2{margin-bottom:7px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script type="importmap">{{imports}}</script>
+</head>
+<body>
+<main>
+<div id="stage">
+ <div id="screen">
+  <canvas tabindex="0" aria-label="三维角色，拖动旋转，滚轮缩放，左右键转身"></canvas>
+  <div id="mark"><b>榕湾</b><div>榕下等你<small>七人动作册</small></div></div>
+  <div class="views"><button id="front">正面</button><button id="back">背面</button><button id="bones" aria-pressed="false">骨骼</button><button id="spin" aria-pressed="false">环看</button></div>
+  <span id="hint">拖动旋转　·　滚轮缩放　·　空格暂停</span>
+  <div id="info" role="status">正在展开动作册…</div>
+ </div>
+ <div class="strip">
+   <div class="transport">
+     <button id="play" aria-label="暂停"></button>
+     <span id="action">站立</span>
+     <input id="seek" type="range" min="0" max="1000" value="0" aria-label="动作进度">
+     <output id="elapsed">0.00 / 0.00</output>
+     <button id="rate" aria-label="切换播放速度">1×</button>
+   </div>
+   <nav id="people" aria-label="切换人物"></nav>
+ </div>
+</div>
+<aside>
+ <div class="band"></div>
+ <header><h1 id="person">玉香</h1><span id="figure"></span></header>
+ <p id="description"></p>
+ <section><h2>节日<span></span><small>泼水节与篝火节</small></h2><div class="moves five" id="party"></div></section>
+ <section><h2>日常<small>手势与劳作</small></h2><div class="moves" id="daily"></div></section>
+ <section><h2>预置动作<small>Hyper3D · 按角色调整</small></h2><div class="moves five" id="stock"></div></section>
+ <footer>
+  <div id="source"></div>
+  <p>直接播放游戏里的角色文件。水花、象脚鼓和地面的高低变化，请到村活动室的「节日相册」里看。</p>
+  <a id="design" target="_blank" rel="noopener">人物生成 ↗</a><a id="rig" target="_blank" rel="noopener">骨骼与预置动作 ↗</a>
+ </footer>
+</aside>
+</main>
+{{models}}
+<script type="module">
+import * as T from 'three'
+import {GLTFLoader} from 'gltf'
+import {OrbitControls} from 'orbit'
+
+const people={{actors}}
+const el=id=>document.getElementById(id)
+const status=el('info')
+const names={idle:'站立',walk:'走路',run:'跑步',sit:'坐下',dance:'起舞',throw:'投掷',cast:'挥竿',happy:'欣喜',point:'指向',jump:'跳跃',collect:'捡拾',
+  wave:'招手',bow:'鞠躬',talk:'说话',look:'环顾',stretch:'伸展',cheer:'欢呼',tend:'照料',
+  scoop:'掬水',sprinkle:'轻洒',splash:'泼水',beat:'击鼓',circle:'踏步'}
+const groups={party:['scoop','sprinkle','splash','beat','circle'],daily:['wave','bow','talk','look','stretch','cheer','tend']}
+const bytes=text=>Uint8Array.fromBase64?Uint8Array.fromBase64(text):Uint8Array.from(atob(text),c=>c.charCodeAt(0))
+const press=(button,value)=>button.setAttribute('aria-pressed',String(value))
+const toggle=button=>{const v=button.getAttribute('aria-pressed')!=='true';press(button,v);return v}
+
+async function start(){
+  const canvas=document.querySelector('canvas')
+  const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true})
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.7))
+  renderer.shadowMap.enabled=true
+  renderer.shadowMap.type=T.PCFShadowMap
+  const scene=new T.Scene()
+  const camera=new T.OrthographicCamera(-1,1,1,-1,.04,60)
+  const orbit=new OrbitControls(camera,canvas)
+  orbit.minZoom=.55
+  orbit.maxZoom=5
+  orbit.maxPolarAngle=Math.PI*.525
+  orbit.minPolarAngle=.25
+  orbit.autoRotateSpeed=1.25
+  const sun=new T.DirectionalLight(0xfff2dd,1.82)
+  sun.position.set(-3,6,4)
+  sun.castShadow=true
+  Object.assign(sun.shadow.camera,{top:2.3,bottom:-1.9,left:-2.1,right:2.1,near:.25,far:14})
+  sun.shadow.mapSize.set(1024,1024)
+  sun.shadow.normalBias=.007
+  sun.shadow.bias=-.00025
+  const sky=new T.HemisphereLight(0xfff9e9,0xf7e6d6,1.85)
+  const rim=new T.DirectionalLight(0xffefd5,1.1)
+  rim.position.set(2,4,-3)
+  const floor=new T.Mesh(new T.PlaneGeometry(14,14),new T.ShadowMaterial({color:0x23473e,opacity:.18}))
+  floor.rotation.x=-Math.PI/2
+  floor.receiveShadow=true
+  scene.add(sun,sky,rim,floor)
+  const loader=new GLTFLoader()
+  let root,helper,mixer,track,active,motion='idle',token=0,speed=1
+  let playing=!matchMedia('(prefers-reduced-motion:reduce)').matches
+  function resize(){
+    const {width,height}=el('screen').getBoundingClientRect()
+    renderer.setSize(width,height,false)
+    const h=people[active]?.height||1.58
+    const extent=motion==='jump'?h*.52+.49:h*.595+.042
+    const half=Math.max(extent,.88*height/width)
+    Object.assign(camera,{left:-half*width/height,right:half*width/height,top:half,bottom:-half})
+    camera.updateProjectionMatrix()
+  }
+  function angle(rad){
+    press(el('spin'),false)
+    orbit.autoRotate=false
+    const height=(people[active]?.height||1.58)*.51
+    camera.position.set(Math.sin(rad)*4,height+.34,Math.cos(rad)*4)
+    orbit.target.set(0,height,0)
+    camera.zoom=1
+    resize()
+    orbit.update()
+  }
+  angle(.14)
+  new ResizeObserver(resize).observe(el('screen'))
+  el('front').onclick=()=>angle(0)
+  el('back').onclick=()=>angle(Math.PI)
+  el('spin').onclick=()=>{orbit.autoRotate=toggle(el('spin'))}
+  el('bones').onclick=()=>{
+    const enabled=toggle(el('bones'))
+    if(helper)helper.visible=enabled
+  }
+  function controls(){
+    const label=playing?'暂停':'播放'
+    el('play').setAttribute('aria-label',label)
+    el('play').innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(playing?'M5 4H10V20H5ZM14 4H19V20H14Z':'M6 3L21 12L6 21Z')+'"/></svg>'
+  }
+  el('play').onclick=()=>{playing=!playing;controls()}
+  el('rate').onclick=()=>{
+    speed=({1:.5,.5:.25,.25:1.5,1.5:1})[speed]
+    el('rate').textContent=speed+'×'
+  }
+  el('seek').oninput=()=>{
+    if(!track)return
+    playing=false
+    controls()
+    track.time=Math.min(.999999,+el('seek').value/1000)*track.getClip().duration
+    mixer.update(0)
+    updateTime()
+  }
+  function updateTime(){
+    const seconds=track.getClip().duration
+    el('elapsed').textContent=track.time.toFixed(2)+' / '+seconds.toFixed(2)
+    el('seek').value=Math.round(track.time/seconds*1000)
+  }
+  function move(name){
+    if(!active)return
+    const clip=T.AnimationClip.findByName(root.animations,name)
+    if(!clip)return
+    motion=name
+    mixer.stopAllAction()
+    track=mixer.clipAction(clip).reset().play()
+    mixer.update(0)
+    el('action').textContent=names[name]
+    const preset=people[active].presets[name]
+    el('source').textContent=names[name]+'　/　'+(preset?'Rodin · '+preset:'榕湾编排 · '+name)
+    for(const button of document.querySelectorAll('[data-move]'))press(button,button.dataset.move===name)
+    updateTime()
+    resize()
+  }
+  function loadActions(person){
+    groups.stock=Object.keys(names).filter(name=>Object.hasOwn(person.presets,name))
+    for(const [id,moves] of Object.entries(groups)){
+      el(id).replaceChildren()
+      for(const key of moves){
+        const b=document.createElement('button')
+        b.textContent=names[key];b.dataset.move=key
+        b.onclick=()=>move(key)
+        el(id).appendChild(b)
+      }
+    }
+  }
+  function dispose(node){
+    node.removeFromParent()
+    node.traverse(o=>{
+      o.skeleton?.dispose()
+      o.geometry?.dispose()
+      o.material?.map?.source?.data?.close?.()
+      o.material?.map?.dispose()
+      o.material?.dispose()
+    })
+  }
+  async function choose(key){
+    const current=++token
+    const person=people[key]
+    status.hidden=false
+    status.textContent='正在读取'+person.name+'的动作…'
+    const file=await loader.parseAsync(bytes(el('glb-'+key).textContent).buffer,'')
+    if(current!==token){dispose(file.scene);return}
+    if(root){
+      mixer.stopAllAction()
+      mixer.uncacheRoot(root)
+      dispose(root)
+      dispose(helper)
+    }
+    active=key
+    root=file.scene
+    root.animations=file.animations
+    let joints=0
+    root.traverse(o=>{
+      if(o.isSkinnedMesh){
+        o.castShadow=true
+        o.frustumCulled=false
+        joints=o.skeleton.bones.length
+      }
+    })
+    if(joints!==person.bones || file.animations.length!==22)throw Error('动作文件不完整')
+    scene.add(root)
+    helper=new T.SkeletonHelper(root)
+    helper.material.depthTest=false
+    helper.renderOrder=99
+    helper.visible=el('bones').getAttribute('aria-pressed')==='true'
+    scene.add(helper)
+    mixer=new T.AnimationMixer(root)
+    if(!file.animations.some(a=>a.name===motion))motion='idle'
+    loadActions(person)
+    move(motion)
+    const heightDelta=person.height*.51-orbit.target.y
+    orbit.target.y+=heightDelta
+    camera.position.y+=heightDelta
+    el('person').textContent=person.name
+    el('description').textContent=person.text
+    el('figure').textContent=Math.round(person.height*100)+' cm　/　'+joints+' 关节'
+    el('design').href=person.model
+    el('rig').href=person.rig
+    for(const button of el('people').children)press(button,button.dataset.person===key)
+    status.hidden=true
+    canvas.dataset.actor=key
+  }
+  for(const [key,person] of Object.entries(people)){
+    const b=document.createElement('button')
+    const portrait=new Image()
+    portrait.alt=''
+    portrait.src=person.portrait
+    b.append(portrait,person.name)
+    b.dataset.person=key
+    b.onclick=()=>choose(key).catch(report)
+    el('people').appendChild(b)
+  }
+  document.addEventListener('keydown',event=>{
+    if(event.code==='Space'&&!event.target.matches('button,input,a')){
+      event.preventDefault()
+      el('play').click()
+    }
+    if(event.target===canvas&&['ArrowLeft','ArrowRight'].includes(event.key)){
+      event.preventDefault()
+      angle(orbit.getAzimuthalAngle()+(event.key==='ArrowLeft'?-.22:.22))
+    }
+  })
+  controls()
+  await choose(Object.hasOwn(people,location.hash.slice(1))?location.hash.slice(1):'mio')
+  let previous=performance.now()
+  renderer.setAnimationLoop(now=>{
+    const dt=Math.min(.1,Math.max(0,(now-previous)/1000))
+    previous=now
+    if(playing&&track){mixer.update(dt*speed);updateTime()}
+    orbit.update(dt)
+    renderer.render(scene,camera)
+  })
+}
+function report(error){
+  status.hidden=false
+  status.textContent='未能打开角色。请用支持 WebGL 2 的浏览器查看，或检查模型文件。'
+  console.error(error)
+}
+start().catch(report)
+</script>
+</body>
+</html>

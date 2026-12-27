@@ -143,8 +143,10 @@ func refresh_clock() -> void:
 	if weather_icon:
 		weather_icon.texture = UITheme.icon_texture(ic)
 	if fest_label:
-		fest_label.visible = fid != ""
-		if fid != "":
+		fest_label.visible = fid != "" or G.day==G.VILLAGE_FIRE_DAY
+		if G.day==G.VILLAGE_FIRE_DAY:
+			fest_label.text = "今晚 19:00　村活动室 · 篝火节"
+		elif fid != "":
 			var f := G.festival(fid)
 			fest_label.text = "今天：%s %02d:%02d–%02d:%02d" % [f.name, int(f.start), int(fmod(float(f.start), 1.0) * 60), int(f.end), int(fmod(float(f.end), 1.0) * 60)]
 

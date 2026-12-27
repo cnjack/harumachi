@@ -243,7 +243,7 @@ static func capture_views(world: WorldBuilder) -> Dictionary:
 		["A16_planter_box", Vector3(-9.7, 0, -14.95), Vector3(-8.2, 1.1, -13.4), .3],
 		["P07", Vector3(14.4, 0, 21.4), Vector3(11.5, 2.1, 18.7), .7],
 		["P08", Vector3(16.0, 0, 15.2), Vector3(13.5, 1.8, 13.4), .85],
-		["H06", Vector3(15.4, 0, 1.0), Vector3(12.0, 2.2, -2.0), 1.05],
+		["RV_shed", Vector3(15.4, 0, 1.0), Vector3(12.0, 2.2, -2.0), 1.05],
 	]
 	for fixture: Array in town_fixtures:
 		_add_views(views, fixture[0], "town", fixture[1], fixture[2], fixture[1] + Vector3(0, fixture[3], 0))

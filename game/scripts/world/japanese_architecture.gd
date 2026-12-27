@@ -55,7 +55,7 @@ static func courtyard_coping(wall: MeshInstance3D, length: float, height: float)
 	for i in n:
 		var x0 := start + i * step_x
 		var x1 := x0 + step_x - 0.006
-		st.set_color(Color(0.23, 0.30, 0.41) * (0.97 if i % 3 == 0 else 1.0))
+		st.set_color(Color(0.29, 0.245, 0.216) * (0.97 if i % 3 == 0 else 1.0))
 		for j in profile.size() - 1:
 			var a := Vector3(x0, profile[j].y, profile[j].x)
 			var b := Vector3(x1, profile[j].y, profile[j].x)

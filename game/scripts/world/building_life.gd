@@ -29,13 +29,13 @@ static func add(building: Node3D, id: String) -> Dictionary:
 					cloth.set_shader_parameter("physical_anchor", true)
 					cloth.set_shader_parameter("cloth_top", 3.33)
 					cloth.set_shader_parameter("cloth_height", .98)
-				elif id == "H02" or id == "S08":
-					cloth.set_shader_parameter("physical_anchor", true)
-					cloth.set_shader_parameter("cloth_top", 4.03 if id == "H02" else 2.20)
-					cloth.set_shader_parameter("cloth_height", (0.68 if material_name.begins_with("cloth_towel") else 0.93) if id == "H02" else 1.01)
+				elif mesh_instance.name == "Veranda_weaving":
+					cloth.set_shader_parameter("physical_anchor",true)
+					cloth.set_shader_parameter("cloth_top",mesh_instance.get_aabb().end.y)
+					cloth.set_shader_parameter("cloth_height",.77)
 				mesh_instance.set_surface_override_material(surface, cloth)
 				cloth_count += 1
-			elif material_name == "lamp" or (id.begins_with("H") and (material_name == "glass" or material_name.begins_with("Tenant_curtain"))):
+			elif material_name in ["lamp","Hyper3D_Craft_shade"] or (id.begins_with("H") and (material_name == "glass" or material_name.begins_with("Tenant_curtain"))):
 				source.emission_enabled = true
 				source.emission = Color(1.0, 0.73, 0.39)
 				lamps.append(source)

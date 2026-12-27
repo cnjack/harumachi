@@ -1,0 +1,16 @@
+{
+  "id": "RV_pennant",
+  "src": "raw/rongwan_village/exports/RV_pennant.glb",
+  "provider": "Rongwan Blender workshop",
+  "tris": 2434,
+  "bytes": 1512588,
+  "sha256": "e1240a6cd6ee17b577f7382318231996e68c1d256bfc2b07faa9a6c06953feb9",
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1254,
+  "godot_size_m_xyz": [
+    1.2,
+    4.54,
+    0.361
+  ]
+}

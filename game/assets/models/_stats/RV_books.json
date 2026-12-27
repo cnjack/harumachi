@@ -1,0 +1,16 @@
+{
+  "id": "RV_books",
+  "src": "raw/rongwan_village/exports/RV_books.glb",
+  "provider": "Rongwan Blender workshop",
+  "tris": 3232,
+  "bytes": 3569212,
+  "sha256": "9efd7bad0cca44f2fd91bf31601a6729ae5e5ee799d5868c842cc95120c20c37",
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1254,
+  "godot_size_m_xyz": [
+    1.8042,
+    2.5797,
+    1.1382
+  ]
+}

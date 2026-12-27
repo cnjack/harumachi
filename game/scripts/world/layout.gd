@@ -12,41 +12,48 @@ const STREET_Z := -11.0
 const STREET_HALF := 3.0
 const ROOM_ORIGIN := Vector3(0, 0, 400)
 
+## The old service keys locate stock, hours, interior displays and camera
+## anchors. The physical model id is always the one listed in BUILDINGS.
+const ADDRESS := {
+	"RV_store":"S01", "RV_bakery":"S02", "RV_flowers":"S03", "RV_weaving":"S08",
+	"RV_post":"S05", "RV_hall":"S06", "RV_rental":"H02"
+}
+
 ## [model_id, x, z, yaw, collide(0 none / 1 box / 2 small box)]
 const BUILDINGS := [
 	# north row
-	["S01", -36.0, -19.3, 0, 1],
-	["S02", -24.0, -19.3, 0, 1],     # bakery (Ren)
-	["S03", -12.0, -19.7, 0, 1],     # florist (shop: flower pot)
-	["S08", 0.0, -19.8, 0, 1],       # zakka shop (shop: bunting / lantern)
-	["S05", 12.5, -20.3, 0, 1],      # post office
-	["H02", 25.5, -18.4, 0, 1],      # apartment
-	["M05_residential", 33.3, -16.9, 0, 1],
-	["M01_timber_machiya", 38.2, -16.8, 0, 1],
+	["RV_store", -36.0, -19.3, 0, 1],
+	["RV_bakery", -24.0, -19.3, 0, 1],     # bakery (Ren)
+	["RV_flowers", -12.0, -19.7, 0, 1],     # florist (shop: flower pot)
+	["RV_weaving", 0.0, -19.8, 0, 1],       # zakka shop (shop: bunting / lantern)
+	["RV_post", 12.5, -20.3, 0, 1],      # post office
+	["RV_rental", 25.5, -18.4, 0, 1],      # apartment
+	["RV_granary", 33.3, -16.9, 0, 1],
+	["RV_stilt", 38.2, -16.8, 0, 1],
 	# south row (face north)
-	["H03", -35.0, -3.0, 180, 1],
-	["S06", -23.2, -0.1, 180, 1],    # community centre (event sign)
+	["RV_library", -35.0, -3.0, 180, 1],
+	["RV_hall", -23.2, -0.1, 180, 1],    # community centre (event sign)
 	# lane, east side (face west)
 	["Y03_stilt_home", 26.8, 5.5, -90, 1],      # player's house
-	["H03", 24.9, 16.0, -90, 1],
-	["M03_gable_house", 24.2, 26.5, -90, 1],
-	["H04", 32.0, -3.9, 180, 1],     # garden gate on the street's south side, east of the lane
+	["RV_garden", 24.9, 16.0, -90, 1],
+	["RV_photo", 24.2, 26.5, -90, 1],
+	["RV_gate", 32.0, -3.9, 180, 1],     # garden gate on the street's south side, east of the lane
 	# South residential street, with independent plots on both sides.
-	["H03", 28.4, 43.0, -90, 1],
+	["RV_garden", 28.4, 43.0, -90, 1],
 	["Y03_stilt_home", 6.4, 43.0, 90, 1],
 	["Y03_stilt_home", 28.4, 60.0, -90, 1],
-	["M05_residential", 6.4, 60.0, 90, 1],
-	["M05_residential", 28.4, 77.0, -90, 1],
-	["H03", 6.4, 77.0, 90, 1],
+	["RV_granary", 6.4, 60.0, 90, 1],
+	["RV_granary", 28.4, 77.0, -90, 1],
+	["RV_garden", 6.4, 77.0, 90, 1],
 ]
 
 const PROPS := [
 	# street furniture
 	["R06", -43.0, -4.6, 180, 1],
-	["R08a", -31.0, -6.0, 180, 2], ["R08a", -16.5, -6.0, 180, 2], ["R08a", 8.0, -6.0, 180, 2],
-	["R08a", 30.0, -6.0, 180, 2], ["R08a", 17.8, 3.0, 90, 2], ["R08a", 17.8, 20.0, 90, 2],
-	["M07_power_pole", -30.0, -14.9, 0, 2], ["M07_power_pole", -6.0, -14.9, 0, 2], ["M07_power_pole", 18.5, -14.9, 0, 2],
-	["A10_vending_machine", 5.9, -15.95, 0, 1],
+	["RV_lamppost", -31.0, -6.0, 180, 2], ["RV_lamppost", -16.5, -6.0, 180, 2], ["RV_lamppost", 8.0, -6.0, 180, 2],
+	["RV_lamppost", 30.0, -6.0, 180, 2], ["RV_lamppost", 17.8, 3.0, 90, 2], ["RV_lamppost", 17.8, 20.0, 90, 2],
+	["RV_pennant", -30.0, -14.9, 0, 2], ["RV_pennant", -6.0, -14.9, 0, 2], ["RV_pennant", 18.5, -14.9, 0, 2],
+	["RV_tea", 5.9, -15.95, 0, 1],
 	["A11_bicycle", 19.2, -15.9, 12, 0],
 	["A13_chalkboard", 9.5, -14.8, -15, 2],   # v0.7.2: was next to the bakery's bread cart; its baked soba-shop sign read wrong there
 	["A16_planter_box", -14.3, -14.95, 0, 2], ["A16_planter_box", -9.7, -14.95, 0, 2],
@@ -55,10 +62,10 @@ const PROPS := [
 	["Y04_postbox", 21.86, 1.4, -90, 2],     # mailbox at the player's gate (v0.7.3: off the wall end)
 	["R09", 22.6, -6.2, -90, 2],     # direction sign at the lane mouth
 	# The old end bollards are removed; the lane continues to South Town.       # chain bollards closing the lane end
-	["H05", -30.0, -21.9, 0, 0],     # bicycle shelter tucked between shops
+	["RV_cycle", -30.0, -21.9, 0, 0],     # bicycle shelter tucked between shops
 	# courtyard
 	["P02", -8.5, -6.05, 180, 2],    # notice board (Mio): on the pavement, its back against the low wall
-	["P11", 4.0, -4.7, 180, 2],      # little free library
+	["RV_books", 4.0, -4.7, 180, 2],      # little free library
 	["R11", -1.0, -5.0, 180, 2],     # clock at the courtyard entrance
 	["P09", 2.0, 15.5, 180, 1],      # market stall
 	["P01", -9.8, 13.2, 90, 2],      # pergola
@@ -69,8 +76,8 @@ const PROPS := [
 	["P07", 14.4, 21.4, 0, 1],       # raised vegetable beds
 	["P08", 16.0, 15.2, -90, 1],     # potting bench
 	["P12", 9.0, 22.9, 0, 2],        # drinking tap (fill the can)
-	["R10", 3.4, 23.3, 180, 1],      # recycling station
-	["H06", 15.4, 1.0, -90, 1],      # garden shed
+	["RV_recycle", 3.4, 23.3, 180, 1],      # recycling station
+	["RV_shed", 15.4, 1.0, -90, 1],      # garden shed
 	["A12_bench", -2.0, 23.3, 180, 2],
 	["A16_planter_box", 11.0, -4.5, 180, 2], ["A16_planter_box", 14.6, -4.5, 180, 2],
 	["A15_potted_plant", -12.2, -4.3, 0, 2],
@@ -143,6 +150,7 @@ const POINTS := [
 	["planter", 12.0, 16.3, 0.5, 1.9],
 	["tap", 9.0, 22.1, 0.8, 1.8],
 	["center_door", -23.2, -6.0, 1.0, 2.4],
+	["festival_album", -27.48, -5.91, 1.12, 2.15],
 	["shop_florist", -12.0, -14.9, 1.0, 2.2],
 	["shop_zakka", 0.0, -14.9, 1.0, 2.2],
 	["bakery", -23.12, -14.9, 1.0, 1.6],
@@ -192,25 +200,25 @@ const AOI_SWING := Vector3(-8.85, 0, 1.35)
 
 ## NPC stations and walking routes.
 const NPC := {
-	"mio": {"name": "玉香", "model": "CH_mio", "prep": Vector3(-6.4, 0, -6.6), "prep_yaw": 20.0,
+	"mio": {"name": "玉香", "model": "RV_mio", "prep": Vector3(-6.4, 0, -6.6), "prep_yaw": 20.0,
 		"market": Vector3(-1.2, 0, 13.8), "market_yaw": 160.0,
 		"route": [Vector3(-3.0, 0, -6.2), Vector3(-2.2, 0, 8.0), Vector3(-1.2, 0, 13.8)]},
-	"ren": {"name": "阿松", "model": "CH_ren", "prep": Vector3(-22.3, 0, -14.4), "prep_yaw": 0.0,
+	"ren": {"name": "阿松", "model": "RV_ren", "prep": Vector3(-22.3, 0, -14.4), "prep_yaw": 0.0,
 		"market": Vector3(3.9, 0, 13.8), "market_yaw": 200.0,
 		"route_start": Vector3(-3.0, 0, -3.0),
 		"route": [Vector3(-2.0, 0, 9.0), Vector3(1.0, 0, 12.2), Vector3(3.9, 0, 13.8)]},
-	"haru": {"name": "春婆婆", "model": "CH_haru", "prep": Vector3(13.6, 0, 16.5), "prep_yaw": -120.0,
+	"haru": {"name": "春婆婆", "model": "RV_haru", "prep": Vector3(13.6, 0, 16.5), "prep_yaw": -120.0,
 		"market": Vector3(7.4, 0, 13.6), "market_yaw": 200.0,
 		"route": [Vector3(10.2, 0, 13.4), Vector3(7.4, 0, 13.6)]},
-	"tanaka": {"name": "岩伯", "model": "CH_tanaka", "prep": FarmBuilder.ORIGIN + Vector3(-10.3, 0, -5.2), "prep_yaw": 0.0,
+	"tanaka": {"name": "岩伯", "model": "RV_tanaka", "prep": FarmBuilder.ORIGIN + Vector3(-10.3, 0, -5.2), "prep_yaw": 0.0,
 		"market": Vector3(10.8, 0, 11.2), "market_yaw": 230.0,
 		"route_start": Vector3(16.2, 0, 8.6), "route": [Vector3(12.0, 0, 10.2), Vector3(10.8, 0, 11.2)]},
-	"aoi": {"name": "豆豆", "model": "CH_aoi", "prep": Vector3(12.2, 0, 18.2), "prep_yaw": -140.0,
+	"aoi": {"name": "豆豆", "model": "RV_aoi", "prep": Vector3(12.2, 0, 18.2), "prep_yaw": -140.0,
 		"market": Vector3(5.9, 0, 11.3), "market_yaw": 170.0,
 		"route_start": Vector3(10.6, 0, 16.0), "route": [Vector3(8.4, 0, 11.8), Vector3(5.9, 0, 11.3)]},
 	# v0.7.2: the general store's keeper stands behind her counter inside the shop (main.gd enter_interior
 	# force-places her via InteriorBuilder "store" keeper spot); outside interior hours she's out front.
-	"kazuko": {"name": "兰姨", "model": "CH_kazuko", "prep": Vector3(-35.2, 0, -14.4), "prep_yaw": 0.0,
+	"kazuko": {"name": "兰姨", "model": "RV_kazuko", "prep": Vector3(-35.2, 0, -14.4), "prep_yaw": 0.0,
 		"market": Vector3(-5.0, 0, 13.8), "market_yaw": 110.0,
 		"route_start": Vector3(-3.0, 0, -3.0), "route": [Vector3(-2.6, 0, 6.0), Vector3(-3.4, 0, 11.4), Vector3(-5.0, 0, 13.8)]},
 }

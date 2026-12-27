@@ -396,10 +396,11 @@ def path_lamp():
     export('Y09_path_lamp')
 
 
-house()
-postbox()
-rest()
-market()
-lamp()
-flower()
-path_lamp()
+if __name__ == "__main__":
+    house()
+    postbox()
+    rest()
+    market()
+    lamp()
+    flower()
+    path_lamp()

@@ -1,0 +1,16 @@
+{
+  "id": "RV_drum",
+  "src": "raw/rongwan_village/exports/RV_drum.glb",
+  "provider": "Hyper3D Rodin + Rongwan Blender workshop",
+  "tris": 16000,
+  "bytes": 1110976,
+  "sha256": "48428543acc009d3f554ed237a44db13714110e4de898f875e5559b388cde433",
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 2048,
+  "godot_size_m_xyz": [
+    0.436,
+    0.916,
+    0.45
+  ]
+}

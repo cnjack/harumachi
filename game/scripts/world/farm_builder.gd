@@ -210,7 +210,9 @@ func _field() -> void:
 
 
 func _buildings() -> void:
-	wb.spawn("F01_tool_shed", Vector3(-10.6, 0, -8.2), 0.0, 1, self, 1.0)
+	var shed_at := Vector3(-10.6, 0, -8.2)
+	var tool_shed := wb.spawn("F01_tool_shed", shed_at, 0.0, 1, self, 1.0)
+	wb.spawn("RV_canopy", Vector3.ZERO, 0.0, 0, tool_shed)
 	wb.spawn("F02_hand_pump", Vector3(-7.2, 0, -3.8), 0.0, 1, self, 1.0)
 	wb.spawn("F03_compost_bin", Vector3(-13.9, 0, -4.9), 20.0, 1, self, 1.0)
 	wb.spawn("F06_veggie_stand", Vector3(6.5, 0, 2.9), 180.0, 1, self, 1.0)

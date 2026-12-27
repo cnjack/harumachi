@@ -4,7 +4,9 @@
 
 <img src="game/assets/ui/title_keyart.jpg" alt="榕湾寨的夏天" width="100%">
 
-2026-12-27　林川回乡的四段序章、三段往事、七位角色的服装和头像已接入游戏。榕树院有了悬在空中的细根和已经扎进土里的支柱根。读完奶奶的信，再回树下看看。2923 项独占全量和解压应用的 211 项夏季演示通过。见[选址、制作与验收](docs/game-design/YUNNAN.md)和[本机新旧对照与独白试听](evidence/yunnan_20261227/index.html)。
+2026-12-27　主街和巷子里的 17 处街屋、谷仓和院门已换新。七位居民重新建模和绑定，玉香不再背挎包。村活动室门廊有一本节日相册，按 E 可以同街坊互泼祝福，也能敲象脚鼓、围着篝火跳舞。单独运行的 2979 项功能回归和解压应用的 211 项夏季演示通过。
+
+[竹街与节日的制作记录](docs/game-design/RONGWAN_VILLAGE.md) · [本机新旧对照](evidence/rongwan_village_20261227/index.html) · [七人 3D 动作册](evidence/rongwan_village_20261227/cast.html) · [回乡故事和组合榕树](docs/game-design/YUNNAN.md)
 
 <details>
 <summary>此前的开发记录与当时的游戏名称</summary>

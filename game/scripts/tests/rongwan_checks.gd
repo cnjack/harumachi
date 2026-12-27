@@ -69,16 +69,20 @@ func run() -> void:
 	check("the new stage and three hanging cloth charms are in the market lifecycle",market.has_node("Y06_market_stage/Night_market_weaving") and hanging == 3,str(hanging))
 	for who: String in ["mio","sora","ren","haru","kazuko","tanaka","aoi"]:
 		var model: Node3D = main.player.model if who=="sora" else main.npcs[who].model
-		var painted := false
-		for part in WorldBuilder.find_meshes(model):
-			var fmt: int = part.mesh.surface_get_format(0)
-			if fmt & Mesh.ARRAY_FORMAT_TEX_UV2 and fmt & Mesh.ARRAY_FORMAT_COLOR:
-				painted = painted or part.get_active_material(0) is ShaderMaterial
-		check(who+" uses a dyed, rigged model with a cloth UV set",painted and model.get_meta("rongwan_wardrobe","")==who)
-	var clip := main.npcs.mio.model.find_child("Frangipani",true,false) as MeshInstance3D
-	check("the flower is an actual head-bound mesh",clip!=null and clip.skin!=null and clip.mesh.get_faces().size()>900)
+		var meshes := WorldBuilder.find_meshes(model)
+		var part: MeshInstance3D = meshes[0]
+		var sk := model.find_child("Skeleton3D",true,false) as Skeleton3D
+		var skin_format: int = Mesh.ARRAY_FORMAT_TEX_UV | Mesh.ARRAY_FORMAT_BONES | Mesh.ARRAY_FORMAT_WEIGHTS
+		var painted := part.get_active_material(0) as StandardMaterial3D
+		var good := meshes.size()==1 and part.mesh.get_surface_count()==1 and part.skin != null and part.skin.get_bind_count()==52 and sk.get_bone_count()==52
+		good = good and part.mesh.surface_get_format(0)&skin_format == skin_format and painted != null and painted.albedo_texture != null
+		check(who+" has one textured, weighted Agentic body",good and model.get_meta("rongwan_wardrobe","")==who and model.has_meta("village_rig"))
+		if who=="mio": verify_flower(part,sk)
 	if OS.get_cmdline_user_args().has("--only=rongwan"):
+		var fixture := preload("res://scripts/tests/wardrobe_fixture.gd").new()
+		fixture.mount(main,["mio"])
 		await skirt_sweep()
+		fixture.restore()
 	await main.story._i_mailbox()
 	check("the letter from Yuxiang disappears when the key is collected, before the closet opens",not letter.visible and GameState.at_step("Q00","enter_home") and GameState.count("house_key")==1 and not Progress.found("col_letter"))
 	GameState.advance("Q00","enter_home")
@@ -101,6 +105,35 @@ func run() -> void:
 	world.set_indoor_look(room.indoor,room.public)
 	world.update_time(GameState.minute,GameState.weather,true)
 	await t.frames(3)
+
+func verify_flower(part: MeshInstance3D, sk: Skeleton3D) -> void:
+	# The new flower belongs to the actual head surface. Check the golden
+	# centre and the off-white petals on the player's left temple in bind space.
+	var image := Image.new()
+	image.load_png_from_buffer(FileAccess.get_file_as_bytes("res://assets/models/RV_mio_Dai_mio.png"))
+	var surface := part.mesh.surface_get_arrays(0)
+	var points: PackedVector3Array = surface[Mesh.ARRAY_VERTEX]
+	var uv: PackedVector2Array = surface[Mesh.ARRAY_TEX_UV]
+	var bones: PackedInt32Array = surface[Mesh.ARRAY_BONES]
+	var weights: PackedFloat32Array = surface[Mesh.ARRAY_WEIGHTS]
+	var head := LivingPose.bone(sk,"head")
+	var coloured := 0
+	var petals := 0
+	var joint := -1
+	for k in part.skin.get_bind_count():
+		if sk.find_bone(part.skin.get_bind_name(k))==head or part.skin.get_bind_bone(k)==head: joint = k
+	if not image.is_empty():
+		for i in points.size():
+			var v := points[i]
+			if v.x < .07 or v.y < 1.43 or v.y > 1.49 or v.z < .04: continue
+			var tone := image.get_pixelv(Vector2i(uv[i]*Vector2(image.get_size())))
+			var weight := 0.
+			for j in 4:
+				if bones[4*i+j]==joint: weight+=weights[4*i+j]
+			if weight<.94: continue
+			if tone.r8>185 and tone.g8>135 and tone.b8<tone.g8-.23*tone.r8: coloured+=1
+			if tone.r8>220 and tone.g8>195 and tone.b8>165: petals+=1
+	check("the flower centre and petals are textured on the moving head",joint>=0 and coloured>80 and petals>40,"%d gold, %d ivory"%[coloured,petals])
 
 func skirt_sweep() -> void:
 	var actor: NPC = main.npcs.mio
@@ -187,7 +220,7 @@ func verify_ground(world: WorldBuilder, tree: Node3D) -> void:
 	world.update_time(1250,"sunny",true)
 	for core in lamps: evening.append(core.emission_energy_multiplier)
 	world.update_time(600,"sunny",true)
-	check("the three cane path lamps turn on at dusk",lamps.size()==3 and daylight.max()<.02 and evening.min()>.3,"day=%s evening=%s"%[daylight,evening])
+	check("the three path lamps and nine pairs of basket lanterns turn on at dusk",lamps.size()==3+9*2 and daylight.max()<.02 and evening.min()>.3,"day=%s evening=%s"%[daylight,evening])
 
 func layout_view(tree: Node3D) -> void:
 	var layout: PlacementSystem = main.placement

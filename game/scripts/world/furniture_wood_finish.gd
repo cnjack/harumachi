@@ -19,7 +19,7 @@ const ATLAS_IDS: Array[String] = ["J01_kitchen_counter", "J03_dining_set", "J07_
 static var _parts: Dictionary = {}
 
 static func apply(root: Node3D, id: String) -> void:
-	if root == null:
+	if root == null or id.begins_with("RV_"):
 		return
 	var count: int = 0
 	for mesh: MeshInstance3D in WorldBuilder.find_meshes(root):

@@ -29,7 +29,7 @@ func _volume(node: Node3D) -> float:
 	return absf(total)
 
 func run() -> void:
-	var baseline_path := "res://assets/models/_stats/_window_apertures.json"
+	var baseline_path := "res://assets/models/_stats/_village_aperture.json"
 	for argument in OS.get_cmdline_user_args():
 		if argument.begins_with("--aperture-report="):
 			baseline_path = argument.substr(18)
@@ -37,11 +37,12 @@ func run() -> void:
 	var fresh := true
 	for id: String in ["S01", "S02", "S03", "S05", "S08"]:
 		var metric: Dictionary = report.get("models", {}).get(id, {})
-		fresh = fresh and float(FileAccess.get_modified_time("res://assets/models/%s.glb" % id)) <= float(metric.get("source_mtime", 0)) + 5.0
+		var model_id: String = str(Layout.ADDRESS.find_key(id))
+		fresh = fresh and FileAccess.get_sha256("res://assets/models/%s.glb" % model_id) == metric.get("sha256","")
 	check("eight exported facade openings have a fresh physical aperture survey", fresh and report.get("windows", {}).size() == 8 and bool(report.get("passed", false)), str(report.get("windows", {})))
 	var buildings: Dictionary = {}
 	for child: Node in main.world.get_children():
-		var id := str(child.get_meta("model_id", ""))
+		var id := str(child.get_meta("street_address", ""))
 		if ShopWindows.WINDOWS.has(id):
 			buildings[id] = child
 	for id: String in ShopWindows.WINDOWS:
@@ -73,7 +74,7 @@ func run() -> void:
 	check("no near tree image cards remain in town", cards.is_empty(), "cards %d" % cards.size())
 	var tree_types := ["T02_summer_tree", "T03_round_ginkgo", "T04_slender_cedar"]
 	check("near forest has three different generated tree shapes", tree_types.all(func(id: String): return trees.filter(func(tree: Node3D): return tree.get_meta("model_id", "") == id).size() >= 6))
-	var cucumber_models: Array[Node] = (buildings["S01"] as Node3D).find_children("Pixal_whole_cucumbers_*", "MeshInstance3D", true, false)
+	var cucumber_models: Array[Node] = (buildings["S01"] as Node3D).find_children("Fruit_Pixal_whole_cucumbers_*", "MeshInstance3D", true, false)
 	check("store's cucumber bins contain two actual generated whole-cucumber crates", cucumber_models.size() == 2 and cucumber_models.all(func(node: Node): return _volume(node as Node3D) > .0001))
 	var stock := {"S01":["W02_grocer_shelf","W09_rice_sacks","W10_bottle_crate"],"S02":["W07_pastry_tray","W08_baguette_basket","W12_cedar_tray"],"S03":["W01_flower_buckets","W04_sunflower_pot","W05_hydrangea_pot","W06_lily_vase"],"S05":["I03_bookshelf","I08_boxes"],"S08":["W11_ceramic_set","J05_dish_cabinet"]}
 	var complete_stock := true

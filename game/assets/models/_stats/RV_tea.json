@@ -1,0 +1,16 @@
+{
+  "id": "RV_tea",
+  "src": "raw/rongwan_village/exports/RV_tea.glb",
+  "provider": "Rongwan Blender workshop",
+  "tris": 5816,
+  "bytes": 3719708,
+  "sha256": "29fec27eb2abd0deede480e91020a19020ff8ad47ad2b42f27bb69336b135ed6",
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1254,
+  "godot_size_m_xyz": [
+    1.436,
+    2.5385,
+    1.104
+  ]
+}

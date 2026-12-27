@@ -430,6 +430,9 @@ func _process_pose() -> void:
  if model==null or animation==null or not model.is_visible_in_tree():return
  var clip: String=animation.current_animation
  var sk: Skeleton3D=get_skeleton()
+ # The Rodin clips already include posture, hand clearance and leg tracks.
+ # Phase matching, transition timing and terrain support remain shared.
+ if model.has_meta("village_rig"):return
  if profile=="tanaka" and not bool(source_foundation.get("tanaka_arm",false)):_tanaka_arm_clearance(sk,clip)
  if clip=="run":
   _relaxed_running_arms(sk)

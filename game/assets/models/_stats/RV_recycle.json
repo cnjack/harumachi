@@ -1,0 +1,16 @@
+{
+  "id": "RV_recycle",
+  "src": "raw/rongwan_village/exports/RV_recycle.glb",
+  "provider": "Rongwan Blender workshop",
+  "tris": 3858,
+  "bytes": 3605336,
+  "sha256": "8b3b09f5afd31231a194d0ecf67cec4404ebd408b8e31f631951a81b17eac268",
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1254,
+  "godot_size_m_xyz": [
+    3.2912,
+    2.4554,
+    1.5726
+  ]
+}

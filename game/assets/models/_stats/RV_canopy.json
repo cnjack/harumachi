@@ -1,0 +1,16 @@
+{
+  "id": "RV_canopy",
+  "src": "raw/rongwan_village/exports/RV_canopy.glb",
+  "provider": "Rongwan Blender workshop",
+  "tris": 3242,
+  "bytes": 3552800,
+  "sha256": "91fd2d5a994bda23c3c96f8134ed62843f4ad51d117eb4271b441db46b694de5",
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1254,
+  "godot_size_m_xyz": [
+    3.1912,
+    3.4461,
+    3.151
+  ]
+}

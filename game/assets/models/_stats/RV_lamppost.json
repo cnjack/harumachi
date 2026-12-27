@@ -1,0 +1,16 @@
+{
+  "id": "RV_lamppost",
+  "src": "raw/rongwan_village/exports/RV_lamppost.glb",
+  "provider": "Rongwan Blender workshop",
+  "tris": 1808,
+  "bytes": 3076664,
+  "sha256": "84d6c2d626f3af2dcedfbe8674fd508f0839284689d64d708d8cb3ea4c4e7c3e",
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1254,
+  "godot_size_m_xyz": [
+    1.144,
+    4.5471,
+    0.6296
+  ]
+}

@@ -43,6 +43,8 @@ func run() -> void:
 	check("grass reuses seven vertices per blade without removing any triangle", indexed, JSON.stringify(measured))
 	var tufts: ArrayMesh = GrassField.mesh()
 	check("wildflower crossed quads preserve all corners while sharing identical vertices", mesh_signature(tufts) == str(reference.get("tufts", "")) and tufts.surface_get_array_len(0) == 8 and tufts.surface_get_array_index_len(0) == 12)
+	var fixture := preload("res://scripts/tests/wardrobe_fixture.gd").new()
+	fixture.mount(main, ["mio", "ren", "kazuko"])
 	var defaults := true
 	var explicitly_disabled: bool = OS.get_cmdline_user_args().has("--native-geometry=off")
 	for id: String in ["mio", "ren", "kazuko"]:
@@ -62,6 +64,7 @@ func run() -> void:
 	GameState.player_in_room = context.player_in_room
 	main.world.set_region(str(context.region))
 	main.world.set_indoor_look(bool(context.in_room))
+	fixture.restore()
 
 func _solve_snapshot(support: Node, use_native: bool) -> PackedByteArray:
 	support.set("native_geometry_enabled", use_native)

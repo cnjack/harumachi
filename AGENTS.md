@@ -4,13 +4,13 @@
 
 ## 这是什么
 
-《榕下等你》是中文单机乡村生活游戏，使用 Godot 4.8-dev7 开发快照，macOS 桌面键鼠操作。林川从昆明回到云南德宏虚构的榕湾寨，和邻居一起把停办十五年的榕下夜市办回来。取材、角色名与原代号对照见[榕湾寨](docs/game-design/YUNNAN.md)。原存档目录仍为「晴町日常」。仓库名、包路径、旧版网页和独立桌面伴侣沿用原名。
+《榕下等你》是中文单机乡村生活游戏，使用 Godot 4.8-dev7 开发快照，macOS 桌面键鼠操作。林川从昆明回到云南德宏虚构的榕湾寨，和邻居一起把停办十五年的榕下夜市办回来。取材和代号见[榕湾寨](docs/game-design/YUNNAN.md)，最新角色、建筑与节日见[竹街与节日](docs/game-design/RONGWAN_VILLAGE.md)。原存档目录仍为「晴町日常」。仓库名、包路径、旧版网页和独立桌面伴侣沿用原名。
 
 - 游戏工程：`game/`
 - 设计文档：`docs/game-design/`，入口 [README.md](docs/game-design/README.md)，当前事实集中在 [CURRENT_STATUS.md](docs/game-design/CURRENT_STATUS.md)
 - 素材源文件和工具：`art/`
 - 录像、截图、测试结果：`evidence/`
-- 桌面包 `builds/HareMachi.zip` 使用 Godot 4.8-dev7，榕湾寨交付见 `evidence/yunnan_20261227/delivery.json`。
+- 桌面包 `builds/HareMachi.zip` 使用 Godot 4.8-dev7，榕湾寨交付见 `evidence/rongwan_village_20261227/delivery.json`。
 - 官方网站与网页试玩：`site/`，说明在 `site/README.md`
 
 ## builds 只保留最新交付（2026-10-05）
@@ -45,7 +45,9 @@ PY=/Users/jack/.copilot/session-state/ca10e179-b441-4d77-b938-250cea2ee4c6/files
 BLENDER=/Applications/Blender.app/Contents/MacOS/Blender
 
 $GODOT --headless --path game --import                               # 加了素材或 class_name 之后必须先跑
-$GODOT --headless --path game res://scenes/tests.tscn -- --out=/tmp/t.json   # 全部测试（当前2923项，单独运行，套timeout）
+$GODOT --headless --path game res://scenes/tests.tscn -- --out=/tmp/t.json   # 全部测试（当前2979项，单独运行，套timeout）
+python3 tools/check_village.py   # 20处地块、七副独立骨架、70段预置、来源与成品摘要
+$GODOT --headless --audio-driver Dummy --path game res://scenes/tests.tscn -- --only=village # 56项，实按键、两场节日、存档、街屋和织饰
 $GODOT --headless --path game res://scenes/tests.tscn -- --only=rongwan # 38项，覆盖回信、榕树、布置视野、住宅、衣装和舞步
 $GODOT --headless --path game res://scenes/tests.tscn -- --only=lake-life # 30项，覆盖水面、路牌、公告栏、钓鱼、分食回访和面包店引导
 $GODOT --headless --path game res://scenes/tests.tscn -- --only=farm-fish-feedback # 16项：深色农场、原纹理、共享实例隔离、道路与游鱼推进/滑行
@@ -123,7 +125,7 @@ $GODOT --headless --path game --export-release "Windows Desktop" "$HARUMACHI_BUI
 
 ## 必须知道的坑
 
-- **引擎固定4.8-dev7**：精确版本`4.8.dev7.official.c971f93e7`，配置在`tools/godot-version.json`；优先运行`./tools/godot`，它会校验版本。不要依赖可能被自动更新的`/Applications/Godot.app`。`project.godot` features为"4.8"，导出模板为`4.8.dev7`。这是用户要求的开发快照迁移。当前榕湾寨 2923 项独占全量和解压应用的 211 项夏季演示通过。验收记录不能与历史4.7.2混用。
+- **引擎固定4.8-dev7**：精确版本`4.8.dev7.official.c971f93e7`，配置在`tools/godot-version.json`；优先运行`./tools/godot`，它会校验版本。不要依赖可能被自动更新的`/Applications/Godot.app`。`project.godot` features为"4.8"，导出模板为`4.8.dev7`。这是用户要求的开发快照迁移。当前榕湾寨版本单独运行的 2979 项功能回归和解压应用的 211 项夏季演示通过。验收记录不能与历史4.7.2混用。
 - **卡顿要查真实时钟和渲染帧**：未使用的晚会桌面不能随每个游戏分钟重扫三角面；桌面测量按实例、变换与来源缓存。只有玩家和跟随镜头启用物理插值，普通移动不能误清插值快照；传送与镜头snap须复位。见`docs/game-design/DESKTOP_STUTTER_20261008.md`。大榕树镜头球扫使用实测1.6万面独立代理，不能重新生成17万面可见树皮碰撞，见`docs/game-design/TREE_LOCOMOTION_20261012.md`。
 - **警告当错误**：推断成 Variant 的变量要写明类型（`var p: Vector3 = ...`）；同一个函数里变量不能重名（嵌套循环里也不行）；字典字面量不能有重复键；不要写叫 `_set` 的方法。
 - **画面与耗电**：默认均衡 60 帧，节能 30 帧；近处人物、源动画与足部支撑保持完整。暂停/后台/最小化为 30/10/5 帧，5 帧时必须保留 60 Hz 物理补算。不限帧性能对照使用 `--graphics-benchmark --benchmark-uncapped` 与 `tools/performance/power_compare.py`，不能把正常档位的限帧误判为性能退步；方法与边界见 `docs/game-design/POWER_PROFILES_20261024.md`。
@@ -150,7 +152,7 @@ $GODOT --headless --path game --export-release "Windows Desktop" "$HARUMACHI_BUI
 - 小镇、农园及湖边9张现有长椅由`OutdoorSeating`接入；湖畔有纪念册的座位按实际`HomageDisplay`位置偏向空侧，不能占住蓝羽书签彩蛋；原`farm_bench`复用已有点，普通休息必须让出有效花火节和错过花火后的剧情入口。坐姿切区、过夜、读档前清理，取消Tween不能留下等待中的协程；E/Esc起身先于暂停菜单。
 - 喝水和交接不再创建手持杯、手掌抓握或嘴部目标；杯子留在真实桌面/茶盘，咖啡完成后才扣库存，取消茶水不记作完成。不要按旧抓握断言恢复已移除的动作。
 - 钓鱼窗口3.6秒，短暂出界缓冲0.35秒；验证要覆盖350毫秒反应延迟及持续拉紧/不操作的失败，鱼种、奖励、扣饵和时间成本保持原规则。
-- `--daily-life-demo`、`--lake-demo`、`--seating-demo`与`--shots=<绝对路径>`可从标题或解压应用直接启动，使用独立`HARUMACHI_SAVE_DIR`，不与`--newgame`混用。该动作批次模型264件、配音436条；历史组合道具批次292件模型；当前榕湾寨批次303件模型、438段语音，整包结果见顶部最新交付。
+- `--daily-life-demo`、`--lake-demo`、`--seating-demo`与`--shots=<绝对路径>`可从标题或解压应用直接启动，使用独立`HARUMACHI_SAVE_DIR`，不与`--newgame`混用。该动作批次模型264件、配音436条；历史组合道具批次292件模型；当前榕湾寨工程含335件模型（含旧版回归素材）、438段语音，整包结果见顶部最新交付。
 
 ## 代码地图
 

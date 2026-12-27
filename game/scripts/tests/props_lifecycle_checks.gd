@@ -288,7 +288,7 @@ func _festival_loan_checks() -> void:
 	_moment(2, 8.0)
 	_life().end_practice("goldfish", overnight)
 	check("an interrupted loan cannot survive into the next game day", _games_stored())
-	main.ui.auto_choices = [3]
+	main.ui.auto_choices = [Story.COMMUNITY_OPTIONS.find("之后再来")]
 	await main.story._i_festival_storage()
 	check("declining the real community storage menu leaves every item stored", _games_stored())
 	var taiko_plays: int = int(GameState.mg_record("taiko").plays)
