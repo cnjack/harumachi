@@ -1,0 +1,16 @@
+{
+  "id": "CL_pumpkin",
+  "src": "raw/cropland/exports/CL_pumpkin.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 31000,
+  "sha256": "2c2260d6e5be2f47d025c47e357e2b2e098235e547781562f9ceda892479e3c0",
+  "bytes": 1394812,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    1.8814,
+    1.6694,
+    1.8988
+  ]
+}

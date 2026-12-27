@@ -192,10 +192,10 @@ func set_area(text: String) -> void:
 		area_label.text = text
 
 
-func set_prompt(text: String) -> void:
+func set_prompt(text: String,key:="E") -> void:
 	prompt_panel.visible = text != "" and dlg != null and not dlg.visible and modal == ""
 	if text != "":
-		prompt_label.text = "[E] " + text
+		prompt_label.text = "["+key+"] " + text
 
 
 func set_hud_visible(v: bool) -> void:
@@ -595,7 +595,8 @@ func open_fields(section: String="", index: int=0) -> void:
 	if section=="":
 		var at: Vector3=world_main.player.global_position
 		section="beds"
-		if Vector2(at.x,at.z).distance_to(VillageFood.COOP)<8.:section="hens"
+		if VillageTeam.near(at,VillageTeam.DESK) or VillageTeam.near(at,VillageTeam.PEN) or VillageTeam.approach(at)!="":section="team"
+		elif Vector2(at.x,at.z).distance_to(VillageFood.COOP)<8.:section="hens"
 		elif PondNets.near(at):section="pens"
 		elif RicePaddy.near(at) and not world_main.in_room:section="rice"
 		elif FieldOrders.near(at) and not TerraceGarden.near(at):section="market"

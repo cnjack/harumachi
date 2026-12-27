@@ -1,0 +1,16 @@
+{
+  "id": "CL_sickle",
+  "src": "raw/cropland/exports/CL_sickle.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 29000,
+  "sha256": "1ee09978717c254338ba4855b441927e27a7ce4e22c44402b304b0456e049527",
+  "bytes": 1417840,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    0.1573,
+    1.8997,
+    0.4758
+  ]
+}

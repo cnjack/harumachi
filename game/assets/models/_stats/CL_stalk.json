@@ -1,0 +1,16 @@
+{
+  "id": "CL_stalk",
+  "src": "raw/cropland/exports/CL_stalk.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 46000,
+  "sha256": "8a2b05dff35291d08f4ffb2b51b79c58c8f43e8d646c8c50656e0ecdd2003735",
+  "bytes": 2119864,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    1.1206,
+    1.8993,
+    0.3273
+  ]
+}

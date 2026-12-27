@@ -16,9 +16,12 @@ const ANTENNA:=Vector3(0,.945,0)
 const FLOAT_SCALE:=Vector3(.091,.144,.091)
 static var models: Dictionary={}
 
+static func _id(key: String) -> String:
+	return key if key.begins_with("CL_") else "HW_"+key
+
 static func mesh(key: String) -> Mesh:
 	if not models.has(key):
-		var root:=WorldBuilder.model_scene("HW_"+key).instantiate() as Node3D
+		var root:=WorldBuilder.model_scene(_id(key)).instantiate() as Node3D
 		var parts:=WorldBuilder.find_meshes(root)
 		assert(parts.size()==1)
 		models[key]=parts.front().mesh
@@ -28,7 +31,7 @@ static func mesh(key: String) -> Mesh:
 static func item(parent: Node,key: String,at:=Vector3.ZERO,ratio:=1.,distance:=28.) -> MeshInstance3D:
 	var part:=MeshInstance3D.new()
 	part.mesh=mesh(key)
-	part.name="HW_"+key
+	part.name=_id(key)
 	part.set_meta("model_id",part.name)
 	part.position=at
 	part.scale=Vector3.ONE*ratio

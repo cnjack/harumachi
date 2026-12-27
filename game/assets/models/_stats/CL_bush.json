@@ -1,0 +1,16 @@
+{
+  "id": "CL_bush",
+  "src": "raw/cropland/exports/CL_bush.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 46000,
+  "sha256": "ad8a92af4266f51dc1ca10363142efe1bed6120cfd159dea3e4e8f14ec099384",
+  "bytes": 2835760,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    1.5075,
+    1.8985,
+    0.5611
+  ]
+}

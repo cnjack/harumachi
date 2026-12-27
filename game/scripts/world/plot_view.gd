@@ -1,6 +1,6 @@
 class_name PlotView
 extends Node3D
-## One planting plot: a raised soil bed (or the Q03 planter), weeds while it is wild, crop models
+## One planting plot: a walkable soil bed (or the Q03 planter), weeds while it is wild, crop models
 ## for the current growth stage, darker soil when watered today and a sparkle when it is ripe.
 ## refresh() is cheap and only rebuilds when the visible state actually changes.
 
@@ -41,11 +41,9 @@ func setup(world: WorldBuilder, plot_id: String, with_bed: bool = true, bed_scal
 	if soil_top >= 0.0:
 		top = soil_top
 	if with_bed:
-		bed = wb.spawn("F08_soil_plot", Vector3.ZERO, 0.0, 0, self)
+		bed = CropPlant.soil(self, Vector3.ZERO, bed_scale)
 		if bed:
-			bed.scale = Vector3(bed_scale, 0.6, bed_scale)
-			WorldBuilder.add_box_collider(bed, 0.92, WorldBuilder.L_SOLID)
-			top = WorldBuilder.local_aabb(bed).end.y * 0.6 * 0.82
+			top = .059
 			for mi in WorldBuilder.find_meshes(bed):
 				for si in mi.mesh.get_surface_count():
 					var m := mi.mesh.surface_get_material(si)
@@ -96,7 +94,7 @@ func refresh(force: bool = false) -> void:
 	var G := GameState
 	var p: Dictionary = G.plots.get(pid, {})
 	var st := G.plot_state(pid)
-	var key := "%s|%s|%s" % [st, p.get("crop", ""), p.get("water", false)]
+	var key := "%s|%s|%s|%s" % [st, p.get("crop", ""), p.get("water", false),p.get("regrown",false)]
 	if key == _key and not force:
 		return
 	_key = key
@@ -106,6 +104,7 @@ func refresh(force: bool = false) -> void:
 		soil_mats[i].albedo_color = soil_base[i] * (Color(0.66, 0.6, 0.58) if wet else Color(1, 1, 1))
 		soil_mats[i].roughness = 0.55 if wet else 1.0
 	for c in crops.get_children():
+		c.hide()
 		c.queue_free()
 	glow.visible = st == "ripe"
 	var cid: String = p.get("crop", "")
@@ -113,14 +112,18 @@ func refresh(force: bool = false) -> void:
 		return
 	var model: String = G.crop_def(cid).get("model", "")
 	var slots: Array = SLOTS.get(cid, [Vector2.ZERO])
-	if pid in TerraceGarden.BEDS and cid=="komatsuna":
+	if cid in CropPlant.PARTS:
+		slots=[Vector2.ZERO]
+		if st in ["ripe","growing"] and cid in ["carrot","onion","radish","wheat","sunflower"]:
+			slots=[Vector2(-.29,-.29),Vector2(.29,-.29),Vector2(-.29,.29),Vector2(.29,.29)]
+	if cid=="komatsuna":
 		# Plant nearer the furrow edges so a crouched worker can reach the stems.
 		slots=[Vector2(-.302,-.302),Vector2(.302,-.302),Vector2(-.302,.302),Vector2(.302,.302)]
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(pid + cid)
 	for s in slots:
 		var at := Vector3(s.x * inner * spread.x, 0, s.y * inner * spread.y)
-		if bed != null and (ModelDiversity.contains(model) or pid in TerraceGarden.BEDS):
+		if bed != null:
 			# The old estimate used the top of the wooden frame. Probe the
 			# actual ridged soil at this plant, once when its stage rebuilds.
 			var world_at: Vector3 = crops.global_transform * at
@@ -129,7 +132,10 @@ func refresh(force: bool = false) -> void:
 			if is_finite(soil_y):
 				at.y = soil_y - crops.global_position.y
 		var yaw := rng.randf_range(-40.0, 40.0)
-		if pid in TerraceGarden.BEDS and cid=="komatsuna" and st in ["growing","sprout","ripe"]:
+		if cid in CropPlant.PARTS and st in ["growing","ripe"]:
+			CropPlant.grow(crops,cid,at,st=="ripe",p.get("regrown",false))
+			continue
+		if cid=="komatsuna" and st in ["growing","sprout","ripe"]:
 			var large:=st=="ripe"
 			var crop:=FieldProps.item(crops,"greens" if large else "seedling",at)
 			var bounds:=crop.get_aabb()

@@ -94,7 +94,7 @@ func _watch(action: FieldAction,expected: String) -> void:
 	check(expected+" holds the imported handle with planted feet",stable and on_ground and shifted<.013 and photos>1,report)
 	check(expected+" returns to the same journal camera",phase>.85 and complete and book.pane.visible and main_cam.current and GameState.input_locked() and main.player.auto_move.is_zero_approx(),report)
 	if expected in ["drink","water"]:check(expected+" left hand braces below the base and the stream starts at the moving rose",nozzle<.004 and tilt>.24 and rim>.84,[nozzle,rim,tilt])
-	if expected in ["sow","pick"]:check(expected+" gives both knees clearance above the timber rim",spare>.079,spare)
+	if expected in ["sow","pick"]:check(expected+" keeps both knees clear of the planted row",spare>.079,spare)
 	if expected=="collect":
 		check("the same basket stays visible and upright through the approach and turn",on_rail and approach_frames>0,[on_rail,approach_frames])
 		check("the basket rests on the rail until fingers close around the handle",place_error<.005 and grasp_error<.043,[place_error,grasp_error])

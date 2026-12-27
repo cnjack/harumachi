@@ -92,16 +92,13 @@ func _ready() -> void:
 		var full_route:=SummerAutoplay.new(self)
 		var passed: bool=await full_route.run()
 		get_tree().call_group("spatial_audits", "finish")
-		Audio.silence()
-		get_tree().quit(0 if passed else 1)
+		await preload("res://scripts/tools/capture_shutdown.gd").finish(get_tree(), 0 if passed else 1)
 		return
 	await play()
 	await get_tree().create_timer(2.0).timeout
 	print("AUTOPLAY DONE  time=%.1fs  Q05=%s" % [G.play_time, G.qstate("Q05")])
 	get_tree().call_group("spatial_audits", "finish")
-	Audio.silence()
-	await get_tree().create_timer(0.1).timeout
-	get_tree().quit()
+	await preload("res://scripts/tools/capture_shutdown.gd").finish(get_tree())
 
 
 func shot(name: String) -> void:

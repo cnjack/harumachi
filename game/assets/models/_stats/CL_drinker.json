@@ -1,0 +1,16 @@
+{
+  "id": "CL_drinker",
+  "src": "raw/cropland/exports/CL_drinker.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 29500,
+  "sha256": "887e74b97696183083073d3955ed33906a849cdeed418ac01e552aca2b03969f",
+  "bytes": 1781992,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    1.8862,
+    1.6536,
+    1.8975
+  ]
+}

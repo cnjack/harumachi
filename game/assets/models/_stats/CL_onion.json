@@ -1,0 +1,16 @@
+{
+  "id": "CL_onion",
+  "src": "raw/cropland/exports/CL_onion.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 25000,
+  "sha256": "8fcf4a945d02dfc9bbc6bbac67ad876b75231bb0176c55e2725c10ddd80bfcaf",
+  "bytes": 1596444,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    0.9319,
+    1.907,
+    0.8419
+  ]
+}

@@ -618,7 +618,7 @@ func _build_planter() -> void:
 	for side in [-1,1]:
 		var base:=Vector3(side*.244,-.017,0.)
 		spawn("RS_vine",base,side*14,0,seedlings)
-		spawn("RS_tomato",base,side*14,0,tomatoes)
+	CropPlant.grow(tomatoes,"tomato",Vector3(0,-.017,0),true,false)
 	# after Q03 the planter becomes an ordinary plot ("court") with the same crops as the farm
 	court_plot = PlotView.new()
 	root.add_child(court_plot)

@@ -50,7 +50,9 @@ func _ready() -> void:
 	main.ui.instant = true
 	main.ui.auto_work_priority = true # this suite follows its declared work route; the topic-choice suite overrides it
 	await frames(10)
-	if OS.get_cmdline_user_args().has("--only=handwork"):
+	if OS.get_cmdline_user_args().has("--only=cropland"):
+		await load("res://scripts/tests/cropland_checks.gd").new().exercise(self)
+	elif OS.get_cmdline_user_args().has("--only=handwork"):
 		await load("res://scripts/tests/character_visual_checks.gd").new(self).fishing_pose_contract()
 		await load("res://scripts/tests/handwork_checks.gd").new().exercise(self)
 	elif OS.get_cmdline_user_args().has("--only=country"):
@@ -341,6 +343,7 @@ func _ready() -> void:
 		await load("res://scripts/tests/fields_checks.gd").new().run(self)
 		await load("res://scripts/tests/country_checks.gd").new().exercise(self)
 		await load("res://scripts/tests/handwork_checks.gd").new().exercise(self)
+		await load("res://scripts/tests/cropland_checks.gd").new().exercise(self)
 		await load("res://scripts/tests/mountain_checks.gd").new(self).run()
 		await load("res://scripts/tests/festival_album_checks.gd").new(self).run()
 		await load("res://scripts/tests/rongwan_checks.gd").new(self).run()
@@ -1374,7 +1377,10 @@ func v05_checks() -> void:
 	check("SHOP5", "buying seeds and flour at the store", G.count("seed_carrot") >= 2 and G.count("flour") >= 1 and G.coins == c0 - 2 * 18 - 20 and int(G.ledger.out) == out0 + 56)
 	check("SHOP5", "the copper can needs level 3", G.buy_block("can_copper") != "")
 	G.farm_xp = int(G.LEVELS[2])
+	check("SHOP5","coins and level alone cannot replace the upgrade materials",G.buy_block("can_copper")!="")
+	G.add_item("bamboo_tube",2,true)
 	G.buy_item("can_copper")
+	check("SHOP5","the workshop consumes both bamboo tubes",G.count("bamboo_tube")==0)
 	check("SHOP5", "the copper can holds 10", G.can_cap() == 10 and G.can_level == 1 and not G.shop_stock("store").has("can_copper"))
 	G.buy_item("up_bag30")
 	check("BAG", "the big backpack gives 30 slots", G.bag_cap == 30)

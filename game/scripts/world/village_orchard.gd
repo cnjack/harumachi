@@ -30,6 +30,7 @@ var _avoid: Array=[]
 var beds: Array[PlotView]=[]
 var channels: TerraceChannels
 var paddy: PaddyView
+var north: NorthFarm
 
 func build(world: WorldBuilder) -> void:
 	builder=world
@@ -38,6 +39,9 @@ func build(world: WorldBuilder) -> void:
 	_fields()
 	_terrace()
 	_stall()
+	north=NorthFarm.new()
+	add_child(north)
+	north.build(self)
 	_grove()
 	_herbs()
 	_yard()
@@ -109,6 +113,7 @@ func _lane() -> void:
 		for i in 3:
 			plant("orchid",pos+Vector3(.94*sin(i*1.8),0,.94*cos(i*1.8)),1.4*i,.92,42)
 	for j in 13:
+		if j in [1,10]:continue
 		plant("bamboo",Vector3(-48+j*6.98,-.014,-131.3+cos(j)*.93),float(j),1.12)
 
 func _pond() -> void:
@@ -237,7 +242,7 @@ func _terrace() -> void:
 		var pv:=PlotView.new()
 		add_child(pv)
 		pv.position=TerraceGarden.position(i)
-		pv.setup(builder,TerraceGarden.BEDS[i],true,1.25)
+		pv.setup(builder,TerraceGarden.BEDS[i],true,1.032)
 		beds.append(pv)
 	GameState.plots_changed.connect(_refresh_beds)
 	trail_sign("荷塘菜园",Vector3(16.67,0,-42.76),67.,1.75)
@@ -245,13 +250,6 @@ func _terrace() -> void:
 	channels=TerraceChannels.new()
 	add_child(channels)
 	channels.build(builder)
-	for x: float in [9.,12.2,15.4]:
-		for k in 2:
-			var foot:=Vector3(x+k*.91,-.057,-49.54)
-			repeat_model("stake",Transform3D(Basis.from_scale(Vector3(.85,.84,.85)),foot),35)
-		for height: float in [.34,.64]:
-			repeat_model("rail",Transform3D(Basis.from_scale(Vector3(.417,.79,.79)),Vector3(x+.455,height,-49.54)),35)
-	flush()
 
 func _stall() -> void:
 	var p:=Vector3(FieldOrders.STALL.x,0.,FieldOrders.STALL.y)
@@ -337,7 +335,7 @@ func _grove() -> void:
 	var ground:=GrassField.new()
 	ground.name="FieldMargins"
 	add_child(ground)
-	var lawn:=[[-51.,-134.,41.5,-25.41]]
+	var lawn:=[[-51.,-194.,41.5,-25.41]]
 	ground.lawn(lawn,_avoid,"lawn",2.7,4302,.002)
 	ground.scatter(lawn,.092,_avoid,GrassField.MIX_FLOWERS,Vector2(.21,.41),811,.002)
 

@@ -1,0 +1,16 @@
+{
+  "id": "CL_watermelon",
+  "src": "raw/cropland/exports/CL_watermelon.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 29500,
+  "sha256": "b91c5108ff1366f407bcb5b1e6c6831547207ac02da3fc7053bb5ec6fcf446fc",
+  "bytes": 1958856,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    1.8942,
+    1.2344,
+    1.2421
+  ]
+}

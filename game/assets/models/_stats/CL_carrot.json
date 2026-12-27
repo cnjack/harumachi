@@ -1,0 +1,16 @@
+{
+  "id": "CL_carrot",
+  "src": "raw/cropland/exports/CL_carrot.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 31000,
+  "sha256": "b3c407a9889b67346ed7381440001805008e55efacb74c84adb84203d39c5f42",
+  "bytes": 2135276,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    0.7945,
+    1.8986,
+    0.4261
+  ]
+}

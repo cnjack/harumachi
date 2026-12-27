@@ -1,0 +1,16 @@
+{
+  "id": "CL_desk",
+  "src": "raw/cropland/exports/CL_desk.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 56500,
+  "sha256": "2b76a2604b54830598eda4094e19320e4cc55fb5df6200f19823d6bc37b0f018",
+  "bytes": 3723968,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    1.8933,
+    1.9009,
+    1.5794
+  ]
+}

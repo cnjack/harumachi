@@ -25,6 +25,7 @@ func run(runner: Node) -> void:
 	GameState.new_game()
 	GameState.clock_paused=true
 	GameState.minute=615.
+	VillageTeam.card().stage=3
 	await t.frames(4)
 	t.check("HARVEST","double the village footprint",LakesideLayout.TOWN_BOUNDS.get_area()>=94.9*110.4*2-.01)
 	t.check("HARVEST","fivefold summit with walkable ground beyond the old fence",CloudTrail.BOUNDS.end.y-187>=5*17)

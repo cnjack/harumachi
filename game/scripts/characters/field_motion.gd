@@ -21,12 +21,13 @@ func prepare(action: String,prop: MeshInstance3D,goal: Vector3) -> void:
 	surface=get_skeleton().to_local(goal)
 	bind_hands()
 
-func _lower(depth: float,lean: float) -> void:
+func _lower(depth: float,lean: float,back:=0.) -> void:
 	var sk:=get_skeleton()
 	var feet:=[pose_of("foot.R"),pose_of("foot.L")]
 	var hips:=pose_of("hips")
-	hips.origin+=Vector3(0,-depth,(.306 if task in ["sow","pick","fert"] else -.25)*depth)
+	hips.origin+=Vector3(0,-depth,(.306 if task in ["sow","till","pick","fert"] else -.25)*depth)
 	if stem!=Vector3.INF:hips.origin.z+=.009*contact
+	hips.origin.z-=back
 	sk.set_bone_global_pose(joint("hips"),hips)
 	rotate_joint("Spine",Vector3.RIGHT,lean*.62)
 	rotate_joint("Spine1",Vector3.RIGHT,lean*.38)
@@ -73,7 +74,7 @@ func _dig(blend: float) -> void:
 		var carry:=smoothstep(.49,.838,phase)
 		var shoot:=stem.lerp(Vector3(.169,.936,.354),carry)
 		var palm:=Vector3(.225,.94,.175).lerp(shoot,reach)
-		var roll:=Basis(Vector3.RIGHT,.655*(1.-carry))
+		var roll:=Basis(Vector3.RIGHT,.968*(1.-carry))
 		grip("L",palm,roll.y,roll.z,blend,.37+.55*reach)
 		return
 	var knee:=pose_of("shin.L").origin
@@ -126,8 +127,12 @@ func _process_modification_with_delta(_delta: float) -> void:
 	var blend:=smoothstep(.0,.16,phase)*(1.-smoothstep(.84,1.,phase))
 	contact=smoothstep(.052,.353,phase)*(1.-smoothstep(.597,.953,phase))
 	match task:
-		"sow","pick","fert":
-			_lower((.39 if stem!=Vector3.INF else .31)*contact,(1.013 if stem!=Vector3.INF else .813)*contact)
+		"sow","till","pick","fert":
+			# The unfenced furrows are lower than a raised planter. Sit back
+			# into the crouch rather than extending the forearm past its reach.
+			var low:=1.-smoothstep(.078,.257,surface.y)
+			_lower(((.39 if stem!=Vector3.INF else .31)+.079*low)*contact,
+				((1.013 if stem!=Vector3.INF else .813)+.083*low)*contact)
 			_dig(blend)
 		"water","drink":
 			_lower(.047*contact,.082*contact)

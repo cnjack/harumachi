@@ -1,0 +1,16 @@
+{
+  "id": "CL_runner",
+  "src": "raw/cropland/exports/CL_runner.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 35000,
+  "sha256": "004ee99d65437e54a47684650a68b3d3e285a29e7a4e2759d153482078c049a9",
+  "bytes": 2035176,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    1.3991,
+    0.4435,
+    1.8979
+  ]
+}

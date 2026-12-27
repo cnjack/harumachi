@@ -953,13 +953,17 @@ func _portraits() -> void:
 
 func _verify_props(yard: VillageOrchard) -> void:
 	var tally: Dictionary={}
+	var pasture: Dictionary={}
 	for item: Node3D in yard.find_children("*","Node3D",true,false):
 		var id:=str(item.get_meta("model_id",""))
 		if not id.begins_with("FW_") or item.get_parent() is FieldAnimal:continue
 		var meshes:=WorldBuilder.find_meshes(item)
 		if meshes.size()==1 and meshes[0].mesh is ArrayMesh and meshes[0].mesh.surface_get_array_index_len(0)/3>=35000:
 			var local:=item.transform*WorldBuilder.local_aabb(item)
-			if absf(local.position.y)<.002:tally[id]=int(tally.get(id,0))+1
+			if absf(local.position.y)<.002:
+				var group:=pasture if item.global_position.z< -164. else tally
+				group[id]=int(group.get(id,0))+1
+	check("the valley has its own supported grain bowl and egg basket",pasture=={"FW_feed_basin":1,"FW_hen_nest":1},pasture)
 	check("Rodin feed and water bowls, nesting basket, compost box and both floats rest on their anchors",tally=={"FW_feed_basin":2,"FW_hen_nest":1,"FW_compost":1,"FW_net_float":2},tally)
 	var grouped:=0
 	for tag in yard.channels.labels:

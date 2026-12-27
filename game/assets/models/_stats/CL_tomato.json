@@ -1,0 +1,16 @@
+{
+  "id": "CL_tomato",
+  "src": "raw/cropland/exports/CL_tomato.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 23000,
+  "sha256": "30dbc4798e12386182bc938a7af2ac596579bf66edc741f41a9814c9b6206355",
+  "bytes": 1408796,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    1.5057,
+    1.8919,
+    1.4934
+  ]
+}

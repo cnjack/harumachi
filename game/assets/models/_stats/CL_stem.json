@@ -1,0 +1,16 @@
+{
+  "id": "CL_stem",
+  "src": "raw/cropland/exports/CL_stem.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 28000,
+  "sha256": "a006a33eeac7e01228d3ae03dd796c317f747ea0df9818d599b51a9e5b9470ec",
+  "bytes": 1556408,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    1.3477,
+    1.898,
+    0.3533
+  ]
+}

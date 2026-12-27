@@ -1,0 +1,16 @@
+{
+  "id": "CL_radish",
+  "src": "raw/cropland/exports/CL_radish.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 36000,
+  "sha256": "846e6739b0660895ed9e412a946e3936364b571fb94e449a8de8e72121d18780",
+  "bytes": 2132336,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    0.8894,
+    1.8966,
+    0.681
+  ]
+}

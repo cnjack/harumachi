@@ -1,0 +1,16 @@
+{
+  "id": "CL_corn",
+  "src": "raw/cropland/exports/CL_corn.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 37000,
+  "sha256": "c0ee15b23fef6e9d696a1592c31a5269ef743eeca3eea23ab5b7ee4b292dc818",
+  "bytes": 1886224,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    0.6381,
+    1.8654,
+    0.5268
+  ]
+}

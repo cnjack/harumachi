@@ -1,0 +1,16 @@
+{
+  "id": "CL_soil",
+  "src": "raw/cropland/exports/CL_soil.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 39500,
+  "sha256": "8b8fc027f05fa05be62088be4f426cbc30a9d1efa7a9e4fcb7572aaa386e26ae",
+  "bytes": 2938668,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    1.8805,
+    0.4174,
+    1.9149
+  ]
+}

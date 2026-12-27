@@ -1,0 +1,16 @@
+{
+  "id": "CL_cucumber",
+  "src": "raw/cropland/exports/CL_cucumber.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 26000,
+  "sha256": "d56f3ce7878146527d844b268759eec764a88ec05c9b1e312dec9e2d26f77b06",
+  "bytes": 1406256,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    0.3732,
+    1.8987,
+    0.4132
+  ]
+}

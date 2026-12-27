@@ -3,7 +3,7 @@ extends VBoxContainer
 ## One paper spread. Near a work site the right page offers actions; away
 ## from it the same page serves as the day's to-do list and map guide.
 const TABS:=[["beds","菜园","farm"],["pipes","引水","water_leaf"],["angling","鱼讯","fish"],
-	["hens","鸡舍","hen"],["pens","网箱","basket_net"],["rice","稻田","paddy_duck"],["market","菜篮","field_order"],["tasks","收成","level_badge"]]
+	["hens","鸡舍","hen"],["pens","网箱","basket_net"],["rice","稻田","paddy_duck"],["market","菜篮","field_order"],["tasks","收成","level_badge"],["team","村队",""]]
 const GOLD:=Color("a05a22")
 const INK:=Color("244e40")
 const DARK:=Color("315846")
@@ -38,6 +38,7 @@ var chosen_crop:="komatsuna"
 var selected_dish:="leaf_feast"
 var chosen_bait:="fishing_bait"
 var chosen_method:=0
+var counter:="plots"
 
 func setup(host: GameUI,box: PanelContainer,section: String,index: int) -> void:
 	ui=host
@@ -212,6 +213,7 @@ func refresh() -> void:
 		"rice":FieldPaddy.draw(self)
 		"market":FieldMarket.draw(self)
 		"tasks":_tasks()
+		"team":VillageOffice.draw(self)
 	ui._center.call_deferred(pane)
 
 func _choose_bed(i: int) -> void:

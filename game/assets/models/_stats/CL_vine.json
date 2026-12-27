@@ -1,0 +1,16 @@
+{
+  "id": "CL_vine",
+  "src": "raw/cropland/exports/CL_vine.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 47000,
+  "sha256": "0a21c39558daa2cd88f9d47741ad685ff98cdfc8ddeff52e3d7c9d0c67a8b053",
+  "bytes": 2294924,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    0.5263,
+    1.8994,
+    0.2922
+  ]
+}

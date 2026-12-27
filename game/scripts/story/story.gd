@@ -60,6 +60,9 @@ func npc_name(id: String) -> String:
 
 # ================================================================== prompts
 func prompt_for(id: String) -> String:
+	if id in VillageTeam.POINTS:
+		return {"team_desk":"村队 · 交工单、买种苗、升级农具","team_pen":"溪谷牧场 · 喂食换水、收蛋","team_pump":"北坡新田 · 给洒水壶装水"}[id]
+	if id.begins_with("plot_team") and GameState.plot_state(id.substr(5))=="locked":return "北坡空田 · 去村队认领"
 	if id=="paddy_board":return "稻花田 · 插秧、放鱼、赶鸭捉虫"
 	if id=="field_crate":return "收菜亭 · 送菜篮、做农具"
 	if id=="net_board":return "荷塘网箱 · 放养、投喂、起网"
@@ -380,6 +383,12 @@ func _regional(p: Vector3) -> Variant:
 # ================================================================== dispatch
 func interact(it: Interactable) -> void:
 	if busy:
+		return
+	if it.id=="team_desk" or it.id=="team_pen":
+		ui.open_fields("team")
+		return
+	if it.id=="team_pump":
+		GameState.toast.emit("壶里装满了水。" if GameState.refill_can() else "到村队领田时可以借用洒水壶。")
 		return
 	if it.id=="paddy_board":
 		ui.open_fields("rice")

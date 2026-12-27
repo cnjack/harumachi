@@ -1,0 +1,16 @@
+{
+  "id": "CL_edamame",
+  "src": "raw/cropland/exports/CL_edamame.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 24500,
+  "sha256": "20ef73336132ccdc28f0d240aa3b49cb65fa2336a5b9730c035b24a3326b6c88",
+  "bytes": 1534084,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    1.0467,
+    1.8921,
+    1.0425
+  ]
+}

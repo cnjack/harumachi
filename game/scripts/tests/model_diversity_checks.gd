@@ -184,7 +184,10 @@ func crop_lifecycle() -> void:
 		var cid: String = ids[index]
 		var pid: String = "farm%d" % index
 		var definition: Dictionary = GameState.crop_def(cid)
-		var model: String = definition.model
+		var model: String="CL_"+cid
+		if cid in CropPlant.STEMS:model="CL_"+CropPlant.STEMS[cid][0]
+		elif cid in CropPlant.MELONS:model="CL_runner"
+		elif cid=="potato":model="CL_bush"
 		var plot: PlotView = main.world.farm.plot_views[pid]
 		GameState.plots[pid] = {"open": true, "tilled": true, "crop": cid, "days": 0,
 			"water": true, "fert": false, "boost": false, "regrown": false}
@@ -220,12 +223,18 @@ func crop_lifecycle() -> void:
 			else:
 				mature_height = box.size.y
 			var contact: bool = absf(box.position.y - soil_y) < .012
-			if cid == "carrot":
-				# Carrot body measured 0..0.054m. Its shoulder remains above soil.
-				contact = box.position.y < soil_y - .015 and box.position.y + .054 * plant.scale.y > soil_y
-			elif cid == "onion":
-				# Root and lower bulb are below soil; the upper bulb stays visible.
-				contact = box.position.y < soil_y - .025 and box.position.y + .15 * plant.scale.y > soil_y
+			if model=="CL_bush":
+				# This mesh contains roots. Check both sides of the soil line
+				# instead of placing the bottommost root on the surface.
+				var roots:=plant.to_global(Vector3(0,-.81,0))
+				var stem:=plant.to_global(Vector3(0,-.69,0))
+				var neck:=plant.to_global(Vector3(0,-.792,0))
+				contact=box.position.y<soil_y-.03 and roots.y<soil_y and stem.y>soil_y+.006 and absf(neck.y-soil_y)<.012
+			elif cid in ["carrot","onion"]:
+				var shoulder:=plant.to_global(plant.get_meta("pin"))
+				contact = box.position.y < soil_y-.035 and absf(shoulder.y-soil_y)<.008 and box.end.y>soil_y+.095
+			if stage=="ripe":
+				check(cid+" has a visible, removable harvest",plot.crops.get_children().any(func(c):return c.get_meta("model_id","")=="CL_"+cid and c.has_meta("grip")))
 			check(cid + " has its actual replacement rooted at " + stage,
 				plant.get_meta("model_id", "") == model and contact
 				and (stage == "growing" or box.size.y > growing_height * 1.45),
@@ -240,7 +249,7 @@ func crop_lifecycle() -> void:
 			next_state_ok = GameState.plot_state(pid) == "growing" and plot.crops.get_child_count() > 0
 			if next_state_ok:
 				var regrown: Node3D = plot.crops.get_child(0) as Node3D
-				next_state_ok = regrown.get_meta("model_id", "") == model and WorldBuilder.local_aabb(regrown).size.y * regrown.scale.y < mature_height * .75
+				next_state_ok = regrown.get_meta("model_id", "") == model and absf(WorldBuilder.local_aabb(regrown).size.y * regrown.scale.y-mature_height)<.005 and not plot.crops.get_children().any(func(c):return c.has_meta("grip"))
 		check(cid + " harvest gives the real item and restores the proper post-harvest mesh",
 			picked.get("item", "") == cid and GameState.count(cid) > before and next_state_ok)
 	GameState.from_dict(saved)

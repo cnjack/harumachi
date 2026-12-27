@@ -1,0 +1,16 @@
+{
+  "id": "CL_sunflower",
+  "src": "raw/cropland/exports/CL_sunflower.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 39000,
+  "sha256": "14adadb740f55455bb6b08e37655fc80897a6fba38c8d71381d25f60327fd8fc",
+  "bytes": 2495020,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    1.1841,
+    1.8993,
+    0.2843
+  ]
+}

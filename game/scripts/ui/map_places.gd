@@ -27,6 +27,9 @@ static func places(region: String) -> Array[Dictionary]:
 		for stop: Dictionary in CloudTrail.STOPS:out.append(stop.duplicate())
 	elif region=="town":
 		for place: Dictionary in TOWN:out.append(place.duplicate())
+		for key: String in VillageTeam.POINTS:
+			var point: Array=VillageTeam.POINTS[key]
+			out.append({"id":key,"name":point[1],"icon":"store" if key=="team_desk" else ("hen" if key=="team_pen" else "farm"),"at":point[0],"info":point[2]})
 		var garden:=TerraceGarden.position(4)
 		out.append({"id":"plot_bed4","name":"荷塘菜园","icon":"farm","at":Vector2(garden.x,garden.z),"info":"靠近按 E，领种子盒。按 G 查六畦菜、接竹渠和晒种子。"})
 		out.append({"id":"paddy_board","name":"稻花田","icon":"paddy_duck","at":RicePaddy.BOARD,"info":"一份米换秧，田沟放鱼。引水后可以带小鸭巡田。"})
@@ -50,7 +53,14 @@ static func places(region: String) -> Array[Dictionary]:
 		for spot_id: String in LakesideLayout.SPOTS:
 			var spec: Dictionary=LakesideLayout.SPOTS[spot_id]
 			out.append({"id":spot_id,"name":spec.name,"icon":"fish","at":spec.stand,"info":GameState.spot_fish_hint(spot_id)})
-	for place: Dictionary in out:place["region"]=region
+	for place: Dictionary in out:
+		place["region"]=region
+		if region!="farm":
+			var here: Vector2=place.at
+			var why:=VillageTeam.locked(Vector3(here.x,0,here.y))
+			if why!="":
+				place.locked=true
+				place.info=why
 	return out
 
 static func world_position(place: Dictionary) -> Vector3:

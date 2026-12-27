@@ -3,9 +3,9 @@ extends Control
 ## Temporary view over the same worker, crop and animals. Only the normal
 ## field rules commit inventory and time. Leaving never runs a second job.
 signal finished
-const EQUIPMENT:={"sow":"trowel","pick":"trowel","fert":"trowel","water":"can",
+const EQUIPMENT:={"sow":"trowel","till":"trowel","pick":"trowel","fert":"trowel","water":"can",
 	"drink":"can","feed":"scoop","bait":"scoop","collect":"basket"}
-const TITLES:={"sow":"松土播种","pick":"起菜","fert":"培土施肥","water":"浇菜",
+const TITLES:={"sow":"松土播种","till":"翻地除草","pick":"起菜","fert":"培土施肥","water":"浇菜",
 	"drink":"给鸡群添水","feed":"撒粮","bait":"投喂鱼群","collect":"提走蛋篮"}
 var book: FieldBook
 var ui: GameUI
@@ -15,6 +15,8 @@ var bed: PlotView
 var lens: Camera3D
 var previous: Camera3D
 var worker: FieldMotion
+var picked: MeshInstance3D
+var crop_id:=""
 var greens: MeshInstance3D
 var plant_base:=Transform3D.IDENTITY
 var basket_home:=Transform3D.IDENTITY
@@ -48,7 +50,7 @@ static func play(host: FieldBook,kind: String,index: int=0) -> void:
 		action.book=host
 		action.start(host.ui,kind,index)
 
-func start(host: GameUI,kind: String,index:=0) -> void:
+func start(host: GameUI,kind: String,index:=0,plot: PlotView=null) -> void:
 	ui=host
 	player=ui.world_main.player
 	yard=ui.world_main.world.harvest
@@ -84,11 +86,21 @@ func start(host: GameUI,kind: String,index:=0) -> void:
 	player.auto_run=false
 	last=player.global_position
 	match task:
-		"water","sow","pick","fert":
-			bed=yard.beds[index]
+		"water","sow","till","pick","fert":
+			bed=plot if plot else yard.beds[index]
 			goal=bed.global_position
-			path=FieldPath.garden(last,index)
-			if task=="pick" and not path.is_empty() and bed.crops.get_child_count()>0 and bed.crops.get_child(0).get_meta("model_id","")=="HW_greens":
+			if bed.pid.begins_with("gh"):lens.set_cull_mask_value(FarmBuilder.FILM_LAYER,false)
+			var dir:=(goal-last)*Vector3(1,0,1)
+			if dir.is_zero_approx():dir=Vector3.FORWARD
+			if absf(dir.x)>absf(dir.z):dir=Vector3(signf(dir.x),0,0)
+			else:dir=Vector3(0,0,signf(dir.z))
+			if not plot:path=FieldPath.garden(last,index)
+			if path.is_empty():path.append(goal-dir*.917)
+			if task=="pick":_choose_fruit()
+			if picked:
+				back.text=HarvestMotion.LABELS[crop_id]+"   ·   跳过  空格"
+				back.offset_left=-347
+			elif task=="pick" and bed.crops.get_child_count()>0 and bed.crops.get_child(0).get_meta("model_id","")=="HW_greens":
 				row_aim=((goal-path[-1])*Vector3(1,0,1)).normalized()
 				# Stand a palm-width off centre, on the open side of the row.
 				path[-1]=goal-row_aim*1.069-row_aim.cross(Vector3.UP)*.203
@@ -119,6 +131,42 @@ func start(host: GameUI,kind: String,index:=0) -> void:
 	_eye()
 	lens.make_current()
 
+func _choose_fruit() -> void:
+	var aim:=((goal-path[-1])*Vector3(1,0,1)).normalized()
+	var side:=aim.cross(Vector3.UP)
+	var best:=INF
+	var row:=bed.crops
+	if bed.pid=="court" and not GameState.plots.court.open:row=bed.wb.tomatoes
+	for fruit in row.get_children():
+		if not fruit.has_meta("grip") or fruit.is_queued_for_deletion():continue
+		var handler: Vector3=fruit.to_global(fruit.get_meta("grip"))
+		var distance:=handler.distance_squared_to(path[-1]+side*.18)
+		if fruit.has_meta("outward"):
+			distance+=(1.+aim.dot(fruit.get_meta("outward")))*3.
+		if distance<best:
+			best=distance
+			picked=fruit
+	if not picked:return
+	crop_id=picked.get_meta("crop")
+	if picked.has_meta("outward"):
+		aim=-picked.get_meta("outward")
+		side=aim.cross(Vector3.UP)
+	row_aim=aim
+	var anchor:=picked.to_global(picked.get_meta("grip"))
+	var off:=.067
+	if crop_id in CropPlant.MELONS:off=0.
+	elif crop_id in CropPlant.CUT or crop_id=="potato":off=-.107
+	var reach:=lerpf(.531,.384,smoothstep(.16,.82,anchor.y-goal.y))
+	if crop_id in CropPlant.CUT:reach=.587
+	if crop_id=="corn":reach=.398
+	var stance:=anchor-aim*reach-side*off
+	if bed.pid=="court" and absf((last-goal).dot(side))>.61:
+		# Take the outside corner of the stone planter, never cut across it.
+		var lateral:=signf((last-goal).dot(side))
+		path[-1]=goal+side*lateral*1.06-aim*.82
+		path.append(stance)
+	else:path[-1]=stance
+
 func _physics_process(delta: float) -> void:
 	if done or worker!=null:return
 	var pos:=player.global_position
@@ -128,9 +176,10 @@ func _physics_process(delta: float) -> void:
 		return
 	while not path.is_empty():
 		var step: Vector3=(path[0]-pos)*Vector3(1,0,1)
-		var stop:=.047 if not row_aim.is_zero_approx() else .086
+		var stop:=.021 if picked else (.047 if not row_aim.is_zero_approx() else .086)
 		if step.length()>(stop if path.size()==1 else .135):
 			player.auto_move=step.normalized()
+			if picked and path.size()==1:player.auto_move*=clampf(step.length()*5.5,.25,1.)
 			blocked=blocked+delta if last.distance_to(pos)<.001 else 0.
 			last=pos
 			return
@@ -152,7 +201,15 @@ func _begin_work() -> void:
 	if not sk or (bed and (goal-player.global_position).length()>1.5):
 		finish()
 		return
-	if bed:
+	if picked:
+		goal=picked.to_global(picked.get_meta("grip"))
+		duration=3.18 if crop_id in ["corn","wheat","pumpkin","radish","watermelon"] else 2.83
+		if crop_id in CropPlant.CUT:tool=FieldProps.item(self,"CL_sickle")
+		elif crop_id=="potato":tool=FieldProps.item(self,"trowel")
+		if tool:
+			tool.physics_interpolation_mode=Node.PHYSICS_INTERPOLATION_MODE_OFF
+			tool.hide()
+	elif bed:
 		var point:=player.global_position+facing*.66+facing.cross(Vector3.UP)*.16
 		if task=="water":point=goal-facing*.26
 		if task=="pick":
@@ -169,10 +226,10 @@ func _begin_work() -> void:
 				plant_base=greens.global_transform
 				stem_offset=Vector3.UP*.046
 				duration=2.67
-		var height:=WorldBuilder.surface_height(bed.bed,Vector2(point.x,point.z))
+		var height:=WorldBuilder.surface_height(bed.bed,Vector2(point.x,point.z)) if bed.bed else -INF
 		point.y=height if is_finite(height) else goal.y+bed.top
 		goal=point
-	if task!="collect":
+	if task!="collect" and not picked:
 		tool=FieldProps.item(self,EQUIPMENT[task])
 		tool.hide()
 	if task in ["water","drink","feed","bait"]:
@@ -183,9 +240,10 @@ func _begin_work() -> void:
 		if task in ["drink","feed"]:yard.call_to_basin(task=="drink")
 	var clip: String="sprinkle" if task in ["feed","bait"] else "scoop"
 	player.anim.play_once(clip,player.anim.ap.get_animation(clip).length/duration)
-	worker=FieldMotion.new()
+	worker=HarvestMotion.new() if picked else FieldMotion.new()
 	sk.add_child(worker)
-	worker.prepare(task,tool,goal)
+	if picked:(worker as HarvestMotion).setup(picked,tool)
+	else:worker.prepare(task,tool,goal)
 	if greens:worker.stem=sk.to_local(plant_base.origin+stem_offset)
 	worker.modification_processed.connect(_effects)
 
@@ -206,11 +264,25 @@ func _process(dt: float) -> void:
 func _eye() -> void:
 	var origin:=player.global_position
 	var side:=facing.cross(Vector3.UP)
-	var low:=worker.contact if worker and task in ["sow","pick","fert"] else 0.
+	var low:=worker.contact if worker and task in ["sow","till","pick","fert"] else 0.
 	var focus:=origin+facing*.387+Vector3.UP*(.847-.311*low)
 	var point:=origin+side*(2.135-.403*low)+facing*(1.21-.36*low)+Vector3.UP*(1.47-.33*low)
 	var zoom:=44.
-	if task=="pick" and not row_aim.is_zero_approx():
+	if picked:
+		var tall:=smoothstep(.17,.92,picked.to_global(picked.get_meta("grip")).y-origin.y)
+		var at_work:=worker.contact if worker else 0.
+		var mid:=lerpf(.817,.389+.572*tall,at_work)
+		var on_vine:=crop_id in CropPlant.STEMS
+		var along:=.153 if on_vine else .832
+		var push:=smoothstep(.029,.334,worker.phase)*(1.-smoothstep(.684,.957,worker.phase)) if worker else 0.
+		point=origin+side*(1.73-.677*push)+facing*along+Vector3.UP*(mid+.39-.217*push)
+		focus=origin+facing*.481+Vector3.UP*(mid-.09*push)
+		zoom=39.-3.*push
+		if bed.pid.begins_with("gh"):
+			# Keep the lens inside the plastic tunnel throughout the lift.
+			point=origin+side*(1.003-.108*push)+facing*.424+Vector3.UP*(mid+.265-.058*push)
+			zoom=53.-10.*push
+	elif task=="pick" and not row_aim.is_zero_approx():
 		# Keep the rising leaves on the near side of the body.
 		point=origin-side*(1.873-.403*low)+facing*(1.98-.39*low)+Vector3.UP*(1.54-.194*low)
 		focus=origin+facing*.493+Vector3.UP*(.866-.306*low)
@@ -264,15 +336,16 @@ func _effects() -> void:
 			yard.water_fill.global_position.y=goal.y+lerpf(-.106,.002,level)
 		return
 	if stream and not stream.hit:return
+	if picked and not (worker as HarvestMotion).carried:return
 	if not stream and worker.phase<.464:return
 	applied=true
 	match task:
-		"sow","fert":Audio.fx_at("hoe",goal)
+		"sow","till","fert":Audio.fx_at("hoe",goal)
 		"pick":Audio.fx_at("harvest",goal)
 		"collect":Audio.fx_at("basket",goal)
 		"feed":Audio.fx_at("hen_2",goal)
 		"bait":Audio.sfx("mg_water_in",-11.)
-	if bed:_release_plot()
+	if bed and not picked:_release_plot()
 	if task=="drink":
 		yard.water_fill.global_position.y=goal.y-.106
 		yard.water_fill.show()

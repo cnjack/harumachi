@@ -25,6 +25,7 @@ const POINTS := [
 ]
 const PLOT_COLS := [-3.45, -1.15, 1.15, 3.45]
 const PLOT_ROWS := [-3.0, -5.3, -7.6]
+const FILM_LAYER := 19 # Visible to ordinary cameras. The in-tunnel lens excludes the near wall.
 const GH_POS := Vector3(11.8, 0, -6.4)
 const GH2_POS := Vector3(11.8, 0, -11.6)
 const GH_PLOTS := {"gh0": Vector3(11.8, 0, -5.0), "gh1": Vector3(11.8, 0, -7.0), "gh2": Vector3(11.8, 0, -10.2), "gh3": Vector3(11.8, 0, -12.2)}
@@ -166,41 +167,6 @@ func _river() -> void:
 
 # ------------------------------------------------------------------ the allotment
 func _field() -> void:
-	# low cedar fence round the beds, open toward the path
-	var wood := StandardMaterial3D.new()
-	wood.albedo_color = preload("res://scripts/world/farm_timber.gd").FENCE
-	wood.roughness = 0.95
-	var rect := [-5.4, -9.4, 5.4, -1.6]
-	var posts := []
-	for x in range(0, 12):
-		var px: float = rect[0] + (rect[2] - rect[0]) * x / 11.0
-		posts.append(Vector3(px, 0, rect[1]))
-	for z in range(1, 5):
-		var pz: float = rect[1] + (rect[3] - rect[1]) * z / 5.0
-		posts.append(Vector3(rect[0], 0, pz))
-		posts.append(Vector3(rect[2], 0, pz))
-	for p in posts:
-		var mi := MeshInstance3D.new()
-		var bm := BoxMesh.new()
-		bm.size = Vector3(0.09, 0.8, 0.09)
-		mi.mesh = bm
-		mi.material_override = wood
-		mi.position = p + Vector3(0, 0.4, 0)
-		add_child(mi)
-	for spec in [[Vector3(0, 0.55, rect[1]), Vector3(rect[2] - rect[0], 0.05, 0.04)],
-			[Vector3(rect[0], 0.55, (rect[1] + rect[3]) / 2.0 - 0.8), Vector3(0.04, 0.05, rect[3] - rect[1] - 1.6)],
-			[Vector3(rect[2], 0.55, (rect[1] + rect[3]) / 2.0 - 0.8), Vector3(0.04, 0.05, rect[3] - rect[1] - 1.6)]]:
-		for dy in [0.0, -0.25]:
-			var mi := MeshInstance3D.new()
-			var bm := BoxMesh.new()
-			bm.size = spec[1]
-			mi.mesh = bm
-			mi.material_override = wood
-			mi.position = spec[0] + Vector3(0, dy, 0)
-			add_child(mi)
-	_solid(Vector3(rect[2] - rect[0], 1.2, 0.2), Vector3(0, 0.6, rect[1]))
-	_solid(Vector3(0.2, 1.2, rect[3] - rect[1]), Vector3(rect[0], 0.6, (rect[1] + rect[3]) / 2.0))
-	_solid(Vector3(0.2, 1.2, rect[3] - rect[1]), Vector3(rect[2], 0.6, (rect[1] + rect[3]) / 2.0))
 	wb.spawn("F04_scarecrow", Vector3(6.3, 0, -5.3), -20.0, 2, self, 1.0)
 	# name board at the entrance
 	var sign: Node3D=ModularProps.part(wb,self,"MS03_garden_board","FarmNameSign",Vector3(-21.5,0,-2.4))
@@ -228,8 +194,9 @@ func _buildings() -> void:
 func _greenhouse(at: Vector3) -> void:
 	var gh := wb.spawn("F05_greenhouse", at, 0.0, 0, self, 1.0)
 	if gh:
-		# milky film: see the strawberries inside, keep the pipe frame readable
+		# The shell crosses the camera path when kneeling by the door.
 		for mi in WorldBuilder.find_meshes(gh):
+			mi.layers=1<<(FILM_LAYER-1)
 			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			for si in mi.mesh.get_surface_count():
 				var src := mi.mesh.surface_get_material(si)
@@ -357,14 +324,17 @@ func _neighbour_plots() -> void:
 		for c in 2:
 			beds.append(Vector3(-20.8 + c * 2.3, 0, -6.6 - r * 2.3))
 	for b in beds:
-		var bed := wb.spawn("F08_soil_plot", b, rng.randf_range(-3, 3), 1, self, 1.0)
-		if bed:
-			bed.scale = Vector3(0.95, 0.6, 0.95)
+		var bed := CropPlant.soil(self, b, .95)
+		bed.rotation_degrees.y = rng.randf_range(-3, 3)
 		var model: String = crops[rng.randi() % crops.size()]
 		var n := 1 if model in ["C05_cucumber"] else (2 if model in ["C04_tomato", "C07_sunflower", "C06_edamame"] else 4)
 		for i in n:
 			var off := Vector3(0, 0, 0) if n == 1 else (Vector3((i - 0.5) * 0.5, 0, rng.randf_range(-0.1, 0.1)) if n == 2 else Vector3(((i % 2) - 0.5) * 0.52, 0, ((i / 2) - 0.5) * 0.52))
-			wb.spawn(model, b + off + Vector3(0, 0.23, 0), rng.randf() * 360.0, 0, self, rng.randf_range(0.6, 1.0))
+			var spot: Vector3 = b + off
+			var here:=to_global(spot)
+			var ground:=WorldBuilder.surface_height(bed,Vector2(here.x,here.z))
+			spot.y = ground-here.y-.009 if is_finite(ground) else .042
+			wb.spawn(model, spot, rng.randf() * 360.0, 0, self, rng.randf_range(0.6, 1.0))
 	# a few odds and ends: a watering can by the beds, stacked crates at the shed
 	wb.spawn("A16_planter_box", Vector3(19.0, 0, -9.8), 90.0, 1, self, 0.9)
 	wb.spawn("A15_potted_plant", Vector3(-17.8, 0, -4.2), 0.0, 0, self, 1.0)

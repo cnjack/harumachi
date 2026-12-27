@@ -462,7 +462,7 @@ func _build_yard() -> void:
 		var pv := PlotView.new()
 		add_child(pv)
 		pv.position = YARD_PLOTS[id] + Vector3(0, GROUND_Y, 0)
-		pv.setup(wb, id, true, 0.88)
+		pv.setup(wb, id, true, 0.775)
 		yard_plots[id] = pv
 	# garden tap: a concrete post, a brass faucet and a bucket
 	var conc := flat_mat(Color(0.7, 0.69, 0.66), "tap_post")

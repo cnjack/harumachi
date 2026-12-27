@@ -1,0 +1,16 @@
+{
+  "id": "CL_eggplant",
+  "src": "raw/cropland/exports/CL_eggplant.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 25000,
+  "sha256": "c5353c3ef084664e6f5f63cd9df9efeb1bb58b6ff90fec221d79315e14ed1717",
+  "bytes": 1604420,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    0.7132,
+    1.9006,
+    0.7054
+  ]
+}

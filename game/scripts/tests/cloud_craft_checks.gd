@@ -171,6 +171,7 @@ static func check_wayfinding(t: Node, world: WorldBuilder) -> void:
 	var mouth:=world.get_node("R09") as Node3D
 	var targets: Array=[]
 	var places: Array[Vector3]=[]
+	var counters: Array[String]=[]
 	var crowded: Array=[]
 	var loose: Array=[]
 	var panels:=0
@@ -183,6 +184,7 @@ static func check_wayfinding(t: Node, world: WorldBuilder) -> void:
 		if word.name!=&"RouteText":continue
 		var panel:=word.get_parent() as Node3D
 		places.append(panel.global_position)
+		if word.text in ["村队办事处","北坡新田","溪谷牧场"]:counters.append(word.text)
 		var p:=panel.global_position
 		if word.text=="云岭山道":
 			# The back of the stone used to face the end of the wall.
@@ -214,5 +216,5 @@ static func check_wayfinding(t: Node, world: WorldBuilder) -> void:
 	t.check("MOUNTAIN","wall end never hides either side of the pass stone",pass_sight)
 	t.check("MOUNTAIN","one post at south lane, four destinations including mountain",targets==["老街","住宅支巷","河边农园","云岭山路"],str(targets))
 	t.check("MOUNTAIN","new arrow reuses the Rodin board and points into the lane",fourth!=null and pair!=null and fourth.mesh==pair.mesh and (fourth.global_basis.x.normalized().dot(Vector3.BACK)>.99) and fourth.get_active_material(0)!=pair.get_active_material(0))
-	t.check("MOUNTAIN","no duplicate floating or neighbouring signs on the village and mountain paths",crowded.is_empty() and floating.is_empty() and places.size()==21,str([crowded,floating,places.size()]))
+	t.check("MOUNTAIN","no duplicate floating or neighbouring signs on the village and mountain paths",crowded.is_empty() and floating.is_empty() and places.size()==24 and counters.size()==3,str([crowded,floating,places.size(),counters]))
 	t.check("MOUNTAIN","one two-sided post on each north road, one return on the pass stone, all faces flush",panels==2 and returns==5 and loose.is_empty(),str([panels,returns,loose]))

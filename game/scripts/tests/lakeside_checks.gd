@@ -23,7 +23,14 @@ func run() -> void:
 	var original:=LakesideLayout.ORIGINAL_TOWN_BOUNDS.get_area()+LakesideLayout.outdoors_area(LakesideLayout.OLD_BOUNDS,true)
 	var streets:=(LakesideLayout.OLD_VILLAGE.get_area()+LakesideLayout.outdoors_area(LakesideLayout.BOUNDS))/original
 	var growth:=LakesideLayout.expansion_ratio()
-	check("lake and south street retain their original expansion, north adds one complete village footprint",streets>=2. and streets<=4. and is_equal_approx(growth,streets+LakesideLayout.OLD_VILLAGE.get_area()/original),"%.3f + %.3f"%[streets,growth-streets])
+	var north:=LakesideLayout.NORTH
+	var previous:=LakesideLayout.OLD_VILLAGE
+	var extra:=60.*94.9
+	check("the former northern village plus 60 metres of fields join the original town without gaps",
+		north.end.is_equal_approx(Vector2(previous.end.x,previous.position.y)) and north.position.is_equal_approx(Vector2(-52.2,-195.6)) and
+		is_equal_approx(north.get_area(),previous.get_area()+extra) and previous.merge(north).is_equal_approx(LakesideLayout.TOWN_BOUNDS),str(north))
+	check("lake and south street retain their original expansion with 5694 additional square metres of northern land",
+		streets>=2. and streets<=4. and is_equal_approx(growth,streets+(previous.get_area()+extra)/original),"%.3f + %.3f"%[streets,growth-streets])
 	check("lake has an actual depression below its water surface",LakesideLayout.height_at(LakesideLayout.LAKE_CENTER)<LakesideLayout.WATER_Y-.5)
 	check("river flows continuously into the lake",LakesideLayout.water_distance(Vector2(72,19))<0 and LakesideLayout.water_distance(Vector2(78,19))<0)
 	var spots_ok:=true

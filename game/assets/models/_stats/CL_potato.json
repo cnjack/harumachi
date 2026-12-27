@@ -1,0 +1,16 @@
+{
+  "id": "CL_potato",
+  "src": "raw/cropland/exports/CL_potato.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 21000,
+  "sha256": "f9dd8e1deba22cb4f767d77cefdbb5512d282836713f3545c57eaffb9840363d",
+  "bytes": 1297948,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    1.8982,
+    0.9063,
+    0.9677
+  ]
+}

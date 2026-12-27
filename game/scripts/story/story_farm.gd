@@ -248,14 +248,34 @@ func handle(id: String) -> void:
 
 
 # ================================================================== plots
+func _bed_view(pid: String) -> PlotView:
+	if pid.begins_with("team"):return s.world.harvest.north.beds.get(pid)
+	if pid=="court":return s.world.court_plot
+	if pid.begins_with("yard"):return s.world.house.yard_plots.get(pid)
+	return s.world.farm.plot_views.get(pid)
+
+func _work_bed(view: PlotView,job: String) -> void:
+	if s.ui.instant or not view or (not view.is_visible_in_tree() and view.pid!="court"):
+		if view:
+			view.awaiting_contact=false
+			view.refresh()
+		_act_anim()
+		return
+	var action:=FieldAction.new()
+	action.start(s.ui,job,0,view)
+	await action.finished
+
 func plot_act(pid: String) -> void:
 	var G := GameState
 	var st := G.plot_state(pid)
 	var region := G.plot_region(pid)
+	var view:=_bed_view(pid)
 	var p: Dictionary = G.plots[pid]
 	match st:
 		"locked":
 			match region:
+				"north":
+					await _say("narrator","","这是村队留给下一户的荒地。去荷塘菜园南边的柜台，可以一行一行地认领。")
 				"yard":
 					await _say("narrator", "", "院子里有一小片空地，长满了杂草。要是有把锄头，就能开出一块小菜地了。")
 				"greenhouse":
@@ -263,13 +283,14 @@ func plot_act(pid: String) -> void:
 				_:
 					await _say("narrator", "", "这块地还没有租给你。插着一块小牌子：“空地 · 请洽管理员岩伯”。")
 		"wild":
+			if view:view.awaiting_contact=true
 			var r := G.till(pid)
 			if r != "":
+				if view:view.awaiting_contact=false
 				await _say("narrator", "", r + "。")
 				return
-			_act_anim()
-			Audio.fx("hoe")
-			_toast("翻好了一块地（杂草 ×2，可以放进堆肥箱）")
+			await _work_bed(view,"till")
+			_toast("土翻松了，杂草可以送进堆肥箱。")
 			if G.at_step("Q06", "till"):
 				G.advance("Q06", "till")
 		"tilled":
@@ -285,11 +306,13 @@ func plot_act(pid: String) -> void:
 			var c: int = await s.ui.choose_paged(opts)
 			if c < 0:
 				return
+			if view:view.awaiting_contact=true
 			var r := G.sow(pid, seeds[c])
 			if r != "":
+				if view:view.awaiting_contact=false
 				await _say("narrator", "", r + "。")
 				return
-			_act_anim()
+			await _work_bed(view,"sow")
 			var cid: String = G.plots[pid].crop
 			_toast("种下了%s，%d 天后成熟。记得每天浇水" % [crop_name(cid), int(G.crop_def(cid).days)])
 			if G.at_step("Q06", "sow"):
@@ -297,12 +320,13 @@ func plot_act(pid: String) -> void:
 			if cid == "sunflower" and G.at_step("Q08", "sow_sun"):
 				G.advance("Q08", "sow_sun")
 		"ripe":
+			if view:view.awaiting_contact=true
 			var res := G.harvest(pid)
 			if res.is_empty():
+				if view:view.awaiting_contact=false
 				await _say("narrator", "", "背包满了，先腾出一格再来收吧。")
 				return
-			_act_anim()
-			Audio.fx("harvest")
+			await _work_bed(view,"pick")
 			_toast("收获了%s ×%d！" % [G.item_name(res.item), res.n])
 			if G.at_step("Q07", "harvest"):
 				G.advance("Q07", "harvest")
@@ -311,12 +335,13 @@ func plot_act(pid: String) -> void:
 		_:
 			var c: Dictionary = G.crop_def(p.crop)
 			if not p.water:
+				if view:view.awaiting_contact=true
 				var r := G.water_plot(pid)
 				if r != "":
+					if view:view.awaiting_contact=false
 					await _say("narrator", "", r + "。")
 					return
-				_act_anim()
-				s.world.splash_at((s.main.world.farm.plot_views.get(pid, s.main.world.house.yard_plots.get(pid, s.world.court_plot)) as Node3D).global_position + Vector3(0, 0.5, 0))
+				await _work_bed(view,"water")
 				_toast("浇好了（壶里还剩 %d/%d）" % [G.can_water, G.can_cap()])
 				if G.at_step("Q06", "water6"):
 					G.advance("Q06", "water6")
@@ -326,8 +351,15 @@ func plot_act(pid: String) -> void:
 			await _say("narrator", "", line)
 			if G.has("fertilizer") and not p.fert:
 				var k := await s.ui.choose(["撒一把堆肥（产量 +1，今晚多长 1 天）", "算了"])
-				if k == 0 and G.fertilize(pid) == "":
-					_toast("施了肥，土闻起来暖暖的")
+				if k==0:
+					if view:view.awaiting_contact=true
+					var why:=G.fertilize(pid)
+					if why=="":
+						await _work_bed(view,"fert")
+						_toast("施了肥，土闻起来暖暖的")
+					else:
+						if view:view.awaiting_contact=false
+						_toast(why)
 
 
 ## After Q03 the story tomatoes are picked and the planter becomes an ordinary plot.
@@ -336,7 +368,9 @@ func _harvest_q03_tomatoes() -> void:
 	if not G.add_item("tomato", 3, true):
 		await _say("narrator", "", "背包满了，先腾出一格再来摘吧。")
 		return
-	Audio.fx("harvest")
+	if not s.ui.instant and s.world.tomatoes.is_visible_in_tree():
+		await _work_bed(s.world.court_plot,"pick")
+	else:Audio.fx("harvest")
 	G.flags["court_plot"] = true
 	G.plots.court.open = true
 	G.plots.court.tilled = true

@@ -1,0 +1,16 @@
+{
+  "id": "CL_house",
+  "src": "raw/cropland/exports/CL_house.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 62500,
+  "sha256": "d8fd990bf1134c2d46002918c663b30ccde1b32c6f27343a2c2c9c05c62df2f7",
+  "bytes": 5093868,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    1.8922,
+    1.8727,
+    1.8849
+  ]
+}

@@ -183,6 +183,7 @@ func _trail_label(place: Dictionary, at: Vector2) -> void:
 # The complete town is long and narrow. Keep dots at true world positions,
 # and make the offset name cards clickable even for adjacent doorways.
 const TOWN_LABELS:={
+	"team_pen":Vector2(558,27),"team_pump":Vector2(703,24),"team_desk":Vector2(633,249),
 	"harvest_lime":Vector2(451,35),"harvest_leaf":Vector2(641,75),
 	"field_crate":Vector2(776,58),"paddy_board":Vector2(828,199),
 	"net_board":Vector2(357,88),"pond_west":Vector2(176,137),
@@ -204,7 +205,7 @@ func _village_label(place: Dictionary, at: Vector2) -> void:
 	_labels.append(rect)
 	_trail_buttons[place.id]=rect
 	var pick: bool=main.ui.map_destination.get("id","")==place.id
-	var ink:=Color("275648")
+	var ink:=Color("756c63") if place.get("locked",false) else Color("275648")
 	var anchor:=Vector2(clampf(at.x,rect.position.x+4.,rect.end.x-4.),clampf(at.y,rect.position.y,rect.end.y))
 	draw_line(at,anchor,Color("69855f"),1.45,true)
 	draw_circle(at,6.,Color("fff8db"))

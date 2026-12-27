@@ -1,0 +1,530 @@
+[
+  {
+    "key": "radish",
+    "source": "https://hyper3d.ai/workspace/rodin/2a9d67a5-f12e-4f47-892e-a82e736fe6ca",
+    "generation_id": "2a9d67a5-f12e-4f47-892e-a82e736fe6ca",
+    "params": {
+      "quality_override": 36000,
+      "geometry_file_format": "glb",
+      "mesh_mode": "Raw",
+      "tier": "Gen-2.5-Medium",
+      "prompt": "A single freshly pulled upright Chinese white daikon radish, long creamy white tapered cylindrical root pointing straight down with fine earth scuffs and tiny root tail, pale green shoulders with a fist sized narrow bundle of green stems growing UP to a short bushy crown of deeply lobed emerald leaves. Root is half the height. Whole vegetable. One isolated original 3D object for a sunlit painterly Yunnan village farming game, natural organic silhouette, detailed hand-painted textures with soft color variation, studio light, white background, no person, no text, no display base or extra objects."
+    },
+    "source_sha256": "15c3bdefd301b84bbd0e9e4754f50554032584f1279d289d9d70a0e1561a55e6",
+    "geometry_sha256": "b730aaf29217dfcfdc0f0cb15035ed00067c2250f8d7ab3d671a509f221c4052",
+    "path": "game/assets/models/CL_radish.glb",
+    "sha256": "846e6739b0660895ed9e412a946e3936364b571fb94e449a8de8e72121d18780",
+    "texture": [
+      1024,
+      1024
+    ],
+    "texture_sha256": "8a7edec68e48ad14458114815b4b00b0d88c94b1e809d258d34509f9740b1189",
+    "triangles": 36000
+  },
+  {
+    "key": "carrot",
+    "source": "https://hyper3d.ai/workspace/rodin/27218aa1-f305-43ba-8ffe-a64faa62a00c",
+    "generation_id": "27218aa1-f305-43ba-8ffe-a64faa62a00c",
+    "params": {
+      "quality_override": 31000,
+      "geometry_file_format": "glb",
+      "mesh_mode": "Raw",
+      "tier": "Gen-2.5-Medium",
+      "prompt": "One single upright orange carrot, long plump cone root pointing DOWN with fine transverse wrinkles and a slim bunch of bright green feathery leafy tops pointing UP, visible narrow central neck for gripping, freshly pulled. One isolated original 3D object for a sunlit painterly Yunnan village farming game, natural organic silhouette, detailed hand-painted textures with soft color variation, studio light, white background, no person, no text, no display base or extra objects."
+    },
+    "source_sha256": "1363970c68e8f1aace920f4f0b417c4e2b6f671a21172886020fc6ecd0dab1fd",
+    "geometry_sha256": "b05a1fe3c3fd3dd94e58860f5a63f2c1f695c064b3914ce05f9c20c7b1722d1f",
+    "path": "game/assets/models/CL_carrot.glb",
+    "sha256": "b3c407a9889b67346ed7381440001805008e55efacb74c84adb84203d39c5f42",
+    "texture": [
+      1024,
+      1024
+    ],
+    "texture_sha256": "e23668274859f238055845f0e31efb0bcaa3b416eb06cc656a09036534a42ac6",
+    "triangles": 31000
+  },
+  {
+    "key": "tomato",
+    "source": "https://hyper3d.ai/workspace/rodin/801d5699-a170-49c9-9b37-8117c01c38ea",
+    "generation_id": "801d5699-a170-49c9-9b37-8117c01c38ea",
+    "params": {
+      "quality_override": 23000,
+      "geometry_file_format": "glb",
+      "mesh_mode": "Raw",
+      "tier": "Gen-2.5-Medium",
+      "prompt": "One single ripe round glossy red garden tomato, subtle ribbing, dark green star shaped calyx centered on TOP and a short thick straight upright green connecting stem at the top. Whole uncut fruit. One isolated original 3D object for a sunlit painterly Yunnan village farming game, natural organic silhouette, detailed hand-painted textures with soft color variation, studio light, white background, no person, no text, no display base or extra objects."
+    },
+    "source_sha256": "df461d9b44496a7dbd78fc8b653798a53e50060ede63ac1fef617fb4acf7be44",
+    "geometry_sha256": "d98a06a1a110115a960f4eafe1ea483399e95c2735b4723f2a6b2839ad7e534f",
+    "path": "game/assets/models/CL_tomato.glb",
+    "sha256": "30dbc4798e12386182bc938a7af2ac596579bf66edc741f41a9814c9b6206355",
+    "texture": [
+      1024,
+      1024
+    ],
+    "texture_sha256": "33c259cdec264896cd49950efa082f11a04264bcc4267178e7dd982f7098218f",
+    "triangles": 23000
+  },
+  {
+    "key": "cucumber",
+    "source": "https://hyper3d.ai/workspace/rodin/eea173d4-492c-4926-868a-ab80b5103da9",
+    "generation_id": "eea173d4-492c-4926-868a-ab80b5103da9",
+    "params": {
+      "quality_override": 26000,
+      "geometry_file_format": "glb",
+      "mesh_mode": "Raw",
+      "tier": "Gen-2.5-Medium",
+      "prompt": "One single crisp mature green cucumber hanging straight VERTICALLY upright with a short thin pale stalk pointing straight UP and blunt dark rounded end DOWN. Ratio length to thickness about five to one. Fine whitish bumps, long stripes, subtle ridges. Whole fruit. One isolated original 3D object for a sunlit painterly Yunnan village farming game, natural organic silhouette, detailed hand-painted textures with soft color variation, studio light, white background, no person, no text, no display base or extra objects."
+    },
+    "source_sha256": "681c3d0468a21241f980f3782cfb37dbf789518f21216985e9d712ed9f453612",
+    "geometry_sha256": "0d5a0c65698c84a6d942b1f59ffdbe017506675a127ca2a129cc9d483dd58200",
+    "path": "game/assets/models/CL_cucumber.glb",
+    "sha256": "d56f3ce7878146527d844b268759eec764a88ec05c9b1e312dec9e2d26f77b06",
+    "texture": [
+      1024,
+      1024
+    ],
+    "texture_sha256": "7ebf47abf4efeb2d14736a77639479e3e9abea4b53313d6d146cf0913bc1d3ed",
+    "triangles": 26000
+  },
+  {
+    "key": "corn",
+    "source": "https://hyper3d.ai/workspace/rodin/15411843-5e68-4648-bdd9-af11a423988c",
+    "generation_id": "15411843-5e68-4648-bdd9-af11a423988c",
+    "params": {
+      "quality_override": 37000,
+      "geometry_file_format": "glb",
+      "mesh_mode": "Raw",
+      "tier": "Gen-2.5-Medium",
+      "prompt": "One single plump upright ear of golden sweet corn attached to its short green shank at bottom. Its light green husk partly open just along one side to show several bright regular rows of golden kernels, green sheath closed around the bottom third, a wisp of brown silk at the pointed top, narrow at bottom, whole ear. No loose leaves. One isolated original 3D object for a sunlit painterly Yunnan village farming game, natural organic silhouette, detailed hand-painted textures with soft color variation, studio light, white background, no person, no text, no display base or extra objects."
+    },
+    "source_sha256": "ae308800afe7413869c4bd48131838536189f299931957aeb3e707da426c51a4",
+    "geometry_sha256": "19040a9bffc6aadd662e52655c34e6e07c0cfaf7f559beb3f963525fb4346c7d",
+    "path": "game/assets/models/CL_corn.glb",
+    "sha256": "c0ee15b23fef6e9d696a1592c31a5269ef743eeca3eea23ab5b7ee4b292dc818",
+    "texture": [
+      1024,
+      1024
+    ],
+    "texture_sha256": "64043974239bea1b63c87a75a7dfd002b55a304fb1ceff1da8eb79fa0ab78e01",
+    "triangles": 37000
+  },
+  {
+    "key": "onion",
+    "source": "https://hyper3d.ai/workspace/rodin/efcd51e5-a027-4fe4-82f0-55be80c580ef",
+    "generation_id": "efcd51e5-a027-4fe4-82f0-55be80c580ef",
+    "params": {
+      "quality_override": 25000,
+      "geometry_file_format": "glb",
+      "mesh_mode": "Raw",
+      "tier": "Gen-2.5-Medium",
+      "prompt": "One full golden brown round onion bulb, short dry fine roots pointing down, a narrow neck and a bundle of three dark lime green tubular stalks pointing straight up. Stand upright, intact freshly harvested. One isolated original 3D object for a sunlit painterly Yunnan village farming game, natural organic silhouette, detailed hand-painted textures with soft color variation, studio light, white background, no person, no text, no display base or extra objects."
+    },
+    "source_sha256": "8a00474df933d20d5a4bee37e3da0ad91a04244449cedbb30a96ad7b24ef2ae5",
+    "geometry_sha256": "7767c64bfdd875b74a16766dffc6d15f6902d47a573dafcad42155b064422934",
+    "path": "game/assets/models/CL_onion.glb",
+    "sha256": "8fcf4a945d02dfc9bbc6bbac67ad876b75231bb0176c55e2725c10ddd80bfcaf",
+    "texture": [
+      1024,
+      1024
+    ],
+    "texture_sha256": "6e5e70aafa1169399fcc463a8da7b7040e5f559e506c4cabb8e1cd6a6e557bfd",
+    "triangles": 25000
+  },
+  {
+    "key": "potato",
+    "source": "https://hyper3d.ai/workspace/rodin/a4146380-a3fa-4454-aad3-c8f4b4016239",
+    "generation_id": "a4146380-a3fa-4454-aad3-c8f4b4016239",
+    "params": {
+      "quality_override": 21000,
+      "geometry_file_format": "glb",
+      "mesh_mode": "Raw",
+      "tier": "Gen-2.5-Medium",
+      "prompt": "One single whole oval potato, warm golden earthy tan skin with natural shallow eyes and soil scuffs. Long axis horizontal, unpeeled and freshly dug. One isolated original 3D object for a sunlit painterly Yunnan village farming game, natural organic silhouette, detailed hand-painted textures with soft color variation, studio light, white background, no person, no text, no display base or extra objects."
+    },
+    "source_sha256": "fd321f76ce7a7643f7fc0c6cd7d081c9ecf0167b09752047e260f7357bc6a5dd",
+    "geometry_sha256": "eda18763435a87aa83dd0f20b0c08122b8158523f729831b06aa001957b5050e",
+    "path": "game/assets/models/CL_potato.glb",
+    "sha256": "f9dd8e1deba22cb4f767d77cefdbb5512d282836713f3545c57eaffb9840363d",
+    "texture": [
+      1024,
+      1024
+    ],
+    "texture_sha256": "4bba254b281db4a0c7d2d4c9e6548bc3e858e37f10e0729af20a5aa8a0d3610e",
+    "triangles": 21000
+  },
+  {
+    "key": "edamame",
+    "source": "https://hyper3d.ai/workspace/rodin/27c51cc6-eef9-4da7-bd27-4974ecd703f2",
+    "generation_id": "27c51cc6-eef9-4da7-bd27-4974ecd703f2",
+    "params": {
+      "quality_override": 24500,
+      "geometry_file_format": "glb",
+      "mesh_mode": "Raw",
+      "tier": "Gen-2.5-Medium",
+      "prompt": "One short cluster of three bright green velvety edamame bean pods hanging down from one short straight common stalk that points vertically UP. Whole closed pods with the silhouettes of three round beans in each skin. Only the little bunch, no branches, no leaves. One isolated original 3D object for a sunlit painterly Yunnan village farming game, natural organic silhouette, detailed hand-painted textures with soft color variation, studio light, white background, no person, no text, no display base or extra objects."
+    },
+    "source_sha256": "4f5d8121657d682ee56886d3923e20dec4349f3a35c45d462e8a9d4f01d17133",
+    "geometry_sha256": "1c8b206d9640dcbc1d03a6fea61127f245cd28979d007a0ad3b8a9eabbd517f4",
+    "path": "game/assets/models/CL_edamame.glb",
+    "sha256": "20ef73336132ccdc28f0d240aa3b49cb65fa2336a5b9730c035b24a3326b6c88",
+    "texture": [
+      1024,
+      1024
+    ],
+    "texture_sha256": "182e21472e03d2343b01d6d344172f718aa868e8b7970f229c01826b005c4274",
+    "triangles": 24500
+  },
+  {
+    "key": "eggplant",
+    "source": "https://hyper3d.ai/workspace/rodin/d36294e5-4743-493c-9b59-bfb7eb6c3510",
+    "generation_id": "d36294e5-4743-493c-9b59-bfb7eb6c3510",
+    "params": {
+      "quality_override": 25000,
+      "geometry_file_format": "glb",
+      "mesh_mode": "Raw",
+      "tier": "Gen-2.5-Medium",
+      "prompt": "Single glossy purple slim aubergine hanging perfectly vertically upright. Rich indigo fruit with lighter purple fine stripes, rounded heavy base below, fresh green calyx and a short upright green stalk above pointing straight up. Length is three and a half times width. One isolated original 3D object for a sunlit painterly Yunnan village farming game, natural organic silhouette, detailed hand-painted textures with soft color variation, studio light, white background, no person, no text, no display base or extra objects."
+    },
+    "source_sha256": "6d6d79f01b21041b44080c719802e5eafb0df75e8333085562ee80380c01ef32",
+    "geometry_sha256": "001c314bc4a7dd81a07b79abe230bcf6776687dff2657324e7c36873f49f0a21",
+    "path": "game/assets/models/CL_eggplant.glb",
+    "sha256": "c5353c3ef084664e6f5f63cd9df9efeb1bb58b6ff90fec221d79315e14ed1717",
+    "texture": [
+      1024,
+      1024
+    ],
+    "texture_sha256": "aa159c5953ab2bb5d829f14090ba6b3f6497fb411c1897d91bdb7231d60837b3",
+    "triangles": 25000
+  },
+  {
+    "key": "pumpkin",
+    "source": "https://hyper3d.ai/workspace/rodin/394bf94e-0ee7-40b0-858f-fe6648f83516",
+    "generation_id": "394bf94e-0ee7-40b0-858f-fe6648f83516",
+    "params": {
+      "quality_override": 31000,
+      "geometry_file_format": "glb",
+      "mesh_mode": "Raw",
+      "tier": "Gen-2.5-Medium",
+      "prompt": "One small squat ribbed harvest pumpkin resting upright, glowing tangerine orange skin, slightly pale bands around its lobes, very short brown woody green stem at top center. Whole fruit, no leaves. One isolated original 3D object for a sunlit painterly Yunnan village farming game, natural organic silhouette, detailed hand-painted textures with soft color variation, studio light, white background, no person, no text, no display base or extra objects."
+    },
+    "source_sha256": "c72b3da9edcc95336e4ea0d2e09fd6e5f57e970eea3dd9f3bbedd0241faed22a",
+    "geometry_sha256": "f3e7af4c11434d4c48a05297d3ccffacfd9c27a9710494dc7494513fe9221c7a",
+    "path": "game/assets/models/CL_pumpkin.glb",
+    "sha256": "2c2260d6e5be2f47d025c47e357e2b2e098235e547781562f9ceda892479e3c0",
+    "texture": [
+      1024,
+      1024
+    ],
+    "texture_sha256": "e746b53404e8bdc9823c579ea31f6a5094cb789c72e0dea60c295b43449c6add",
+    "triangles": 31000
+  },
+  {
+    "key": "watermelon",
+    "source": "https://hyper3d.ai/workspace/rodin/82913067-bb6b-46d2-85d5-f99332a5ee9d",
+    "generation_id": "82913067-bb6b-46d2-85d5-f99332a5ee9d",
+    "params": {
+      "quality_override": 29500,
+      "geometry_file_format": "glb",
+      "mesh_mode": "Raw",
+      "tier": "Gen-2.5-Medium",
+      "prompt": "One oval whole uncut watermelon lying on its long side horizontally, deep green scalloped longitudinal stripes on light jade green skin with a tiny pale curled stem on one end. No leaves. One isolated original 3D object for a sunlit painterly Yunnan village farming game, natural organic silhouette, detailed hand-painted textures with soft color variation, studio light, white background, no person, no text, no display base or extra objects."
+    },
+    "source_sha256": "b05a9090bd8afac8c926b47a3c98ec2edb49ef5e730cbf2ed8739aca63ec210d",
+    "geometry_sha256": "5ef39881e73ce001bab1a243eaa627af2f4ce4e3d7ce522da8e7fa60eabeb612",
+    "path": "game/assets/models/CL_watermelon.glb",
+    "sha256": "b91c5108ff1366f407bcb5b1e6c6831547207ac02da3fc7053bb5ec6fcf446fc",
+    "texture": [
+      1024,
+      1024
+    ],
+    "texture_sha256": "9942d3eba1141b7924216e4b4656eff61b057d036a52b4156c6adfae2596bbe2",
+    "triangles": 29500
+  },
+  {
+    "key": "strawberry",
+    "source": "https://hyper3d.ai/workspace/rodin/9bbea8b6-f198-4831-b583-521bfab349ec",
+    "generation_id": "9bbea8b6-f198-4831-b583-521bfab349ec",
+    "params": {
+      "quality_override": 21500,
+      "geometry_file_format": "glb",
+      "mesh_mode": "Raw",
+      "tier": "Gen-2.5-Medium",
+      "prompt": "One single luscious bright red heart-shaped garden strawberry, tiny golden seeds in dimples, above a broad upper shoulder is a small green star calyx and short thin stem pointing straight up. Fruit tip points down. Upright. One isolated original 3D object for a sunlit painterly Yunnan village farming game, natural organic silhouette, detailed hand-painted textures with soft color variation, studio light, white background, no person, no text, no display base or extra objects."
+    },
+    "source_sha256": "e18071e50cd0729f1beffbae0401f7757ab5b9774876ec5cb66dc87ea6aa24e1",
+    "geometry_sha256": "5628a387fc16dad6cc590c461c68ab4aa7413a2f796e841aeebe15264357471a",
+    "path": "game/assets/models/CL_strawberry.glb",
+    "sha256": "2bcef14e08e0a0fed549c616b04b365933fda9c37de9375c6bf0de2220cab35a",
+    "texture": [
+      1024,
+      1024
+    ],
+    "texture_sha256": "ee15d15e093d79200234e122f465c35630bb2ce2e593588e8bf577b37f289fce",
+    "triangles": 21500
+  },
+  {
+    "key": "sunflower",
+    "source": "https://hyper3d.ai/workspace/rodin/f577542f-8087-4bfd-81a0-81d6de1bb018",
+    "generation_id": "f577542f-8087-4bfd-81a0-81d6de1bb018",
+    "params": {
+      "quality_override": 39000,
+      "geometry_file_format": "glb",
+      "mesh_mode": "Raw",
+      "tier": "Gen-2.5-Medium",
+      "prompt": "A single upright ripe yellow sunflower head with a dense chocolate brown seed disc facing front rimmed in layered golden petals, short straight 22 cm green stalk pointing DOWN from flower, no side leaves. Whole head and short stalk only. One isolated original 3D object for a sunlit painterly Yunnan village farming game, natural organic silhouette, detailed hand-painted textures with soft color variation, studio light, white background, no person, no text, no display base or extra objects."
+    },
+    "source_sha256": "181b74a4bea93353c4c24de691b5c82e251ffd17af77361d58f7cf3571a320d9",
+    "geometry_sha256": "35f7eee551871188191ac62a801f8b8a60d5da752cddcec94e3498619cfb4635",
+    "path": "game/assets/models/CL_sunflower.glb",
+    "sha256": "14adadb740f55455bb6b08e37655fc80897a6fba38c8d71381d25f60327fd8fc",
+    "texture": [
+      1024,
+      1024
+    ],
+    "texture_sha256": "41c6260fc1a07aefb0a18f1beea07c9da70293ca083e146c833b3883309285de",
+    "triangles": 39000
+  },
+  {
+    "key": "wheat",
+    "source": "https://hyper3d.ai/workspace/rodin/c10fab93-90c7-4243-ab1f-7958693d78ee",
+    "generation_id": "c10fab93-90c7-4243-ab1f-7958693d78ee",
+    "params": {
+      "quality_override": 35000,
+      "geometry_file_format": "glb",
+      "mesh_mode": "Raw",
+      "tier": "Gen-2.5-Medium",
+      "prompt": "One small handful of standing ripe golden wheat, a tight vertical group of seven cereal stalks topped by heavy warm golden grain ears and bristles. Slim stems gathered at base unbound, all ears pointing UP, lower stalks straight and parallel, no string. One isolated original 3D object for a sunlit painterly Yunnan village farming game, natural organic silhouette, detailed hand-painted textures with soft color variation, studio light, white background, no person, no text, no display base or extra objects."
+    },
+    "source_sha256": "6f452a99ee48c85b8fc6881a851f7c8f58ce34a66e4c3326875c98e1a6f58e4c",
+    "geometry_sha256": "2e4a614c3462cdef97fe0ae1f89ae458a1175421d90ea8c0ce5ed73d52160562",
+    "path": "game/assets/models/CL_wheat.glb",
+    "sha256": "67825740c88d3defc93eb3e575ba844982057a45c5583c73b167e059344878cd",
+    "texture": [
+      1024,
+      1024
+    ],
+    "texture_sha256": "ebf044f1f4c9fd806f20fc929785acb972b68bc9292298d610e5b52d1bbbc05e",
+    "triangles": 35000
+  },
+  {
+    "key": "soil",
+    "source": "https://hyper3d.ai/workspace/rodin/019d66fe-9d2a-4b7b-bc9b-a39aabf6a08a",
+    "generation_id": "019d66fe-9d2a-4b7b-bc9b-a39aabf6a08a",
+    "params": {
+      "quality_override": 39500,
+      "geometry_file_format": "glb",
+      "mesh_mode": "Raw",
+      "tier": "Gen-2.5-Medium",
+      "prompt": "One square low tile of bare dark warm umber tilled garden soil. Four parallel shallow soft furrows with finely crumbled earth ridges. Irregular loose granular clods feathered down to the ground at all four outer edges, low tapered sides. Flat bottom. Aspect 1.6m by 1.6m by 0.10m high. Only bare rich farmland earth, NO framing, no border, NO planks, no stones, no plants. One isolated original 3D object for a sunlit painterly Yunnan village farming game, natural organic silhouette, detailed hand-painted textures with soft color variation, studio light, white background, no person, no text, no display base or extra objects."
+    },
+    "source_sha256": "2ce7ae2cb6fa8b58ce0a3340d1960f0460ea43fc7748e0cc74f75027bbdd775f",
+    "geometry_sha256": "aafb998a7e990a21bf5f130bf359b416cef547484270dd22146bb04fcd612fa6",
+    "path": "game/assets/models/CL_soil.glb",
+    "sha256": "8b8fc027f05fa05be62088be4f426cbc30a9d1efa7a9e4fcb7572aaa386e26ae",
+    "texture": [
+      1024,
+      1024
+    ],
+    "texture_sha256": "c4d6225a01e070e88b527eda262c16f4e6c81d05507fb1ab6bee5df7c8138463",
+    "triangles": 39500
+  },
+  {
+    "key": "vine",
+    "source": "https://hyper3d.ai/workspace/rodin/60eae0a4-0417-4aae-8aca-a0075a70ca88",
+    "generation_id": "60eae0a4-0417-4aae-8aca-a0075a70ca88",
+    "params": {
+      "quality_override": 47000,
+      "geometry_file_format": "glb",
+      "mesh_mode": "Raw",
+      "tier": "Gen-2.5-Medium",
+      "prompt": "A single small upright young climbing vine clinging to one vertical bamboo garden stake. Loose heart-shaped leaves grow in small spaced groups UP along twisting green stems. Stake visible between clusters, upper tip visible. Open airy silhouette, two or three shoots reaching diagonally outwards. Narrow pointed base ready to plant, no fruit no pot no earth. One isolated original 3D object for a sunlit painterly Yunnan village farming game, natural organic silhouette, detailed hand-painted textures with soft color variation, studio light, white background, no person, no text, no display base or extra objects."
+    },
+    "source_sha256": "574638eb0a3557666d60e6ae22381d3625ee7632bbdcbb3cd1e6e9ef49494ddb",
+    "geometry_sha256": "8ea4ccf45c2f3e68235f6a6b259da3dcc21b80820f6a4c43ebf6f3635f5b9e66",
+    "path": "game/assets/models/CL_vine.glb",
+    "sha256": "0a21c39558daa2cd88f9d47741ad685ff98cdfc8ddeff52e3d7c9d0c67a8b053",
+    "texture": [
+      1024,
+      1024
+    ],
+    "texture_sha256": "0eb491b450cfbe61704e901a78626801280d12bb1a26d2b03672e571b72e6763",
+    "triangles": 47000
+  },
+  {
+    "key": "bush",
+    "source": "https://hyper3d.ai/workspace/rodin/ff022099-dc5b-447d-898e-69db0251e3bd",
+    "generation_id": "ff022099-dc5b-447d-898e-69db0251e3bd",
+    "params": {
+      "quality_override": 46000,
+      "geometry_file_format": "glb",
+      "mesh_mode": "Raw",
+      "tier": "Gen-2.5-Medium",
+      "prompt": "A single small upright unfruited garden tomato bush growing from one main stem, six leafy staggered forks extending out to the sides, serrated rich green tomato leaves framing a sparse center. Base with short bare stem and two delicate roots, no fruit, no tomatoes, no soil, no pots. One isolated original 3D object for a sunlit painterly Yunnan village farming game, natural organic silhouette, detailed hand-painted textures with soft color variation, studio light, white background, no person, no text, no display base or extra objects."
+    },
+    "source_sha256": "2f726308ad8a6ca0ea541813e74fd9ed58f9c98826a41fa48d0f2440bdf4d781",
+    "geometry_sha256": "acbd70fe96643c7aec0b6944f851f0aeb8823209e61016e493b9bfce08f3bf6d",
+    "path": "game/assets/models/CL_bush.glb",
+    "sha256": "ad8a92af4266f51dc1ca10363142efe1bed6120cfd159dea3e4e8f14ec099384",
+    "texture": [
+      1024,
+      1024
+    ],
+    "texture_sha256": "f832f029cd154d5090551584afc82a718787c637f538c72e1f90c527788d21d9",
+    "triangles": 46000
+  },
+  {
+    "key": "stalk",
+    "source": "https://hyper3d.ai/workspace/rodin/3689ada0-dbfe-48f7-93bb-19824876a56b",
+    "generation_id": "3689ada0-dbfe-48f7-93bb-19824876a56b",
+    "params": {
+      "quality_override": 46000,
+      "geometry_file_format": "glb",
+      "mesh_mode": "Raw",
+      "tier": "Gen-2.5-Medium",
+      "prompt": "One upright fruitless maize plant, a tall clearly visible stout green central stalk, broad elegant arching bright green lance-shaped corn leaves growing alternately from the joints, a small plume of pale tassel at the top. No corn ears, no cobs, no fruit. Single cut stem base without soil. One isolated original 3D object for a sunlit painterly Yunnan village farming game, natural organic silhouette, detailed hand-painted textures with soft color variation, studio light, white background, no person, no text, no display base or extra objects."
+    },
+    "source_sha256": "136de8bb510d49d3b3bf64ce769f04b6560954fb58e30f1d05baa068fb9eb90d",
+    "geometry_sha256": "b5b88b1f38c939ed61b13507536555380689896b1ef2b85faf8afd7189e6a807",
+    "path": "game/assets/models/CL_stalk.glb",
+    "sha256": "8a2b05dff35291d08f4ffb2b51b79c58c8f43e8d646c8c50656e0ecdd2003735",
+    "texture": [
+      1024,
+      1024
+    ],
+    "texture_sha256": "7b1f00ee3a68290c1f9565822dc4446dbaa9bb1de275d1ddd463b8594385a238",
+    "triangles": 46000
+  },
+  {
+    "key": "runner",
+    "source": "https://hyper3d.ai/workspace/rodin/042cbd36-ecd4-4ad4-946b-3f9b7cb75752",
+    "generation_id": "042cbd36-ecd4-4ad4-946b-3f9b7cb75752",
+    "params": {
+      "quality_override": 35000,
+      "geometry_file_format": "glb",
+      "mesh_mode": "Raw",
+      "tier": "Gen-2.5-Medium",
+      "prompt": "One low creeping melon vine sprig, horizontal branching stem with three broad lobed deep green leaves, tendrils and a single tiny yellow flower. Lying nearly flat, only foliage attached to one stem. No fruit, no pot, no soil. One isolated original 3D object for a sunlit painterly Yunnan village farming game, natural organic silhouette, detailed hand-painted textures with soft color variation, studio light, white background, no person, no text, no display base or extra objects."
+    },
+    "source_sha256": "8d715d106012a1e24fab40b56f3c4ba6009a41adcbd7340c151e1e4f4a68e70d",
+    "geometry_sha256": "93e01b46deaab7507f34ecf5e60e403ad80b20f1a909c57333b3d3345bb09330",
+    "path": "game/assets/models/CL_runner.glb",
+    "sha256": "004ee99d65437e54a47684650a68b3d3e285a29e7a4e2759d153482078c049a9",
+    "texture": [
+      1024,
+      1024
+    ],
+    "texture_sha256": "84c4285d3efc3d5602e357dc11554954741c08b1e8b004d5affe8cc458ad6786",
+    "triangles": 35000
+  },
+  {
+    "key": "stem",
+    "source": "https://hyper3d.ai/workspace/rodin/f42b96e2-161e-49b1-a476-8bb2d3fe7740",
+    "generation_id": "f42b96e2-161e-49b1-a476-8bb2d3fe7740",
+    "params": {
+      "quality_override": 28000,
+      "geometry_file_format": "glb",
+      "mesh_mode": "Raw",
+      "tier": "Gen-2.5-Medium",
+      "prompt": "One vertical bright green straight sunflower stalk with four staggered heart shaped green leaves growing to the sides, and the straight central stem visible above them. Just the leafy stem, flat cut at the top end and at the bottom. NO flower head, no bud, no soil. One isolated original 3D object for a sunlit painterly Yunnan village farming game, natural organic silhouette, detailed hand-painted textures with soft color variation, studio light, white background, no person, no text, no display base or extra objects."
+    },
+    "source_sha256": "da7c94fbf79104e247c9115c08423c725f750ca0c048d59a9fbd362dd430f39f",
+    "geometry_sha256": "535067368d1aee9cf522db375d04ebdf12703ea8e671d3a16b43a40fc7924e6d",
+    "path": "game/assets/models/CL_stem.glb",
+    "sha256": "a006a33eeac7e01228d3ae03dd796c317f747ea0df9818d599b51a9e5b9470ec",
+    "texture": [
+      1024,
+      1024
+    ],
+    "texture_sha256": "85cfb1d9005d9c6c6811b8cdf378e020b56c521aeaf506f52714b89cf83079f3",
+    "triangles": 28000
+  },
+  {
+    "key": "sickle",
+    "source": "https://hyper3d.ai/workspace/rodin/d80c0da3-3768-40c1-a8fd-cb8084c5d397",
+    "generation_id": "d80c0da3-3768-40c1-a8fd-cb8084c5d397",
+    "params": {
+      "quality_override": 29000,
+      "geometry_file_format": "glb",
+      "mesh_mode": "Raw",
+      "tier": "Gen-2.5-Medium",
+      "prompt": "One single Chinese farmer's small sickle. Short straight smooth wooden handle pointing vertically down, upper end ferrule in dull brass, curved forged steel hooked blade arcs out sideways in a crescent, tapered silver edge. Traditional polished chestnut wood grip, dark wrapping. Whole tool side view. One isolated original 3D object for a sunlit painterly Yunnan village farming game, natural organic silhouette, detailed hand-painted textures with soft color variation, studio light, white background, no person, no text, no display base or extra objects."
+    },
+    "source_sha256": "cbcc719463aa19f28caadaf7305ca7dba41bc1ca0f288b647847425c0fee03cf",
+    "geometry_sha256": "5ec8ed302f63d479d845ba16bf7b5969581699d492f670edc31a7c4ccea8389a",
+    "path": "game/assets/models/CL_sickle.glb",
+    "sha256": "1ee09978717c254338ba4855b441927e27a7ce4e22c44402b304b0456e049527",
+    "texture": [
+      1024,
+      1024
+    ],
+    "texture_sha256": "274ef91240a7b8272205c7d6d557d0001a4d40e07b87873509f694c4736f0754",
+    "triangles": 29000
+  },
+  {
+    "key": "desk",
+    "source": "https://hyper3d.ai/workspace/rodin/b6fd9da4-b3ec-4ba9-9720-10d83d82cbf8",
+    "generation_id": "b6fd9da4-b3ec-4ba9-9720-10d83d82cbf8",
+    "params": {
+      "quality_override": 56500,
+      "geometry_file_format": "glb",
+      "mesh_mode": "Raw",
+      "tier": "Gen-2.5-Medium",
+      "prompt": "One broad waist-high market counter for the farmers cooperative. Weathered warm honey teak wood, thick mortise and tenon legs, solid carved wood front apron with one narrow horizontal band of diamond motifs in jade green, ivory and ochre. On top, three low wicker trays full of neatly arranged small colorful seed packets, a thick open cream ledger book and an ink stamp, a small folded indigo woven cloth hanging over the front right corner. Width 2.2 m, depth 0.85 m, total height 1.20 m. One coherent furniture set on its feet. NO roof, NO readable writing, no chair. One isolated original 3D asset for a sunlit painterly Yunnan village farming game, natural organic silhouette, detailed hand-painted textures with soft color variation, studio light, white background, no person, no text, no display base or extra objects."
+    },
+    "source_sha256": "2caf9dd2aef0ff766288ab8d5e7901d8e95c5a0f05826b33741b4d46fd984cb2",
+    "geometry_sha256": "09dfd6e8fb779b912ce6e1ea7b86b6c1a14504acc7d81cffafd5cd28050ee017",
+    "path": "game/assets/models/CL_desk.glb",
+    "sha256": "2b76a2604b54830598eda4094e19320e4cc55fb5df6200f19823d6bc37b0f018",
+    "texture": [
+      1024,
+      1024
+    ],
+    "texture_sha256": "56253d3755d89197b0e2a3b4170ec65b8085eb2734f1b1a04952ee8d777cc75a",
+    "triangles": 56500
+  },
+  {
+    "key": "house",
+    "source": "https://hyper3d.ai/workspace/rodin/23385bcf-ac91-4e0a-98e4-3beef7da611a",
+    "generation_id": "23385bcf-ac91-4e0a-98e4-3beef7da611a",
+    "params": {
+      "quality_override": 62500,
+      "geometry_file_format": "glb",
+      "mesh_mode": "Raw",
+      "tier": "Gen-2.5-Medium",
+      "prompt": "Single beautiful raised free-range henhouse for a small village in Yunnan. A detailed honey-colored wooden coop with short thick stilts, two little dark open hen doorways, projecting shingled charcoal tile pitched roof, charming low wooden ramp with cleats running down from door to the ground in front, straw visible inside, bamboo lattice ventilation and red-brown trim. Width 3.8 m, height 2.5 m, depth 3 m. A small farm outbuilding only. No animals, no fence or outdoor cage, no ground plane. One isolated original 3D asset for a sunlit painterly Yunnan village farming game, natural organic silhouette, detailed hand-painted textures with soft color variation, studio light, white background, no person, no text, no display base or extra objects."
+    },
+    "source_sha256": "8dc06f96595c1c8608dcf4da3408556db47f18de26300e7351d915f71c78aaba",
+    "geometry_sha256": "21b47b251f2fb9d82f62e070c9ded6839a144d465b0e3f68bef10c7d8e6325cd",
+    "path": "game/assets/models/CL_house.glb",
+    "sha256": "d8fd990bf1134c2d46002918c663b30ccde1b32c6f27343a2c2c9c05c62df2f7",
+    "texture": [
+      1024,
+      1024
+    ],
+    "texture_sha256": "68fbd90347b18f2cb0a7f096badf3b13de63f682746c7886ce252776fc6c8dbe",
+    "triangles": 62500
+  },
+  {
+    "key": "drinker",
+    "source": "https://hyper3d.ai/workspace/rodin/caeded8f-c510-4414-a2c9-47e8099e185d",
+    "generation_id": "caeded8f-c510-4414-a2c9-47e8099e185d",
+    "params": {
+      "quality_override": 29500,
+      "geometry_file_format": "glb",
+      "mesh_mode": "Raw",
+      "tier": "Gen-2.5-Medium",
+      "prompt": "One traditional pottery poultry water fountain. A squat celadon turquoise glazed ceramic bell shaped reservoir with a lifting handle on top, standing in a wider very shallow round dish filled with clear water. Wide foot ring, a fine incised vine pattern and ochre band at lower edge. Slightly weathered with cream highlights, turquoise water reflections. In use on a small Yunnan chicken farm. No plants or animals. One isolated original 3D asset for a sunlit painterly Yunnan village farming game, natural organic silhouette, detailed hand-painted textures with soft color variation, studio light, white background, no person, no text, no display base or extra objects."
+    },
+    "source_sha256": "c1733cebe0004f74434796ab276bd3ddc47b11844182767f0fc17548160a489b",
+    "geometry_sha256": "24751e4468cec8b559b3abbb09048530e1e3de452abafefcb9e3097b5226e974",
+    "path": "game/assets/models/CL_drinker.glb",
+    "sha256": "887e74b97696183083073d3955ed33906a849cdeed418ac01e552aca2b03969f",
+    "texture": [
+      1024,
+      1024
+    ],
+    "texture_sha256": "4640bbafc341e2efa5ac98ba8dcaa0dde992ea5bfaaf218d26946d6dfc80facb",
+    "triangles": 29500
+  }
+]

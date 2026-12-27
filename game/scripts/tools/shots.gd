@@ -686,7 +686,8 @@ func _run() -> void:
 		print("SHOT ", n)
 	var manifest_file := FileAccess.open(dir.path_join("manifest.json"), FileAccess.WRITE)
 	manifest_file.store_string(JSON.stringify({"engine": Engine.get_version_info().string, "shots": manifest}, "\t"))
-	get_tree().quit()
+	manifest_file.close()
+	await preload("res://scripts/tools/capture_shutdown.gd").finish(get_tree())
 
 
 func _reset_review_camera() -> void:

@@ -22,6 +22,7 @@ var auto_move := Vector3.ZERO   # autoplay: world-space direction, overrides key
 var auto_run := false
 var _walk_t := 0.0
 var _speed_now := 0.0
+var _notice_time:=0.
 var _face_yaw := 0.0
 var anim: CharAnim
 var _in_own_move := false
@@ -121,6 +122,13 @@ func _physics_process(delta: float) -> void:
 	var want := dir * spd
 	velocity.x = move_toward(velocity.x, want.x, ACCEL * delta * spd)
 	velocity.z = move_toward(velocity.z, want.z, ACCEL * delta * spd)
+	_notice_time=maxf(0.,_notice_time-delta)
+	var predicted:=global_position+velocity*delta
+	if VillageTeam.crossing(global_position,predicted):
+		velocity.z=0.
+		if _notice_time<=0.:
+			_notice_time=3.
+			GameState.toast.emit(VillageTeam.locked(predicted))
 	_in_own_move = true
 	if _skip_snap_next:
 		floor_snap_length = 0.0

@@ -1,0 +1,16 @@
+{
+  "id": "CL_strawberry",
+  "src": "raw/cropland/exports/CL_strawberry.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 21500,
+  "sha256": "2bcef14e08e0a0fed549c616b04b365933fda9c37de9375c6bf0de2220cab35a",
+  "bytes": 1622864,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    1.1365,
+    1.8981,
+    1.1504
+  ]
+}

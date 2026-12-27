@@ -116,6 +116,11 @@ func _ready() -> void:
 	add_child(story.morning)
 	story.morning.setup(story)
 	story.public_life.setup()
+	for code: String in VillageTeam.POINTS:
+		var stop: Vector2=VillageTeam.POINTS[code][0]
+		_add_point(code,Vector3(stop.x,.72,stop.y),2.39,world.harvest.north.interaction_bodies.get(code))
+	for key: String in world.harvest.north.beds:
+		_add_point("plot_"+key,world.harvest.north.beds[key].global_position+Vector3.UP*.48,1.38)
 	for i in TerraceGarden.BEDS.size():
 		_add_point("plot_"+TerraceGarden.BEDS[i],TerraceGarden.position(i)+Vector3.UP*.53,1.76)
 	for id: String in VillageFood.PATCHES:
@@ -685,8 +690,9 @@ func _start_audio() -> void:
 	get_tree().create_timer(0.5).timeout.connect(func(): Audio.game_on = true)
 
 
-func _add_point(id: String, pos: Vector3, radius: float) -> void:
+func _add_point(id: String, pos: Vector3, radius: float, body: CollisionObject3D = null) -> void:
 	var it := Interactable.new()
+	it.body = body
 	it.id = id
 	it.radius = radius
 	it.position = pos
@@ -1069,7 +1075,9 @@ func _process(delta: float) -> void:
 		_hud_check = 0.1
 		ui.set_area(area_name())
 		var t := player.target
-		ui.set_prompt(story.prompt_for(t.id) if t and not GameState.input_locked() else "")
+		var hint:=VillageTeam.approach(player.global_position) if not t and not in_room and not GameState.input_locked() else ""
+		if hint!="":ui.set_prompt(hint,"G")
+		else:ui.set_prompt(story.prompt_for(t.id) if t and not GameState.input_locked() else "")
 		_marker_target = story.marker_target()
 	_marker_t += delta
 	var mt: Variant = _marker_target

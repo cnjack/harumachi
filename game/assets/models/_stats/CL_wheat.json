@@ -1,0 +1,16 @@
+{
+  "id": "CL_wheat",
+  "src": "raw/cropland/exports/CL_wheat.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 35000,
+  "sha256": "67825740c88d3defc93eb3e575ba844982057a45c5583c73b167e059344878cd",
+  "bytes": 2674444,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    1.1713,
+    1.927,
+    0.3879
+  ]
+}

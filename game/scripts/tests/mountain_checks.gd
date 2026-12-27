@@ -381,6 +381,7 @@ func run() -> void:
 	GameState.new_game()
 	GameState.clock_paused=true
 	GameState.minute=626.
+	VillageTeam.card().stage=3 # Test the whole reopened climb. Fresh locks are exercised in cropland_checks.
 	main.in_room=false
 	main.room_kind=""
 	main.world.set_region("town")

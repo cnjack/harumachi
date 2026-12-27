@@ -248,7 +248,7 @@ func new_game() -> void:
 		quests[q] = {"state": "locked", "step": 0}
 	quests["Q00"] = {"state": "active", "step": 0}
 	tracked_quest = "Q00"
-	flags = {"arrival_home": {"version": 1, "phase": "bus", "origin_day": 1}, "world_seed": randi(), "neighbour_identity": {"version": 1, "presented": {}}}
+	flags = {"village_team":{"stage":0}, "arrival_home": {"version": 1, "phase": "bus", "origin_day": 1}, "world_seed": randi(), "neighbour_identity": {"version": 1, "presented": {}}}
 	affinity = {"mio": 0, "ren": 0, "haru": 0, "tanaka": 0, "aoi": 0}
 	warmth = {}
 	placements = []
@@ -734,6 +734,9 @@ func buy_block(iid: String, n: int = 1) -> String:
 		return "没有这种东西"
 	if level() < item_level(iid):
 		return "种植等级 %d 解锁" % item_level(iid)
+	if n<=0:return "数量不对"
+	if iid in ["can_gold","can_copper"]:
+		if n!=1 or can_level>=(2 if iid=="can_gold" else 1):return "已换上这把壶或更好的壶"
 	if iid == "can_gold" and can_level < 1:
 		return "先买铜洒水壶"
 	if iid == "up_bag40" and bag_cap < 30:
@@ -741,6 +744,9 @@ func buy_block(iid: String, n: int = 1) -> String:
 	var price := int(it.get("price", 0)) * n
 	if coins < price:
 		return "生活币不够（需要 %d）" % price
+	if iid in VillageTeam.MATERIALS:
+		var why:=FieldJournal.block(VillageTeam.MATERIALS[iid],{})
+		if why!="":return why
 	if not it.has("upgrade") and not it.has("recipe") and not can_add(iid, n):
 		return "背包满了"
 	return ""
@@ -754,6 +760,9 @@ func buy_item(iid: String, n: int = 1) -> String:
 	var r := buy_block(iid, n)
 	if r != "":
 		return r
+	if iid in VillageTeam.MATERIALS:
+		r=FieldJournal.exchange(VillageTeam.MATERIALS[iid],{})
+		if r!="":return r
 	spend(int(it.get("price", 0)) * n, "买东西")
 	match str(it.get("upgrade", "")):
 		"bag":
@@ -1110,6 +1119,7 @@ func advance_day(wake_at: float = WAKE_MIN) -> bool:
 	flags["last_day_summary"]=DaySummary.capture()
 	TerraceGarden.dusk()
 	HillFlock.dusk()
+	VillageTeam.dusk()
 	PondNets.dusk()
 	RicePaddy.dusk()
 	_fresh_catch.clear()
@@ -1183,11 +1193,13 @@ static func plot_ids() -> Array:
 	for i in 4:
 		ids.append("gh%d" % i)
 	ids.append_array(TerraceGarden.BEDS)
+	for i in VillageTeam.ROWS:ids.append_array(VillageTeam.row_ids(i))
 	return ids
 
 
 static func plot_region(id: String) -> String:
 	if id in TerraceGarden.BEDS:return "terrace"
+	if id.begins_with("team"):return "north"
 	if id == "court":
 		return "courtyard"
 	if id.begins_with("yard"):
@@ -1241,14 +1253,29 @@ func plot_state(id: String) -> String:
 
 
 ## Returns "" on success or a reason string (same convention as buy()).
+func _swath(id: String,tier: int) -> Array[String]:
+	var ids: Array[String]=[id]
+	if tier<=0 or plot_region(id)!="north":return ids
+	var tile:=int(id.trim_prefix("team"))
+	var column:=tile%VillageTeam.COLUMNS
+	for distance in range(1,tier+1):
+		for direction: int in [-1,1]:
+			var step:=direction*distance
+			if column+step>=0 and column+step<VillageTeam.COLUMNS:ids.append("team%d"%(tile+step))
+	return ids
+
 func till(id: String) -> String:
 	if plot_state(id) != "wild":
 		return "这块地不用翻"
 	if not has("hoe"):
 		return "土硬邦邦的，得先借一把锄头"
-	plots[id].tilled = true
-	add_item("weeds", 2, true)
-	add_xp(XP_TILL)
+	var worked:=0
+	for pid in _swath(id,VillageTeam.hoe_level()):
+		if plot_state(pid)!="wild":continue
+		plots[pid].tilled=true
+		worked+=1
+	add_item("weeds",worked*2,true)
+	add_xp(XP_TILL*worked)
 	Audio.fx("soil")
 	plots_changed.emit()
 	state_changed.emit()
@@ -1312,8 +1339,12 @@ func water_plot(id: String) -> String:
 	if can_water <= 0:
 		return "壶里没水了，去手压泵或饮水台装水吧"
 	can_water -= 1
-	plots[id].water = true
-	add_xp(XP_WATER)
+	var watered:=0
+	for pid in _swath(id,can_level):
+		if plot_state(pid) in ["locked","wild","tilled"] or plots[pid].water:continue
+		plots[pid].water=true
+		watered+=1
+	add_xp(XP_WATER*watered)
 	Audio.fx("water_pour")
 	plots_changed.emit()
 	state_changed.emit()
@@ -1359,6 +1390,9 @@ func harvest(id: String, lift_roots:=false) -> Dictionary:
 	if not add_item(pid, n, true):
 		return {}
 	FieldFair.crop(id,pid,p.fert)
+	if plot_region(id)=="north":
+		var journal:=VillageTeam.card()
+		journal.north_crop=int(journal.get("north_crop",0))+1
 	TerraceGarden.collected(id,pid)
 	var regrow := int(c.get("regrow", 0))
 	if lift_roots and id in TerraceGarden.BEDS and regrow>0:
@@ -1807,6 +1841,9 @@ func from_dict(d: Dictionary) -> bool:
 		var src: Dictionary = d.quests.get(q, {"state": "locked", "step": 0})
 		quests[q] = {"state": str(src.state), "step": int(src.step)}
 	flags = d.flags
+	if not flags.get("village_team") is Dictionary:
+		# Existing players keep access to all places in their old map.
+		flags["village_team"]={"stage":3}
 	affinity = {"mio": 0, "ren": 0, "haru": 0, "tanaka": 0, "aoi": 0}
 	affinity.merge(_int_dict(d.affinity), true)
 	placements = []
