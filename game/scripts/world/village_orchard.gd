@@ -14,7 +14,16 @@ var water_fill: Node3D
 var litter: Node3D
 var pullet: FieldAnimal
 var delivery_crate: Node3D
-var eggs: Node3D
+const FEED:=Vector2(30.1,103.)
+const WATER:=Vector2(30.11,101.96)
+const CRADLE:=Vector2(29.6,102.87)
+var eggs: MeshInstance3D
+var collecting:=false
+var feeding:=0.
+var drink_time:=false
+var meal_day:=-1
+var _gait:=[0.,1.6,3.,4.4]
+var feed_point:=Vector3.ZERO
 var seed: Node3D
 var time:=0.
 var _avoid: Array=[]
@@ -39,7 +48,11 @@ func build(world: WorldBuilder) -> void:
 func refresh() -> void:
 	for id: String in harvests:
 		harvests[id].visible=not VillageFood.spent(id)
-	eggs.visible=VillageFood.ready()
+	if not collecting:
+		eggs.visible=VillageFood.ready()
+		if eggs.visible:
+			var count:=int(HillFlock.basket().get("egg",0))
+			for i in eggs.get_child_count():eggs.get_child(i).visible=i<count
 	seed.visible=HillFlock.today("fed")
 	_refresh_brood()
 	delivery_crate.visible=GameState.daily.has("delivered_basket") or GameState.daily.has("fresh_stall")
@@ -88,7 +101,7 @@ func _lane() -> void:
 			var kind: String="palm" if j%3==0 else ("plumeria" if j%2 else "ironwood")
 			plant(kind,Vector3(x,-.022,z),j*.83,.72+sin(j)*.15)
 			barrier(Vector3(x,1.4,z),Vector3(.61,3.,.61))
-	for row: Array in [[-39,-42],[-31.8,-58.1],[-39,-81],[-9.4,-81],[-9,-41],[6,-34],[8,-39.7],[17,-76],
+	for row: Array in [[-39,-42],[-31.8,-58.1],[-39,-81],[-9.4,-81],[-9,-41],[6,-34],[4,-40.42],[17,-76],
 			[-20,-110],[-4,-110],[-4,-94],[27,-88],[28,-102],[37,-58],[37,-83],[34,-126]]:
 		var pos:=Vector3(row[0],-.02,row[1])
 		plant("plumeria" if int(pos.x)%2 else "palm",pos,pos.z,.71)
@@ -128,12 +141,11 @@ func _pond() -> void:
 		if i%5==1:_model("D11_reeds",shore_a.x,shore_a.z,18.*i,.7)
 		if i%7 in [2,3,4]:
 			var pad:=center+(a-center)*(.76+.11*sin(i*7.))
-			cylinder(pad+Vector3.UP*.013,.32,.024,paint("639c56"))
-			if i%7==3:
-				for j in 7:
-					var petal:=MealModels.part(self,"Petal%d_%d"%[i,j],"round",Vector3(.085,.12,.14),pad+Vector3(.077*sin(j*.898),.076,.077*cos(j*.898)),Color("ffcaca"))
-					petal.rotation=Vector3(-.6,j*.898,0)
-				cylinder(pad+Vector3.UP*.089,.045,.076,paint("ffdc6b"))
+			_lotus(pad,i,i%7==3)
+	# Keep the near-bank groups to either side of the casting lane.
+	_lotus(center+Vector3(1.87,0,10.29),94,true)
+	_lotus(center+Vector3(2.55,0,10.1),95,false)
+	_lotus(center+Vector3(-1.36,0,9.65),96,true)
 	water.generate_normals()
 	bank.generate_normals()
 	var mat:=ShaderMaterial.new()
@@ -145,13 +157,14 @@ func _pond() -> void:
 	piece(bank.commit(),Vector3.ZERO,WorldBuilder.ground_material("sand")).name="PondBank"
 	for id: String in VillageFood.all_spots():
 		var at: Vector2=LakesideLayout.spot(id)["float"]
-		var bobber:=cylinder(Vector3(at.x,VillageFood.WATER_Y+.086,at.y),.074,.205,paint("ee602f",.15))
+		var bobber:=FieldProps.float_at(self,Vector3(at.x,VillageFood.WATER_Y,at.y))
 		bobber.name="Fishing_marker_"+id
-		cylinder(Vector3.UP*.12,.078,.064,paint("fff4dc"),bobber)
 		var ring:=TorusMesh.new()
 		ring.inner_radius=.48
 		ring.outer_radius=.504
-		piece(ring,Vector3.DOWN*.07,paint("c0eee9"),bobber)
+		var ripple:=piece(ring,Vector3.ZERO,paint("c0eee9"),bobber)
+		ripple.scale=Vector3.ONE/bobber.scale
+		ripple.position.y=-.021/bobber.scale.y
 	trail_sign("西岸  ·  看鱼讯",Vector3(-31.87,0,-64.47),-75,2.15)
 	trail_sign("北岸  ·  网箱",Vector3(-15.75,0,-76.3),180.,2.1)
 	var nets:=PondNursery.new()
@@ -166,6 +179,21 @@ func _pond() -> void:
 	_model("T10_weeping_willow",2.4,-78.,90.,.82,2)
 	_model("Y05_shelter",-6.,-45.,-155.,1.,1)
 	_avoid.append([-31.,-76.,5.,-48.])
+
+func _lotus(pad: Vector3,index: int,flower: bool) -> void:
+	var size:=.28+.065*sin(index*2.3)
+	var leaf:=FieldProps.item(self,"leaf",pad+Vector3.UP*.098*size,size,53.)
+	leaf.set_meta("support_surface",NodePath("../LotusPond"))
+	leaf.rotation.y=index*2.572
+	leaf.scale.y*=.52
+	if flower:
+		var from_centre:=Vector3(pad.x-VillageFood.POND.x,0,pad.z-VillageFood.POND.y)
+		var gap:=from_centre.normalized().cross(Vector3.UP)*(.465 if index!=96 else -.461)
+		var stem:=FieldProps.item(self,"lotus",pad+gap,size*.57,53.)
+		stem.name="PondBloom%d"%index
+		stem.rotation=Vector3(.1*cos(index),index*2.34,.18*sin(index))
+		stem.scale.y=maxf(stem.scale.y,.158)
+		stem.position.y=stem.scale.y*.932
 
 func _fields() -> void:
 	# Batches of curved rice leaves and bent seed heads. Paths between paddies stay open.
@@ -218,10 +246,11 @@ func _terrace() -> void:
 	add_child(channels)
 	channels.build(builder)
 	for x: float in [9.,12.2,15.4]:
-		for k in 3:
-			var foot:=Vector3(x+k*.31,.06,-49.54)
-			stick(foot,foot+Vector3.UP*.73,.045,"a67738")
-			stick(foot+Vector3.UP*.47,foot+Vector3.UP*.47+Vector3.RIGHT*.34,.042,"9c652a")
+		for k in 2:
+			var foot:=Vector3(x+k*.91,-.057,-49.54)
+			repeat_model("stake",Transform3D(Basis.from_scale(Vector3(.85,.84,.85)),foot),35)
+		for height: float in [.34,.64]:
+			repeat_model("rail",Transform3D(Basis.from_scale(Vector3(.417,.79,.79)),Vector3(x+.455,height,-49.54)),35)
 	flush()
 
 func _stall() -> void:
@@ -350,19 +379,28 @@ func _yard() -> void:
 	builder.mountain.forest.fence(Vector2(29.6,98.73),Vector2(29.6,103.75),.79,1.9)
 	builder.mountain.forest.flush()
 	trail_sign("山腰  ·  鸡舍",CloudTrail.at(28.69,100.16),-66.,1.9)
-	eggs=Node3D.new()
-	eggs.name="Eggs"
-	add_child(eggs)
 	seed=Node3D.new()
 	seed.name="Feed"
 	add_child(seed)
-	var bowl:=CloudTrail.at(30.1,103.)
+	var bowl:=CloudTrail.at(FEED.x,FEED.y)
 	field_supply("feed_basin",bowl,Vector3(.629,.216,.629))
-	for i in 3:
-		MealModels.part(eggs,"Egg%d"%i,"round",Vector3(.13,.17,.13),bowl+Vector3((i-1)*.14,.113,.044 if i%2 else -.06),Color("fff0d1"))
-	for i in 19:
-		var grain:=Vector3(cos(i*2.4),0,sin(i*2.4))*.053*sqrt(i)
-		MealModels.part(seed,"Grain%d"%i,"round",Vector3(.075,.057,.05),bowl+grain+Vector3.UP*(.051+.017*float(i>12)),Color("eebe62"))
+	# The wicker cradle sits on the upper bamboo rail. Keep the food bowl
+	# separate from tomorrow's collection, including under a full inventory.
+	eggs=FieldProps.item(self,"basket",CloudTrail.at(CRADLE.x,CRADLE.y,.831),.177)
+	eggs.rotation.y=PI*.5
+	# Fit each shell to the inside of this basket. The two woven leaves
+	# lift the eggs on the far side slightly above the plain wicker floor.
+	var cradle: Array[Vector3]=[Vector3(-.05,-.0759,.046),Vector3(.067,-.0705,.046),
+		Vector3(-.049,-.0773,-.045),Vector3(.068,-.0724,-.046)]
+	var tilt: Array[Vector3]=[Vector3(1.03,.72,.25),Vector3(1.31,-.39,-.32),
+		Vector3(-1.08,.44,-.53),Vector3(-1.24,-.75,.03)]
+	for i in cradle.size():
+		var shell:=FieldProps.item(eggs,"egg")
+		var pose:=Basis.from_euler(tilt[i]).scaled(Vector3.ONE*.042)
+		shell.transform=eggs.transform.affine_inverse()*Transform3D(pose,eggs.position+cradle[i])
+	# The flat underside rests on the inner floor, 27 mm above the base.
+	var ration:=FieldProps.item(seed,"mash",bowl+Vector3.UP*.102)
+	ration.scale=Vector3(.258,.193,.258)
 	for i in HEN_RUNS.size():
 		var hen:=_hen(i)
 		var path: Vector4=HEN_RUNS[i]
@@ -371,9 +409,13 @@ func _yard() -> void:
 	_brood()
 
 func _brood() -> void:
-	var base:=CloudTrail.at(30.11,101.96)
+	var base:=CloudTrail.at(WATER.x,WATER.y)
 	field_supply("feed_basin",base,Vector3(.61,.235,.61))
-	water_fill=cylinder(base+Vector3.UP*.176,.268,.015,paint("74cfda"))
+	var reflection:=paint("6cc5ca",.046).duplicate() as StandardMaterial3D
+	reflection.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
+	reflection.albedo_color=Color(.36,.76,.82,.66)
+	reflection.roughness=.21
+	water_fill=cylinder(base+Vector3.UP*.167,.253,.008,reflection)
 	nest=field_supply("hen_nest",CloudTrail.at(32.42,102.34),Vector3(.526,.242,.526))
 	nest.name="Nest"
 	var crate:=CloudTrail.at(29.97,99.25)
@@ -383,6 +425,7 @@ func _brood() -> void:
 func _refresh_brood() -> void:
 	nest.visible=HillFlock.age()==0
 	water_fill.visible=HillFlock.today("water")
+	water_fill.position.y=CloudTrail.height_at(WATER.x,WATER.y)+.167
 	litter.visible=HillFlock.read().has("compost_at")
 	var coat:=int(HillFlock.read().get("chick",0))
 	if HillFlock.age()<1:
@@ -407,20 +450,31 @@ func _hen(i: int) -> FieldAnimal:
 	bird.dress(builder,FieldAnimal.HENS[i])
 	return bird
 
+func call_to_basin(drink: bool) -> void:
+	drink_time=drink
+	meal_day=GameState.day
+	var place:=WATER if drink else FEED
+	feed_point=CloudTrail.at(place.x,place.y)
+	feeding=5.6
+
 func _process(dt: float) -> void:
 	if not is_visible_in_tree():return
 	var cam:=get_viewport().get_camera_3d()
 	if not cam or cam.global_position.distance_squared_to(Vector3(32,3,101))>42.*42.:return
 	time+=dt
+	feeding=0. if whistle or meal_day!=GameState.day else maxf(feeding-dt,0.)
 	var chick:=is_instance_valid(pullet) and pullet.visible
 	var catching_up:=false
 	for i in hens.size()+int(chick):
 		var hen:=hens[i] if i<hens.size() else pullet
 		var t:=time*(1.32 if i==3 and HillFlock.age()==1 else .72)+i*2.12
 		var path: Vector4=HEN_RUNS[i] if i<hens.size() else Vector4(32.42,102.47,.14,.21)
-		var walking:=absf(cos(t))>.45
-		var dest:=Vector3(path.x+path.z*cos(t),hen.position.y,path.y+path.w*sin(t))
-		var facing:=atan2(-path.z*sin(t),path.w*cos(t))
+		# Ease to a stop before pecking. Footfall phase follows real travel.
+		var step_time:=t+.5*sin(2.*t)
+		var start:=hen.position
+		var walking:=absf(cos(t))>.38
+		var dest:=Vector3(path.x+path.z*cos(step_time),hen.position.y,path.y+path.w*sin(step_time))
+		var facing:=atan2(-path.z*sin(step_time),path.w*cos(step_time))
 		var watching:=whistle!=null and i<whistle.count
 		var alert:=watching and whistle.lit==i
 		if watching:
@@ -429,16 +483,41 @@ func _process(dt: float) -> void:
 				places=[Vector2(30.76,101.29),Vector2(31.05,102.12),Vector2(32.22,103.03),Vector2(31.55,102.84)]
 			dest=Vector3(places[i].x,hen.position.y,places[i].y)
 			facing=atan2(29.6-hen.position.x,104.1-hen.position.z)
-		if watching or returning:
+		var eating:=feeding>0. and i<hens.size()
+		if eating:
+			# Approach from the inside, with the third bird waiting its turn.
+			# Chicken 0 starts north of the water dish, so skirt it on the right.
+			var places: Array[Vector2]=[Vector2(.338,-.349),Vector2(.36,.264)]
+			if i==2:
+				# Wait east of the chick's patrol. Crossing the nest on the
+				# way back put the adult and the fourth bird in the same spot.
+				dest=Vector3(33.102,hen.position.y,103.028)
+			else:
+				var offset:=places[i]*(1.057 if drink_time else 1.)
+				dest=feed_point+Vector3(offset.x,0,offset.y)
+			if i==0 and not drink_time and hen.position.z<102.21:
+				dest.x=maxf(dest.x,30.75)
+			facing=atan2(feed_point.x-hen.position.x,feed_point.z-hen.position.z)
+		if watching or returning or eating:
+			if i==0 and not eating and hen.position.z>101.76 and dest.z<101.65 and hen.position.x<30.71:
+				dest=Vector3(30.765,hen.position.y,hen.position.z-.064)
 			walking=hen.position.distance_to(dest)>.04
 			if walking:facing=atan2(dest.x-hen.position.x,dest.z-hen.position.z)
-			hen.position=hen.position.move_toward(dest,dt*1.55)
+			hen.position=hen.position.move_toward(dest,dt*(.92 if eating else 1.55))
 			hen.rotation.y=lerp_angle(hen.rotation.y,facing,1.-exp(-dt*9.))
 			if not hen.position.is_equal_approx(dest):catching_up=true
 		else:
 			hen.position=dest
 			hen.rotation.y=facing
-		var bend:=.11+(.07*sin(t*10.) if walking else 1.01+.54*sin(t*11.))
+		var bend:=.11+(.07*sin(t*10.) if walking else .934+.44*sin(t*11.))
+		if eating:
+			# Beak heights at the rim were measured separately on both
+			# head meshes. Stop above the water or grain, not under the pot.
+			var dip: float=(.634 if drink_time else .826)+i*.193
+			bend=.16+.065*sin(time*11.) if walking else (dip-.29+.29*sin(time*7.+i*1.5) if i<2 else .19+.12*sin(time*4.))
+			catching_up=true
 		if watching:bend=(-.32+.13*sin(time*23.)) if alert else (.39+sin(t*6.)*.18)
-		(hen as FieldAnimal).bird_pose(bend,.21*sin(t*4.),t*14.,walking,dt)
+		var metres:=hen.position.distance_to(start)
+		_gait[i]=fmod(_gait[i]+metres/(.046*hen.scale.y),TAU)
+		(hen as FieldAnimal).bird_pose(bend,.075*sin(t*4.) if eating else .21*sin(t*4.),_gait[i],walking,dt)
 	returning=whistle!=null or catching_up

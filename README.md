@@ -10,11 +10,13 @@
 
 在荷塘菜园排好六畦，带蜜蜂去花间留种。到钓点按 **E** 借竿、**V** 打三竿赛。去北岸引鱼巡网，回山腰听鸡叫、带鸡群回家。每周留一份菜、一尾鱼和一份养殖收成，到收菜亭摆摊。[第一周赶集指南](docs/game-design/COUNTRY_LIFE.md) · [三天实机](evidence/fourways_20261227/fieldwork.mp4)
 
+从菜园到荷塘再去山腰鸡舍，能看到林川蹲下松土、提壶浇菜、转动绕线轮和隔栏喂鸡。想继续操作，按空格跳过当前动作。[路线与操作](docs/game-design/HANDWORK.md) · [实机录像](evidence/handwork_20261227/handwork.mp4) · [动作近景](evidence/handwork_20261227/details.mp4)
+
 寨南巷口左边有一根四箭头路柱，沿「云岭山路」走上云岭山寺。按 **M → 云岭山路** 找烧烤摊、引种园、胶林、观兽台和竹竿舞茶坪。沿路按 **E** 参加活动。上五级台阶就能走进山寺，在供桌前按 **E** 查看陈设。沿大殿两侧的石道绕到白塔，再往里走可以到望山台。
 
 [山路玩法](docs/game-design/CLOUD_TRAIL.md) · [巷口与沿途小物](docs/game-design/ROADSIDE.md) · [实机分章与前后对照](evidence/fourways_20261227/index.html) · [连续步行录像](evidence/fourways_20261227/roadside.mp4) · [近景选段](evidence/fourways_20261227/nearby.mp4) · [路边小物图鉴](evidence/roadside_20261227/models.html) · [山寺与墙段图鉴](evidence/cloud_craft_20261227/models.html) · [首版图鉴](evidence/rongwan_mountain_20261227/models.html)
 
-单独运行的 3518 项功能回归和解压应用的 211 项夏季演示通过。
+单独运行的 3591 项功能回归和解压应用的 211 项夏季演示通过。
 
 2026-12-27　主街和巷子里的 17 处街屋、谷仓和院门已换新。七位居民重新建模和绑定，玉香不再背挎包。村活动室门廊有一本节日相册，按 E 可以同街坊互泼祝福，也能敲象脚鼓、围着篝火跳舞。
 

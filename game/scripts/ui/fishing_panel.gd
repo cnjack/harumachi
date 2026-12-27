@@ -226,7 +226,7 @@ func _process(delta: float) -> void:
 	if session==null or _closed:return
 	session.step(delta,_held)
 	if session.derby:chart.queue_redraw()
-	scene_view.update_view(session,delta)
+	scene_view.update_view(session,delta,_held)
 	status_label.text=session.message
 	if session.state==FishingSession.State.REEL and session.saved_line:
 		detail_label.text="抄网已用过了　·　按住 →　松开 ←　·　别让红线绷太久"
@@ -237,10 +237,13 @@ func _process(delta: float) -> void:
 	tension_bar.modulate=Color(1,.45,.40) if session.tension>.84 else Color.WHITE
 	if _last_state!=session.state:
 		_last_state=session.state
-		if session.state==FishingSession.State.BITE:Audio.ui("click")
+		if session.state==FishingSession.State.WAIT and Audio.game_on:Audio.sfx("mg_water_in",-9.)
+		if session.state==FishingSession.State.BITE:
+			Audio.ui("click")
+			if Audio.game_on:Audio.sfx("mg_splash",-12.)
 		if session.state==FishingSession.State.LANDED:
 			Audio.sting("sparkle")
-			if scene_view.player.anim:scene_view.player.anim.play_once("cheer")
+			if scene_view.player.anim and not FieldAnimal.LENGTHS.has(session.result.fish):scene_view.player.anim.play_once("cheer")
 		_options()
 	state_label.text="%s  ·  %s %d"%[LakesideLayout.spot(session.spot).name,GameState.item_name(session.lure),GameState.unreserved_count(session.lure)]
 

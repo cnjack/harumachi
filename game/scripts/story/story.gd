@@ -421,7 +421,14 @@ func interact(it: Interactable) -> void:
 	elif personal_handled:
 		pass
 	elif it.id.begins_with("harvest_"):
-		GameState.toast.emit(VillageFood.gather(it.id))
+		var basket:=VillageFood.ready()
+		var feeding:=HillFlock.today("fed")
+		var report:=VillageFood.gather(it.id)
+		if it.id=="harvest_coop" and not ui.instant and (basket!=VillageFood.ready() or feeding!=HillFlock.today("fed")):
+			var tending:=FieldAction.new()
+			tending.start(ui,"collect" if basket else "feed")
+			await tending.finished
+		GameState.toast.emit(report)
 	elif it.id.begins_with("trail_"):
 		var visit:=TrailVisit.new()
 		add_child(visit)

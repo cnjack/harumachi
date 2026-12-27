@@ -91,6 +91,7 @@ static func _start_call(book: FieldBook,i: int) -> void:
 
 static func _care(book: FieldBook,action: String,arg: Variant=null) -> void:
 	if not HillFlock.near(book.location()):return
+	var before:=HillFlock.read().duplicate(true)
 	var result: String
 	match action:
 		"feed":result=HillFlock.feed(arg)
@@ -101,6 +102,8 @@ static func _care(book: FieldBook,action: String,arg: Variant=null) -> void:
 		"pet":result=HillFlock.respond(arg)
 		"nest":result=HillFlock.nest(arg)
 	book.message(result)
+	if action in ["feed","collect","water"] and before!=HillFlock.read():
+		FieldAction.play(book,"drink" if action=="water" else action)
 
 static func _play(book: FieldBook) -> void:
 	var right:=book.right
@@ -271,6 +274,7 @@ static func _select(book: FieldBook,i: int) -> void:
 
 static func _net_work(book: FieldBook,task: String,id: String="") -> void:
 	if not PondNets.near(book.location()):return
+	var fed:=PondNets.fed(PondNets.get_net(book.tank))
 	var result:=""
 	match task:
 		"stock":result=PondNets.stock(book.tank,id)
@@ -281,3 +285,5 @@ static func _net_work(book: FieldBook,task: String,id: String="") -> void:
 		"withdraw":result=PondNets.harvest(book.tank,true)
 	book.detail=""
 	book.message(result)
+	if task=="feed" and not fed and PondNets.fed(PondNets.get_net(book.tank)):
+		FieldAction.play(book,"bait",book.tank)

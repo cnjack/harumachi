@@ -198,7 +198,7 @@ func _woods() -> void:
 			if absf(x-20)>32 or z>198:index=rng.randi_range(0,1)
 			_tree(BANK[index],x,z,rng.randf_range(.73,1.28))
 	for row: Array in [["coconut",15,91],["coconut",30,94],["palm",24,90],["bamboo",33,96],
-			["plumeria",25,101.6],["bamboo",9,110],["ironwood",30,111],["parashorea",28,118],
+			["plumeria",18.8,102.68],["bamboo",9,110],["ironwood",30,111],["parashorea",28,118],
 			["palm",24,115],["ironwood",10,136],["bamboo",9,142],["parashorea",31,146],
 			["plumeria",12,150],["ironwood",31,169],["bamboo",13,167],["parashorea",8,176],
 			["ironwood",27,181],["palm",1,187],["coconut",39,190],["ironwood",42,194],

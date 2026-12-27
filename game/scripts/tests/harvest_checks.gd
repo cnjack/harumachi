@@ -143,6 +143,7 @@ func _press(id: String) -> bool:
 	check("target "+id,actual!=null and actual.id==id,[player.global_position,actual.id if actual else ""])
 	if not actual or actual.id!=id:return false
 	await probe.key(KEY_E)
+	if main.ui.modal_layer.has_node("FieldAction"):await probe.key(KEY_SPACE)
 	return true
 
 func _spots() -> void:

@@ -405,7 +405,33 @@ func _dry(crop: String) -> void:
 
 func _work(action: String, arg: String="") -> void:
 	if not TerraceGarden.near(location()):return
-	message(TerraceGarden.work(TerraceGarden.BEDS[bed],action,arg))
+	var id: String=TerraceGarden.BEDS[bed]
+	plot_job([id],action,TerraceGarden.work.bind(id,action,arg))
+
+# A batch uses one close-up at the nearest affected bed. Ordering and time
+# belong to the selected transaction, including when a player skips the view.
+func plot_job(ids: Array,action: String,commit: Callable) -> void:
+	if not is_visible_in_tree() or ui.modal!="fields":return
+	var plot: PlotView
+	var distance:=INF
+	if not ui.instant and action in FieldAction.EQUIPMENT:
+		for candidate: PlotView in ui.world_main.world.harvest.beds:
+			if candidate.pid not in ids:continue
+			var metres:=candidate.global_position.distance_squared_to(location())
+			if metres<distance:
+				distance=metres
+				plot=candidate
+	var before: Dictionary={}
+	if plot:
+		before=GameState.plots[plot.pid].duplicate(true)
+		plot.awaiting_contact=true
+	message(commit.call())
+	if plot:
+		if before!=GameState.plots[plot.pid] and is_visible_in_tree() and ui.modal=="fields":
+			FieldAction.play(self,action,TerraceGarden.BEDS.find(plot.pid))
+		else:
+			plot.awaiting_contact=false
+			plot.refresh()
 
 func _pipes() -> void:
 	heading(left,"塘水从左上角流入","fish")

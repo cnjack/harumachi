@@ -665,8 +665,10 @@ func start_fishing(spot_id:String) -> void:
 	player.face_towards(water)
 	var old_view:=Vector3(rig.yaw,rig.pitch,rig.dist)
 	var direction:=water-player.global_position
-	rig.yaw=rad_to_deg(atan2(-direction.x,-direction.z))+22.0;rig.pitch=25.0;rig.dist=7.4;rig.snap()
+	rig.yaw=rad_to_deg(atan2(-direction.x,-direction.z))+28.0;rig.pitch=22.0;rig.dist=5.0;rig.snap()
 	var view:=FishingView.new();view.name="Fishing_view";add_child(view);view.setup(player,water)
+	view.world=world
+	view.bank_camera=rig.cam
 	var bank: Node3D=world.harvest if pond else world.farm.lakeside
 	var marker := bank.get_node("Fishing_marker_"+spot_id) as MeshInstance3D
 	marker.hide()

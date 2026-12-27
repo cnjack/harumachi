@@ -488,7 +488,8 @@ func _center(p: Control) -> void:
 
 func close_modal(emit: bool = true) -> void:
 	for c in modal_layer.get_children():
-		c.queue_free()
+		if c is FieldAction:c.finish()
+		else:c.queue_free()
 	var was := modal
 	if was=="fields":
 		for item in _field_overlays:

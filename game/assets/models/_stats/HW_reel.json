@@ -1,0 +1,16 @@
+{
+  "id": "HW_reel",
+  "src": "raw/handwork/exports/HW_reel.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 49000,
+  "sha256": "fa33c7db8dc053e20cb9f9efba2e0aaffc731f73d5bd8289940654cb7ba66ce5",
+  "bytes": 3073980,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    1.8929,
+    1.8272,
+    1.8767
+  ]
+}

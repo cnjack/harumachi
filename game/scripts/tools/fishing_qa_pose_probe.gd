@@ -50,7 +50,7 @@ func _process_modification() -> void:
 		if bone>=0:joints[name]=sk.to_global(sk.get_bone_global_pose(bone).origin)
 	var handle := Vector3.INF
 	if is_instance_valid(view) and is_instance_valid(view.get("rod")):
-		handle=(view.get("rod") as MeshInstance3D).to_global(Vector3(0,-.925,0))
+		handle=(view.get("rod") as MeshInstance3D).to_global(FieldProps.CORK)
 	rod_skin_gap=INF
 	hand_centres.clear()
 	for side: String in ["L","R"]:

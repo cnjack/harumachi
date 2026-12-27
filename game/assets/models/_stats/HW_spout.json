@@ -1,0 +1,16 @@
+{
+  "id": "HW_spout",
+  "src": "raw/handwork/exports/HW_spout.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 35500,
+  "sha256": "8cce008f93c69042a42acbb0962ed2ab016629fd58b24009b148ee8a399ae33a",
+  "bytes": 1834024,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    0.6354,
+    1.8943,
+    1.0241
+  ]
+}

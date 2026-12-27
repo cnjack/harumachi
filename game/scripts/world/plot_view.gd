@@ -27,6 +27,7 @@ var crops: Node3D
 var weeds: Node3D
 var glow: Sprite3D
 var _key := ""
+var awaiting_contact:=false
 var _t := 0.0
 
 
@@ -91,6 +92,7 @@ func setup(world: WorldBuilder, plot_id: String, with_bed: bool = true, bed_scal
 
 
 func refresh(force: bool = false) -> void:
+	if awaiting_contact and not force:return
 	var G := GameState
 	var p: Dictionary = G.plots.get(pid, {})
 	var st := G.plot_state(pid)
@@ -111,11 +113,14 @@ func refresh(force: bool = false) -> void:
 		return
 	var model: String = G.crop_def(cid).get("model", "")
 	var slots: Array = SLOTS.get(cid, [Vector2.ZERO])
+	if pid in TerraceGarden.BEDS and cid=="komatsuna":
+		# Plant nearer the furrow edges so a crouched worker can reach the stems.
+		slots=[Vector2(-.302,-.302),Vector2(.302,-.302),Vector2(-.302,.302),Vector2(.302,.302)]
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(pid + cid)
 	for s in slots:
 		var at := Vector3(s.x * inner * spread.x, 0, s.y * inner * spread.y)
-		if bed != null and ModelDiversity.contains(model):
+		if bed != null and (ModelDiversity.contains(model) or pid in TerraceGarden.BEDS):
 			# The old estimate used the top of the wooden frame. Probe the
 			# actual ridged soil at this plant, once when its stage rebuilds.
 			var world_at: Vector3 = crops.global_transform * at
@@ -124,6 +129,15 @@ func refresh(force: bool = false) -> void:
 			if is_finite(soil_y):
 				at.y = soil_y - crops.global_position.y
 		var yaw := rng.randf_range(-40.0, 40.0)
+		if pid in TerraceGarden.BEDS and cid=="komatsuna" and st in ["growing","sprout","ripe"]:
+			var large:=st=="ripe"
+			var crop:=FieldProps.item(crops,"greens" if large else "seedling",at)
+			var bounds:=crop.get_aabb()
+			var height:=rng.randf_range(.361,.392) if large else rng.randf_range(.132,.164)
+			crop.scale=Vector3.ONE*(height/bounds.size.y)
+			crop.position.y-=bounds.position.y*crop.scale.y+(.032 if large else .012)
+			crop.rotation.y=deg_to_rad(yaw if large else 32.+yaw*.5)
+			continue
 		match st:
 			"seeded":
 				_mound(at)
@@ -143,18 +157,10 @@ func refresh(force: bool = false) -> void:
 
 
 func _mound(at: Vector3) -> void:
-	var mi := MeshInstance3D.new()
-	var sm := SphereMesh.new()
-	sm.radius = 0.07
-	sm.height = 0.05
-	mi.mesh = sm
-	var m := StandardMaterial3D.new()
-	m.albedo_color = Color(0.3, 0.22, 0.16)
-	m.roughness = 1.0
-	mi.material_override = m
-	mi.position = at + Vector3(0, 0.005, 0)
-	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	crops.add_child(mi)
+	var mound:=FieldProps.item(crops,"earth",at,.139,22.)
+	# Embed the irregular lower edge by six millimetres in the sampled furrow.
+	mound.position.y-=mound.get_aabb().position.y*mound.scale.y+.006
+	mound.rotation.y=at.x*11.+at.z*3.
 
 
 func _process(delta: float) -> void:

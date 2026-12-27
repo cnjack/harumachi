@@ -50,7 +50,10 @@ func _ready() -> void:
 	main.ui.instant = true
 	main.ui.auto_work_priority = true # this suite follows its declared work route; the topic-choice suite overrides it
 	await frames(10)
-	if OS.get_cmdline_user_args().has("--only=country"):
+	if OS.get_cmdline_user_args().has("--only=handwork"):
+		await load("res://scripts/tests/character_visual_checks.gd").new(self).fishing_pose_contract()
+		await load("res://scripts/tests/handwork_checks.gd").new().exercise(self)
+	elif OS.get_cmdline_user_args().has("--only=country"):
 		await load("res://scripts/tests/country_checks.gd").new().exercise(self)
 	elif OS.get_cmdline_user_args().has("--only=fields"):
 		await load("res://scripts/tests/fields_checks.gd").new().run(self)
@@ -337,6 +340,7 @@ func _ready() -> void:
 		await load("res://scripts/tests/harvest_checks.gd").new().run(self)
 		await load("res://scripts/tests/fields_checks.gd").new().run(self)
 		await load("res://scripts/tests/country_checks.gd").new().exercise(self)
+		await load("res://scripts/tests/handwork_checks.gd").new().exercise(self)
 		await load("res://scripts/tests/mountain_checks.gd").new(self).run()
 		await load("res://scripts/tests/festival_album_checks.gd").new(self).run()
 		await load("res://scripts/tests/rongwan_checks.gd").new(self).run()

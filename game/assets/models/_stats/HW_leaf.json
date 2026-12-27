@@ -1,0 +1,16 @@
+{
+  "id": "HW_leaf",
+  "src": "raw/handwork/exports/HW_leaf.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 21000,
+  "sha256": "b524f3e8802399f8b2fbfcb8798579fa17a29a074d4cec4fbcb4748e7c135d0d",
+  "bytes": 1409392,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    1.8956,
+    0.4757,
+    1.8693
+  ]
+}

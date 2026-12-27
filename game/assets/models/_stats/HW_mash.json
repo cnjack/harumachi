@@ -1,0 +1,16 @@
+{
+  "id": "HW_mash",
+  "src": "raw/handwork/exports/HW_mash.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 38500,
+  "sha256": "7c619c9d9a9b38cff921d44f960146dfa00b5da096173bc47b461899ddd3d657",
+  "bytes": 2921296,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    1.9081,
+    0.7778,
+    1.8986
+  ]
+}

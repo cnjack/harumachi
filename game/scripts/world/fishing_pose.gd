@@ -1,59 +1,75 @@
 class_name FishingPose
-extends SkeletonModifier3D
-## Imported arm axes differ from the older procedural rig; solve in skeleton space.
-var phase := 0.0
-var amount := 0.0
-var reel := 0.0
+extends FieldHands
+## A single rigid pole carries the wheel. Both targets are evaluated after
+## animation, in the same skeleton update as the cork and spool transforms.
+var phase:=0.
+var spool:=0.
+var session: FishingSession
 var player: Player
-var hook := Vector3.ZERO
-var palm_offsets: Dictionary = {}
-var palm_world: Dictionary = {}
-var updates := 0
+var hook:=Vector3.ZERO
+var pole_transform:=Transform3D.IDENTITY
+var wheel_transform:=Transform3D.IDENTITY
+var updates:=0
+var length_m:=0.
+var held_fish:=Vector3.ZERO
 
-func prepare(who: Player, water: Vector3) -> void:
-	player = who
-	hook = water
-	var sk: Skeleton3D = get_skeleton()
-	for side: String in ["L", "R"]:
-		var hand: int = LivingPose.bone(sk, "hand." + side)
-		if hand < 0: continue
-		var finger: int = LivingPose.bone(sk, ("Right" if side == "R" else "Left") + "HandMiddle1")
-		var rest: Transform3D = sk.get_bone_global_rest(hand)
-		# Halfway from wrist to the knuckle row lies inside the actual palm.
-		palm_offsets[side] = rest.affine_inverse() * rest.origin.lerp(sk.get_bone_global_rest(finger).origin, .55) if finger >= 0 else Vector3.ZERO
-
-func palm(sk: Skeleton3D, side: String) -> Vector3:
-	var hand: int = LivingPose.bone(sk, "hand." + side)
-	return sk.get_bone_global_pose(hand) * (palm_offsets.get(side, Vector3.ZERO) as Vector3)
-
-func solve(sk: Skeleton3D, side: String, goal_world: Vector3) -> void:
-	var goal: Vector3 = sk.to_local(goal_world)
-	var target: Vector3 = palm(sk, side).lerp(goal, amount)
-	for iteration: int in range(10):
-		for joint_name: String in ["fore." + side, "upper." + side]:
-			var joint: int = LivingPose.bone(sk, joint_name)
-			if joint < 0: continue
-			var pose: Transform3D = sk.get_bone_global_pose(joint)
-			var from: Vector3 = palm(sk, side) - pose.origin
-			var toward: Vector3 = target - pose.origin
-			if from.length_squared() < .000001 or toward.length_squared() < .000001: continue
-			pose.basis = Basis(Quaternion(from.normalized(), toward.normalized())) * pose.basis
-			sk.set_bone_global_pose(joint, pose)
+func prepare(who: Player,water: Vector3) -> void:
+	player=who
+	hook=water
+	bind_hands()
 
 func _process_modification_with_delta(_delta: float) -> void:
-	var sk: Skeleton3D = get_skeleton()
-	if sk == null or not is_instance_valid(player): return
-	if amount > 0:
-		var forward: Vector3 = hook - player.global_position
-		forward.y = 0
-		forward = forward.normalized()
-		var right: Vector3 = forward.cross(Vector3.UP)
-		var grip: Vector3 = player.global_position + Vector3.UP * 1.02 + forward * .37 + right * .16
-		var crank: Vector3 = grip - right * .24 + forward * .05 - Vector3.UP * .035
-		crank += (forward * cos(phase * 4.6) + Vector3.UP * sin(phase * 4.6)) * .035 * reel
-		for side: String in ["R", "L"]:
-			if palm_offsets.has(side):solve(sk, side, grip if side == "R" else crank)
+	var sk:=get_skeleton()
+	if not sk or session==null or not is_instance_valid(player):return
+	updates+=1
 	palm_world.clear()
-	for side: String in palm_offsets:
-		palm_world[side] = sk.to_global(palm(sk, side))
-	updates += 1
+	if session.state==FishingSession.State.LANDED:
+		if length_m>0.:_present()
+		return
+	if session.state in [FishingSession.State.MISSED,FishingSession.State.CLOSED]:return
+	var cast:=session.state==FishingSession.State.CAST
+	var fishing:=session.state==FishingSession.State.REEL
+	var t:=clampf(session.timer/FishDerby.FLIGHT,0.,1.)
+	var windup: float=sin(PI*smoothstep(0.,.51,t)) if cast else 0.
+	var push: float=sin(PI*smoothstep(.25,1.,t)) if cast else 0.
+	var drag:=smoothstep(0.,.23,session.timer) if fishing else 0.
+	var lift: float=(.5+.5*sin(phase*5.1))*drag
+	var hook_set: float=sin(PI*smoothstep(0.,.43,session.timer)) if fishing else 0.
+	var bite: float=sin(session.timer*15.)*.072 if session.state==FishingSession.State.BITE else 0.
+	var load:=drag*session.tension
+	var pitch:=.45+.017*sin(phase*2.1)+windup*.99-push*.30+.37*hook_set+.27*lift-.20*load-bite
+	var forward: Vector3=(sk.to_local(hook)*Vector3(1,0,1)).normalized()
+	var right:=forward.cross(Vector3.UP)
+	var yaw: float=session.splash.x*.4*(smoothstep(.12,.64,t) if cast else 1.)
+	if fishing:yaw+=(.5-session.fish_position)*.31*drag
+	var along:=forward.rotated(Vector3.UP,yaw)
+	var axis:=along*cos(pitch)+Vector3.UP*sin(pitch)
+	var under:=along*sin(pitch)-Vector3.UP*cos(pitch)
+	rotate_joint("Spine",Vector3.RIGHT,.13+push*.24-windup*.19-load*.068)
+	rotate_joint("chest",Vector3.UP,-.055*windup+.12*push+yaw*.33)
+	rotate_joint("head",Vector3.RIGHT,.14+load*.12-push*.09)
+	var high:=1.062+windup*.157+hook_set*.078+.061*lift-.026*load
+	var reach:=.35+push*.074-windup*.088+drag*(.026-lift*.044)
+	var target:=forward*reach+right*.079+Vector3.UP*high
+	var cant:=.48*(1.-windup)
+	var point:=grip("R",target,axis.rotated(right,cant),under.rotated(right,cant))
+	var pole:=Basis(-along.cross(Vector3.UP),axis,under)*Basis.from_scale(Vector3(.72,1.,.72))
+	pole_transform=sk.global_transform*Transform3D(pole,point-pole*FieldProps.CORK)
+	# This is a direct-drive spool with an axial handle. Roll the wrist
+	# around that axis. The real knob stays inside the left hand.
+	var spin:=Basis(axis,under,-along.cross(Vector3.UP)).rotated(-right,spool)
+	var wheel:=spin.scaled(Vector3.ONE*.085)
+	var hub:=point+under*.084-axis*.032-right*.085
+	wheel_transform=sk.global_transform*Transform3D(wheel,hub)
+	var twist: float=.19+drag*.64*sin(phase*5.1)
+	grip("L",hub+wheel*FieldProps.KNOB,right,forward.rotated(right,twist))
+
+func _present() -> void:
+	var rise:=smoothstep(0.,.57,session.timer)
+	var half:=clampf(length_m*.209,.046,.114)
+	var center:=FRONT*lerpf(.365,.298,rise)+Vector3.UP*(.867+.254*rise+.006*sin(phase*5.))
+	rotate_joint("Spine",Vector3.RIGHT,.36-.29*rise)
+	rotate_joint("head",Vector3.RIGHT,.42)
+	var a:=grip("R",center+RIGHT*half,RIGHT,FRONT,1.,.398)
+	var b:=grip("L",center-RIGHT*half,-RIGHT,FRONT,1.,.398)
+	held_fish=get_skeleton().to_global((a+b)*.5+Vector3.UP*clampf(length_m*.122,.015,.039))

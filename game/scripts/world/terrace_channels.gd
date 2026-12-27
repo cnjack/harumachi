@@ -21,18 +21,18 @@ func build(world: WorldBuilder) -> void:
 		var bed:=TerraceGarden.position(i)
 		var hub:=bed+Vector3(-.98,.109,-1.11)
 		heads.append(hub)
-		# Collars, stopcocks and bent green outlets lead to the plant roots.
-		cylinder(hub,.157,.173,paint("a16d33"))
-		cylinder(hub+Vector3.UP*.075,.161,.037,paint("e9c77e"))
-		valves.append(cylinder(hub+Vector3.UP*.096,.121,.013,paint("57c1c6",.18)))
-		var spout:=hub+Vector3(.327,.151,.391)
-		stick(hub+Vector3.UP*.022,spout,.055,"808b35")
-		stick(spout,spout+Vector3(-.039,-.014,-.041),.066,"e3c773")
-		var jet:=cylinder(spout-Vector3.UP*.063,.023,.11,paint("b0f4eb",.3))
+		# The base of the Rodin tube is 0.198 behind its mesh centre.
+		# Aim the hollow branch inwards from each channel junction.
+		var direction:=Vector3(.327,0,.391).normalized()
+		var tube:=FieldProps.item(self,"spout",hub+direction*.034+Vector3.UP*.027,.196)
+		tube.rotation.y=atan2(direction.x,direction.z)
+		valves.append(cylinder(hub+Vector3.UP*.19,.042,.008,paint("57c1c6",.18)))
+		var spout:=hub+direction*.144+Vector3.UP*.092
+		var jet:=cylinder(spout-Vector3.UP*.086,.017,.17,paint("b0f4eb",.3))
 		splashes.append(jet)
 		# Plant markers sit inside the raised frame, away from walking lanes.
-		var post:=bed+Vector3(.637,0,.609)
-		var marker:=builder.spawn("RS_cedar",post-Vector3.UP*.004,0,0,self,.475)
+		var post:=bed+Vector3(-.642,0,.655)
+		var marker:=builder.spawn("RS_cedar",post-Vector3.UP*.004,9.,0,self,.439)
 		marker.name="GardenMarker%d"%i
 		var tag:=letters(marker,"",Vector3(0,.914,.066),.0056,"fff0ca")
 		tag.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -128,4 +128,4 @@ func _process(delta: float) -> void:
 	pulse+=delta*7.
 	for i: int in flowing:
 		splashes[i].scale.x=.92+sin(pulse+i)*.25
-		valves[i].position.y=heads[i].y+.099+sin(pulse*.7+i)*.004
+		valves[i].position.y=heads[i].y+.19+sin(pulse*.7+i)*.004

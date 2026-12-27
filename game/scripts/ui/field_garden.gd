@@ -74,10 +74,10 @@ static func _sow(book: FieldBook) -> void:
 	if why!="":
 		book.message(why)
 		return
-	var answer:=GardenPlan.seed(book.location(),book.plan)
+	var draft:=book.plan
 	book.plan={}
 	book.detail=""
-	book.message(answer)
+	book.plot_job(draft.keys(),"sow",GardenPlan.seed.bind(book.location(),draft))
 
 static func draw_plan(book: FieldBook,near: bool) -> void:
 	var g:=GameState

@@ -14,11 +14,12 @@ var _hand_bone := -1
 var pose: FishingPose
 var _droplets: Array[MeshInstance3D] = []
 var _session: FishingSession
-var _reel_body: MeshInstance3D
-var _reel_axle: MeshInstance3D
-var _reel_arm: MeshInstance3D
-var _reel_grip: MeshInstance3D
-var _reel_mount: MeshInstance3D
+var wheel: MeshInstance3D
+var catch_model: FieldAnimal
+var world: WorldBuilder
+var bank_camera: Camera3D
+var _portrait: Camera3D
+var _shore:=Vector3.ZERO
 
 func setup(who: Player,water: Vector3) -> void:
 	player=who;hook=water
@@ -29,25 +30,12 @@ func setup(who: Player,water: Vector3) -> void:
 			_hand_bone=LivingPose.bone(_skeleton,"hand.R")
 			pose=FishingPose.new();_skeleton.add_child(pose)
 			pose.prepare(player,hook)
-	rod=MeshInstance3D.new()
-	var mesh := CylinderMesh.new()
-	mesh.top_radius=.009;mesh.bottom_radius=.023;mesh.height=1.85;mesh.radial_segments=8
-	rod.mesh=mesh
-	var wood := StandardMaterial3D.new()
-	wood.albedo_color=Color(.36,.24,.12);wood.roughness=1.0
-	rod.material_override=wood;add_child(rod)
-	_reel_body=_reel_piece(.055,.09)
-	_reel_axle=_reel_piece(.008,.10)
-	_reel_arm=_reel_piece(.008,.06)
-	_reel_grip=_reel_piece(.019,.055)
-	_reel_mount=_reel_piece(.008,.10)
-	bobber=MeshInstance3D.new()
-	var float_mesh := SphereMesh.new()
-	float_mesh.radius=.09;float_mesh.height=.24;float_mesh.radial_segments=12;float_mesh.rings=6
-	bobber.mesh=float_mesh
-	var red := StandardMaterial3D.new()
-	red.albedo_color=Color(.94,.32,.17);red.roughness=1.0;red.emission_enabled=true;red.emission=Color(.25,.04,.015)
-	bobber.material_override=red;add_child(bobber)
+	rod=FieldProps.item(self,"pole")
+	wheel=FieldProps.item(self,"reel")
+	bobber=FieldProps.float_at(self,water)
+	bobber.hide()
+	rod.hide()
+	wheel.hide()
 	ring=MeshInstance3D.new()
 	var ripple := TorusMesh.new()
 	ripple.inner_radius=.28;ripple.outer_radius=.30;ripple.rings=32;ripple.ring_segments=6
@@ -76,28 +64,48 @@ func setup(who: Player,water: Vector3) -> void:
 		_droplets.append(drop)
 	if is_instance_valid(pose):pose.modification_processed.connect(_sync_from_pose)
 
-func update_view(session: FishingSession,delta: float) -> void:
+func update_view(session: FishingSession,delta: float,holding:=true) -> void:
 	_session=session
 	_clock+=delta
+	var species:=str(session.result.get("fish",""))
+	var carrying: bool=session.state==FishingSession.State.LANDED and not session.assigned and session.derby==null and not session.aiming and world!=null and FieldAnimal.LENGTHS.has(species)
 	if is_instance_valid(pose):
-		pose.phase=_clock;pose.amount=0.0 if session.state in [FishingSession.State.LANDED,FishingSession.State.MISSED,FishingSession.State.CLOSED] else 1.0
-		pose.reel=1.0 if session.state==FishingSession.State.REEL else 0.0
+		pose.session=session
+		pose.phase=_clock
+		pose.length_m=0.
+		if session.state==FishingSession.State.REEL:
+			pose.spool+=delta*(7.2 if holding else -.72*session.tension)
+		if carrying:
+			if not is_instance_valid(catch_model):
+				catch_model=FieldAnimal.new()
+				add_child(catch_model)
+			catch_model.dress(world,species)
+			pose.length_m=float(session.result.cm)*.01
+			catch_model.scale=Vector3.ONE*pose.length_m/float(FieldAnimal.LENGTHS[species])
+			catch_model.tail(_clock*13.)
+	if is_instance_valid(catch_model):catch_model.visible=carrying
+	if is_instance_valid(_portrait) and not carrying:_restore_camera()
 	if not is_instance_valid(pose):_render_view(session)
 
-func _reel_piece(radius: float,length: float) -> MeshInstance3D:
-	var part:=MeshInstance3D.new();var shape:=CylinderMesh.new()
-	shape.top_radius=radius;shape.bottom_radius=radius;shape.height=length;shape.radial_segments=12
-	part.mesh=shape
-	var material:=StandardMaterial3D.new();material.albedo_color=Color(.22,.25,.24);material.roughness=.85
-	part.material_override=material;add_child(part)
-	return part
+func _restore_camera() -> void:
+	if _portrait.current and is_instance_valid(bank_camera):bank_camera.make_current()
+	_portrait.queue_free()
+	_portrait=null
 
-func _rod_segment(part: MeshInstance3D,from: Vector3,to: Vector3) -> void:
-	part.global_position=(from+to)*.5
-	var direction: Vector3=to-from
-	if direction.length_squared()<.000001:return
-	part.quaternion=Quaternion(Vector3.UP,direction.normalized())
-	part.scale.y=direction.length()/(part.mesh as CylinderMesh).height
+func _show_catch() -> void:
+	if not is_instance_valid(catch_model) or not catch_model.visible:return
+	var advance:=smoothstep(0.,.492,_session.timer)
+	var from:=_shore if not _shore.is_zero_approx() else hook
+	catch_model.global_position=from.lerp(pose.held_fish,advance)+Vector3.UP*sin(PI*advance)*.51
+	catch_model.rotation=Vector3(-.14+.32*(1.-advance),player._face_yaw+PI*.5,.04*sin(_clock*5.))
+	if advance>=.98 and not is_instance_valid(_portrait) and is_instance_valid(bank_camera) and bank_camera.current:
+		_portrait=Camera3D.new()
+		add_child(_portrait)
+		var ahead:=Vector3.BACK.rotated(Vector3.UP,player._face_yaw)
+		_portrait.global_position=player.global_position+ahead*1.992-ahead.cross(Vector3.UP)*.679+Vector3.UP*1.42
+		_portrait.look_at(player.global_position+ahead*.133+Vector3.UP*1.011)
+		_portrait.fov=37.
+		_portrait.make_current()
 
 func _sync_from_pose() -> void:
 	# Read while the modifier is applied: Skeleton3D restores its base poses later.
@@ -123,36 +131,29 @@ func _render_view(session: FishingSession) -> void:
 	bobber.visible=active;ring.visible=active;cord.visible=active
 	var forward := landing-player.global_position
 	forward.y=0;forward=forward.normalized()
-	var hand := player.global_position+Vector3(0,1.05,0)+Vector3(forward.z,0,-forward.x)*.22
-	if is_instance_valid(pose) and pose.palm_world.has("R"):
-		hand=pose.palm_world.R
-	elif is_instance_valid(_skeleton) and _hand_bone>=0:
-		hand=(_skeleton.global_transform*_skeleton.get_bone_global_pose(_hand_bone)).origin
-	var lift := .82+.16*sin(_clock*1.4) if session.state==FishingSession.State.REEL else .72
-	if session.state==FishingSession.State.CAST:lift=lerpf(1.7,.72,clampf(session.timer/FishDerby.FLIGHT,0,1))
-	var tip := hand+forward*1.45+Vector3(0,lift,0)
-	rod.global_position=(hand+tip)*.5
-	rod.quaternion=Quaternion(Vector3.UP,(tip-hand).normalized())
-	rod.scale.y=(tip-hand).length()/1.85
-	var right: Vector3=forward.cross(Vector3.UP)
-	var hub: Vector3=hand-right*.10+forward*.05-Vector3.UP*.035
-	var crank: Vector3=hub-right*.14
-	if is_instance_valid(pose) and pose.palm_world.has("L"):crank=pose.palm_world.L
-	for part: MeshInstance3D in [_reel_body,_reel_axle,_reel_arm,_reel_grip,_reel_mount]:part.visible=session.state not in [FishingSession.State.LANDED,FishingSession.State.MISSED,FishingSession.State.CLOSED]
-	_rod_segment(_reel_body,hub-right*.045,hub+right*.045)
-	_rod_segment(_reel_mount,hand+(tip-hand).normalized()*.08,hub+right*.045)
-	var axle: Vector3=hub-right*.14
-	_rod_segment(_reel_axle,hub,axle)
-	_rod_segment(_reel_arm,axle,crank)
-	_rod_segment(_reel_grip,crank-right*.025,crank+right*.025)
-	var float_pos := landing+Vector3(sin(_clock*1.1)*.04,.085+sin(_clock*2.5)*.023,0)
-	if bite:float_pos.y-=.14+.045*sin(age*14.)
+	rod.visible=active or session.state==FishingSession.State.READY
+	wheel.visible=rod.visible
+	if not rod.visible:
+		_show_catch()
+		return
+	if is_instance_valid(pose):
+		rod.global_transform=pose.pole_transform
+		wheel.global_transform=pose.wheel_transform
+	var tip:=rod.to_global(FieldProps.TIP)
+	var float_pos := landing+Vector3(sin(_clock*1.1)*.04,.052+sin(_clock*2.5)*.018,0)
+	if bite:float_pos.y-=.111+.052*sin(age*14.)
 	if session.state==FishingSession.State.REEL:
 		var near_water := player.global_position+forward*.7
 		near_water.y = hook.y
 		float_pos = landing.lerp(near_water,session.reel_progress*.75)
 		float_pos.y += .065 + .017*sin(_clock*4.)
-	if session.state==FishingSession.State.CAST:float_pos=tip.lerp(landing,clampf(session.timer/FishDerby.FLIGHT,0,1))+Vector3(0,sin(session.timer/FishDerby.FLIGHT*PI),0)
+		_shore=float_pos
+	if session.state==FishingSession.State.CAST:
+		var flight:=smoothstep(.24,1.,session.timer/FishDerby.FLIGHT)
+		float_pos=(tip-Vector3.UP*.36).lerp(landing+Vector3.UP*.046,flight)+Vector3.UP*sin(flight*PI)*.84
+		bobber.rotation.x=.84*sin(flight*PI)
+	else:
+		bobber.rotation.x=.065*sin(_clock*2.14)
 	bobber.global_position=float_pos
 	ring.global_position=Vector3(float_pos.x,hook.y+.018,float_pos.z)
 	ring.visible=active and session.state!=FishingSession.State.CAST
@@ -162,8 +163,11 @@ func _render_view(session: FishingSession) -> void:
 	line.surface_begin(Mesh.PRIMITIVE_LINE_STRIP,_line_material)
 	for i in 17:
 		var t := float(i)/16.0
-		line.surface_add_vertex(tip.lerp(float_pos,t)-Vector3(0,sin(t*PI)*(.10 if session.state==FishingSession.State.REEL else .3),0))
+		line.surface_add_vertex(tip.lerp(bobber.to_global(FieldProps.ANTENNA),t)-Vector3(0,sin(t*PI)*(.10 if session.state==FishingSession.State.REEL else .3),0))
 	line.surface_end();cord.mesh=line
 
 func _exit_tree() -> void:
-	if is_instance_valid(pose):pose.queue_free()
+	if is_instance_valid(_portrait):_restore_camera()
+	if is_instance_valid(pose):
+		pose.active=false
+		pose.queue_free()

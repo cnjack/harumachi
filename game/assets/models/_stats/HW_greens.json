@@ -1,0 +1,16 @@
+{
+  "id": "HW_greens",
+  "src": "raw/handwork/exports/HW_greens.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 37000,
+  "sha256": "ddffb9d101369e3ae22b57c1a39c6e1477f7f5453f109f6d3f4c80e896c46423",
+  "bytes": 2532788,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    1.4864,
+    1.8958,
+    1.2818
+  ]
+}

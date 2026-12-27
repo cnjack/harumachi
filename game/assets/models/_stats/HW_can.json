@@ -1,0 +1,16 @@
+{
+  "id": "HW_can",
+  "src": "raw/handwork/exports/HW_can.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 50000,
+  "sha256": "b0690a7f72e7e75714cdabac5f038ec8e04f921b1d0bb1664e21583450f460de",
+  "bytes": 2396920,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    1.475,
+    1.8935,
+    1.7
+  ]
+}

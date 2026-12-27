@@ -1,0 +1,16 @@
+{
+  "id": "HW_egg",
+  "src": "raw/handwork/exports/HW_egg.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 15000,
+  "sha256": "827be48236b454a9785fa585c373ccdc106be75d682b1dabd7259d6ed24ba9bc",
+  "bytes": 976508,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    1.2319,
+    1.8921,
+    1.2521
+  ]
+}

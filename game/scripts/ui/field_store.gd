@@ -20,9 +20,10 @@ static func _move(book: FieldBook,i: int) -> void:
 	book.message(GardenStore.move(book.location(),TerraceGarden.BEDS[book.bed],i))
 
 static func _collect(book: FieldBook,lift: bool) -> void:
-	var result:=GardenStore.collect(book.location(),book.picking,lift)
-	book.picking=GardenStore.ripe()
-	book.message(result)
+	book.plot_job(book.picking,"pick",func() -> String:
+		var result:=GardenStore.collect(book.location(),book.picking,lift)
+		book.picking=GardenStore.ripe()
+		return result)
 
 static func _take(book: FieldBook,crop: String) -> void:
 	book.message(GardenStore.withdraw(crop))

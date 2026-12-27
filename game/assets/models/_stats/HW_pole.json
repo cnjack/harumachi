@@ -1,0 +1,16 @@
+{
+  "id": "HW_pole",
+  "src": "raw/handwork/exports/HW_pole.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 51000,
+  "sha256": "58975020271c4ec5495a35b8c86fd259e5aae46c4b7923d3646aec1b45f0ed23",
+  "bytes": 1848048,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    0.0634,
+    1.8983,
+    0.0759
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "HW_seedling",
+  "src": "raw/handwork/exports/HW_seedling.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 18000,
+  "sha256": "1b502811b02ece3e3a77215a2cf214172bf8cccd534e0a7cbaa6c7237581bde2",
+  "bytes": 1748416,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    1.1116,
+    1.8979,
+    0.1612
+  ]
+}

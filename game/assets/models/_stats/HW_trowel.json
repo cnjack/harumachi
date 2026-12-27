@@ -1,0 +1,16 @@
+{
+  "id": "HW_trowel",
+  "src": "raw/handwork/exports/HW_trowel.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 35000,
+  "sha256": "49d36a2e08aaf70ff9be02483d399487f26db0bd5d2cab63d7e34abf2316badf",
+  "bytes": 1751028,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    0.5188,
+    1.899,
+    0.2317
+  ]
+}

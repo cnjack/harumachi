@@ -146,7 +146,7 @@ static func work(pid: String, action: String, arg: String="") -> String:
 			p.water=true
 			g.add_xp(g.XP_WATER)
 			g.plots_changed.emit()
-			Audio.fx("water_pour")
+			# The pour is audible at the moving spout when the first drops leave.
 			msg="从荷塘提了水，浇透了第 %d 畦。"%(BEDS.find(pid)+1)
 		"fert":
 			if g.unreserved_count("fertilizer")<1:return "用杂草在堆肥箱沤肥，也可以清理鸡舍。"

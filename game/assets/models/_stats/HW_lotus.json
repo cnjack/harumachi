@@ -1,0 +1,16 @@
+{
+  "id": "HW_lotus",
+  "src": "raw/handwork/exports/HW_lotus.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 43000,
+  "sha256": "9146b2fee86f5460bfa4fbbf8d46652bb15a43a501528817020c834d2c694308",
+  "bytes": 2620816,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    1.3996,
+    1.9066,
+    1.2514
+  ]
+}

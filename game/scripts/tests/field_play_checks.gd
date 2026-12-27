@@ -91,8 +91,12 @@ func _button(id: String) -> void:
 		return
 	button.pressed.emit()
 	await t.frames(3)
+	await _skip_action()
 
-func _mouse(id: String) -> void:
+func _skip_action() -> void:
+	if main.ui.modal_layer.has_node("FieldAction"):await probe.key(KEY_SPACE)
+
+func _mouse(id: String,skip:=true) -> void:
 	var control:=book.find_child(id,true,false) as Button
 	if not control:
 		missing.append(id)
@@ -112,6 +116,7 @@ func _mouse(id: String) -> void:
 		main.get_viewport().push_input(click,true)
 		await t.frames(2)
 	await t.frames(3)
+	if skip:await _skip_action()
 
 func _page(id: String) -> void:
 	await t.frames(5)

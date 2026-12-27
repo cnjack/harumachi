@@ -1,0 +1,16 @@
+{
+  "id": "HW_earth",
+  "src": "raw/handwork/exports/HW_earth.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 16000,
+  "sha256": "77f31399971ddf6539a8dd939d5e8374911ac6feeb9927928128f1712a12eefc",
+  "bytes": 1887976,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    1.891,
+    0.5152,
+    1.8919
+  ]
+}

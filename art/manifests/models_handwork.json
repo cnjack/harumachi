@@ -1,0 +1,354 @@
+[
+  {
+    "key": "pole",
+    "source": "https://hyper3d.ai/workspace/rodin/a5c52746-7246-4a2b-b9a2-1a6bb6893379",
+    "generation_id": "a5c52746-7246-4a2b-b9a2-1a6bb6893379",
+    "params": {
+      "quality_override": 51000,
+      "geometry_file_format": "glb",
+      "mesh_mode": "Raw",
+      "tier": "Gen-2.5-Medium",
+      "prompt": "One long perfectly straight slender split bamboo fishing pole, length 195 cm. Main shaft is smooth pale golden varnished bamboo with a few delicate realistic nodes and very thin burgundy silk thread bands, a slim fine pointed tip lashed with red silk. At one end only, the first 22 cm has a smooth dark cognac brown tightly wrapped cork grip with a tiny brass butt cap. A single slim rod blank alone, side elevation, full length in frame. No reel, no string, no accessories. Exaggerate shaft thickness just a little so that it is legible. Original isolated game prop for a painterly sunlit rural life game. High fidelity natural materials, soft hand-painted realistic textures, no text, no other objects, no person, no ground, no scenery, plain white background."
+    },
+    "source_sha256": "e03e45d310f5d40102f143cb74f46b806dae99a3ce469b0885b1e7cc6375db7c",
+    "geometry_sha256": "6f0372a8f8357698e8781161a2fdd8ca1d514da73fcd920625b1eb56e55f4cd0",
+    "path": "game/assets/models/HW_pole.glb",
+    "sha256": "58975020271c4ec5495a35b8c86fd259e5aae46c4b7923d3646aec1b45f0ed23",
+    "texture": [
+      1024,
+      1024
+    ],
+    "texture_sha256": "83a3ebf8cefd19b8ae39c6fe12ad14f2a8413acb423db9c287ef463bac2b1f35",
+    "triangles": 51000
+  },
+  {
+    "key": "reel",
+    "source": "https://hyper3d.ai/workspace/rodin/a62b26a1-9cbc-49b3-9bcf-3896588ff9f8",
+    "generation_id": "a62b26a1-9cbc-49b3-9bcf-3896588ff9f8",
+    "params": {
+      "quality_override": 49000,
+      "geometry_file_format": "glb",
+      "mesh_mode": "Raw",
+      "tier": "Gen-2.5-Medium",
+      "prompt": "A single round vintage brass fly fishing reel spool alone, viewed from a three quarter side angle. Squat cylinder. Perfectly round concentric winding wheel with pierced rim of dark oxidised bronze, fine radial perforations, warm mahogany inner disc, braided olive line wound in spool, brass central hub. One prominent long smooth wood crank knob sticking straight out towards viewer near rim of disc, parallel to spool axis. Just the circular reel, no fishing pole or stand, no protruding line. Original isolated game prop for a painterly sunlit rural life game. High fidelity natural materials, soft hand-painted realistic textures, no text, no other objects, no person, no ground, no scenery, plain white background."
+    },
+    "source_sha256": "f1d9e0bc39573b2504fc700a45a39817c0414c9fbc34eab958aaae0ae214fe78",
+    "geometry_sha256": "c574910a864b92fe47f388e7a44ea6ec5ac121446cf12389fd581bec35f8afe0",
+    "path": "game/assets/models/HW_reel.glb",
+    "sha256": "fa33c7db8dc053e20cb9f9efba2e0aaffc731f73d5bd8289940654cb7ba66ce5",
+    "texture": [
+      1024,
+      1024
+    ],
+    "texture_sha256": "52bf179cedbeea164c1c3181cea9bfacfd652970e6aa109f9f502ca29bd490f9",
+    "triangles": 49000
+  },
+  {
+    "key": "float",
+    "source": "https://hyper3d.ai/workspace/rodin/e47951bf-a953-4cd2-a8a3-4778b1b71820",
+    "generation_id": "e47951bf-a953-4cd2-a8a3-4778b1b71820",
+    "params": {
+      "quality_override": 23000,
+      "geometry_file_format": "glb",
+      "mesh_mode": "Raw",
+      "tier": "Gen-2.5-Medium",
+      "prompt": "One traditional fishing float for a pond, upright. A small glossy tapered teardrop of lacquered balsa, bright vermilion red upper half and creamy ivory lower half with two very fine black ring stripes. Small slender projecting vertical red antenna stem tipped golden yellow and a tiny black pin beneath. No string, no hook. Charming hand painted worn wood grain. Original isolated game prop for a painterly sunlit rural life game. High fidelity natural materials, soft hand-painted realistic textures, no text, no other objects, no person, no ground, no scenery, plain white background."
+    },
+    "source_sha256": "55a30e09f1aec662f606d664444a7a0683bbaa7b4ba0130a04b1220ae8c2754d",
+    "geometry_sha256": "cd885ce4aa6645dd9e8595b86a740682ccd846d52de3a682d9d0a21214bba4a5",
+    "path": "game/assets/models/HW_float.glb",
+    "sha256": "6e554aff219f41b04653b604753b26341b9b2600ab82e327b88a4ecaa0c2ea2a",
+    "texture": [
+      1024,
+      1024
+    ],
+    "texture_sha256": "4c381b2e03c0aba6a5f4d26d7c9440f3400011569b32525ad6237af64c0ee0fa",
+    "triangles": 23000
+  },
+  {
+    "key": "trowel",
+    "source": "https://hyper3d.ai/workspace/rodin/182cf3f1-d865-4d87-9a99-bdd914ac85bb",
+    "generation_id": "182cf3f1-d865-4d87-9a99-bdd914ac85bb",
+    "params": {
+      "quality_override": 35000,
+      "geometry_file_format": "glb",
+      "mesh_mode": "Raw",
+      "tier": "Gen-2.5-Medium",
+      "prompt": "One simple sturdy handheld gardening trowel alone. Straight smooth rounded warm brown wooden handle, subtle carving and brass ferrule joined by a short straight neck to a curved pointed concave worn gunmetal steel shovel blade with fine soil scratches. Elegant one handed spade for planting seedlings, 32cm long. Handle and blade same length on a single axis. No loop. Original isolated game prop for a painterly sunlit rural life game. High fidelity natural materials, soft hand-painted realistic textures, no text, no other objects, no person, no ground, no scenery, plain white background."
+    },
+    "source_sha256": "c011a8e76d82184c4cc4b8ac7b31aaaa9d3136a489b2f3173e2b94093c0d7f6b",
+    "geometry_sha256": "2cf42c7f66c1eb8dfee1a7735987d82ef4c666ae1470d941dba09c6527638899",
+    "path": "game/assets/models/HW_trowel.glb",
+    "sha256": "49d36a2e08aaf70ff9be02483d399487f26db0bd5d2cab63d7e34abf2316badf",
+    "texture": [
+      1024,
+      1024
+    ],
+    "texture_sha256": "ffcbb2809f22d0a9c1e0db6cd26d86c684f7386af92da13815711366a9e5129c",
+    "triangles": 35000
+  },
+  {
+    "key": "can",
+    "source": "https://hyper3d.ai/workspace/rodin/9afb939e-514e-4540-8bc0-49ad567da2c3",
+    "generation_id": "9afb939e-514e-4540-8bc0-49ad567da2c3",
+    "params": {
+      "quality_override": 50000,
+      "geometry_file_format": "glb",
+      "mesh_mode": "Raw",
+      "tier": "Gen-2.5-Medium",
+      "prompt": "A single beautiful small well-used teal turquoise enamel garden watering can, upright side view. Round squat cylindrical body with a thin brass lip and a large filling hole. One large tall rounded arch carry handle over the top with a straight wooden grip at the highest point. From the base at the front a long narrow tapered upward spout with a perforated brass sprinkler rose on its end. An antique Yunnan heirloom with small hand-painted ivory flowers on the side and slightly chipped edges. Empty, no water, no plants. Original isolated game prop for a painterly sunlit rural life game. High fidelity natural materials, soft hand-painted realistic textures, no text, no other objects, no person, no ground, no scenery, plain white background."
+    },
+    "source_sha256": "629ec3dac9affc637f6e68105ec8f8f1a52bc933e9e098aee290e25b86784ccd",
+    "geometry_sha256": "bc93ee105e107445037d95e7453c50ded5c4ad82934951d19ba4c64d89f1916f",
+    "path": "game/assets/models/HW_can.glb",
+    "sha256": "b0690a7f72e7e75714cdabac5f038ec8e04f921b1d0bb1664e21583450f460de",
+    "texture": [
+      1024,
+      1024
+    ],
+    "texture_sha256": "bb0edcb0e9bd70042141f0cf33979edef32acd1994af45288332c6e87fc7071b",
+    "triangles": 50000
+  },
+  {
+    "key": "scoop",
+    "source": "https://hyper3d.ai/workspace/rodin/d2cbcfcc-4864-4dd8-897a-b6ec8f32ffc7",
+    "generation_id": "d2cbcfcc-4864-4dd8-897a-b6ec8f32ffc7",
+    "params": {
+      "quality_override": 34000,
+      "geometry_file_format": "glb",
+      "mesh_mode": "Raw",
+      "tier": "Gen-2.5-Medium",
+      "prompt": "One traditional honey colored carved wooden grain scoop with a single short round straight wooden handle for feeding chickens, single piece of carved Chinese camphor wood. The deep broad oval shovel bowl is full of golden millet and a few pale corn kernels, grain level just below the rim, no spilling. Hand grip same length as the bowl, clearly separated. Rich wood grain and worn edges. Isolated top three quarter angle. Original isolated game prop for a painterly sunlit rural life game. High fidelity natural materials, soft hand-painted realistic textures, no text, no other objects, no person, no ground, no scenery, plain white background."
+    },
+    "source_sha256": "0c45e2d9ccb332ff396d7ff8bcf32bbc4f69127be2a0c0bbc4e660c1f19273ff",
+    "geometry_sha256": "a5edc275adc212ea3c5fdd20b8d1f35bf6220078bb4b8791eecdf631e11ad880",
+    "path": "game/assets/models/HW_scoop.glb",
+    "sha256": "f2ce1bd6adb41b27e1a26f71a374dfd8f1dd04024d6e6054cc795d4d75fb186a",
+    "texture": [
+      1024,
+      1024
+    ],
+    "texture_sha256": "bb1f9754156a42a67c5b85128c9aeb379c0fda0280ea38463714b47635060503",
+    "triangles": 34000
+  },
+  {
+    "key": "egg",
+    "source": "https://hyper3d.ai/workspace/rodin/d5ae3a9b-3368-46b6-9c1f-a825edda75f9",
+    "generation_id": "d5ae3a9b-3368-46b6-9c1f-a825edda75f9",
+    "params": {
+      "quality_override": 15000,
+      "geometry_file_format": "glb",
+      "mesh_mode": "Raw",
+      "tier": "Gen-2.5-Medium",
+      "prompt": "One single unbroken chicken egg standing upright on its broad end, lightly speckled warm pale sandy cream hen eggshell. Smooth simple natural asymmetric realistic ovoid, warm color variation, sparse little tan flecks across upper shell. Only one fresh whole egg, no stand. Original isolated game prop for a painterly sunlit rural life game. High fidelity natural materials, soft hand-painted realistic textures, no text, no other objects, no person, no ground, no scenery, plain white background."
+    },
+    "source_sha256": "bf418754641006a8be936b0b02d75c256a8c139d0d144f2a0b1e562bf7459940",
+    "geometry_sha256": "5a5b1c8e3202c714cc539bb8054ce0e5ed3e2ff0e94d9c5307afac7b9b1ebc65",
+    "path": "game/assets/models/HW_egg.glb",
+    "sha256": "827be48236b454a9785fa585c373ccdc106be75d682b1dabd7259d6ed24ba9bc",
+    "texture": [
+      1024,
+      1024
+    ],
+    "texture_sha256": "d54fb37f066b25871975ead656195f5e83e4f41da99a9243a38344be9a65785c",
+    "triangles": 15000
+  },
+  {
+    "key": "grain",
+    "source": "https://hyper3d.ai/workspace/rodin/77107c15-33d4-4f66-8eef-f76df4debcd1",
+    "generation_id": "77107c15-33d4-4f66-8eef-f76df4debcd1",
+    "params": {
+      "quality_override": 17000,
+      "geometry_file_format": "glb",
+      "mesh_mode": "Raw",
+      "tier": "Gen-2.5-Medium",
+      "prompt": "One individual golden yellow dried maize kernel, a single whole grain of corn, close macro. Plump slightly asymmetrical round edged amber wedge with tiny cream germ at narrow base, detailed grooves and natural dimples on glossy rich yellow surface. Exactly one corn kernel only. Original isolated game prop for a painterly sunlit rural life game. High fidelity natural materials, soft hand-painted realistic textures, no text, no other objects, no person, no ground, no scenery, plain white background."
+    },
+    "source_sha256": "a5351603f69b91aa4ca9d74352555473459909ebf3a6850db49709cfdc34bc49",
+    "geometry_sha256": "1491f8bfbe3c53ede4906e5efba856dd07e6a8ebe9a1bee948c3eb749658f565",
+    "path": "game/assets/models/HW_grain.glb",
+    "sha256": "6f6118d3a63075ff485f9b2de605b4b9e425b2c381b6edc36e2a8af74c8e3765",
+    "texture": [
+      1024,
+      1024
+    ],
+    "texture_sha256": "f959a4d7332be1734b7af864b0762518d50c8b9918cf2b6bb469617e377aadba",
+    "triangles": 17000
+  },
+  {
+    "key": "earth",
+    "source": "https://hyper3d.ai/workspace/rodin/9109750c-29e9-412e-ad47-83ef6afc7d37",
+    "generation_id": "9109750c-29e9-412e-ad47-83ef6afc7d37",
+    "params": {
+      "quality_override": 16000,
+      "geometry_file_format": "glb",
+      "mesh_mode": "Raw",
+      "tier": "Gen-2.5-Medium",
+      "prompt": "One low shallow irregular mound of freshly turned rich brown garden soil with a few tiny clumps and scattered little pebbles set in its surface, a very small fresh green two-leaf seedling just peeking out at the centre. A natural asymmetrical flattened dome around 15cm wide by 5cm high. An isolated miniature for a planting bed with a level bottom, no grass and no base. Original isolated game prop for a painterly sunlit rural life game. High fidelity natural materials, soft hand-painted realistic textures, no text, no other objects, no person, no ground, no scenery, plain white background."
+    },
+    "source_sha256": "b3fd5c93d3652e44ffab183059819b8b44cd8eef66528c8b0fe5f20ee54fa630",
+    "geometry_sha256": "653c73a7383c3df53ee13f1efaf1d7d8a4f0180c10cbaa775f2b2c0d975b1b5c",
+    "path": "game/assets/models/HW_earth.glb",
+    "sha256": "77f31399971ddf6539a8dd939d5e8374911ac6feeb9927928128f1712a12eefc",
+    "texture": [
+      1024,
+      1024
+    ],
+    "texture_sha256": "4dd35194ebcd33706f9b279fc71cd148c2720d936a64475a6988264d81466b3d",
+    "triangles": 16000
+  },
+  {
+    "key": "spout",
+    "source": "https://hyper3d.ai/workspace/rodin/a543fe5e-e848-4a2d-838b-5f69a261a9cd",
+    "generation_id": "a543fe5e-e848-4a2d-838b-5f69a261a9cd",
+    "params": {
+      "quality_override": 35500,
+      "geometry_file_format": "glb",
+      "mesh_mode": "Raw",
+      "tier": "Gen-2.5-Medium",
+      "prompt": "Traditional small hand-lashed rural Yunnan irrigation spout. A short upright thick cut bamboo cylinder with a hollow opening facing skywards at its top, very short single smaller hollow bamboo tube joined at right angles through its upper side, open diagonal cut at the far end. Weathered olive green and golden yellow bamboo, natural node joints. A detailed brown hemp rope binding around the join. Worn smooth, vertical support with flat bottom. Like a tiny antique bamboo tap for watering a garden. Just the spout, no water no rocks or scenery. Original isolated game prop for a painterly sunlit rural life game. High fidelity natural materials, soft hand-painted realistic textures, no text, no other objects, no person, no ground, no scenery, plain white background."
+    },
+    "source_sha256": "c054c200c3eb7182aab159bea734e44e0f0d4a6567c571a3cd902b84447cc8d2",
+    "geometry_sha256": "0a4c09262a1deec35c50698b2c9e9dc269c4138ecbf0c76857574b879b59156f",
+    "path": "game/assets/models/HW_spout.glb",
+    "sha256": "8cce008f93c69042a42acbb0962ed2ab016629fd58b24009b148ee8a399ae33a",
+    "texture": [
+      1024,
+      1024
+    ],
+    "texture_sha256": "178ba9ad98b64fbb82a800889c1712b9ea19f7be87c11dbbab3604f97eee61a0",
+    "triangles": 35500
+  },
+  {
+    "key": "basket",
+    "source": "https://hyper3d.ai/workspace/rodin/ed588f17-aaef-406a-9102-018e275cfe17",
+    "generation_id": "ed588f17-aaef-406a-9102-018e275cfe17",
+    "params": {
+      "quality_override": 41000,
+      "geometry_file_format": "glb",
+      "mesh_mode": "Raw",
+      "tier": "Gen-2.5-Medium",
+      "prompt": "One small shallow oval Yunnan wicker egg gathering basket with a single arched bent wood handle across the middle over the basket. Strong tan bamboo rim, intricate weaving in toasted natural straw tones. Tufts of soft pale straw lining the interior. Empty for placing eggs into. Only the basket, no eggs, no other objects. Original isolated game prop for a painterly sunlit rural life game. High fidelity natural materials, soft hand-painted realistic textures, no text, no other objects, no person, no ground, no scenery, plain white background."
+    },
+    "source_sha256": "7da22f6096b1de969da07352b4f2149dafd861065227bfe51e4297514a192e9d",
+    "geometry_sha256": "4bd63d9bf8b58524ab8af9bf276c2880c3efe69f755e99a03b6b01af021c7495",
+    "path": "game/assets/models/HW_basket.glb",
+    "sha256": "f57c04ac7ca117b9953e88282c26130cc627163029944c27b2b0aa6f727a5276",
+    "texture": [
+      1024,
+      1024
+    ],
+    "texture_sha256": "f3f96ca8afa01381489ad551e2ae9b84327ab4ea79923eec89b148350e2c2ed5",
+    "triangles": 41000
+  },
+  {
+    "key": "leaf",
+    "source": "https://hyper3d.ai/workspace/rodin/fd78e8d9-dd1b-442e-8e50-a9b4a3d33c73",
+    "generation_id": "fd78e8d9-dd1b-442e-8e50-a9b4a3d33c73",
+    "params": {
+      "quality_override": 21000,
+      "geometry_file_format": "glb",
+      "mesh_mode": "Raw",
+      "tier": "Gen-2.5-Medium",
+      "prompt": "One single giant floating green lotus leaf. A broad round nearly flat fresh green pad with a slightly raised rippling thick edge, natural little radial notch, fine realistic delicate pale veins radiating from the centre and a few lighter mint touches. Slightly cupped, lies flat. The leaf by itself without any stems, water or flowers. Original isolated game prop for a painterly sunlit rural life game. High fidelity natural materials, soft hand-painted realistic textures, no text, no other objects, no person, no ground, no scenery, plain white background."
+    },
+    "source_sha256": "166abab19cad2266bba92b1ffab2d6bbd6dcaacf26a95b2d318572aa37a5742d",
+    "geometry_sha256": "31be57b358f00a1fe84f5d85a63c3c870030089d1246666c03cbc1d03ab7f327",
+    "path": "game/assets/models/HW_leaf.glb",
+    "sha256": "b524f3e8802399f8b2fbfcb8798579fa17a29a074d4cec4fbcb4748e7c135d0d",
+    "texture": [
+      1024,
+      1024
+    ],
+    "texture_sha256": "d2a44f103362bb627cb1977a656eb6cfe2f07b7e62bd52a4246ca1d2276c1774",
+    "triangles": 21000
+  },
+  {
+    "key": "lotus",
+    "source": "https://hyper3d.ai/workspace/rodin/d96e255b-4d79-4ade-8251-a5a4cde103c5",
+    "generation_id": "d96e255b-4d79-4ade-8251-a5a4cde103c5",
+    "params": {
+      "quality_override": 43000,
+      "geometry_file_format": "glb",
+      "mesh_mode": "Raw",
+      "tier": "Gen-2.5-Medium",
+      "prompt": "A single open, exquisite blush pink lotus with a golden seed centre floating on two round fresh green lotus leaves, isolated cutout botanical cluster, short stem. Delicate translucent veined petals pink tips and a creamy base. Natural undulating curling margins and radiating veins on the two broad leaves. Slightly above water level view. Underside is flat. Floating plant only. No water, no roots or long stems. Original isolated game prop for a painterly sunlit rural life game. High fidelity natural materials, soft hand-painted realistic textures, no text, no other objects, no person, no ground, no scenery, plain white background."
+    },
+    "source_sha256": "b1d6588b9b49d2789608a3bced0d4b5e7ba69ed9a065dea039fbe2c09567bb44",
+    "geometry_sha256": "a5a016de184a6ce930c4a349d6da0d417e11486f0f4a8720f9557546fc783397",
+    "path": "game/assets/models/HW_lotus.glb",
+    "sha256": "9146b2fee86f5460bfa4fbbf8d46652bb15a43a501528817020c834d2c694308",
+    "texture": [
+      1024,
+      1024
+    ],
+    "texture_sha256": "d37ce73a51943601ab13bf9c7a40fd07d5421b1c8ba3bffa1f2c91b4b5372d0f",
+    "triangles": 43000
+  },
+  {
+    "key": "mash",
+    "source": "https://hyper3d.ai/workspace/rodin/ab091469-9cbf-42c4-8541-03ef1bd5244c",
+    "generation_id": "ab091469-9cbf-42c4-8541-03ef1bd5244c",
+    "params": {
+      "quality_override": 38500,
+      "geometry_file_format": "glb",
+      "mesh_mode": "Raw",
+      "tier": "Gen-2.5-Medium",
+      "prompt": "A small circular low mound of chicken feed. A neat round low heap of finely chopped golden crushed corn, warm ochre millet grains, a scattering of individual ivory rice grains and tiny flecks of fresh chopped green leaves, for a farm hen food trough. Very dense texture, many small chips, individual kernels sculpted at surface. Compact low irregular dome with flat level underside and circular outline. Wider than high. Food alone. Absolutely NO container, NO bowl, NO plate, no ground, no farm equipment. Original isolated game prop for a painterly sunlit rural life game. High fidelity natural materials, soft hand-painted realistic textures, no text, no other objects, no person, no ground, no scenery, plain white background."
+    },
+    "source_sha256": "d42f831e94e7f63854a0e55bfe271cee5feb8d818a4f1dde6dad9cd3831cdf6a",
+    "geometry_sha256": "8a7fddbcefe242f7e53658883860e435bee52fabdf6f488ed55056a75065a259",
+    "path": "game/assets/models/HW_mash.glb",
+    "sha256": "7c619c9d9a9b38cff921d44f960146dfa00b5da096173bc47b461899ddd3d657",
+    "texture": [
+      1024,
+      1024
+    ],
+    "texture_sha256": "393d538538f0f31aef24a8961c46b4408a70951d94359f2bade0a886ab7a36a1",
+    "triangles": 38500
+  },
+  {
+    "key": "greens",
+    "source": "https://hyper3d.ai/workspace/rodin/f4e51274-8f81-4395-848c-906b02de5c77",
+    "generation_id": "f4e51274-8f81-4395-848c-906b02de5c77",
+    "params": {
+      "quality_override": 37000,
+      "geometry_file_format": "glb",
+      "mesh_mode": "Raw",
+      "tier": "Gen-2.5-Medium",
+      "prompt": "One single upright head of Yunnan baby bok choy vegetable. Its slim clustered ivory and pale celery green stalks form a compact waist easy to hold, ending in one small root nub with a trace of brown dirt at the very bottom. The stalks fan out into a bouquet of seven curved jade green leafy blades at the TOP, crinkled and veined with sunlight green accents. Tall elegant silhouette, 35 cm tall, 23 cm wide, natural asymmetry. Vertical root pointing straight down. No pot, no soil clump, no field, no human hand. Original isolated game prop for a painterly sunlit rural life game. High fidelity natural materials, soft hand-painted textures. No text, no other objects, no person, no ground, no scenery, plain white background."
+    },
+    "source_sha256": "8caf8a81b24326388c36647d23057c2b643a602d93b3ddcc320d533dd8b89ba4",
+    "geometry_sha256": "54c0f749f31e6da24ba9e24b9ab1c70afe1f0d0df5f4fa0e36bb7044ea5c7dd8",
+    "path": "game/assets/models/HW_greens.glb",
+    "sha256": "ddffb9d101369e3ae22b57c1a39c6e1477f7f5453f109f6d3f4c80e896c46423",
+    "texture": [
+      1024,
+      1024
+    ],
+    "texture_sha256": "e841c0b60377e51f8519f2dc53b155ae22a22ae77f1f52f62ff7983cb3188203",
+    "triangles": 37000
+  },
+  {
+    "key": "seedling",
+    "source": "https://hyper3d.ai/workspace/rodin/f34a54bf-c574-4737-a58e-d2f23322bda4",
+    "generation_id": "f34a54bf-c574-4737-a58e-d2f23322bda4",
+    "params": {
+      "quality_override": 18000,
+      "geometry_file_format": "glb",
+      "mesh_mode": "Raw",
+      "tier": "Gen-2.5-Medium",
+      "prompt": "One upright baby bok choy seedling just sprouting. A little cluster of four distinct small oval tender bright yellow-green leaves, visible pale veins, growing upwards and out from short thin pale stems joined at one tiny root at the bottom. 13 cm tall 14 cm wide. The plant only, no pot, no soil, no terrain, no seeds, no human hand. Original isolated game prop for a painterly sunlit rural life game. High fidelity natural materials, soft hand-painted textures. No text, no other objects, no person, no ground, no scenery, plain white background."
+    },
+    "source_sha256": "a42ddd5494d8acf9f5a9b5a7aa549b1ed124ff27d1441604407bb193e65e9a08",
+    "geometry_sha256": "6177d8ee05cece4bdea89a654615c3f14a667438739dcd79b16605c3cf3b7296",
+    "path": "game/assets/models/HW_seedling.glb",
+    "sha256": "1b502811b02ece3e3a77215a2cf214172bf8cccd534e0a7cbaa6c7237581bde2",
+    "texture": [
+      1024,
+      1024
+    ],
+    "texture_sha256": "d24429f6ed56a69d0ae5540ab358758aaa1b1058b622cd3aea48602d124a21b4",
+    "triangles": 18000
+  }
+]

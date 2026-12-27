@@ -5227,6 +5227,182 @@
       "level": false,
       "image_format": "AUTO",
       "note": "Original Rodin scale and pivot. FieldAnimal and TrailArt fit at runtime."
+    },
+    "HW_pole": {
+      "src": "raw/handwork/exports/HW_pole.glb",
+      "tex": 1024,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/a5c52746-7246-4a2b-b9a2-1a6bb6893379",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Original Rodin geometry. Runtime grip and mounting points in FieldProps."
+    },
+    "HW_reel": {
+      "src": "raw/handwork/exports/HW_reel.glb",
+      "tex": 1024,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/a62b26a1-9cbc-49b3-9bcf-3896588ff9f8",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Original Rodin geometry. Runtime grip and mounting points in FieldProps."
+    },
+    "HW_float": {
+      "src": "raw/handwork/exports/HW_float.glb",
+      "tex": 1024,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/e47951bf-a953-4cd2-a8a3-4778b1b71820",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Original Rodin geometry. Runtime grip and mounting points in FieldProps."
+    },
+    "HW_trowel": {
+      "src": "raw/handwork/exports/HW_trowel.glb",
+      "tex": 1024,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/182cf3f1-d865-4d87-9a99-bdd914ac85bb",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Original Rodin geometry. Runtime grip and mounting points in FieldProps."
+    },
+    "HW_can": {
+      "src": "raw/handwork/exports/HW_can.glb",
+      "tex": 1024,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/9afb939e-514e-4540-8bc0-49ad567da2c3",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Original Rodin geometry. Runtime grip and mounting points in FieldProps."
+    },
+    "HW_scoop": {
+      "src": "raw/handwork/exports/HW_scoop.glb",
+      "tex": 1024,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/d2cbcfcc-4864-4dd8-897a-b6ec8f32ffc7",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Original Rodin geometry. Runtime grip and mounting points in FieldProps."
+    },
+    "HW_egg": {
+      "src": "raw/handwork/exports/HW_egg.glb",
+      "tex": 1024,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/d5ae3a9b-3368-46b6-9c1f-a825edda75f9",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Original Rodin geometry. Runtime grip and mounting points in FieldProps."
+    },
+    "HW_grain": {
+      "src": "raw/handwork/exports/HW_grain.glb",
+      "tex": 1024,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/77107c15-33d4-4f66-8eef-f76df4debcd1",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Original Rodin geometry. Runtime grip and mounting points in FieldProps."
+    },
+    "HW_earth": {
+      "src": "raw/handwork/exports/HW_earth.glb",
+      "tex": 1024,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/9109750c-29e9-412e-ad47-83ef6afc7d37",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Original Rodin geometry. Runtime grip and mounting points in FieldProps."
+    },
+    "HW_spout": {
+      "src": "raw/handwork/exports/HW_spout.glb",
+      "tex": 1024,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/a543fe5e-e848-4a2d-838b-5f69a261a9cd",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Original Rodin geometry. Runtime grip and mounting points in FieldProps."
+    },
+    "HW_basket": {
+      "src": "raw/handwork/exports/HW_basket.glb",
+      "tex": 1024,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/ed588f17-aaef-406a-9102-018e275cfe17",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Original Rodin geometry. Runtime grip and mounting points in FieldProps."
+    },
+    "HW_leaf": {
+      "src": "raw/handwork/exports/HW_leaf.glb",
+      "tex": 1024,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/fd78e8d9-dd1b-442e-8e50-a9b4a3d33c73",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Original Rodin geometry. Runtime grip and mounting points in FieldProps."
+    },
+    "HW_lotus": {
+      "src": "raw/handwork/exports/HW_lotus.glb",
+      "tex": 1024,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/d96e255b-4d79-4ade-8251-a5a4cde103c5",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Original Rodin geometry. Runtime grip and mounting points in FieldProps."
+    },
+    "HW_mash": {
+      "src": "raw/handwork/exports/HW_mash.glb",
+      "tex": 1024,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/ab091469-9cbf-42c4-8541-03ef1bd5244c",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Original Rodin geometry. Runtime grip and mounting points in FieldProps."
+    },
+    "HW_greens": {
+      "src": "raw/handwork/exports/HW_greens.glb",
+      "tex": 1024,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/f4e51274-8f81-4395-848c-906b02de5c77",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Original Rodin geometry. Runtime grip and mounting points in FieldProps."
+    },
+    "HW_seedling": {
+      "src": "raw/handwork/exports/HW_seedling.glb",
+      "tex": 1024,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/f34a54bf-c574-4737-a58e-d2f23322bda4",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Original Rodin geometry. Runtime grip and mounting points in FieldProps."
     }
   },
   "procedural_overrides": {

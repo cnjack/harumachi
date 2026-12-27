@@ -52,9 +52,9 @@ const PROPS := [
 	["R06", -43.0, -4.6, 180, 1],
 	["RV_lamppost", -31.0, -6.0, 180, 2], ["RV_lamppost", -16.5, -6.0, 180, 2], ["RV_lamppost", 8.0, -6.0, 180, 2],
 	["RV_lamppost", 30.0, -6.0, 180, 2], ["RV_lamppost", 17.8, 3.0, 90, 2], ["RV_lamppost", 17.8, 20.0, 90, 2],
-	["RV_pennant", -30.0, -14.9, 0, 2], ["RV_pennant", -6.0, -14.9, 0, 2], ["RV_pennant", 18.5, -14.9, 0, 2],
+	["RV_pennant", -30.0, -14.9, 0, 2], ["RV_pennant", -6.0, -14.9, 0, 2], ["RV_pennant", 17.31, -14.9, 0, 2],
 	["RV_tea", 5.9, -15.95, 0, 1],
-	["A11_bicycle", 20.52, -15.7, 8, 0],
+	["A11_bicycle", 21.87, -15.53, 6, 0],
 	["A13_chalkboard", 9.5, -14.8, -15, 2],   # v0.7.2: was next to the bakery's bread cart; its baked soba-shop sign read wrong there
 	["A16_planter_box", -14.3, -14.95, 0, 2], ["A16_planter_box", -9.7, -14.95, 0, 2],
 	["A15_potted_plant", -4.0, -15.0, 0, 2], ["A15_potted_plant", 4.1, -15.0, 0, 2],

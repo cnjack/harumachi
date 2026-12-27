@@ -833,7 +833,7 @@ func capture_fishing() -> void:
 			info["skinned_hand_centres"]=hand_data
 			info["rod_present"]=is_instance_valid(fishing)
 			if is_instance_valid(fishing):
-				info["rod_handle"]=vector(fishing.rod.to_global(Vector3(0,-.925,0)))
+				info["rod_handle"]=vector(fishing.rod.to_global(FieldProps.CORK))
 				info["rod_skin_gap"]=probe.get("rod_skin_gap")
 				info["modifier_updates"]=fishing.pose.updates
 				if sample.name not in ["landed","closed"] and float(probe.get("rod_skin_gap"))>.055:failures.append("fishing rod misses actual hand: "+str(sample.name))

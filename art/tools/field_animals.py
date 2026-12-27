@@ -43,9 +43,9 @@ def chunk(kind, data, pad=b"\0"):
     return pack("<I4s", len(data), kind) + data
 
 
-def package(key):
+def package(key, raw=RAW, prefix="FW_"):
     from PIL import Image
-    folder = RAW / key
+    folder = raw / key
     job = json.loads((folder / "job.json").read_text())
     assert job["status"] == "completed" and job["key"] == key
     source = (folder / "model.glb").read_bytes()
@@ -67,7 +67,7 @@ def package(key):
     header = json.dumps(doc, separators=(",", ":")).encode()
     body = chunk(b"JSON", header, b" ") + chunk(b"BIN\0", geometry + png.getvalue())
     model = pack("<4sII", b"glTF", 2, len(body)+12) + body
-    dest = GAME / ("FW_" + key + ".glb")
+    dest = GAME / (prefix + key + ".glb")
     dest.write_bytes(model)
     return dict(key=key, source=job["display_url"], generation_id=job["generation_id"],
                 params=job["params"], source_sha256=digest(source), geometry_sha256=digest(geometry),
@@ -76,13 +76,13 @@ def package(key):
                 triangles=doc["accessors"][doc["meshes"][0]["primitives"][0]["indices"]]["count"] // 3)
 
 
-def check(rows):
-    assert [r["key"] for r in rows] == BIRDS + SHOAL + SUPPLIES
+def check(rows, keys=BIRDS + SHOAL + SUPPLIES, raw=RAW, prefix="FW_", minimum=36000):
+    assert [r["key"] for r in rows] == keys
     assert len({r["generation_id"] for r in rows}) == len(rows)
     for r in rows:
         assert r["source"] == "https://hyper3d.ai/workspace/rodin/" + r["generation_id"]
         assert r["params"]["mesh_mode"] == "Raw"
-        dest = GAME / ("FW_" + r["key"] + ".glb")
+        dest = GAME / (prefix + r["key"] + ".glb")
         model = dest.read_bytes()
         assert ROOT / r["path"] == dest and digest(model) == r["sha256"]
         doc, payload, view = split(model)
@@ -93,8 +93,8 @@ def check(rows):
         prim = doc["meshes"][0]["primitives"][0]
         assert doc["accessors"][prim["indices"]]["count"] == 3*r["triangles"]
         # The request is a target. The slatted bin came back above that budget.
-        assert r["triangles"] >= r["params"]["quality_override"] >= 36000
-        origin = RAW / r["key"] / "model.glb"
+        assert r["triangles"] >= r["params"]["quality_override"] >= minimum
+        origin = raw / r["key"] / "model.glb"
         if origin.exists():
             src = origin.read_bytes()
             old, buf, tex = split(src)
@@ -104,7 +104,8 @@ def check(rows):
     print(f'{len(rows)} Hyper3D models, {sum(r["triangles"] for r in rows)} triangles')
 
 
-def register(rows, measurements, overview):
+def register(rows, measurements, overview, raw=RAW, prefix="FW_",
+             note="Original Rodin scale and pivot. FieldAnimal and TrailArt fit at runtime."):
     """Merge independently measured assets, preserving unrelated checkout dates."""
     levels = json.loads(measurements.read_text())
     audit = json.loads(overview.read_text())
@@ -115,7 +116,7 @@ def register(rows, measurements, overview):
     previous = json.loads((stats / "_level.json").read_text())
     old = json.loads((stats / "_audit.json").read_text())
     models = audit["models"]
-    assert set(levels) == {"FW_" + row["key"] for row in rows}
+    assert set(levels) == {prefix + row["key"] for row in rows}
     assert set(models) == {p.stem for p in GAME.glob("*.glb")}
     for name, item in old["models"].items():
         if name in levels:
@@ -127,18 +128,18 @@ def register(rows, measurements, overview):
         path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
 
     for row in rows:
-        name = "FW_" + row["key"]
+        name = prefix + row["key"]
         m = models[name]
         source = ROOT / row["path"]
         assert levels[name]["source_sha256"] == m["sha256"] == row["sha256"]
         assert m["triangles"] == row["triangles"]
-        model = RAW / "exports" / source.name
+        model = raw / "exports" / source.name
         model.parent.mkdir(exist_ok=True)
         model.write_bytes(source.read_bytes())
         spec = dict(src=model.relative_to(ROOT / "art/models").as_posix(), tex=max(row["texture"]),
                     provider="Hyper3D Rodin", source_page=row["source"], preserve_parts=True,
                     preserve_origin=True, level=False, image_format="AUTO",
-                    note="Original Rodin scale and pivot. FieldAnimal and TrailArt fit at runtime.")
+                    note=note)
         assets["assets"][name] = spec
         save(stats / (name + ".json"), dict(id=name, src=spec["src"], provider=spec["provider"],
              tris=m["triangles"], sha256=m["sha256"], bytes=source.stat().st_size,

@@ -192,9 +192,11 @@ func crop_lifecycle() -> void:
 		await t.frames(2)
 		var seed_soil: float = WorldBuilder.surface_height(plot.bed,
 			Vector2(plot.global_position.x, plot.global_position.z), plot.global_position.y + 1.0)
-		var mound: Node3D = plot.crops.get_child(0) as Node3D
+		var mound := plot.crops.get_child(0) as MeshInstance3D
+		var base: float = (mound.global_transform * mound.get_aabb()).position.y if mound else INF
 		check(cid + " seed mound touches actual ridged soil", GameState.plot_state(pid) == "seeded"
-			and absf(mound.global_position.y - seed_soil - .005) < .008)
+			and mound != null and mound.mesh is ArrayMesh and mound.get_meta("model_id", "") == "HW_earth"
+			and base <= seed_soil and seed_soil - base < .008, str([base, seed_soil]))
 		GameState.plots[pid].days = 1
 		plot.refresh(true)
 		await t.frames(2)
