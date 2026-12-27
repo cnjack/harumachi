@@ -1,0 +1,16 @@
+{
+  "id": "FW_net_float",
+  "src": "raw/fourways/exports/FW_net_float.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 36000,
+  "sha256": "dbb2fd4b7e326a2cd6164012bda3546b81e7462ee5bd505c9b828ff4412e86d9",
+  "bytes": 2408708,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    1.1179,
+    1.8904,
+    1.1197
+  ]
+}

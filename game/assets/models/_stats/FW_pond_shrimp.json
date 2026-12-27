@@ -1,0 +1,16 @@
+{
+  "id": "FW_pond_shrimp",
+  "src": "raw/fourways/exports/FW_pond_shrimp.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 36000,
+  "sha256": "c14dff112bd97335cc1e42e28cf599cc60e5f4d717161a3264cae1e02f291322",
+  "bytes": 2016400,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    0.4016,
+    0.6452,
+    1.9024
+  ]
+}

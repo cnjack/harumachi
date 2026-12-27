@@ -7,7 +7,7 @@ var filter := ""
 var rows: Array[Dictionary] = []
 var failures: Array[String] = []
 const TARGETS := [
- ["S01","town","R09","支巷三向路标","fixed",Vector3(19.6,1.6,-5.7),Vector3(22.6,1.4,-6.2)],
+ ["S01","town","R09","支巷四向路标","fixed",Vector3(19.6,1.6,-5.7),Vector3(22.6,1.4,-6.2)],
  ["S02","town","P_signpost","小镇东侧路标","fixed",Vector3(40,1.65,-4.4),Vector3(40.25,1.35,-7.2)],
  ["S03","farm","FarmNameSign","河边菜园名牌","auto"],
  ["S05","farm","P_signpost","农园路标","auto"],

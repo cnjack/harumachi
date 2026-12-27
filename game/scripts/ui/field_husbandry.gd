@@ -29,7 +29,9 @@ static func hens(book: FieldBook) -> void:
 	for item: Array in [["","喂食与取蛋","hen"],["pet","陪鸡玩","chick"],["nest","孵小鸡","ing_egg"],["mix","拌青料","feed_mix"]]:
 		var b:=book.button(options,"Flock_"+item[2],item[1],book._page_detail.bind(item[0]),book.detail==item[0],item[2])
 		b.custom_minimum_size.x=242
-	book.line(left,"每天喂食和换水后，窝里的小鸡会长一阶段。没来照料也不会生病。",19)
+	var path:=int(g.daily.get("pasture",-1))
+	var title:="放养　·　听声归队" if path<0 else "已放养　·　"+str(FlockCall.PATHS[path])
+	book.button(left,"ToPasture",title,book._page_detail.bind("call"),book.detail=="call","chick")
 	if not near:
 		book.heading(right,"去鸡舍","compass")
 		book.line(right,"从村南门往上走，在第一段平路往东拐。食槽旁按 E 快速喂米、捡蛋。鸡舍木牌前按 E 可以照料鸡群。")
@@ -41,6 +43,7 @@ static func hens(book: FieldBook) -> void:
 		"mix":mix(book)
 		"pet":_play(book)
 		"nest":_nest(book)
+		"call":_paths(book)
 		_:
 			book.heading(right,"今天的照料","ing_egg")
 			if VillageFood.ready():
@@ -60,6 +63,31 @@ static func hens(book: FieldBook) -> void:
 			else:
 				book.button(right,"Clean","换下垫草沤肥  ·  6 分钟",_care.bind(book,"clean"),false,"fertilizer",fed and not HillFlock.today("clean"))
 			book.line(right,"满亲近后，换水再喂食或喂食后换水，都能多收一个蛋。鸡舍会替你保管整篮收成。",19)
+
+static func _paths(book: FieldBook) -> void:
+	var r:=book.right
+	var p:=book.location()
+	book.heading(r,"听声归队　·　每天放养一次","hen")
+	book.line(r,"换好水，选一条路。看鸡群轮流抬头，再按顺序叫它们回来。每条路走熟三次后多带一份。",19)
+	for i in 3:
+		var why:=FlockCall.blocked(i,p)
+		var text:="%s  %d/3　·　%d 声　%s"%[FlockCall.PATHS[i],FlockCall.rank(i),FlockCall.beats(i),FieldJournal.contents(FlockCall.find(i))]
+		var choice:=book.button(r,"Pasture%d"%i,text,_start_call.bind(book,i),false,FlockCall.find(i).keys()[0],why=="")
+		choice.add_theme_font_size_override("font_size",19)
+		choice.tooltip_text="带回收获需 6 分钟" if why=="" else why
+	var note:=FlockCall.blocked(0,p)
+	if note=="" or "背包" in note:
+		note="长大的%s也来了，每次多带一份。" % HillFlock.name_of_chick() if HillFlock.age()==2 else "小鸡长大后会跟着一起出门，每次都能多带一份。"
+		if "背包" in FlockCall.blocked(0,p):note="灰色项目背包放不下，先空出一格。"
+	book.line(r,note,18,FieldBook.GOLD)
+	book.button(r,"LeavePaths","回鸡舍",book._page_detail.bind(""))
+
+static func _start_call(book: FieldBook,i: int) -> void:
+	var why:=FlockCall.blocked(i,book.location())
+	if why!="":
+		book.message(why)
+		return
+	FlockView.new().start(book,i)
 
 static func _care(book: FieldBook,action: String,arg: Variant=null) -> void:
 	if not HillFlock.near(book.location()):return
@@ -134,25 +162,30 @@ static func nets(book: FieldBook) -> void:
 		if row.is_empty():title+="空网箱"
 		else:
 			title+=GameState.item_name(row.fish)
-			status="%d / %d 夜　·　"%[row.days,PondNets.needed(row.fish)]
+			status="%d / %d 夜　·　"%[row.days,PondNets.nights(row)]
 			status+="可起网" if PondNets.ready(row) else ("已投喂" if PondNets.fed(row) else "等投喂")
 		var select:=book.button(l,"Net%d"%i,title+"　　"+status,_select.bind(book,i),book.tank==i,"basket_net" if row.is_empty() else str(row.fish))
 		select.custom_minimum_size.y=62
 		book.keys.append(select)
-	book.line(l,"每天可投一份饲料，隔天长一阶段。没投喂就暂停成长。收成会留在网里，起网时一起入包。")
-	book.line(l,"清网当天喂喜欢的饲料算一次精养。两次精养收三份，平养收两份。",20,FieldBook.GOLD)
+	book.line(l,"投喂一晚长一阶段，没喂就暂停。清网当天喂爱吃的饲料算一次精养。成熟时可以整网收，也能留下一尾养下一代。",20)
+	book.line(l,"每网至少两份。精养两次多一份，喂饱再带队巡游两天多一份。一夜长成的只需巡游一次。",19,FieldBook.GOLD)
 	var near:=PondNets.near(book.location())
 	if near:
 		var menu:=book.row(l)
 		book.button(menu,"MixAtNets","拌青料",book._page_detail.bind("mix"),false,"feed_mix")
 		book.button(menu,"FishFromNets","去钓鱼",book.select_page.bind("angling"),false,"fish")
+		book.button(menu,"NetAlbum","养殖簿",book._page_detail.bind("album"),false,"book")
 	var net:=PondNets.get_net(book.tank)
+	if book.detail=="album":
+		_album(book)
+		return
 	if not near:
 		book.heading(r,"从青竹林往东走","compass")
 		book.line(r,"在荷塘北岸的木牌边按 E，能看到网里的鱼虾。南岸有鲫鱼，东岸能钓河虾，西岸有三种鱼。")
 		if not net.is_empty():
 			book.line(r,"%s爱吃%s。精养 %d 次。"%[GameState.item_name(net.fish),PondNets.likes(net.fish),net.good],22,FieldBook.DARK)
 		book.link(r,"标记荷塘网箱","net_board")
+		book.button(r,"NetAlbum","养殖簿",book._page_detail.bind("album"),false,"book")
 		return
 	if book.detail=="mix":
 		mix(book)
@@ -168,31 +201,69 @@ static func nets(book: FieldBook) -> void:
 	var mature:=PondNets.ready(net)
 	var feeding:=PondNets.fed(net)
 	var clean:=PondNets.washed(net)
-	book.heading(r,"%s　·　精养 %d 次"%[GameState.item_name(net.fish),net.good],net.fish)
+	book.heading(r,"%s　第 %d 代　·　%s"%[GameState.item_name(net.fish),PondNets.generation(net),PondNets.lineage(net)],net.fish)
 	var gauge:=UIKitComponents.progress(460,13)
-	gauge.value=100.*int(net.days)/PondNets.needed(net.fish)
+	gauge.value=100.*int(net.days)/PondNets.nights(net)
 	r.add_child(gauge)
 	if mature:
-		book.line(r,"网里的鱼虾都长好了。腾出背包再起网，整网会同时收好。")
-		book.button(r,"HarvestNet","起网 ×%d  ·  3 分钟"%(2+int(int(net.good)>=2)),_net_work.bind(book,"pick"),true,"backpack")
+		var amount:=PondNets.amount(net)
+		var reason:="平养 2 份"
+		if int(net.good)>=2:reason+="　精养 +1"
+		if PondNets.circling(net):reason+="　巡游 +1"
+		if PondNets.varied(net):reason+="　换饲料 +1"
+		book.line(r,reason,19,FieldBook.GOLD)
+		book.button(r,"HarvestNet","整网收下 ×%d  ·  3 分钟"%amount,_net_work.bind(book,"pick"),true,"backpack")
+		book.line(r,"也可收下 %d 份，留一尾在网里继续养。选择下一代的长处，留苗共需 7 分钟。"%(amount-1),19)
+		var fast:=PondNets.needed(net.fish)-1
+		book.button(r,"Retain_early","早成　·　%d 夜长成%s"%[fast,"，来不及精养两次" if fast==1 else ""],_net_work.bind(book,"retain","early"),false,net.fish)
+		book.button(r,"Retain_plenty","丰产　·　喂两种爱吃的饲料再多收一份",_net_work.bind(book,"retain","plenty"),false,net.fish)
 	elif book.detail=="withdraw":
 		book.line(r,"提前收回，只取回放进去的那一尾。已经投过的饲料和成长进度都不会保留。")
 		book.button(r,"KeepRaising","继续养",book._page_detail.bind(""),true,"basket_net")
 		book.button(r,"Withdraw","只取回一尾  ·  3 分钟",_net_work.bind(book,"withdraw"))
 	else:
-		book.line(r,"喜欢"+PondNets.likes(net.fish)+"。",20,FieldBook.DARK)
+		var note:="精养 %d　巡游 %d　爱吃%s"%[net.good,net.get("visits",0),PondNets.likes(net.fish)]
+		book.line(r,note,19,FieldBook.DARK)
+		if net.get("breed")=="plenty":
+			var used:=PackedStringArray()
+			for food: String in net.get("diet",[]):used.append(GameState.item_name(food))
+			book.line(r,"换食加成　"+("试试换一种喜欢的饲料" if used.is_empty() else "吃过"+"、".join(used)),18,FieldBook.GOLD)
 		if not feeding:
-			var list:=book.scroll(r,147)
+			var list:=book.scroll(r,128)
 			for id: String in PondNets.FEEDS:
 				var count:=GameState.unreserved_count(id)
 				var liked:=PondNets.liked(net.fish,id)
 				book.button(list,"Toss_"+id,"投%s   ·   余 %d%s"%[GameState.item_name(id),count,"   喜欢" if liked else ""],_net_work.bind(book,"feed",id),liked and count>0,GameState.item(id).icon,count>0)
 		else:
-			var note:="今晚记一次精养" if clean and PondNets.liked(net.fish,net.food) else "明天长一阶段"
+			note="今晚记一次精养" if clean and PondNets.liked(net.fish,net.food) else "明天长一阶段"
 			book.line(r,"已喂"+GameState.item_name(net.food)+"　·　"+note,21,FieldBook.GOLD)
+			var reason:=PondGuide.blocked(book.tank,book.location())
+			var label:="带队巡游  ·  4 分钟" if reason=="" else reason
+			book.button(r,"GuideSwim",label,_guide.bind(book),true,net.fish,reason=="")
 		var actions:=book.row(r)
 		book.button(actions,"Wash","网眼干净" if clean else "清网  ·  4 分钟",_net_work.bind(book,"wash"),not clean,"basket_net",not clean)
 		book.button(actions,"ReturnEarly","提前收回",book._page_detail.bind("withdraw"))
+
+static func _album(book: FieldBook) -> void:
+	var r:=book.right
+	book.heading(r,"养殖簿　·　每次起网后记一笔","book")
+	book.line(r,"最高代数及产量按整网记录，留苗不会计入背包。",18)
+	for fish: String in PondNets.SPECIES:
+		var stats:=PondNets.best(fish)
+		var ticks:=PondGuide.best(fish)
+		var text:="还没养成" if stats.is_empty() else "第 %d 代　最多 %d 份"%[stats.generation,stats["yield"]]
+		if ticks>0:text+="　%.2f 秒"%(ticks*.01)
+		var row:=book.row(r)
+		row.add_child(UITheme.icon(fish,32))
+		book.line(row,"%s　%s"%[GameState.item_name(fish),text],19,FieldBook.INK)
+	book.button(r,"BackNets","回网箱",book._page_detail.bind(""))
+
+static func _guide(book: FieldBook) -> void:
+	var why:=PondGuide.blocked(book.tank,book.location())
+	if why!="":
+		book.message(why)
+		return
+	PondView.new().start(book,book.tank)
 
 static func _select(book: FieldBook,i: int) -> void:
 	book.tank=i
@@ -206,6 +277,7 @@ static func _net_work(book: FieldBook,task: String,id: String="") -> void:
 		"feed":result=PondNets.feed(book.tank,id)
 		"wash":result=PondNets.clean(book.tank)
 		"pick":result=PondNets.harvest(book.tank)
+		"retain":result=PondNets.harvest(book.tank,false,id)
 		"withdraw":result=PondNets.harvest(book.tank,true)
 	book.detail=""
 	book.message(result)

@@ -35,7 +35,7 @@ func run() -> void:
 			var ink := arrow.get_active_material(0) as ShaderMaterial
 			if ink and ink.get_shader_parameter("letters") is Texture2D and arrow.mesh.get_faces().size() >= 132 and arrow.has_meta("engraved_text"):
 				arrow_count += 1
-	check("all direction boards have bevels and actual ink masks", signs == 4 and arrow_count == 12, [signs, arrow_count])
+	check("all direction boards have bevels and actual ink masks", signs == 4 and arrow_count == 13, [signs, arrow_count])
 	_panel_skin()
 	await _float_and_controls()
 	_fish_reports()

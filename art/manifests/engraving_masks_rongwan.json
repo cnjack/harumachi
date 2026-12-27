@@ -24,6 +24,11 @@
       "sha256": "afa2ab850c7dcf843798967daa18644664410a6f6e8d09856889635136ad67c1"
     },
     {
+      "text": "云岭山路",
+      "mask": "game/assets/textures/engraving/ba3e2a2c55ba5f95abd5363f0350d639.png",
+      "sha256": "a0e5ffacb6865a8c3ef9539105dee60de8b38fa385b6cea7d98d3a04e61f737f"
+    },
+    {
       "text": "公交站",
       "mask": "game/assets/textures/engraving/006a215bba41ee6b80c378aeeba98f00.png",
       "sha256": "7225d30f67c848ad8dc60ffbd609df6c76764f1af88c75b34286660912c82ac5"

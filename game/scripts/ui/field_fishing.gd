@@ -13,6 +13,9 @@ static func closest(book: FieldBook) -> String:
 	return nearest
 
 static func draw(book: FieldBook) -> void:
+	if book.detail=="derby":
+		_derby(book)
+		return
 	if book.detail=="seals":
 		_album(book)
 		return
@@ -29,7 +32,8 @@ static func draw(book: FieldBook) -> void:
 		b.custom_minimum_size.x=242
 		b.tooltip_text=g.spot_fish_hint(site)
 	book.button(places,"MakeBaits","制鱼饵",book._page_detail.bind("bait"),book.detail=="bait","bait_green")
-	book.line(l,"钓点边按 E 免费借竿。抛竿前按 1 至 3 换饵，C 换钓法，R 瞄准。钓上来按 F 放流。",20)
+	book.line(l,"E 借竿，1 至 3 换饵，C 换钓法，R 瞄准，F 放流。",19)
+	book.button(l,"Scorecard","三竿赛  V　·　%s %d / 3 竿　·　%d 分"%[spec.name,FishDerby.entries(id).size(),FishDerby.total(id)],book._page_detail.bind("derby"),false,"fish_ayu")
 	book.button(l,"WaterStamps","巡水印 %d / 7　·　%s%s"%[WaterStamps.count(),WaterStamps.objective(),"　已盖章" if WaterStamps.done() else ""],_open_album.bind(book),WaterStamps.done(),"water_leaf")
 	if book.detail=="bait":
 		_mix(book)
@@ -55,6 +59,48 @@ static func draw(book: FieldBook) -> void:
 	var options:=book.row(r)
 	book.button(options,"Equip","设为常用",_equip.bind(book),false,"fish")
 	book.link(options,"标记钓点",id)
+
+static func _score(book: FieldBook,id: String) -> void:
+	book.selected_spot=id
+	book.message("")
+
+static func _derby(book: FieldBook) -> void:
+	var id:=book.selected_spot
+	var l:=book.left
+	var r:=book.right
+	var cards:=FishDerby.entries(id)
+	var record: Dictionary=GameState.flags.get("best_derby",{}).get(id,{})
+	var n:=FishDerby.total(id)
+	book.heading(l,"三竿赛　·　获牌钓点 %d / 7"%FishDerby.honours(),"fish")
+	var grid:=book.grid(l,2,8)
+	for site: String in WaterStamps.TOUR:
+		var title: String=LakesideLayout.spot(site).name
+		var high:=FishDerby.best(site)
+		var score:=str(high)+" 分" if high>0 else "—"
+		var b:=book.button(grid,"Rank_"+site,"%s　%s"%[title,score],_score.bind(book,site),site==id,"level_badge" if high>=FishDerby.PRIZE else "")
+		b.custom_minimum_size.x=238
+		b.add_theme_font_size_override("font_size",19)
+		b.tooltip_text="个人最高分　·　今天抛了 %d / 3 竿"%FishDerby.entries(site).size()
+	book.button(grid,"News","回到鱼讯",_select.bind(book,id))
+	book.line(l,"到钓点按 E 借竿，再按 V。金圈是鱼群将游到的位置，点进圈里就能钓那种鱼。每处每天三竿，抛出后跑鱼或离开记 0 分。",19)
+	book.heading(r,"%s　·　今天 %d 分"%[LakesideLayout.spot(id).name,n],"fish_ayu")
+	var showing: bool=not cards.is_empty() or record.is_empty()
+	if not showing:cards=record.get("card",[])
+	var best:="还没比过" if record.is_empty() else "第 %d 天　%d 分　%s"%[record.day,record.score,FishDerby.grade(record.score)]
+	book.line(r,("最高纪录　" if showing else "回看纪录　")+best,20,FieldBook.GOLD)
+	for i in 3:
+		var row:=book.row(r)
+		var shot: Dictionary=cards[i] if i<cards.size() else {}
+		var fish:=str(shot.get("fish",""))
+		var summary:="等你抛竿" if shot.is_empty() else "跑鱼　·　0 分"
+		if fish!="":
+			summary="%s %.1f cm　落点 %d%%　跟线 %d%%　%d 分"%[GameState.item_name(fish),shot.cm,shot.aim,shot.control,shot.points]
+		row.add_child(UITheme.icon(fish if fish!="" else "fish",32))
+		book.line(row,"%d　%s"%[i+1,summary],18,FieldBook.INK)
+	book.line(r,"每竿落点 40、跟线 40、相对个头 20。铜牌 150 分，银牌 205 分，金牌 250 分。当天首次获牌送一张饵券。",19)
+	var bottom:=book.row(r)
+	book.link(bottom,"前往"+str(LakesideLayout.spot(id).name),id)
+	book.button(bottom,"ToCoupons","兑饵券  ×%d"%WaterStamps.coupons(),_open_album.bind(book))
 
 static func _select(book: FieldBook,id: String) -> void:
 	book.selected_spot=id

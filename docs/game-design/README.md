@@ -4,6 +4,8 @@
 
 ## 榕湾寨（2026-12-27）
 
+第一次赶集可以照着[从荷塘菜园到三鲜摊](COUNTRY_LIFE.md)走。上山认左手边的四枚木箭头。看[实机分章、路口对照和十二张相片](../../evidence/fourways_20261227/index.html)。
+
 从[榕湾三餐和云岭塔院](VILLAGE_FOOD.md)看北上路线、食材和面积变化。[田园手记](FIELD_JOURNAL.md)介绍六畦搭种、稻田巡鸭、三种钓法、七处巡水印、鸡群、网箱和收菜亭。按 G 打开，点「今日 · 备菜」找还缺的食材。可以看[实机流程](../../evidence/fields_20261227/index.html)。
 
 [竹街、人物和节日](RONGWAN_VILLAGE.md)记录七位居民的独立骨架、街屋和相册。看[十二组同机位对照](../../evidence/rongwan_village_20261227/index.html)或直接[旋转模型、看动作](../../evidence/rongwan_village_20261227/cast.html)。

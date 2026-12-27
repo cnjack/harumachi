@@ -41,9 +41,10 @@ func run() -> void:
  check("wayfinding and shelf lettering is projected into actual timber",engraved>=15,str(engraved))
  for root: Node3D in [main.world.get_node("R09"),main.world.get_node("P_signpost"),main.world.farm.get_node("P_signpost"),main.world.farm.lakeside.get_node("P_signpost")]:
   var parts: Array[Node]=root.find_children("Arrow_*","Node3D",true,false)
-  var good: bool=parts.size()==3
+  var expected:=4 if root.name==&"R09" else 3
+  var good: bool=parts.size()==expected
   for part: Node in parts:good=good and part.get_meta("engraved_surfaces",0)>0 and part.get_meta("engraving_two_sided",false)
-  check(str(root.get_path())+" has three independent arrows with front and back engraving",good)
+  check(str(root.get_path())+" has %d independent arrows with front and back engraving"%expected,good)
  var linen:=main.world.interiors.home_ren.find_child("DryingLinenFrame",true,false) as Node3D
  check("linen drying rack has generated draped cloth geometry",linen!=null and linen.get_meta("modular_source","")=="MS12_linen_frame")
  for index: int in 3:

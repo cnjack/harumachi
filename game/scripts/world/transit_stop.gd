@@ -173,7 +173,7 @@ static func _sign_casing_mesh(size: Vector3, bevel: float) -> ArrayMesh:
 static func _replace_small_signs(world: WorldBuilder) -> void:
 	var directions:=world.get_node_or_null("R09") as Node3D
 	if directions:
-		ModularProps.directions(directions,["老街","住宅支巷","河边农园"])
+		ModularProps.directions(directions,["老街","住宅支巷","河边农园","云岭山路"])
 	var chalk:=world.get_node_or_null("A13_chalkboard") as Node3D
 	if chalk:
 		var menu:=Node3D.new();menu.name="ClearCafeMenu";chalk.add_child(menu)

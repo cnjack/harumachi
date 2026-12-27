@@ -12,7 +12,17 @@ const MILESTONES := [
 	["spots","沿水而行","在四个不同钓点收竿有获",4,{"bait_prawn":4}],
 	["hatch","新伙伴","照料一只雏鸡长大",1,{"feed_mix":3}],
 	["net","满网归来","收获两网养大的鱼虾",2,{"mint":2,"lime":2}],
-	["earth","回到田里","用鸡舍清出来的垫草沤好一袋肥",1,{"seed_pumpkin":2}]
+	["earth","回到田里","用鸡舍清出来的垫草沤好一袋肥",1,{"seed_pumpkin":2}],
+	["planned_beds","田畦有序","用排种图种下六畦菜，可分次完成",6,{"seed_tomato":2}],
+	["bee_seed","留一缕花香","采收三畦用蓝花授过粉的菜",3,{"seed_eggplant":2}],
+	["bee_sprint","穿花过垄","18 秒内让蜜蜂访问全部六畦",1,{"fertilizer":2}],
+	["transplanted","换个邻居","把苗盘里的作物移回菜园",1,{"bamboo_tube":2}],
+	["derby_medals","三竿有获","在三竿赛累计拿两次奖牌",2,{"bait_prawn":4}],
+	["derby_gold","水上金牌","三竿赛拿到一次 250 分",1,{"feed_mix":3}],
+	["first_whistle","闻声而归","不重听也没点错，带鸡群回家",1,{"rice":3}],
+	["swims","鱼贯而行","带队沿网巡游三次",3,{"corn":3}],
+	["offspring","生生不息","养大留在网里的下一代并起网",1,{"feed_mix":3}],
+	["fairs","赶集的日子","在收菜亭完成一次三鲜摊出摊",1,{"seed_corn":2,"seed_edamame":2}]
 ]
 
 static func data() -> Dictionary:

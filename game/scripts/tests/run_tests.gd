@@ -50,7 +50,9 @@ func _ready() -> void:
 	main.ui.instant = true
 	main.ui.auto_work_priority = true # this suite follows its declared work route; the topic-choice suite overrides it
 	await frames(10)
-	if OS.get_cmdline_user_args().has("--only=fields"):
+	if OS.get_cmdline_user_args().has("--only=country"):
+		await load("res://scripts/tests/country_checks.gd").new().exercise(self)
+	elif OS.get_cmdline_user_args().has("--only=fields"):
 		await load("res://scripts/tests/fields_checks.gd").new().run(self)
 	elif OS.get_cmdline_user_args().has("--only=harvest"):
 		await load("res://scripts/tests/harvest_checks.gd").new().run(self)
@@ -334,6 +336,7 @@ func _ready() -> void:
 		await load("res://scripts/tests/foliage_library_checks.gd").new(self).run()
 		await load("res://scripts/tests/harvest_checks.gd").new().run(self)
 		await load("res://scripts/tests/fields_checks.gd").new().run(self)
+		await load("res://scripts/tests/country_checks.gd").new().exercise(self)
 		await load("res://scripts/tests/mountain_checks.gd").new(self).run()
 		await load("res://scripts/tests/festival_album_checks.gd").new(self).run()
 		await load("res://scripts/tests/rongwan_checks.gd").new(self).run()
@@ -2096,6 +2099,7 @@ func props_checks() -> void:
 	var rep_time := FileAccess.get_modified_time(path) if FileAccess.file_exists(path) else 0
 	var stale: Array = []
 	var leaning: Array = []
+	var live_stock: Array[String] = []
 	var turned: Array = []
 	for f in DirAccess.get_files_at("res://assets/models"):
 		if not f.ends_with(".glb"):
@@ -2111,11 +2115,18 @@ func props_checks() -> void:
 		if (not measured_source.is_empty() and measured_source != FileAccess.get_sha256("res://assets/models/" + f)) or (measured_source.is_empty() and FileAccess.get_modified_time("res://assets/models/" + f) > rep_time + 5):
 			stale.append(id)
 			continue
+		var kind:=id.trim_prefix("FW_")
+		if id.begins_with("FW_") and (kind in FieldAnimal.LENGTHS or kind in FieldAnimal.HENS or kind in ["chick","duck"]):
+			# A convex hull can balance on a sloped wing or caudal fin.
+			# The actual foot pads and swim axis determine these poses.
+			if _animal_pose(id,kind):live_stock.append(kind)
+			continue
 		if float(r.base_frac) >= 0.45 and float(r.tilt) > 2.0:
 			leaning.append("%s %.1f°" % [id, float(r.tilt)])
 		if id not in LandscapeCoverage.PLANTS and float(r.base_frac) >= 0.45 and float(r.get("rect_fill", 0.0)) >= 0.9 and absf(float(r.get("square_deg", 0.0))) > 2.0:
 			turned.append("%s %.1f°" % [id, float(r.square_deg)])
 	check("PROPS", "every model has a fresh lean measurement (rerun art/tools/level_check.py after exporting)", stale.is_empty(), str(stale))
+	check("PROPS", "both feet rest together on five birds and all six swimmers face along the water", live_stock.size()==11, str(live_stock))
 	check("PROPS", "models that stand on a real base stand level (within 2°)", rep.size() > 100 and leaning.is_empty(), str(leaning))
 	check("PROPS", "boxy models are squared to their front (within 2°)", turned.is_empty(), str(turned))
 	await frames(2)
@@ -2205,6 +2216,35 @@ func landmark_quality_checks() -> void:
 	check("PROPS", "bon-odori tower has a pitched roof instead of stacked boxes", bool(quality.get("yagura_pitched_roof", false)), str(metrics.get("P_yagura", {})))
 	check("PROPS", "bakery oven has a detailed albedo atlas", bool(quality.get("oven_textured", false)), str(metrics.get("P_deck_oven", {})))
 	check("PROPS", "replacement landmarks preserve their physical bounds", bool(quality.get("physical_bounds", false)), str(metrics))
+
+
+func _animal_pose(id: String,kind: String) -> bool:
+	var actor:=WorldBuilder.model_scene(id).instantiate() as Node3D
+	var parts:=WorldBuilder.find_meshes(actor)
+	if parts.size()!=1 or not parts[0].mesh is ArrayMesh:
+		actor.free()
+		return false
+	var item:=parts[0]
+	var points: PackedVector3Array=item.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+	var shape:=item.get_aabb()
+	var center:=shape.get_center()
+	actor.free()
+	if points.is_empty() or not shape.has_volume():return false
+	if kind in FieldAnimal.LENGTHS:
+		# Swimming direction is local +Z. Check the axis, spine length and
+		# depth relative to the neutral surface instead of a floor tangent.
+		var beam:=shape.size.z
+		var balance:=Vector2.ZERO
+		for p in points:balance+=Vector2(p.x-center.x,p.y-center.y)
+		return beam>maxf(shape.size.y,shape.size.x)*1.64 and balance.length()/points.size()<beam*.085
+	var left:=INF
+	var right:=INF
+	for p in points:
+		if p.x<center.x-.045*shape.size.x:left=minf(left,p.y)
+		if p.x>center.x+.045*shape.size.x:right=minf(right,p.y)
+	# Both feet must actually reach the base, within two millimetres at
+	# the adult scale used by FieldAnimal, including the resting chick.
+	return maxf(left,right)-shape.position.y<shape.size.y*.002/.614
 
 
 func model_inventory_checks() -> void:

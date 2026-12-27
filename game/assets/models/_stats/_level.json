@@ -1442,6 +1442,201 @@
     "tilt": 0.0,
     "verts": 2565
   },
+  "FW_chick": {
+    "base_frac": 0.309,
+    "normal": [
+      0.0001,
+      0.0015,
+      -1.0
+    ],
+    "rect_fill": 0.802,
+    "source_sha256": "fad0195c6085fa5a11d43d159e36b254f556f335c6a86e03bc452ac3cafded4f",
+    "square_deg": 39.82,
+    "tilt": 0.09,
+    "verts": 53972
+  },
+  "FW_compost": {
+    "base_frac": 0.86,
+    "normal": [
+      -0.0018,
+      0.0036,
+      -1.0
+    ],
+    "rect_fill": 0.991,
+    "source_sha256": "2e72a620c6c7057b5332f0736eb11e8af6eef937a280f2bc6b8b2fc43a1a56b0",
+    "square_deg": -0.02,
+    "tilt": 0.23,
+    "verts": 138411
+  },
+  "FW_duck": {
+    "base_frac": 0.255,
+    "normal": [
+      -0.0005,
+      0.0278,
+      -0.9996
+    ],
+    "rect_fill": 0.781,
+    "source_sha256": "632d4e1eb40905d16fecb56109050be7b749ea19f02f4a48c80c647e9cc9e8be",
+    "square_deg": 34.11,
+    "tilt": 1.59,
+    "verts": 34920
+  },
+  "FW_feed_basin": {
+    "base_frac": 0.351,
+    "normal": [
+      0.0071,
+      0.0208,
+      -0.9998
+    ],
+    "rect_fill": 0.791,
+    "source_sha256": "5d77a643bbe4fdf2303b59c44eda3187300481b9a9e836626a4ad917d534e6a7",
+    "square_deg": 0.32,
+    "tilt": 1.26,
+    "verts": 36271
+  },
+  "FW_fish_carp": {
+    "base_frac": 0.336,
+    "normal": [
+      -0.0004,
+      0.0242,
+      -0.9997
+    ],
+    "rect_fill": 0.658,
+    "source_sha256": "eb719b305df593d3256a7cc0f40ede5f188e699f752308ccd63835f341a3933b",
+    "square_deg": -1.08,
+    "tilt": 1.38,
+    "verts": 34562
+  },
+  "FW_fish_crucian": {
+    "base_frac": 0.268,
+    "normal": [
+      -0.2415,
+      0.0883,
+      -0.9664
+    ],
+    "rect_fill": 0.613,
+    "source_sha256": "ea5cd690d5cdd4ab507e81d3062db562c2af71995752eb6e3d3f68127c5eb879",
+    "square_deg": 16.94,
+    "tilt": 14.9,
+    "verts": 29614
+  },
+  "FW_fish_loach": {
+    "base_frac": 0.473,
+    "normal": [
+      0.0894,
+      0.0105,
+      -0.9959
+    ],
+    "rect_fill": 0.628,
+    "source_sha256": "a6474f6cddf1ede4a35f615d468e3ab3c3aff8e71cf5c6790f88e3717990558a",
+    "square_deg": 1.68,
+    "tilt": 5.17,
+    "verts": 21689
+  },
+  "FW_fish_lotus": {
+    "base_frac": 0.446,
+    "normal": [
+      0.001,
+      -0.3947,
+      -0.9188
+    ],
+    "rect_fill": 0.581,
+    "source_sha256": "acd89bd159bf744a3588b807c6ec854c9e6493377304a1e01c0770ffb46c78dc",
+    "square_deg": -15.29,
+    "tilt": 23.25,
+    "verts": 29930
+  },
+  "FW_fish_tilapia": {
+    "base_frac": 0.18,
+    "normal": [
+      -0.0246,
+      0.0133,
+      -0.9996
+    ],
+    "rect_fill": 0.616,
+    "source_sha256": "91f21a3924c322edaeeb295a04831fe0772184515f7aacafbc6d5de26d106b18",
+    "square_deg": -13.28,
+    "tilt": 1.6,
+    "verts": 22416
+  },
+  "FW_hen_bean": {
+    "base_frac": 0.462,
+    "normal": [
+      0.0079,
+      0.6356,
+      -0.772
+    ],
+    "rect_fill": 0.759,
+    "source_sha256": "56588916066701590e52332ee86b03d57a9f745b0f6ac43e093cb55760fc8937",
+    "square_deg": -0.27,
+    "tilt": 39.47,
+    "verts": 52810
+  },
+  "FW_hen_longan": {
+    "base_frac": 0.094,
+    "normal": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "rect_fill": 0.748,
+    "source_sha256": "9494a4188f8d3c5947e4bac685358fee93a8d93042be873a74117343df97c0da",
+    "square_deg": 11.6,
+    "tilt": 0.0,
+    "verts": 42449
+  },
+  "FW_hen_nest": {
+    "base_frac": 0.655,
+    "normal": [
+      -0.0034,
+      -0.0003,
+      -1.0
+    ],
+    "rect_fill": 0.805,
+    "source_sha256": "9dde4a9d44658a401e1c82a7fab09d1ece2740ce9739e01b41133fa8d79b1451",
+    "square_deg": 40.3,
+    "tilt": 0.2,
+    "verts": 48306
+  },
+  "FW_hen_rice": {
+    "base_frac": 0.169,
+    "normal": [
+      0.0028,
+      0.6295,
+      -0.777
+    ],
+    "rect_fill": 0.725,
+    "source_sha256": "6623fa462bd76cce20e20ff12dadc28ebd4067a434e23833e8016b082b0fa067",
+    "square_deg": 14.71,
+    "tilt": 39.01,
+    "verts": 60168
+  },
+  "FW_net_float": {
+    "base_frac": 0.22,
+    "normal": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "rect_fill": 0.787,
+    "source_sha256": "dbb2fd4b7e326a2cd6164012bda3546b81e7462ee5bd505c9b828ff4412e86d9",
+    "square_deg": 37.2,
+    "tilt": 0.0,
+    "verts": 37907
+  },
+  "FW_pond_shrimp": {
+    "base_frac": 0.553,
+    "normal": [
+      0.0003,
+      0.0297,
+      -0.9996
+    ],
+    "rect_fill": 0.69,
+    "source_sha256": "c14dff112bd97335cc1e42e28cf599cc60e5f4d717161a3264cae1e02f291322",
+    "square_deg": 3.8,
+    "tilt": 1.7,
+    "verts": 24150
+  },
   "G01_getabako": {
     "base_frac": 0.838,
     "normal": [

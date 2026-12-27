@@ -11,6 +11,7 @@ const SPECIES:={
 	"fish_tilapia":[2,["komatsuna","corn"]],"fish_loach":[2,["rice","wheat"]],
 	"fish_lotus":[3,["corn","edamame"]],"fish_carp":[3,["corn","wheat"]]
 }
+const BREEDS:={"early":"早成","plenty":"丰产"}
 const FEEDS:=["feed_mix","rice","komatsuna","carrot","corn","edamame","wheat"]
 
 static func near(at: Vector3) -> bool:
@@ -35,8 +36,32 @@ static func liked(id: String,feed_id: String) -> bool:
 static func likes(id: String) -> String:
 	return "%s、%s或青料"%[GameState.item_name(SPECIES[id][1][0]),GameState.item_name(SPECIES[id][1][1])]
 
+static func generation(net: Dictionary) -> int:
+	return maxi(1,int(net.get("generation",1)))
+
+static func lineage(net: Dictionary) -> String:
+	return str(BREEDS.get(str(net.get("breed","")),"初养"))
+
+static func nights(net: Dictionary) -> int:
+	return needed(net.fish)-int(net.get("breed","")=="early")
+
+static func guided(net: Dictionary) -> bool:
+	return int(net.get("guided",-1))==GameState.day
+
+static func varied(net: Dictionary) -> bool:
+	return net.get("diet",[]).size()>=2 and net.get("breed","")=="plenty"
+
+static func circling(net: Dictionary) -> bool:
+	return int(net.get("visits",0))>=mini(2,nights(net))
+
+static func amount(net: Dictionary) -> int:
+	return 2+int(int(net.good)>=2)+int(varied(net))+int(circling(net))
+
+static func best(fish: String) -> Dictionary:
+	return GameState.flags.get("net_bests",{}).get(fish,{})
+
 static func ready(net: Dictionary) -> bool:
-	return not net.is_empty() and int(net.days)>=needed(net.fish)
+	return not net.is_empty() and int(net.days)>=nights(net)
 
 static func fed(net: Dictionary) -> bool:
 	return int(net.get("fed",-1))==GameState.day
@@ -82,28 +107,50 @@ static func clean(i: int) -> String:
 	FieldJournal.cost(4)
 	return "清走了网眼里的浮叶。配上喜欢的饲料，今晚能记一次精养。"
 
-static func harvest(i: int,withdraw:=false) -> String:
+static func harvest(i: int,withdraw:=false,breed: String="") -> String:
 	var net:=get_net(i)
 	if net.is_empty():return "网箱里还没有鱼虾。"
 	var done:=ready(net)
 	if not done and not withdraw:return "还没长成，先让它们在水里游吧。"
-	var amount:=1 if not done else 2+int(int(net.good)>=2)
-	var bundle:={net.fish:amount}
-	var why:=FieldJournal.block({},bundle,3)
+	var keep:=breed!=""
+	if keep and (not done or withdraw or not BREEDS.has(breed)):return "长成后可以在这只网箱里留一尾。"
+	var size:=amount(net) if done else 1
+	var bundle:={net.fish:size-int(keep)}
+	var minutes:=7 if keep else 3
+	var why:=FieldJournal.block({},bundle,minutes)
 	if why!="":return why
-	put(i,{})
+	# Deduct the parent before delivering anything, so it never appears as
+	# both an item in the basket and a live animal in the next generation.
+	var next: Dictionary={}
+	if keep:
+		next={"fish":net.fish,"days":0,"good":0,"generation":generation(net)+1,"breed":breed}
+		FieldJournal.record("kept_stock")
+	put(i,next)
 	if done:
+		var records: Dictionary=GameState.flags.get("net_bests",{})
+		var old:=best(net.fish)
+		records[net.fish]={"generation":maxi(int(old.get("generation",0)),generation(net)),
+			"yield":maxi(int(old.get("yield",0)),size),"count":int(old.get("count",0))+1}
+		GameState.flags.net_bests=records
 		FieldJournal.record("net")
+		if generation(net)>1:FieldJournal.record("offspring")
+		if varied(net):FieldJournal.record("mixed_diet")
 		FieldJournal.produce(bundle)
-	FieldJournal.exchange({},bundle,3)
+		FieldFair.mark(2,net.fish,1+int(size>=3)+int(size>=4))
+	FieldJournal.exchange({},bundle,minutes)
 	Audio.sting("item")
+	if keep:return "收到%s。留下一尾，%s现在是第 %d 代，选了%s。"%[FieldJournal.contents(bundle),NAMES[i],generation(next),lineage(next)]
 	return "起网，收到"+FieldJournal.contents(bundle)+"。" if done else "收回原来放入的"+GameState.item_name(net.fish)+"。"
 
 static func dusk() -> void:
 	for i in NAMES.size():
 		var net:=get_net(i)
 		if net.is_empty() or ready(net) or not fed(net):continue
-		if washed(net) and liked(net.fish,net.food):net.good=int(net.good)+1
+		if liked(net.fish,net.food):
+			if washed(net):net.good=int(net.good)+1
+			var diet: Array=net.get("diet",[])
+			if net.food not in diet:diet.append(net.food)
+			net.diet=diet
 		net.days=int(net.days)+1
 		net.erase("food")
 		net.erase("fed")

@@ -105,10 +105,10 @@ static func _plants(book: FieldBook) -> void:
 	var r:=book.right
 	var g:=GameState
 	var which:=book.chosen_crop
-	book.heading(l,"种植历　·　可用种子","seed_carrot")
+	book.heading(l,"种植历　·　背包与种匣","seed_carrot")
 	var table:=book.grid(l,3,6)
 	for id: String in g.crops_db:
-		var title:=g.item_name(id)+" ×%d"%g.unreserved_count("seed_"+id)
+		var title:=g.item_name(id)+" ×%d"%(g.unreserved_count("seed_"+id)+GardenPlan.saved(id))
 		var node:=book.button(table,"Plant_"+id,title,_crop.bind(book,id),id==which,g.item(id).icon)
 		node.custom_minimum_size.x=166
 		node.add_theme_font_size_override("font_size",18)

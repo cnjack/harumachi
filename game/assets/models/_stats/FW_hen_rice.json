@@ -1,0 +1,16 @@
+{
+  "id": "FW_hen_rice",
+  "src": "raw/fourways/exports/FW_hen_rice.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 52000,
+  "sha256": "6623fa462bd76cce20e20ff12dadc28ebd4067a434e23833e8016b082b0fa067",
+  "bytes": 3322544,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    1.4297,
+    1.7695,
+    1.9056
+  ]
+}

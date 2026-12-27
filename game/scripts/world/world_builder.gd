@@ -1093,17 +1093,7 @@ func _build_town_v05() -> void:
 	if direction:
 		SurfaceFinish.decorate_timber(direction)
 		ClearSignage.signpost_text(direction,["河边农园","公交站","住宅支巷"])
-	var down := Label3D.new()
-	down.text = "河边农园 →"
-	down.font_size = 64
-	down.pixel_size = 0.006
-	down.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	down.modulate = Color(1.0, 0.97, 0.88)
-	down.outline_size = 16
-	down.outline_modulate = Color(0.32, 0.2, 0.12, 0.9)
-	down.position = EXIT_GATE + Vector3(0, 4.0, 0)
-	down.visibility_range_end = 60.0
-	add_child(down)
+	# The timber post and gate already mark this turn.
 	arrival_letter = get_node("Y04_postbox/GrandmasEnvelope")
 	arrival_letter.visible = GameState.at_step("Q00", "mailbox")
 	var g := GrassField.new()

@@ -104,6 +104,12 @@ func _sync_from_pose() -> void:
 	if _session != null and is_instance_valid(rod):_render_view(_session)
 
 func _render_view(session: FishingSession) -> void:
+	# Offset the existing float, splash and line together. The centre of
+	# each fishing spot remains the neutral landing point for regular casts.
+	var bank:=hook-player.global_position
+	bank.y=0.
+	bank=bank.normalized()
+	var landing:=hook+bank.cross(Vector3.UP)*session.splash.x*2.2-bank*session.splash.y*1.4
 	var bite := session.state == FishingSession.State.BITE
 	var age := session.timer
 	for i: int in _droplets.size():
@@ -112,10 +118,10 @@ func _render_view(session: FishingSession) -> void:
 		var y := speed*age - 4.9*age*age
 		drop.visible = bite and y>0.
 		if drop.visible:
-			drop.global_position = hook + Vector3.UP*y + Vector3.RIGHT.rotated(Vector3.UP,i*TAU/8.)*age*(.62+.25*float(i%3))
+			drop.global_position = landing + Vector3.UP*y + Vector3.RIGHT.rotated(Vector3.UP,i*TAU/8.)*age*(.62+.25*float(i%3))
 	var active := session.state in [FishingSession.State.CAST,FishingSession.State.WAIT,FishingSession.State.BITE,FishingSession.State.REEL]
 	bobber.visible=active;ring.visible=active;cord.visible=active
-	var forward := hook-player.global_position
+	var forward := landing-player.global_position
 	forward.y=0;forward=forward.normalized()
 	var hand := player.global_position+Vector3(0,1.05,0)+Vector3(forward.z,0,-forward.x)*.22
 	if is_instance_valid(pose) and pose.palm_world.has("R"):
@@ -123,7 +129,7 @@ func _render_view(session: FishingSession) -> void:
 	elif is_instance_valid(_skeleton) and _hand_bone>=0:
 		hand=(_skeleton.global_transform*_skeleton.get_bone_global_pose(_hand_bone)).origin
 	var lift := .82+.16*sin(_clock*1.4) if session.state==FishingSession.State.REEL else .72
-	if session.state==FishingSession.State.CAST:lift=lerpf(1.7,.72,clampf(session.timer/.65,0,1))
+	if session.state==FishingSession.State.CAST:lift=lerpf(1.7,.72,clampf(session.timer/FishDerby.FLIGHT,0,1))
 	var tip := hand+forward*1.45+Vector3(0,lift,0)
 	rod.global_position=(hand+tip)*.5
 	rod.quaternion=Quaternion(Vector3.UP,(tip-hand).normalized())
@@ -139,16 +145,16 @@ func _render_view(session: FishingSession) -> void:
 	_rod_segment(_reel_axle,hub,axle)
 	_rod_segment(_reel_arm,axle,crank)
 	_rod_segment(_reel_grip,crank-right*.025,crank+right*.025)
-	var float_pos := hook+Vector3(sin(_clock*1.1)*.04,.085+sin(_clock*2.5)*.023,0)
+	var float_pos := landing+Vector3(sin(_clock*1.1)*.04,.085+sin(_clock*2.5)*.023,0)
 	if bite:float_pos.y-=.14+.045*sin(age*14.)
 	if session.state==FishingSession.State.REEL:
 		var near_water := player.global_position+forward*.7
 		near_water.y = hook.y
-		float_pos = hook.lerp(near_water,session.reel_progress*.75)
+		float_pos = landing.lerp(near_water,session.reel_progress*.75)
 		float_pos.y += .065 + .017*sin(_clock*4.)
-	if session.state==FishingSession.State.CAST:float_pos=tip.lerp(hook,clampf(session.timer/.65,0,1))+Vector3(0,sin(session.timer/.65*PI),0)
+	if session.state==FishingSession.State.CAST:float_pos=tip.lerp(landing,clampf(session.timer/FishDerby.FLIGHT,0,1))+Vector3(0,sin(session.timer/FishDerby.FLIGHT*PI),0)
 	bobber.global_position=float_pos
-	ring.global_position=Vector3(float_pos.x,LakesideLayout.WATER_Y+.018,float_pos.z)
+	ring.global_position=Vector3(float_pos.x,hook.y+.018,float_pos.z)
 	ring.visible=active and session.state!=FishingSession.State.CAST
 	var wave := .52+fmod(age*2.8,2.2) if bite else .48+fmod(_clock*.46,1.02)
 	ring.scale=Vector3(wave,1,wave)

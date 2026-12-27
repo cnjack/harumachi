@@ -5062,6 +5062,171 @@
       "level": false,
       "image_format": "AUTO",
       "note": "Metric Rodin modules. Keep material boundaries and origin. See models_roadside.json."
+    },
+    "FW_hen_rice": {
+      "src": "raw/fourways/exports/FW_hen_rice.glb",
+      "tex": 1024,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/cd5e2713-a5ca-4881-ad89-6fb0feeb2291",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Original Rodin scale and pivot. FieldAnimal and TrailArt fit at runtime."
+    },
+    "FW_hen_longan": {
+      "src": "raw/fourways/exports/FW_hen_longan.glb",
+      "tex": 1024,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/09232e5a-08a9-48f3-8093-63abbbdc81bb",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Original Rodin scale and pivot. FieldAnimal and TrailArt fit at runtime."
+    },
+    "FW_hen_bean": {
+      "src": "raw/fourways/exports/FW_hen_bean.glb",
+      "tex": 1024,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/c77aa772-fa91-4ab3-8533-5fca652d366a",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Original Rodin scale and pivot. FieldAnimal and TrailArt fit at runtime."
+    },
+    "FW_chick": {
+      "src": "raw/fourways/exports/FW_chick.glb",
+      "tex": 1024,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/8e5d0023-bdd0-43fc-814a-3893963ea3bd",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Original Rodin scale and pivot. FieldAnimal and TrailArt fit at runtime."
+    },
+    "FW_duck": {
+      "src": "raw/fourways/exports/FW_duck.glb",
+      "tex": 1024,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/529e1870-bce2-45f2-9b76-f028160cfb34",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Original Rodin scale and pivot. FieldAnimal and TrailArt fit at runtime."
+    },
+    "FW_fish_crucian": {
+      "src": "raw/fourways/exports/FW_fish_crucian.glb",
+      "tex": 1024,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/46592f29-c7ce-4127-8f06-126a4da73a25",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Original Rodin scale and pivot. FieldAnimal and TrailArt fit at runtime."
+    },
+    "FW_fish_carp": {
+      "src": "raw/fourways/exports/FW_fish_carp.glb",
+      "tex": 1024,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/a0bc8d60-8684-4a23-a487-113d37102258",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Original Rodin scale and pivot. FieldAnimal and TrailArt fit at runtime."
+    },
+    "FW_fish_tilapia": {
+      "src": "raw/fourways/exports/FW_fish_tilapia.glb",
+      "tex": 1024,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/095f2bb1-aa33-4cbb-8a62-84e3781699b8",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Original Rodin scale and pivot. FieldAnimal and TrailArt fit at runtime."
+    },
+    "FW_fish_lotus": {
+      "src": "raw/fourways/exports/FW_fish_lotus.glb",
+      "tex": 1024,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/61fc78ff-4908-4e85-9f14-679cbaedf306",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Original Rodin scale and pivot. FieldAnimal and TrailArt fit at runtime."
+    },
+    "FW_fish_loach": {
+      "src": "raw/fourways/exports/FW_fish_loach.glb",
+      "tex": 1024,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/aa2dcc93-cb7f-473d-a829-f7cabf9f8bdf",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Original Rodin scale and pivot. FieldAnimal and TrailArt fit at runtime."
+    },
+    "FW_pond_shrimp": {
+      "src": "raw/fourways/exports/FW_pond_shrimp.glb",
+      "tex": 1024,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/a2e29efe-6767-4e77-adcf-828341d4f27d",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Original Rodin scale and pivot. FieldAnimal and TrailArt fit at runtime."
+    },
+    "FW_hen_nest": {
+      "src": "raw/fourways/exports/FW_hen_nest.glb",
+      "tex": 1024,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/87b9e6ad-8613-4268-ba88-c62ff67c05ec",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Original Rodin scale and pivot. FieldAnimal and TrailArt fit at runtime."
+    },
+    "FW_compost": {
+      "src": "raw/fourways/exports/FW_compost.glb",
+      "tex": 1024,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/e3b864d9-6808-4d33-a3ab-6c78817991f1",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Original Rodin scale and pivot. FieldAnimal and TrailArt fit at runtime."
+    },
+    "FW_feed_basin": {
+      "src": "raw/fourways/exports/FW_feed_basin.glb",
+      "tex": 1024,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/29be7f92-5a4a-4eb3-85b2-afb6ff113839",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Original Rodin scale and pivot. FieldAnimal and TrailArt fit at runtime."
+    },
+    "FW_net_float": {
+      "src": "raw/fourways/exports/FW_net_float.glb",
+      "tex": 1024,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/c643f033-d3c1-4322-8296-afa836ed859e",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Original Rodin scale and pivot. FieldAnimal and TrailArt fit at runtime."
     }
   },
   "procedural_overrides": {

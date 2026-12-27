@@ -1,0 +1,16 @@
+{
+  "id": "FW_compost",
+  "src": "raw/fourways/exports/FW_compost.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 69508,
+  "sha256": "2e72a620c6c7057b5332f0736eb11e8af6eef937a280f2bc6b8b2fc43a1a56b0",
+  "bytes": 6721428,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    1.9859,
+    1.732,
+    1.9178
+  ]
+}

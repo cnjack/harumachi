@@ -5754,6 +5754,771 @@
       "inherited_pbr_maps": 0,
       "metallic_max": 0
     },
+    "FW_chick": {
+      "id": "FW_chick",
+      "sha256": "fad0195c6085fa5a11d43d159e36b254f556f335c6a86e03bc452ac3cafded4f",
+      "source_mtime": 1798376265.6970496,
+      "triangles": 52000,
+      "bounds_godot": {
+        "min": [
+          -0.6966313719749451,
+          -0.9483736157417297,
+          -0.7897857427597046
+        ],
+        "max": [
+          0.697512686252594,
+          0.9566382765769958,
+          0.7918778657913208
+        ]
+      },
+      "size_m": [
+        1.394144058227539,
+        1.9050118923187256,
+        1.5816636085510254
+      ],
+      "surface_area_m2": 8.729,
+      "albedo_image_sizes": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "topology": {
+        "components": 1,
+        "largest_component_area_fraction": 1.0,
+        "boundary_edge_fraction": 0.0
+      },
+      "uv_density_px_m": {
+        "p10": 254.4,
+        "median": 270.08
+      },
+      "material_density_px_m": {
+        "model": {
+          "p10": 254.4,
+          "median": 270.08
+        }
+      },
+      "node_density_px_m": {
+        "model": 270.08
+      },
+      "untextured_area_fraction": 0.0,
+      "inherited_pbr_maps": 0,
+      "metallic_max": 0
+    },
+    "FW_compost": {
+      "id": "FW_compost",
+      "sha256": "2e72a620c6c7057b5332f0736eb11e8af6eef937a280f2bc6b8b2fc43a1a56b0",
+      "source_mtime": 1798376266.5173037,
+      "triangles": 69508,
+      "bounds_godot": {
+        "min": [
+          -0.9711483120918274,
+          -0.8625983595848083,
+          -0.9598135948181152
+        ],
+        "max": [
+          1.014782190322876,
+          0.869385302066803,
+          0.9580109119415283
+        ]
+      },
+      "size_m": [
+        1.9859305024147034,
+        1.7319836616516113,
+        1.9178245067596436
+      ],
+      "surface_area_m2": 39.787,
+      "albedo_image_sizes": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "topology": {
+        "components": 11,
+        "largest_component_area_fraction": 0.9996,
+        "boundary_edge_fraction": 0.0
+      },
+      "uv_density_px_m": {
+        "p10": 63.21,
+        "median": 69.79
+      },
+      "material_density_px_m": {
+        "model": {
+          "p10": 63.21,
+          "median": 69.79
+        }
+      },
+      "node_density_px_m": {
+        "model": 69.79
+      },
+      "untextured_area_fraction": 0.0,
+      "inherited_pbr_maps": 0,
+      "metallic_max": 0
+    },
+    "FW_duck": {
+      "id": "FW_duck",
+      "sha256": "632d4e1eb40905d16fecb56109050be7b749ea19f02f4a48c80c647e9cc9e8be",
+      "source_mtime": 1798376265.7955248,
+      "triangles": 52000,
+      "bounds_godot": {
+        "min": [
+          -0.6373100876808167,
+          -0.9516708254814148,
+          -0.8470670580863953
+        ],
+        "max": [
+          0.6367955803871155,
+          0.9478035569190979,
+          0.8456442952156067
+        ]
+      },
+      "size_m": [
+        1.2741056680679321,
+        1.8994743824005127,
+        1.692711353302002
+      ],
+      "surface_area_m2": 6.644,
+      "albedo_image_sizes": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "topology": {
+        "components": 1,
+        "largest_component_area_fraction": 1.0,
+        "boundary_edge_fraction": 0.0
+      },
+      "uv_density_px_m": {
+        "p10": 298.7,
+        "median": 317.86
+      },
+      "material_density_px_m": {
+        "model": {
+          "p10": 298.7,
+          "median": 317.86
+        }
+      },
+      "node_density_px_m": {
+        "model": 317.86
+      },
+      "untextured_area_fraction": 0.0,
+      "inherited_pbr_maps": 0,
+      "metallic_max": 0
+    },
+    "FW_feed_basin": {
+      "id": "FW_feed_basin",
+      "sha256": "5d77a643bbe4fdf2303b59c44eda3187300481b9a9e836626a4ad917d534e6a7",
+      "source_mtime": 1798376266.6134276,
+      "triangles": 36000,
+      "bounds_godot": {
+        "min": [
+          -0.9416322112083435,
+          -0.36730116605758667,
+          -0.950278639793396
+        ],
+        "max": [
+          0.941750705242157,
+          0.36886101961135864,
+          0.9484742879867554
+        ]
+      },
+      "size_m": [
+        1.8833829164505005,
+        0.7361621856689453,
+        1.8987529277801514
+      ],
+      "surface_area_m2": 13.463,
+      "albedo_image_sizes": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "topology": {
+        "components": 1,
+        "largest_component_area_fraction": 1.0,
+        "boundary_edge_fraction": 0.0
+      },
+      "uv_density_px_m": {
+        "p10": 189.59,
+        "median": 214.73
+      },
+      "material_density_px_m": {
+        "model": {
+          "p10": 189.59,
+          "median": 214.73
+        }
+      },
+      "node_density_px_m": {
+        "model": 214.73
+      },
+      "untextured_area_fraction": 0.0,
+      "inherited_pbr_maps": 0,
+      "metallic_max": 0
+    },
+    "FW_fish_carp": {
+      "id": "FW_fish_carp",
+      "sha256": "eb719b305df593d3256a7cc0f40ede5f188e699f752308ccd63835f341a3933b",
+      "source_mtime": 1798376265.9767826,
+      "triangles": 36000,
+      "bounds_godot": {
+        "min": [
+          -0.2408868968486786,
+          -0.3929578363895416,
+          -0.9488846063613892
+        ],
+        "max": [
+          0.24129006266593933,
+          0.39266297221183777,
+          0.9489459991455078
+        ]
+      },
+      "size_m": [
+        0.4821769595146179,
+        0.7856208086013794,
+        1.897830605506897
+      ],
+      "surface_area_m2": 2.345,
+      "albedo_image_sizes": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "topology": {
+        "components": 1,
+        "largest_component_area_fraction": 1.0,
+        "boundary_edge_fraction": 0.0
+      },
+      "uv_density_px_m": {
+        "p10": 478.62,
+        "median": 536.96
+      },
+      "material_density_px_m": {
+        "model": {
+          "p10": 478.62,
+          "median": 536.96
+        }
+      },
+      "node_density_px_m": {
+        "model": 536.96
+      },
+      "untextured_area_fraction": 0.0,
+      "inherited_pbr_maps": 0,
+      "metallic_max": 0
+    },
+    "FW_fish_crucian": {
+      "id": "FW_fish_crucian",
+      "sha256": "ea5cd690d5cdd4ab507e81d3062db562c2af71995752eb6e3d3f68127c5eb879",
+      "source_mtime": 1798376265.8840337,
+      "triangles": 36000,
+      "bounds_godot": {
+        "min": [
+          -0.3598423898220062,
+          -0.49886012077331543,
+          -0.9488586783409119
+        ],
+        "max": [
+          0.34976211190223694,
+          0.49903905391693115,
+          0.9485662579536438
+        ]
+      },
+      "size_m": [
+        0.7096045017242432,
+        0.9978991746902466,
+        1.8974249362945557
+      ],
+      "surface_area_m2": 2.728,
+      "albedo_image_sizes": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "topology": {
+        "components": 1,
+        "largest_component_area_fraction": 1.0,
+        "boundary_edge_fraction": 0.0
+      },
+      "uv_density_px_m": {
+        "p10": 440.94,
+        "median": 482.24
+      },
+      "material_density_px_m": {
+        "model": {
+          "p10": 440.94,
+          "median": 482.24
+        }
+      },
+      "node_density_px_m": {
+        "model": 482.24
+      },
+      "untextured_area_fraction": 0.0,
+      "inherited_pbr_maps": 0,
+      "metallic_max": 0
+    },
+    "FW_fish_loach": {
+      "id": "FW_fish_loach",
+      "sha256": "a6474f6cddf1ede4a35f615d468e3ab3c3aff8e71cf5c6790f88e3717990558a",
+      "source_mtime": 1798376266.234692,
+      "triangles": 36000,
+      "bounds_godot": {
+        "min": [
+          -0.20589594542980194,
+          -0.29288241267204285,
+          -0.9471356868743896
+        ],
+        "max": [
+          0.2022739201784134,
+          0.2942676842212677,
+          0.9488644599914551
+        ]
+      },
+      "size_m": [
+        0.40816986560821533,
+        0.5871500968933105,
+        1.8960001468658447
+      ],
+      "surface_area_m2": 1.881,
+      "albedo_image_sizes": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "topology": {
+        "components": 1,
+        "largest_component_area_fraction": 1.0,
+        "boundary_edge_fraction": 0.0
+      },
+      "uv_density_px_m": {
+        "p10": 524.55,
+        "median": 593.67
+      },
+      "material_density_px_m": {
+        "model": {
+          "p10": 524.55,
+          "median": 593.67
+        }
+      },
+      "node_density_px_m": {
+        "model": 593.67
+      },
+      "untextured_area_fraction": 0.0,
+      "inherited_pbr_maps": 0,
+      "metallic_max": 0
+    },
+    "FW_fish_lotus": {
+      "id": "FW_fish_lotus",
+      "sha256": "acd89bd159bf744a3588b807c6ec854c9e6493377304a1e01c0770ffb46c78dc",
+      "source_mtime": 1798376266.14408,
+      "triangles": 36000,
+      "bounds_godot": {
+        "min": [
+          -0.39957761764526367,
+          -0.4457125961780548,
+          -0.9476566314697266
+        ],
+        "max": [
+          0.39957523345947266,
+          0.4461077153682709,
+          0.9491283893585205
+        ]
+      },
+      "size_m": [
+        0.7991528511047363,
+        0.8918203115463257,
+        1.896785020828247
+      ],
+      "surface_area_m2": 2.629,
+      "albedo_image_sizes": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "topology": {
+        "components": 1,
+        "largest_component_area_fraction": 1.0,
+        "boundary_edge_fraction": 0.0
+      },
+      "uv_density_px_m": {
+        "p10": 395.65,
+        "median": 459.96
+      },
+      "material_density_px_m": {
+        "model": {
+          "p10": 395.65,
+          "median": 459.96
+        }
+      },
+      "node_density_px_m": {
+        "model": 459.96
+      },
+      "untextured_area_fraction": 0.0,
+      "inherited_pbr_maps": 0,
+      "metallic_max": 0
+    },
+    "FW_fish_tilapia": {
+      "id": "FW_fish_tilapia",
+      "sha256": "91f21a3924c322edaeeb295a04831fe0772184515f7aacafbc6d5de26d106b18",
+      "source_mtime": 1798376266.062571,
+      "triangles": 36000,
+      "bounds_godot": {
+        "min": [
+          -0.2923394739627838,
+          -0.45953479409217834,
+          -0.9506067633628845
+        ],
+        "max": [
+          0.2955761253833771,
+          0.45785900950431824,
+          0.949105441570282
+        ]
+      },
+      "size_m": [
+        0.5879155993461609,
+        0.9173938035964966,
+        1.8997122049331665
+      ],
+      "surface_area_m2": 2.948,
+      "albedo_image_sizes": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "topology": {
+        "components": 1,
+        "largest_component_area_fraction": 1.0,
+        "boundary_edge_fraction": 0.0
+      },
+      "uv_density_px_m": {
+        "p10": 401.52,
+        "median": 464.26
+      },
+      "material_density_px_m": {
+        "model": {
+          "p10": 401.52,
+          "median": 464.26
+        }
+      },
+      "node_density_px_m": {
+        "model": 464.26
+      },
+      "untextured_area_fraction": 0.0,
+      "inherited_pbr_maps": 0,
+      "metallic_max": 0
+    },
+    "FW_hen_bean": {
+      "id": "FW_hen_bean",
+      "sha256": "56588916066701590e52332ee86b03d57a9f745b0f6ac43e093cb55760fc8937",
+      "source_mtime": 1798376265.5920217,
+      "triangles": 52000,
+      "bounds_godot": {
+        "min": [
+          -0.7261422276496887,
+          -0.9516953229904175,
+          -0.9416013360023499
+        ],
+        "max": [
+          0.7201133370399475,
+          0.950696587562561,
+          0.9408698678016663
+        ]
+      },
+      "size_m": [
+        1.4462555646896362,
+        1.9023919105529785,
+        1.8824712038040161
+      ],
+      "surface_area_m2": 10.831,
+      "albedo_image_sizes": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "topology": {
+        "components": 1,
+        "largest_component_area_fraction": 1.0,
+        "boundary_edge_fraction": 0.0
+      },
+      "uv_density_px_m": {
+        "p10": 224.77,
+        "median": 242.0
+      },
+      "material_density_px_m": {
+        "model": {
+          "p10": 224.77,
+          "median": 242.0
+        }
+      },
+      "node_density_px_m": {
+        "model": 242.0
+      },
+      "untextured_area_fraction": 0.0,
+      "inherited_pbr_maps": 0,
+      "metallic_max": 0
+    },
+    "FW_hen_longan": {
+      "id": "FW_hen_longan",
+      "sha256": "9494a4188f8d3c5947e4bac685358fee93a8d93042be873a74117343df97c0da",
+      "source_mtime": 1798376265.5032368,
+      "triangles": 52000,
+      "bounds_godot": {
+        "min": [
+          -0.6822775602340698,
+          -0.9514064192771912,
+          -0.8144902586936951
+        ],
+        "max": [
+          0.6853814125061035,
+          0.9520325064659119,
+          0.8162809014320374
+        ]
+      },
+      "size_m": [
+        1.3676589727401733,
+        1.903438925743103,
+        1.6307711601257324
+      ],
+      "surface_area_m2": 7.516,
+      "albedo_image_sizes": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "topology": {
+        "components": 1,
+        "largest_component_area_fraction": 1.0,
+        "boundary_edge_fraction": 0.0
+      },
+      "uv_density_px_m": {
+        "p10": 282.24,
+        "median": 298.05
+      },
+      "material_density_px_m": {
+        "model": {
+          "p10": 282.24,
+          "median": 298.05
+        }
+      },
+      "node_density_px_m": {
+        "model": 298.05
+      },
+      "untextured_area_fraction": 0.0,
+      "inherited_pbr_maps": 0,
+      "metallic_max": 0
+    },
+    "FW_hen_nest": {
+      "id": "FW_hen_nest",
+      "sha256": "9dde4a9d44658a401e1c82a7fab09d1ece2740ce9739e01b41133fa8d79b1451",
+      "source_mtime": 1798376266.4165092,
+      "triangles": 36000,
+      "bounds_godot": {
+        "min": [
+          -0.9194647669792175,
+          -0.42489537596702576,
+          -0.9498350620269775
+        ],
+        "max": [
+          0.922825038433075,
+          0.4287484586238861,
+          0.9503946304321289
+        ]
+      },
+      "size_m": [
+        1.8422898054122925,
+        0.8536438345909119,
+        1.9002296924591064
+      ],
+      "surface_area_m2": 25.633,
+      "albedo_image_sizes": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "topology": {
+        "components": 2,
+        "largest_component_area_fraction": 0.8869,
+        "boundary_edge_fraction": 0.0
+      },
+      "uv_density_px_m": {
+        "p10": 119.03,
+        "median": 139.97
+      },
+      "material_density_px_m": {
+        "model": {
+          "p10": 119.03,
+          "median": 139.97
+        }
+      },
+      "node_density_px_m": {
+        "model": 139.97
+      },
+      "untextured_area_fraction": 0.0,
+      "inherited_pbr_maps": 0,
+      "metallic_max": 0
+    },
+    "FW_hen_rice": {
+      "id": "FW_hen_rice",
+      "sha256": "6623fa462bd76cce20e20ff12dadc28ebd4067a434e23833e8016b082b0fa067",
+      "source_mtime": 1798376265.4061172,
+      "triangles": 52000,
+      "bounds_godot": {
+        "min": [
+          -0.7141473889350891,
+          -0.8884240984916687,
+          -0.9492560029029846
+        ],
+        "max": [
+          0.7155116200447083,
+          0.8811175227165222,
+          0.956376850605011
+        ]
+      },
+      "size_m": [
+        1.4296590089797974,
+        1.769541621208191,
+        1.9056328535079956
+      ],
+      "surface_area_m2": 11.429,
+      "albedo_image_sizes": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "topology": {
+        "components": 1,
+        "largest_component_area_fraction": 1.0,
+        "boundary_edge_fraction": 0.0
+      },
+      "uv_density_px_m": {
+        "p10": 213.1,
+        "median": 231.34
+      },
+      "material_density_px_m": {
+        "model": {
+          "p10": 213.1,
+          "median": 231.34
+        }
+      },
+      "node_density_px_m": {
+        "model": 231.34
+      },
+      "untextured_area_fraction": 0.0,
+      "inherited_pbr_maps": 0,
+      "metallic_max": 0
+    },
+    "FW_net_float": {
+      "id": "FW_net_float",
+      "sha256": "dbb2fd4b7e326a2cd6164012bda3546b81e7462ee5bd505c9b828ff4412e86d9",
+      "source_mtime": 1798376266.7099507,
+      "triangles": 36000,
+      "bounds_godot": {
+        "min": [
+          -0.5600752830505371,
+          -0.9439212679862976,
+          -0.5591288805007935
+        ],
+        "max": [
+          0.5578442811965942,
+          0.9464988112449646,
+          0.5605286359786987
+        ]
+      },
+      "size_m": [
+        1.1179195642471313,
+        1.8904200792312622,
+        1.1196575164794922
+      ],
+      "surface_area_m2": 5.562,
+      "albedo_image_sizes": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "topology": {
+        "components": 1,
+        "largest_component_area_fraction": 1.0,
+        "boundary_edge_fraction": 0.0
+      },
+      "uv_density_px_m": {
+        "p10": 324.62,
+        "median": 354.75
+      },
+      "material_density_px_m": {
+        "model": {
+          "p10": 324.62,
+          "median": 354.75
+        }
+      },
+      "node_density_px_m": {
+        "model": 354.75
+      },
+      "untextured_area_fraction": 0.0,
+      "inherited_pbr_maps": 0,
+      "metallic_max": 0
+    },
+    "FW_pond_shrimp": {
+      "id": "FW_pond_shrimp",
+      "sha256": "c14dff112bd97335cc1e42e28cf599cc60e5f4d717161a3264cae1e02f291322",
+      "source_mtime": 1798376266.3304617,
+      "triangles": 36000,
+      "bounds_godot": {
+        "min": [
+          -0.20002715289592743,
+          -0.320986270904541,
+          -0.9488940238952637
+        ],
+        "max": [
+          0.2016051858663559,
+          0.324195921421051,
+          0.9535164833068848
+        ]
+      },
+      "size_m": [
+        0.4016323387622833,
+        0.645182192325592,
+        1.9024105072021484
+      ],
+      "surface_area_m2": 2.042,
+      "albedo_image_sizes": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "topology": {
+        "components": 1,
+        "largest_component_area_fraction": 1.0,
+        "boundary_edge_fraction": 0.0
+      },
+      "uv_density_px_m": {
+        "p10": 520.91,
+        "median": 579.77
+      },
+      "material_density_px_m": {
+        "model": {
+          "p10": 520.91,
+          "median": 579.77
+        }
+      },
+      "node_density_px_m": {
+        "model": 579.77
+      },
+      "untextured_area_fraction": 0.0,
+      "inherited_pbr_maps": 0,
+      "metallic_max": 0
+    },
     "G01_getabako": {
       "id": "G01_getabako",
       "sha256": "06e31569e12dc4b7f189a67c6a3b5c7e24f08dcb13159a1167cb4e6372c1bab5",

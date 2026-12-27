@@ -104,6 +104,8 @@ static func harvest() -> String:
 	var animals:=basket.duplicate()
 	animals.erase("rice")
 	if not animals.is_empty():FieldJournal.produce(animals)
+	FieldFair.mark(0,"rice",1+int(int(basket.rice)>=5)+int(int(basket.rice)>=6))
+	for kind: String in animals:FieldFair.mark(2,kind,1+int(int(animals[kind])>=2)+int(int(basket.rice)>=6))
 	var crops: Dictionary=g.daily.get("harvest_items",{})
 	crops.rice=int(crops.get("rice",0))+int(basket.rice)
 	g.daily.harvest_items=crops

@@ -1,0 +1,16 @@
+{
+  "id": "FW_hen_nest",
+  "src": "raw/fourways/exports/FW_hen_nest.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 36000,
+  "sha256": "9dde4a9d44658a401e1c82a7fab09d1ece2740ce9739e01b41133fa8d79b1451",
+  "bytes": 2988776,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    1.8423,
+    0.8536,
+    1.9002
+  ]
+}

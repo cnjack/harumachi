@@ -23,15 +23,15 @@ func run() -> void:
 	var directions: Node=world.get_node("R09")
 	var direction_text: String=""
 	for part: Node in directions.find_children("Arrow_*","Node3D",true,false):direction_text+=str(part.get_meta("engraved_text",""))
-	check("direction names have consistent spacing and retain all three destinations",direction_text.contains("老街") and direction_text.contains("住宅支巷") and direction_text.contains("农园") and not direction_text.contains("商 店") and not direction_text.contains("农 园"))
-	for index: int in 3:
+	check("direction names have consistent spacing and retain all four destinations",direction_text.contains("云岭山路") and direction_text.contains("老街") and direction_text.contains("住宅支巷") and direction_text.contains("农园") and not direction_text.contains("商 店") and not direction_text.contains("农 园"))
+	for index: int in 4:
 		var arrow: Node3D=directions.find_child("Arrow_%d"%index,true,false) as Node3D
 		var meshes: Array[MeshInstance3D]=WorldBuilder.find_meshes(arrow) if arrow else []
 		var aligned: bool=false
 		for mesh: MeshInstance3D in meshes:
 			# The authored arrow tip is +X; use its actual transformed geometry axis.
 			var vector: Vector3=mesh.global_basis*Vector3.RIGHT
-			aligned=aligned or vector.normalized().dot(Vector3(0,0,1 if index==1 else -1))>.98
+			aligned=aligned or vector.normalized().dot(Vector3(0,0,1 if index in [1,3] else -1))>.98
 		check("physical arrow %d points along the actual village route"%index,aligned)
 		check("physical arrow %d is readable from both approaches"%index,arrow!=null and arrow.get_meta("engraved_surfaces",0)>0 and arrow.get_meta("engraving_two_sided",false))
 		var unobscured:=false

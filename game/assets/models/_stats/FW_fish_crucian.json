@@ -1,0 +1,16 @@
+{
+  "id": "FW_fish_crucian",
+  "src": "raw/fourways/exports/FW_fish_crucian.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 36000,
+  "sha256": "ea5cd690d5cdd4ab507e81d3062db562c2af71995752eb6e3d3f68127c5eb879",
+  "bytes": 2243168,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    0.7096,
+    0.9979,
+    1.8974
+  ]
+}

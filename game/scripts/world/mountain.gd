@@ -25,11 +25,9 @@ func build() -> void:
 	forest.name="Forest"
 	add_child(forest)
 	forest.build()
-	trail_sign("云岭山路  ↑",Vector3(16.48,.007,-6.04),156,1.035)
-	trail_sign("↑ 山口  ·  烧烤",Vector3(16.62,.002,72.7),158,1.22)
-	trail_sign("云岭山道",Vector3(16.92,.002,84.49),157,1.21,"milestone")
-	trail_sign("回榕湾寨  ←",Vector3(22.92,.002,80.55),-90,1.06)
-	trail_sign("茶坪  ·  寺院  ↑",CloudTrail.at(12.42,142),156,1.31)
+	# Keep both faces inside the gate sight lines, outside its central walk.
+	var stone:=trail_sign("云岭山道",Vector3(17.79,.002,84.98),180,1.075,"milestone")
+	route_back(stone,"回榕湾寨")
 	trail_sign("↑  山寺",CloudTrail.at(22.6,172.1),-155,1.04)
 	_grill()
 	_rubber_grove()
@@ -111,11 +109,10 @@ func _grill() -> void:
 
 
 func _rubber_grove() -> void:
-	trail_sign("收胶点",CloudTrail.at(12.88,116.66),132,1.1)
+	trail_sign("胶林 · 收胶点",CloudTrail.at(12.88,116.66),132,1.25)
 	var crate:=CloudTrail.at(12.06,115.9)
 	craft("pail",crate,155.)
 	barrier(crate+Vector3.UP*.43,Vector3(.48,.89,.48),WorldBuilder.L_BLOCK)
-	trail_sign("橡胶林  →",CloudTrail.at(13.63,120.32),141,1.16)
 	for i in CloudTrail.TAPS.size():
 		var root:=prop("rubber",CloudTrail.tap_at(i),90)
 		root.name="RubberTree%d"%i

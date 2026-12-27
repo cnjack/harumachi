@@ -1,0 +1,16 @@
+{
+  "id": "FW_fish_lotus",
+  "src": "raw/fourways/exports/FW_fish_lotus.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 36000,
+  "sha256": "acd89bd159bf744a3588b807c6ec854c9e6493377304a1e01c0770ffb46c78dc",
+  "bytes": 2116024,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    0.7992,
+    0.8918,
+    1.8968
+  ]
+}

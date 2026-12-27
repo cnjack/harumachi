@@ -11,6 +11,10 @@ var ui: GameUI
 var pane: PanelContainer
 var page:="beds"
 var bed:=0
+var subject:=0
+var plan: Dictionary={}
+var picking: Array=[]
+var trip: PollenTrip
 var detail:=""
 var feedback:=""
 var tab_bar: HBoxContainer
@@ -23,6 +27,10 @@ var selected_spot:="pond_south"
 var tank:=0
 var album_spot:=""
 var order:=0
+var fair_week:=-1
+var samples: Array=[]
+var listing:=0
+var gift:=0
 var preview_tile:=-1
 var guide:=false
 var skip_kit:=false
@@ -47,6 +55,8 @@ func setup(host: GameUI,box: PanelContainer,section: String,index: int) -> void:
 	top.add_child(UITheme.label("榕湾田园手记",34,INK))
 	var ribbon:=button(top,"Today","今日 · 备菜",select_page.bind("today"),true,"calendar")
 	ribbon.size_flags_horizontal=Control.SIZE_SHRINK_BEGIN
+	var photos:=button(top,"FieldAlbum","相册",AlbumPage.open.bind(self),false,"camera")
+	photos.size_flags_horizontal=Control.SIZE_SHRINK_BEGIN
 	var space:=Control.new()
 	space.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	top.add_child(space)
@@ -198,6 +208,7 @@ func refresh() -> void:
 		"pens":FieldHusbandry.nets(self)
 		"hens":FieldHusbandry.hens(self)
 		"today":FieldToday.draw(self)
+		"album":AlbumPage.draw(self)
 		"rice":FieldPaddy.draw(self)
 		"market":FieldMarket.draw(self)
 		"tasks":_tasks()
@@ -212,7 +223,16 @@ func _choose_bed(i: int) -> void:
 func _garden() -> void:
 	var g:=GameState
 	var near:=TerraceGarden.near(location())
-	heading(left,"荷塘菜园　·　按 1 至 6 选地","farm")
+	if detail in ["pickup","trays","tin"]:
+		FieldStore.draw(self,near)
+		return
+	if detail=="layout":
+		FieldGarden.draw_plan(self,near)
+		return
+	if detail=="pollen":
+		FieldGarden.draw_trip(self,near)
+		return
+	FieldGarden.tools(self,near)
 	var tiles:=grid(left,3,9)
 	for i in 6:
 		var id: String=TerraceGarden.BEDS[i]
@@ -268,7 +288,10 @@ func _garden() -> void:
 			var pick:=button(list,"Sow_"+cid,text,_work.bind("sow",item),false,g.item(cid).icon)
 			pick.disabled=g.unreserved_count(item)<1
 			pick.tooltip_text="适合种在%s旁边，播种花 3 分钟。"%TerraceGarden.partner_label(cid)
-		if seeds.is_empty():line(list,"背包里没有适合露天种的种子了。可以把刚收的蔬菜留种，或者去小卖部补货。")
+		if seeds.is_empty():
+			if not g.flags.get("seed_tin",{}).is_empty():
+				button(list,"FromTin","从种匣排种",FieldGarden.open_plan.bind(self),true,"seed_carrot")
+			else:line(list,"背包里没有适合露天种的种子了。可以把刚收的蔬菜留种，或者去小卖部补货。")
 		var refill:=row(right)
 		if FieldJournal.progress("starter")==0:button(refill,"Starter","领种子盒",_start,false,"backpack")
 		link(refill,"找小卖部补种子","store")
@@ -277,7 +300,8 @@ func _garden() -> void:
 		_report(pid)
 		if g.plot_state(pid)=="ripe":
 			button(right,"Pick","收获这畦  ·  3 分钟",_work.bind("pick"),true,"backpack")
-			line(right,"留下 1 份就能晒成 2 包种子。收了这畦不会影响相邻作物已经累积的增产。",20)
+			button(right,"ReadyBatch","批量收菜或收后换茬",FieldStore.begin.bind(self,"pickup"),false,"crop_komatsuna")
+			line(right,"普通收获保留再生根。想改种别的菜，在换茬时选择起根，种匣会多一包种子。",19)
 		else:
 			button(right,"Water","今天浇透了" if plot.water else "提水浇菜  ·  3 分钟",_work.bind("water"),not plot.water,"water_leaf",not plot.water)
 			button(right,"Fertilise","已施肥" if plot.fert else "用堆肥加快生长  ·  还有 %d 袋"%g.unreserved_count("fertilizer"),_work.bind("fert"),false,"fertilizer",not plot.fert)
@@ -309,6 +333,9 @@ func _bed_card(tile: Button,i: int,crop: String,info: String,status: String,days
 		else:
 			status="缺水 · %d 天"%days
 			colour=Color("8a3e1e")
+	var pollen:=str(TerraceGarden.get_info(TerraceGarden.BEDS[i]).get("pollen",""))
+	if pollen!="":
+		status=("增产" if pollen=="gold" else "留种")+" · "+("熟" if days<=0 else ("润" if watered else "干")+"%d天"%days)
 	var text:=UITheme.label(status,18,colour)
 	text.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	text.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
@@ -352,6 +379,8 @@ func _report(pid: String) -> void:
 	var attrs:=PackedStringArray()
 	if row_data.get("rotated",false):attrs.append("轮作 +1")
 	if row_data.get("border",false):attrs.append("相邻搭种 +1")
+	if row_data.get("pollen")=="gold":attrs.append("访花 +1")
+	if row_data.get("pollen")=="blue":attrs.append("收后留种 1 包")
 	if p.fert:attrs.append("堆肥 +1")
 	if int(c.regrow)>0:attrs.append("采后 %d 天再熟"%c.regrow)
 	if attrs.is_empty():attrs.append("适合与%s相邻，浇透两畦后过夜。"%TerraceGarden.partner_label(p.crop))
@@ -415,18 +444,28 @@ func _flood() -> void:
 	if TerraceGarden.near(location()):message(TerraceGarden.irrigate())
 
 func _tasks() -> void:
-	heading(left,"田园小目标","level_badge")
-	heading(right,"接着试试","book")
-	var rows:=[scroll(left,325),scroll(right,325)]
+	var advanced:=detail=="advanced"
+	var block:=10 if advanced else 0
+	var tabs:=row(left,8)
+	var due:=[0,0]
 	for i in FieldJournal.MILESTONES.size():
+		var entry: Array=FieldJournal.MILESTONES[i]
+		if FieldJournal.progress(entry[0])>=int(entry[3]) and FieldJournal.progress("paid_"+entry[0])==0:due[i/10]+=1
+	for i in 2:
+		var label: String=["田园入门","进阶手艺"][i]
+		if due[i]>0:label+="　待领 %d"%due[i]
+		button(tabs,"BadgePage%d"%i,label,_page_detail.bind("advanced" if i else ""),advanced==(i==1))
+	button(right,"AtFair","三鲜摊　·　"+str(FieldFair.theme()[0])+("　已出摊" if FieldFair.done() else "　去挑三样物产"),FairPage.open.bind(self),false,"field_order")
+	var rows:=[scroll(left,325),scroll(right,325)]
+	for i in range(block,block+10):
 		var spec: Array=FieldJournal.MILESTONES[i]
-		var list: Control=rows[i/5]
+		var list: Control=rows[(i-block)/5]
 		var count:=mini(int(spec[3]),FieldJournal.progress(spec[0]))
 		var paid:=FieldJournal.progress("paid_"+spec[0])>0
 		var available: bool=count>=int(spec[3]) and not paid
 		var text: String="%s    %d / %d  ·  %s"%[spec[1],count,spec[3],"已领取" if paid else ("领取 "+FieldJournal.contents(spec[4]) if available else FieldJournal.contents(spec[4]))]
 		var b:=button(list,"Claim_"+str(spec[0]),text,_gift.bind(spec[0]),available,"level_badge",available)
-		b.add_theme_font_size_override("font_size",19)
+		b.add_theme_font_size_override("font_size",18 if text.length()>24 else 19)
 		line(list,spec[2],18)
 
 func _gift(key: String) -> void:

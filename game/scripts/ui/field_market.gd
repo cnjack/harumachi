@@ -2,6 +2,9 @@ class_name FieldMarket
 extends RefCounted
 
 static func draw(book: FieldBook) -> void:
+	if book.detail=="fair":
+		FairPage.draw(book)
+		return
 	var workshop:=book.detail=="plans"
 	var g:=GameState
 	var l:=book.left
@@ -10,6 +13,7 @@ static func draw(book: FieldBook) -> void:
 	var tabs:=book.row(l)
 	book.button(tabs,"Orders","送菜篮",_mode.bind(book,false),not workshop,"field_order")
 	book.button(tabs,"Plans","做农具",_mode.bind(book,true),workshop,"water_leaf")
+	book.button(tabs,"Fair","三鲜摊",FairPage.open.bind(book),false,"level_badge")
 	var delivered:=FieldJournal.progress("deliveries")
 	for i in 4:
 		var item:=FieldOrders.offer(i)

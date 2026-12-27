@@ -9,7 +9,7 @@ var rings: Array[Node3D]=[]
 var clan: Array[Node3D]=[]
 var crop: TrailArt
 var surface: Node3D
-var duck: Node3D
+var duck: FieldAnimal
 var eggs: Node3D
 var fish: Node3D
 var fish_id:=""
@@ -102,41 +102,10 @@ func _house() -> void:
 		clan.append(egg)
 
 func _duck() -> void:
-	duck=Node3D.new()
+	duck=FieldAnimal.new()
 	duck.name="Duck"
 	add_child(duck)
-	var chest:=Color("d59957")
-	var cream:=Color("ffe7ae")
-	var brown:=Color("91562b")
-	var body:=MealModels.part(duck,"Body","round",Vector3(.401,.339,.695),Vector3(0,.102,-.001),chest)
-	_paint(body,false)
-	body.rotation.x=-.09
-	MealModels.part(duck,"Tail","round",Vector3(.249,.079,.263),Vector3(0,.207,-.327),brown).rotation.x=.406
-	var head:=Node3D.new()
-	head.name="Head"
-	duck.add_child(head)
-	head.position=Vector3(0,.178,.164)
-	MealModels.part(head,"Neck","round",Vector3(.199,.29,.203),Vector3(0,.087,0),cream)
-	var face:=MealModels.part(head,"Face","round",Vector3(.306,.302,.331),Vector3(0,.211,.03),chest)
-	_paint(face,true)
-	MealModels.part(head,"Bill","round",Vector3(.191,.071,.206),Vector3(0,.181,.214),Color("ea8224"))
-	MealModels.part(head,"BillTop","round",Vector3(.177,.05,.189),Vector3(0,.202,.216),Color("ffb426"))
-	for side: int in [-1,1]:
-		var suffix:=str(side)
-		MealModels.part(head,"Eye"+suffix,"round",Vector3(.05,.054,.048),Vector3(.128*side,.231,.112),Color("341f18"))
-		MealModels.part(head,"Dot"+suffix,"round",Vector3.ONE*.017,Vector3(.141*side,.243,.129),Color.WHITE)
-		MealModels.part(duck,"Wing"+suffix,"round",Vector3(.145,.227,.491),Vector3(.139*side,.158,-.106),brown).rotation.x=.12
-		MealModels.part(duck,"Feather"+suffix,"round",Vector3(.049,.069,.252),Vector3(.195*side,.142,-.169),Color("378582")).rotation.x=.12
-		MealModels.part(duck,"Foot"+suffix,"round",Vector3(.132,.047,.199),Vector3(.08*side,-.068,.05),Color("ea8224"))
-
-func _paint(section: MeshInstance3D,is_head: bool) -> void:
-	var globe:=section.mesh as SphereMesh
-	globe.radial_segments=32
-	globe.rings=20
-	var shader:=ShaderMaterial.new()
-	shader.shader=preload("res://shaders/duck_feathers.gdshader")
-	shader.set_shader_parameter("head",is_head)
-	section.material_override=shader
+	duck.dress(builder,"duck")
 
 func _replant(stage: int) -> void:
 	if is_instance_valid(crop):
@@ -184,12 +153,7 @@ func refresh() -> void:
 			fish.queue_free()
 		fish_id=species
 		if species!="":
-			var stock:=Node3D.new()
-			add_child(stock)
-			PondNursery.swimmer(self,stock,species,0)
-			fish=stock.get_child(0)
-			fish.reparent(self,false)
-			stock.queue_free()
+			fish=PondNursery.swimmer(builder,self,species,0)
 			for mesh: MeshInstance3D in WorldBuilder.find_meshes(fish):mesh.visibility_range_end=32.
 	if is_instance_valid(fish) and species!="":fish.scale=Vector3.ONE*(.59+.17*int(row.nights))
 	eggs.visible=int(row.get("duck",0))>=2
@@ -218,9 +182,9 @@ func _process(dt: float) -> void:
 	elapsed+=dt
 	var t:=elapsed
 	if fish_id!="" and is_instance_valid(fish):
-		fish.position=ORIGIN+Vector3(1.724*cos(t),.106+sin(t*4.)*.023,1.85+.07*sin(t))
+		fish.position=ORIGIN+Vector3(1.724*cos(t),.115+sin(t*4.)*.007,1.85+.07*sin(t))
 		fish.rotation.y=atan2(-1.724*sin(t),.07*cos(t))
-		fish.get_node("Tail").rotation.y=sin(t*11.)*.45
+		(fish as FieldAnimal).tail(t*9.)
 	var offset:=target-duck.position
 	offset.y=0.
 	var moving:=offset.length_squared()>.002
@@ -228,11 +192,8 @@ func _process(dt: float) -> void:
 	duck.rotation.y=lerp_angle(duck.rotation.y,turn,1.-exp(-dt*10.))
 	duck.position=duck.position.move_toward(target,dt*3.82)
 	duck.position.y=target.y+(.009 if standing else .019)*sin(t*4.6)
-	var head: Node3D=duck.get_node("Head")
-	head.rotation.x=.1+.21*sin(t*4.1)+(.88 if resting else .35)*pow(maxf(0.,sin(t*2.6)),5.)
-	head.rotation.y=.47*sin(t*.97)
-	for side: int in [-1,1]:
-		duck.get_node("Foot"+str(side)).position.z=.03+.074*sin(t*11.)*side if moving else .057
+	var pitch:=.1+.21*sin(t*4.1)+(.88 if resting else .35)*pow(maxf(0.,sin(t*2.6)),5.)
+	duck.bird_pose(pitch,.47*sin(t*.97),t*11.,moving,dt)
 	for i in 2:
 		if not rings[i].visible:continue
 		var r:=.331+.168*fmod(t+i*.55,1.1)

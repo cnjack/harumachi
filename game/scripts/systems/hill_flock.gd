@@ -61,6 +61,8 @@ static func collect() -> String:
 	store(row)
 	FieldJournal.record("baskets")
 	FieldJournal.produce(products)
+	var rank:=1+int(int(products.egg)>=2)+int(age()==2 or trust()>=MAX_TRUST)
+	for kind: String in products:FieldFair.mark(2,kind,rank)
 	FieldJournal.exchange({},products)
 	Audio.sting("item")
 	return "收了"+FieldJournal.contents(products)+"。"+("今天还可以喂一次。" if products.has("hill_chicken") else "再喂一次，山场还会分鸡肉。")

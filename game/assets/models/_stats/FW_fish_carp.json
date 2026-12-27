@@ -1,0 +1,16 @@
+{
+  "id": "FW_fish_carp",
+  "src": "raw/fourways/exports/FW_fish_carp.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 36000,
+  "sha256": "eb719b305df593d3256a7cc0f40ede5f188e699f752308ccd63835f341a3933b",
+  "bytes": 2406252,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    0.4822,
+    0.7856,
+    1.8978
+  ]
+}

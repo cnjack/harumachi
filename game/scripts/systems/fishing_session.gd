@@ -28,6 +28,9 @@ var _velocity := 0.0
 var _off_track_time := 0.0
 var lure: String="fishing_bait"
 var method:=0
+var derby: FishDerby
+var scorecard: Dictionary={}
+var splash:=Vector2.ZERO
 var aiming:=false
 var aim_time:=0.
 var accuracy:=0.
@@ -50,8 +53,25 @@ func focus_radius() -> float:
 func aim_position() -> float:
 	return .5+.48*sin(aim_time*3.25-PI*.5)
 
+func toggle_derby() -> void:
+	if not between_casts():return
+	cast_error=""
+	if derby:
+		derby=null
+		return
+	aiming=false
+	if FishDerby.entries(spot).size()>=FishDerby.LIMIT:
+		cast_error="这个钓点比过三竿了。明天再试，或现在普通垂钓。"
+		return
+	var visit:=FishDerby.new(spot,lure,method)
+	if visit.schools.is_empty():
+		cast_error="这一刻没有鱼影。看看田园手记的出没时段。"
+		return
+	derby=visit
+
 func toggle_aim() -> void:
 	if not between_casts():return
+	derby=null
 	cast_error=""
 	aiming=not aiming
 	aim_target=.27+.46*fmod(GameState.day*.33+int(GameState.fishing.casts)*.47,1.)
@@ -60,18 +80,20 @@ func toggle_aim() -> void:
 
 func select_bait(index: int) -> void:
 	if not between_casts() or index<0 or index>=FieldTackle.BAITS.size():return
+	derby=null
 	lure=FieldTackle.BAITS[index]
 	cast_error=""
 	message="按 E / 空格抛竿"
 
 func switch_method() -> void:
 	if not between_casts():return
+	derby=null
 	method=(method+1)%3
 	cast_error=""
 	message="按 E / 空格抛竿"
 
 func assign(net: bool) -> Dictionary:
-	if state!=State.LANDED or assigned or aiming:return {"error":"这一竿已经处理过了。"}
+	if state!=State.LANDED or assigned or aiming or derby!=null:return {"error":"这一竿已经处理过了。"}
 	var answer:=GameState.assign_catch(ticket,net)
 	if not answer.has("error"):
 		assigned=true
@@ -94,11 +116,16 @@ func tap(roll: float = -1.0, length_roll: float = -1.0) -> void:
 		cast_error=""
 		accuracy=clampf(1.-absf(aim_position()-aim_target)*.2/focus_radius(),0.,1.) if aiming else 0.
 		aiming=false
-		var start:=GameState.begin_fishing(spot,roll,length_roll,lure,method,accuracy)
+		if derby:accuracy=derby.prediction().accuracy
+		var start:=GameState.begin_fishing(spot,roll,length_roll,lure,method,accuracy,derby)
 		if start.has("error"):
 			cast_error=str(start.error)
 			message=cast_error
 			return
+		scorecard={}
+		splash=derby.cursor/FishDerby.SIZE-Vector2(.5,.5) if derby else Vector2.ZERO
+		var contest:=derby!=null
+		derby=null
 		ticket=int(start.ticket);difficulty=float(start.difficulty);behaviour=str(start.get("behaviour","steady"));track_width=lerpf(.40,.28,difficulty)
 		track_width+=FieldTackle.benefit(lure,method,accuracy)
 		assigned=false
@@ -109,6 +136,7 @@ func tap(roll: float = -1.0, length_roll: float = -1.0) -> void:
 		cursor=.5;fish_position=.5;_velocity=0.0;_tracked_time=0.0;_reel_time=0.0;control_quality=0.0;_off_track_time=0.0
 		wait_seconds=randf_range(2.2,4.8)*(.72 if method==1 else 1.)
 		message="正中涟漪！更容易稳住鱼影。" if accuracy>=.8 else "抛下鱼饵……"
+		if contest:message="落在鱼群里了！留意浮漂。" if accuracy>=.8 else "偏了一点，试试附近的鱼。"
 	elif state==State.BITE:
 		state=State.REEL;timer=0.0
 		message="按住收线；张力偏高时松开，让鱼缓一缓"
@@ -120,9 +148,10 @@ func step(delta: float, held: bool) -> void:
 	var dt := minf(delta,.10)
 	timer+=dt
 	if aiming:aim_time+=dt
+	if derby:derby.step(dt)
 	match state:
 		State.CAST:
-			if timer>=.65:
+			if timer>=FishDerby.FLIGHT:
 				state=State.WAIT;timer=0.0;message="静静等鱼咬钩，留意浮漂"
 		State.WAIT:
 			if timer>=wait_seconds:
@@ -170,6 +199,7 @@ func step(delta: float, held: bool) -> void:
 			elif danger>LINE_BREAK_DELAY:_miss("鱼线断了")
 			elif reel_progress>=1.0:
 				result=GameState.land_fish(ticket,control_quality)
+				scorecard=result.get("derby",{})
 				if result.has("error"):_miss(str(result.error))
 				else:
 					state=State.LANDED;timer=0.0;message="%s · %.1f cm" % [GameState.item_name(str(result.fish)),float(result.cm)]
@@ -177,10 +207,12 @@ func step(delta: float, held: bool) -> void:
 			if timer-saved_at<1.55 and state==State.REEL:message="抄网接住了！松一松再收"
 
 func _miss(reason: String) -> void:
-	GameState.cancel_fishing(ticket)
+	var receipt:=GameState.cancel_fishing(ticket)
+	if not receipt.is_empty():scorecard=receipt
 	state=State.MISSED;message=reason;timer=0.0
 
 func close() -> void:
+	derby=null
 	GameState.cancel_fishing(ticket)
 	aiming=false
 	state=State.CLOSED

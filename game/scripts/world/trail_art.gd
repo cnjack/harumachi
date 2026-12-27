@@ -99,6 +99,23 @@ func craft(key: String, pos: Vector3, yaw:=0., size:=1., holder: Node3D=null) ->
 
 # The three face planes are measured on the imported front triangles (local +Z).
 # A blackboard leans back, stone has an inset and cedar sits on a single foot.
+## Rodin supplies ship with varied origins. Keep a floor-level parent for
+## state changes so a rising float or a disappearing nest never shifts pivot.
+func field_supply(key: String,at: Vector3,size: Vector3) -> Node3D:
+	var anchor:=Node3D.new()
+	anchor.name="Stock_"+key
+	add_child(anchor)
+	anchor.position=at
+	var item:=builder.spawn("FW_"+key,Vector3.ZERO,0,0,anchor)
+	var bounds:=WorldBuilder.local_aabb(item)
+	var foot:=bounds.get_center()
+	foot.y=bounds.position.y
+	item.scale=size/bounds.size
+	item.position=-foot*item.scale
+	HouseBuilder.toonify(item)
+	for mesh: MeshInstance3D in WorldBuilder.find_meshes(item):mesh.visibility_range_end=40.
+	return anchor
+
 func trail_sign(value: String, pos: Vector3, yaw: float, width: float, kind:="cedar") -> Node3D:
 	var face:=Vector3(0,.914,.066)
 	var usable:=Vector2(.967,.354)
@@ -147,6 +164,18 @@ func trail_sign(value: String, pos: Vector3, yaw: float, width: float, kind:="ce
 	hit.name="WayfinderFoot_%02d"%counts.sign
 	root.set_meta("foot",root.get_path_to(hit))
 	return root
+
+
+# Rear surfaces have different depths. Preserve the centre for the upright.
+func route_back(root: Node3D, value: String, x: float=0.) -> void:
+	var stone: bool=root.get_meta("model_id","")=="RS_milestone"
+	var anchor:=Vector3(.01,.433,-.107) if stone else Vector3(x,.914,.0298)
+	var ink:=letters(root,value,anchor,.0059,"44352b" if stone else "fff0ca")
+	ink.name="ReturnInk" if x>=0 else "ReturnInkRight"
+	ink.rotation.y=PI
+	ink.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	ink.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	ClearSignage.fit(ink,Vector2(.645,.35) if stone else Vector2(.377,.34),.015)
 
 
 func repeat_model(key: String, pose: Transform3D, reach:=60) -> void:

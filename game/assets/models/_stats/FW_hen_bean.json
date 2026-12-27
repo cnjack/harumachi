@@ -1,0 +1,16 @@
+{
+  "id": "FW_hen_bean",
+  "src": "raw/fourways/exports/FW_hen_bean.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 52000,
+  "sha256": "56588916066701590e52332ee86b03d57a9f745b0f6ac43e093cb55760fc8937",
+  "bytes": 2939220,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    1.4463,
+    1.9024,
+    1.8825
+  ]
+}

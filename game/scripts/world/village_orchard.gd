@@ -7,12 +7,13 @@ var harvests: Dictionary={}
 # Centre (x,z) followed by horizontal radii in metres.
 const HEN_RUNS := [Vector4(30.68,100.22,.36,.77),Vector4(31.36,102.36,.38,.57),Vector4(33.7,102.85,.66,.27)]
 var hens: Array[Node3D]=[]
+var whistle: FlockCall
+var returning:=false
 var nest: Node3D
 var water_fill: Node3D
 var litter: Node3D
-var pullet: Node3D
+var pullet: FieldAnimal
 var delivery_crate: Node3D
-var plumage:=-1
 var eggs: Node3D
 var seed: Node3D
 var time:=0.
@@ -41,7 +42,7 @@ func refresh() -> void:
 	eggs.visible=VillageFood.ready()
 	seed.visible=HillFlock.today("fed")
 	_refresh_brood()
-	delivery_crate.visible=GameState.daily.has("delivered_basket")
+	delivery_crate.visible=GameState.daily.has("delivered_basket") or GameState.daily.has("fresh_stall")
 
 func _model(id: String,x: float,z: float,turn:=0.,factor:=1.,hit:=0) -> Node3D:
 	var node:=builder.spawn(id,Vector3(x,0,z),turn,hit,self,factor)
@@ -59,8 +60,10 @@ func _lane() -> void:
 		_avoid.append(path)
 		builder._plane(path,gravel,.005 if road[0]==road[2] else .007)
 	for x: float in [-44.,19.7]:
-		trail_sign("寨北  ·  荷塘",Vector3(x+1.95,0,-27.65),0.,1.9)
-		trail_sign("老街  ·  回家",Vector3(x-1.9,0,-32.55),180.,1.95)
+		var word: String="← 荷塘" if x>0 else "荷塘 →"
+		var turn:=trail_sign(word,Vector3(x-signf(x)*2.51,.005,-32.48),0.,1.34)
+		route_back(turn,"老街",.304)
+		route_back(turn,"回家",-.304)
 	for row: Array in [[-34.,-29.,178.],[-24.,-29.5,180.],[5.,-30.,180.],[26.,-36.,-90.],
 			[-36.,-55.,-90.],[-35.,-72.,-90.],[-36.,-94.,-90.],[10.,-122.,0.],[-12.,-122.,0.],
 			[-28.,-122.,0.],[27.,-122.,0.]]:
@@ -135,6 +138,9 @@ func _pond() -> void:
 	bank.generate_normals()
 	var mat:=ShaderMaterial.new()
 	mat.shader=preload("res://shaders/village_pond.gdshader")
+	var west: Vector2=PondNets.CENTRES[0]
+	var east: Vector2=PondNets.CENTRES[1]
+	mat.set_shader_parameter("pens",Vector4(west.x,west.y,east.x,east.y))
 	piece(water.commit(),Vector3.ZERO,mat).name="LotusPond"
 	piece(bank.commit(),Vector3.ZERO,WorldBuilder.ground_material("sand")).name="PondBank"
 	for id: String in VillageFood.all_spots():
@@ -351,13 +357,12 @@ func _yard() -> void:
 	seed.name="Feed"
 	add_child(seed)
 	var bowl:=CloudTrail.at(30.1,103.)
-	cylinder(bowl+Vector3.UP*.12,.21,.24,paint("b46832"),null,1.48)
-	cylinder(bowl+Vector3.UP*.236,.28,.021,paint("754025"))
+	field_supply("feed_basin",bowl,Vector3(.629,.216,.629))
 	for i in 3:
-		MealModels.part(eggs,"Egg%d"%i,"round",Vector3(.13,.17,.13),bowl+Vector3((i-1)*.14,.31,.044 if i%2 else -.06),Color("fff0d1"))
+		MealModels.part(eggs,"Egg%d"%i,"round",Vector3(.13,.17,.13),bowl+Vector3((i-1)*.14,.113,.044 if i%2 else -.06),Color("fff0d1"))
 	for i in 19:
 		var grain:=Vector3(cos(i*2.4),0,sin(i*2.4))*.053*sqrt(i)
-		MealModels.part(seed,"Grain%d"%i,"round",Vector3(.075,.057,.05),bowl+grain+Vector3.UP*.269,Color("eebe62"))
+		MealModels.part(seed,"Grain%d"%i,"round",Vector3(.075,.057,.05),bowl+grain+Vector3.UP*(.051+.017*float(i>12)),Color("eebe62"))
 	for i in HEN_RUNS.size():
 		var hen:=_hen(i)
 		var path: Vector4=HEN_RUNS[i]
@@ -367,23 +372,13 @@ func _yard() -> void:
 
 func _brood() -> void:
 	var base:=CloudTrail.at(30.11,101.96)
-	cylinder(base+Vector3.UP*.145,.235,.29,paint("885733"),null,1.21)
-	cylinder(base+Vector3.UP*.288,.246,.023,paint("513731"))
-	water_fill=cylinder(base+Vector3.UP*.305,.253,.015,paint("74cfda"))
-	nest=Node3D.new()
+	field_supply("feed_basin",base,Vector3(.61,.235,.61))
+	water_fill=cylinder(base+Vector3.UP*.176,.268,.015,paint("74cfda"))
+	nest=field_supply("hen_nest",CloudTrail.at(32.42,102.34),Vector3(.526,.242,.526))
 	nest.name="Nest"
-	add_child(nest)
-	nest.position=CloudTrail.at(32.42,102.34)
-	cylinder(Vector3.UP*.064,.21,.126,paint("cb9141"),nest,1.34)
-	for i in 15:
-		var a:=TAU*i/15.
-		var straw:=box(Vector3(.215*sin(a),.126+.025*(i%2),.215*cos(a)),Vector3(.161,.053,.048),"f0c065" if i%2 else "be752d",nest)
-		straw.rotation=Vector3(.17,a,.13)
-	MealModels.part(nest,"Egg","round",Vector3(.22,.295,.22),Vector3(0,.258,0),Color("fff1d2"))
 	var crate:=CloudTrail.at(29.97,99.25)
-	for i in 3:
-		box(crate+Vector3.UP*(.089+.147*i),Vector3(.631,.135,.65),"ab6535" if i!=1 else "99552c")
-	litter=MealModels.part(self,"Compost","round",Vector3(.563,.164,.57),crate+Vector3.UP*.448,Color("63432c"))
+	field_supply("compost",crate,Vector3(.641,.458,.635))
+	litter=MealModels.part(self,"Compost","round",Vector3(.554,.164,.555),crate+Vector3.UP*.396,Color("63432c"))
 
 func _refresh_brood() -> void:
 	nest.visible=HillFlock.age()==0
@@ -393,56 +388,23 @@ func _refresh_brood() -> void:
 	if HillFlock.age()<1:
 		if is_instance_valid(pullet):pullet.visible=false
 		return
-	if plumage!=coat or not is_instance_valid(pullet):
-		if is_instance_valid(pullet):pullet.queue_free()
-		plumage=clampi(coat,0,2)
-		pullet=_hen(3,Color(["ffcf50","945232","fffaed"][plumage]))
+	if not is_instance_valid(pullet):
+		pullet=FieldAnimal.new()
 		pullet.name="Pullet"
+		add_child(pullet)
 		pullet.position=CloudTrail.at(32.42,102.34)
 	pullet.visible=true
 	var adult:=HillFlock.age()==2
-	pullet.scale=Vector3.ONE*(1. if adult else .58)
-	var neck:=pullet.get_node("Neck")
-	neck.get_node("Wattle").visible=adult
-	neck.scale=Vector3.ONE*(1. if adult else 1.24)
-	for k in 3:
-		neck.get_node("Comb%d"%k).visible=adult
-		pullet.get_node("Tail%d"%k).visible=adult
+	var plumage:=clampi(coat,0,2)
+	var kind: String=["hen_longan","hen_bean","hen_rice"][plumage] if adult else "chick"
+	pullet.dress(builder,kind,FieldAnimal.PLUMAGE[plumage])
+	pullet.scale=Vector3.ONE*(1. if adult else .52)
 
-func _hen(i: int,coat:=Color.WHITE) -> Node3D:
-	var bird:=Node3D.new()
+func _hen(i: int) -> FieldAnimal:
+	var bird:=FieldAnimal.new()
 	bird.name="Hen%d"%i
 	add_child(bird)
-	var feather:=Color(["fff1d7","f6b65f","bf653a"][i]) if i<3 else coat
-	var red:=Color("dd3422")
-	var amber:=Color("ffb52c")
-	MealModels.part(bird,"Body","round",Vector3(.35,.36,.52),Vector3(0,.305,0),feather)
-	var neck:=Node3D.new()
-	neck.name="Neck"
-	bird.add_child(neck)
-	neck.position=Vector3(0,.344,.155)
-	MealModels.part(neck,"Hackles","round",Vector3(.227,.306,.212),Vector3(0,.075,.029),feather)
-	MealModels.part(neck,"Head","round",Vector3(.217,.212,.23),Vector3(0,.201,.068),feather)
-	var beak:=cylinder(Vector3(0,.176,.20),.044,.096,paint("ffac28"),neck,.027)
-	beak.rotation.x=PI*.5
-	MealModels.part(neck,"Wattle","round",Vector3(.064,.098,.06),Vector3(0,.113,.158),red)
-	for k in 3:
-		MealModels.part(neck,"Comb%d"%k,"round",Vector3(.045,.105-k*.011,.082),Vector3(0,.309,.123-k*.063),red)
-		var plume:=MealModels.part(bird,"Tail%d"%k,"round",Vector3(.083,.26,.114),Vector3(.055*(k-1),.428,-.224),Color("344239") if i else feather)
-		plume.rotation.x=-.61-.24*k
-	for side: int in [-1,1]:
-		MealModels.part(neck,"Eye%d"%side,"round",Vector3(.039,.044,.044),Vector3(.087*side,.214,.112),Color("291b16"))
-		MealModels.part(neck,"Gleam%d"%side,"round",Vector3(.012,.013,.013),Vector3(.104*side,.221,.123),Color.WHITE)
-		var wing:=MealModels.part(bird,"Wing%d"%side,"round",Vector3(.076,.208,.316),Vector3(.151*side,.297,-.033),feather.darkened(.13))
-		wing.rotation.x=-.32
-		var leg:=Node3D.new()
-		leg.name="Foot%d"%side
-		leg.position=Vector3(.072*side,0,0)
-		bird.add_child(leg)
-		MealModels.part(leg,"Leg","disk",Vector3(.024,.203,.024),Vector3(0,.112,0),amber)
-		for k in 3:
-			MealModels.part(leg,"Toe%d"%k,"round",Vector3(.021,.02,.104),Vector3((k-1)*.023,.012,.032),amber).rotation.y=(k-1)*.42
-	for part: MeshInstance3D in WorldBuilder.find_meshes(bird):part.visibility_range_end=41
+	bird.dress(builder,FieldAnimal.HENS[i])
 	return bird
 
 func _process(dt: float) -> void:
@@ -451,15 +413,32 @@ func _process(dt: float) -> void:
 	if not cam or cam.global_position.distance_squared_to(Vector3(32,3,101))>42.*42.:return
 	time+=dt
 	var chick:=is_instance_valid(pullet) and pullet.visible
+	var catching_up:=false
 	for i in hens.size()+int(chick):
 		var hen:=hens[i] if i<hens.size() else pullet
 		var t:=time*(1.32 if i==3 and HillFlock.age()==1 else .72)+i*2.12
 		var path: Vector4=HEN_RUNS[i] if i<hens.size() else Vector4(32.42,102.47,.14,.21)
 		var walking:=absf(cos(t))>.45
-		hen.position=Vector3(path.x+path.z*cos(t),hen.position.y,path.y+path.w*sin(t))
-		hen.rotation.y=atan2(-path.z*sin(t),path.w*cos(t))
-		hen.get_node("Neck").rotation.x=.15+(.07*sin(t*10.) if walking else 1.09+.64*sin(t*11.))
-		for side: int in [-1,1]:
-			var leg: Node3D=hen.get_node("Foot%d"%side)
-			leg.position.z=.066*side*sin(t*14.) if walking else 0.
-			leg.position.y=.047*maxf(0.,side*cos(t*14.)) if walking else 0.
+		var dest:=Vector3(path.x+path.z*cos(t),hen.position.y,path.y+path.w*sin(t))
+		var facing:=atan2(-path.z*sin(t),path.w*cos(t))
+		var watching:=whistle!=null and i<whistle.count
+		var alert:=watching and whistle.lit==i
+		if watching:
+			var places: Array=[Vector2(30.85,100.22),Vector2(31.26,102.23),Vector2(33.68,102.82),Vector2(32.53,101.73)]
+			if whistle.phase==FlockCall.Phase.HOME:
+				places=[Vector2(30.76,101.29),Vector2(31.05,102.12),Vector2(32.22,103.03),Vector2(31.55,102.84)]
+			dest=Vector3(places[i].x,hen.position.y,places[i].y)
+			facing=atan2(29.6-hen.position.x,104.1-hen.position.z)
+		if watching or returning:
+			walking=hen.position.distance_to(dest)>.04
+			if walking:facing=atan2(dest.x-hen.position.x,dest.z-hen.position.z)
+			hen.position=hen.position.move_toward(dest,dt*1.55)
+			hen.rotation.y=lerp_angle(hen.rotation.y,facing,1.-exp(-dt*9.))
+			if not hen.position.is_equal_approx(dest):catching_up=true
+		else:
+			hen.position=dest
+			hen.rotation.y=facing
+		var bend:=.11+(.07*sin(t*10.) if walking else 1.01+.54*sin(t*11.))
+		if watching:bend=(-.32+.13*sin(time*23.)) if alert else (.39+sin(t*6.)*.18)
+		(hen as FieldAnimal).bird_pose(bend,.21*sin(t*4.),t*14.,walking,dt)
+	returning=whistle!=null or catching_up

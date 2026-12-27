@@ -1,0 +1,332 @@
+[
+  {
+    "key": "hen_rice",
+    "source": "https://hyper3d.ai/workspace/rodin/cd5e2713-a5ca-4881-ad89-6fb0feeb2291",
+    "generation_id": "cd5e2713-a5ca-4881-ad89-6fb0feeb2291",
+    "params": {
+      "prompt": "A single pretty adult cream-white free-range hen, snow-white layered wing feathers shading to a warm ivory chest, rounded white raised tail, red comb and wattles, amber beak, small shiny round black eyes, healthy plump laying hen. Natural neutral upright stance, head up looking straight forwards, feet side by side, both yellow scaly shanks separated, all toes on ground, balanced, symmetrical folded wings, wings flush to body. One isolated complete animal for a high-quality pastoral anime game, believable anatomy and lovingly hand-painted textures, soft painted color gradients and fine markings, clean clear silhouette, stylized naturalism. No ground, no pedestal, no other subjects, no vegetation, no water, no equipment, no accessories, no letters, no screen elements, no cartoons outlined on a flat card.",
+      "geometry_file_format": "glb",
+      "mesh_mode": "Raw",
+      "tier": "Gen-2.5-Medium",
+      "quality_override": 52000
+    },
+    "source_sha256": "047228e340a4a2420fabb5eaa46e300740710db91e0fe545580973e59607dec6",
+    "geometry_sha256": "97f138944046889fe23bb790478e1809b40da1a4cbd2bc08fb71ff9ee9f59d03",
+    "path": "game/assets/models/FW_hen_rice.glb",
+    "sha256": "6623fa462bd76cce20e20ff12dadc28ebd4067a434e23833e8016b082b0fa067",
+    "texture": [
+      1024,
+      1024
+    ],
+    "texture_sha256": "b633cf009ae6cda4b9a32b569691ef3234bf199c95f5f13291e43923748dd511",
+    "triangles": 52000
+  },
+  {
+    "key": "hen_longan",
+    "source": "https://hyper3d.ai/workspace/rodin/09232e5a-08a9-48f3-8093-63abbbdc81bb",
+    "generation_id": "09232e5a-08a9-48f3-8093-63abbbdc81bb",
+    "params": {
+      "prompt": "A single golden Buff Orpington adult laying hen with a honey-yellow round breast and full buff plumage, caramel wing feathers, elegant darker brown tail tips, coral red comb and wattles, dark round eyes and ocher beak. Natural neutral upright stance, head up looking straight forwards, feet side by side, both yellow scaly shanks separated, all toes on ground, balanced, symmetrical folded wings, wings flush to body. One isolated complete animal for a high-quality pastoral anime game, believable anatomy and lovingly hand-painted textures, soft painted color gradients and fine markings, clean clear silhouette, stylized naturalism. No ground, no pedestal, no other subjects, no vegetation, no water, no equipment, no accessories, no letters, no screen elements, no cartoons outlined on a flat card.",
+      "geometry_file_format": "glb",
+      "mesh_mode": "Raw",
+      "tier": "Gen-2.5-Medium",
+      "quality_override": 52000
+    },
+    "source_sha256": "92a4ee0000e588fa61225f27821b6fce22ae2df484221fa041310621c2948197",
+    "geometry_sha256": "fd15024827b51758e7a1f05762c5352f73e73295417a1e993c38bd4528ab65a4",
+    "path": "game/assets/models/FW_hen_longan.glb",
+    "sha256": "9494a4188f8d3c5947e4bac685358fee93a8d93042be873a74117343df97c0da",
+    "texture": [
+      1024,
+      1024
+    ],
+    "texture_sha256": "98e026b33015de10d5a77a0c8a15d071002403057413f84753f21f8f9d51a3b6",
+    "triangles": 52000
+  },
+  {
+    "key": "hen_bean",
+    "source": "https://hyper3d.ai/workspace/rodin/c77aa772-fa91-4ab3-8533-5fca652d366a",
+    "generation_id": "c77aa772-fa91-4ab3-8533-5fca652d366a",
+    "params": {
+      "prompt": "A single adult auburn village laying hen, russet cinnamon body and deep mahogany wing feathers, golden flecked neck and iridescent dark bottle green short fanned tail, vermilion comb and wattles, deep dark eyes, orange beak. Natural neutral upright stance, head up looking straight forwards, feet side by side, both yellow scaly shanks separated, all toes on ground, balanced, symmetrical folded wings, wings flush to body. One isolated complete animal for a high-quality pastoral anime game, believable anatomy and lovingly hand-painted textures, soft painted color gradients and fine markings, clean clear silhouette, stylized naturalism. No ground, no pedestal, no other subjects, no vegetation, no water, no equipment, no accessories, no letters, no screen elements, no cartoons outlined on a flat card.",
+      "geometry_file_format": "glb",
+      "mesh_mode": "Raw",
+      "tier": "Gen-2.5-Medium",
+      "quality_override": 52000
+    },
+    "source_sha256": "37c3954c58cd405eedcd1e58035afe7e9696968d52823e58ba396257ac48fb9a",
+    "geometry_sha256": "7dcecbc6b438de6571e7daf5f3a895500559c99c4cef013dd7defd43c0b790d6",
+    "path": "game/assets/models/FW_hen_bean.glb",
+    "sha256": "56588916066701590e52332ee86b03d57a9f745b0f6ac43e093cb55760fc8937",
+    "texture": [
+      1024,
+      1024
+    ],
+    "texture_sha256": "acf623444147401fc03457f8846357cb7b862fb7c1d887665d61751dc595a56f",
+    "triangles": 52000
+  },
+  {
+    "key": "chick",
+    "source": "https://hyper3d.ai/workspace/rodin/8e5d0023-bdd0-43fc-814a-3893963ea3bd",
+    "generation_id": "8e5d0023-bdd0-43fc-814a-3893963ea3bd",
+    "params": {
+      "prompt": "A single tiny adorable baby chicken, a fluffy light primrose-yellow chick with cream underside, tiny rounded folded wings, two black bead eyes, small orange closed bill and two tangerine feet, no adult comb or wattles. Natural neutral upright stance, head up looking straight forwards, feet side by side, both yellow scaly shanks separated, all toes on ground, balanced, symmetrical folded wings, wings flush to body. One isolated complete animal for a high-quality pastoral anime game, believable anatomy and lovingly hand-painted textures, soft painted color gradients and fine markings, clean clear silhouette, stylized naturalism. No ground, no pedestal, no other subjects, no vegetation, no water, no equipment, no accessories, no letters, no screen elements, no cartoons outlined on a flat card.",
+      "geometry_file_format": "glb",
+      "mesh_mode": "Raw",
+      "tier": "Gen-2.5-Medium",
+      "quality_override": 52000
+    },
+    "source_sha256": "6ebec7aa78bc622d816f6adefe23c272535e6082da9d8a0b7038f320751736cd",
+    "geometry_sha256": "c418f196c01350e3e691abe22346a77cfa0853237e96dcbcc6380c4d454814b2",
+    "path": "game/assets/models/FW_chick.glb",
+    "sha256": "fad0195c6085fa5a11d43d159e36b254f556f335c6a86e03bc452ac3cafded4f",
+    "texture": [
+      1024,
+      1024
+    ],
+    "texture_sha256": "b461eaf3f6eb459f56c464a62c75e9eadb28ff11217a72941631592f76789f26",
+    "triangles": 52000
+  },
+  {
+    "key": "duck",
+    "source": "https://hyper3d.ai/workspace/rodin/529e1870-bce2-45f2-9b76-f028160cfb34",
+    "generation_id": "529e1870-bce2-45f2-9b76-f028160cfb34",
+    "params": {
+      "prompt": "One beautiful small domestic rice-field duck with a gently rounded cream breast, cinnamon buff and cocoa patterned back, distinctly darker head with light beige eye stripe, broad warm yellow-orange bill, alert dark eyes and two short orange webbed feet. Youthful friendly hen duck with naturally folded wings and a low horizontal body. Natural neutral upright stance, head up looking straight forwards, feet side by side, two orange webbed feet apart, toes on ground, balanced, symmetrical folded wings, wings flush to body. One isolated complete animal for a high-quality pastoral anime game, believable anatomy and lovingly hand-painted textures, soft painted color gradients and fine markings, clean clear silhouette, stylized naturalism. No ground, no pedestal, no other subjects, no vegetation, no water, no equipment, no accessories, no letters, no screen elements, no cartoons outlined on a flat card.",
+      "geometry_file_format": "glb",
+      "mesh_mode": "Raw",
+      "tier": "Gen-2.5-Medium",
+      "quality_override": 52000
+    },
+    "source_sha256": "9476121a6f143fb5ae20ce2722c9eed6d1c0708a40540430c024c23d9c9a1d6b",
+    "geometry_sha256": "deec57658a6cd8eecc44835405c88294dcae6891bf3931ccaceb518e0d05c6ef",
+    "path": "game/assets/models/FW_duck.glb",
+    "sha256": "632d4e1eb40905d16fecb56109050be7b749ea19f02f4a48c80c647e9cc9e8be",
+    "texture": [
+      1024,
+      1024
+    ],
+    "texture_sha256": "57c481ae54deea4f439ff4882555d5ac763c40b1cc03d70764660beee7f1b10f",
+    "triangles": 52000
+  },
+  {
+    "key": "fish_crucian",
+    "source": "https://hyper3d.ai/workspace/rodin/46592f29-c7ce-4127-8f06-126a4da73a25",
+    "generation_id": "46592f29-c7ce-4127-8f06-126a4da73a25",
+    "params": {
+      "prompt": "One whole live silver crucian carp, deep and oval laterally compressed cool pearl-silver flank with sage olive back, pearly cream belly, translucent amber lower fins, plump healthy cheeks, round golden rimmed black eyes, distinct imbricated scales and rays. Balanced, modest forked tail. Body held completely straight on horizontal longitudinal axis, swimming in midwater, symmetrical fins, single intact natural tail, mouth closed. No bent pose. One isolated complete animal for a high-quality pastoral anime game, believable anatomy and lovingly hand-painted textures, soft painted color gradients and fine markings, clean clear silhouette, stylized naturalism. No ground, no pedestal, no other subjects, no vegetation, no water, no equipment, no accessories, no letters, no screen elements, no cartoons outlined on a flat card.",
+      "geometry_file_format": "glb",
+      "mesh_mode": "Raw",
+      "tier": "Gen-2.5-Medium",
+      "quality_override": 36000
+    },
+    "source_sha256": "66ec1d0ef0e3794e21889cc32a66bfe94a59c4870d7a912e73bd8f853ddf0dca",
+    "geometry_sha256": "6660a3aca353590531085fda61da3cd9a4b9a89a0a9dff80f51b872a60cb345b",
+    "path": "game/assets/models/FW_fish_crucian.glb",
+    "sha256": "ea5cd690d5cdd4ab507e81d3062db562c2af71995752eb6e3d3f68127c5eb879",
+    "texture": [
+      1024,
+      1024
+    ],
+    "texture_sha256": "7cb174d28ab379755ff6a2c01e6e64769ab04e479b32bb3320bf7647752871d7",
+    "triangles": 36000
+  },
+  {
+    "key": "fish_carp",
+    "source": "https://hyper3d.ai/workspace/rodin/a0bc8d60-8684-4a23-a487-113d37102258",
+    "generation_id": "a0bc8d60-8684-4a23-a487-113d37102258",
+    "params": {
+      "prompt": "One whole living orange river carp, long substantial tapered body, persimmon ochre back, vermilion paired fins, pale warm buttery belly, a few cream patches, deep forked orange caudal fin and two tiny whiskers at the lips, golden iris, overlapping scales delicately outlined. Body held completely straight on horizontal longitudinal axis, swimming in midwater, symmetrical fins, single intact natural tail, mouth closed. No bent pose. One isolated complete animal for a high-quality pastoral anime game, believable anatomy and lovingly hand-painted textures, soft painted color gradients and fine markings, clean clear silhouette, stylized naturalism. No ground, no pedestal, no other subjects, no vegetation, no water, no equipment, no accessories, no letters, no screen elements, no cartoons outlined on a flat card.",
+      "geometry_file_format": "glb",
+      "mesh_mode": "Raw",
+      "tier": "Gen-2.5-Medium",
+      "quality_override": 36000
+    },
+    "source_sha256": "126ae811327b601e23213deeaf6a80d5c4f2c55eb073060daac03853168998c1",
+    "geometry_sha256": "b08bc228480311355fa1b08ef458d97b82efe4f146148eee5eb567876c129b07",
+    "path": "game/assets/models/FW_fish_carp.glb",
+    "sha256": "eb719b305df593d3256a7cc0f40ede5f188e699f752308ccd63835f341a3933b",
+    "texture": [
+      1024,
+      1024
+    ],
+    "texture_sha256": "d54bea59f357d017350225e22a32cee2563aace5e6dd22397c5492a36fc336b6",
+    "triangles": 36000
+  },
+  {
+    "key": "fish_tilapia",
+    "source": "https://hyper3d.ai/workspace/rodin/095f2bb1-aa33-4cbb-8a62-84e3781699b8",
+    "generation_id": "095f2bb1-aa33-4cbb-8a62-84e3781699b8",
+    "params": {
+      "prompt": "One whole living Nile tilapia, stout green turquoise-blue ovoid fish, muted dark teal vertical stripes, glints of seafoam silver on the scales, warm golden eye, raised distinctive spiny dorsal fin, striped rounded tail with a rust edge and pale gills. Body held completely straight on horizontal longitudinal axis, swimming in midwater, symmetrical fins, single intact natural tail, mouth closed. No bent pose. One isolated complete animal for a high-quality pastoral anime game, believable anatomy and lovingly hand-painted textures, soft painted color gradients and fine markings, clean clear silhouette, stylized naturalism. No ground, no pedestal, no other subjects, no vegetation, no water, no equipment, no accessories, no letters, no screen elements, no cartoons outlined on a flat card.",
+      "geometry_file_format": "glb",
+      "mesh_mode": "Raw",
+      "tier": "Gen-2.5-Medium",
+      "quality_override": 36000
+    },
+    "source_sha256": "6c172c8e7f9475d8429114d7a079ded7465602051439e057a174795454deced6",
+    "geometry_sha256": "822ef6ff274c69c881c05364c10de0da9bb76044151f737facf426c8d58fc1be",
+    "path": "game/assets/models/FW_fish_tilapia.glb",
+    "sha256": "91f21a3924c322edaeeb295a04831fe0772184515f7aacafbc6d5de26d106b18",
+    "texture": [
+      1024,
+      1024
+    ],
+    "texture_sha256": "882f277269b1edacea249949959376a824069f00b52df39d9d5dda6313c54ac3",
+    "triangles": 36000
+  },
+  {
+    "key": "fish_lotus",
+    "source": "https://hyper3d.ai/workspace/rodin/61fc78ff-4908-4e85-9f14-679cbaedf306",
+    "generation_id": "61fc78ff-4908-4e85-9f14-679cbaedf306",
+    "params": {
+      "prompt": "One whole vibrant golden crucian carp, buttery golden yellow overlapping scales, saffron spine and dorsal fin, soft ivory underside, ruby orange tail tips, almond-gold outlined black eyes, high oval body and a single elegant forked tail. Ordinary healthy realistic proportions, not fancy goldfish. Body held completely straight on horizontal longitudinal axis, swimming in midwater, symmetrical fins, single intact natural tail, mouth closed. No bent pose. One isolated complete animal for a high-quality pastoral anime game, believable anatomy and lovingly hand-painted textures, soft painted color gradients and fine markings, clean clear silhouette, stylized naturalism. No ground, no pedestal, no other subjects, no vegetation, no water, no equipment, no accessories, no letters, no screen elements, no cartoons outlined on a flat card.",
+      "geometry_file_format": "glb",
+      "mesh_mode": "Raw",
+      "tier": "Gen-2.5-Medium",
+      "quality_override": 36000
+    },
+    "source_sha256": "dd8157f9ab1e13b97f8aa8847bf8e614309e493433bb62cdd48006a8c992a40d",
+    "geometry_sha256": "49dd9a42ac5e56edece2d585e030b137b72f881ef99dd6b12773cf3cf8d654f1",
+    "path": "game/assets/models/FW_fish_lotus.glb",
+    "sha256": "acd89bd159bf744a3588b807c6ec854c9e6493377304a1e01c0770ffb46c78dc",
+    "texture": [
+      1024,
+      1024
+    ],
+    "texture_sha256": "bdd20edaa773a97f556ac353f20982a6a29d6b2602896fb0ca967abb3938cbe7",
+    "triangles": 36000
+  },
+  {
+    "key": "fish_loach",
+    "source": "https://hyper3d.ai/workspace/rodin/aa2dcc93-cb7f-473d-a829-f7cabf9f8bdf",
+    "generation_id": "aa2dcc93-cb7f-473d-a829-f7cabf9f8bdf",
+    "params": {
+      "prompt": "One whole lively golden weather loach with long slender cylindrical body, blunt happy nose and short barbels, a pair of small bright black eyes high on head, golden ochre with dark cocoa mottling in two dotted stripes along flanks, lighter butter-cream belly, low dorsal fin, rounded fan tail. Body held completely straight on horizontal longitudinal axis, swimming in midwater, symmetrical fins, single intact natural tail, mouth closed. No bent pose. One isolated complete animal for a high-quality pastoral anime game, believable anatomy and lovingly hand-painted textures, soft painted color gradients and fine markings, clean clear silhouette, stylized naturalism. No ground, no pedestal, no other subjects, no vegetation, no water, no equipment, no accessories, no letters, no screen elements, no cartoons outlined on a flat card.",
+      "geometry_file_format": "glb",
+      "mesh_mode": "Raw",
+      "tier": "Gen-2.5-Medium",
+      "quality_override": 36000
+    },
+    "source_sha256": "c7de263fecc5b8c54b88f714944bf86999473a51fe6eda19dce6e0e9acf97dd4",
+    "geometry_sha256": "630a0ec86be1395c7b14129ca5ad81e2ea6447262e423a3d2e892fe13ce6e6ee",
+    "path": "game/assets/models/FW_fish_loach.glb",
+    "sha256": "a6474f6cddf1ede4a35f615d468e3ab3c3aff8e71cf5c6790f88e3717990558a",
+    "texture": [
+      1024,
+      1024
+    ],
+    "texture_sha256": "16b9f1cc7d7aaba7ae4b1d1690a5eb22940795c4337bfbf6c57702851dcd2ead",
+    "triangles": 36000
+  },
+  {
+    "key": "pond_shrimp",
+    "source": "https://hyper3d.ai/workspace/rodin/a2e29efe-6767-4e77-adcf-828341d4f27d",
+    "generation_id": "a2e29efe-6767-4e77-adcf-828341d4f27d",
+    "params": {
+      "prompt": "One live colourful freshwater river prawn, warm coral orange banded articulated chitin, segmented slim curved abdomen, visible golden ivory and russet bands, shiny black bead eyes, short intact rostrum and short swept-back antennae, paired small folded swimming legs close underneath, broad fan-shaped tail. Entire intact shrimp. Body held completely straight on horizontal longitudinal axis, swimming in midwater, symmetrical fins, single intact natural tail, mouth closed. No bent pose. One isolated complete animal for a high-quality pastoral anime game, believable anatomy and lovingly hand-painted textures, soft painted color gradients and fine markings, clean clear silhouette, stylized naturalism. No ground, no pedestal, no other subjects, no vegetation, no water, no equipment, no accessories, no letters, no screen elements, no cartoons outlined on a flat card.",
+      "geometry_file_format": "glb",
+      "mesh_mode": "Raw",
+      "tier": "Gen-2.5-Medium",
+      "quality_override": 36000
+    },
+    "source_sha256": "a54de53ec809fae9fe6fc69378fb7ef0dd4c6c08b140495aa6e6100ec6be786e",
+    "geometry_sha256": "ecfb123a4953e8c75000c500725a562275029cf72c32ca05783af1a093600a1f",
+    "path": "game/assets/models/FW_pond_shrimp.glb",
+    "sha256": "c14dff112bd97335cc1e42e28cf599cc60e5f4d717161a3264cae1e02f291322",
+    "texture": [
+      1024,
+      1024
+    ],
+    "texture_sha256": "3bc988571721ae780695097a1dbaa985c9b3be1188ff41dbf71f0ed7dcc05c38",
+    "triangles": 36000
+  },
+  {
+    "key": "hen_nest",
+    "source": "https://hyper3d.ai/workspace/rodin/87b9e6ad-8613-4268-ba88-c62ff67c05ec",
+    "generation_id": "87b9e6ad-8613-4268-ba88-c62ff67c05ec",
+    "params": {
+      "prompt": "A single low round handwoven golden rattan poultry nest with thick continuous rim, shallow basket with neat plaited straw and exactly ONE small pale cream egg resting nestled in the center hollow. Side height one third the diameter, flat base. Warm honey and amber bamboo with intricate alternate weave and fine straw fibres. No handle, no hen. One single self-contained three-dimensional artisanal object for a high-quality pastoral anime game, authentic construction and lovingly hand-painted textures, soft painted color gradients and fine markings, clean clear silhouette, stylized naturalism. No ground, no pedestal, no other subjects, no vegetation, no water, no equipment, no accessories, no letters, no screen elements, no cartoons outlined on a flat card.",
+      "geometry_file_format": "glb",
+      "mesh_mode": "Raw",
+      "tier": "Gen-2.5-Medium",
+      "quality_override": 36000
+    },
+    "source_sha256": "0fccb73af4644a60dbc5c27b819814c09b592b6fce67d98a54cd4c2cbd498e53",
+    "geometry_sha256": "3ec40632f74a3bd7c601f4dba23afa1126dd11a001ea3c9ec51aef67ccd40f49",
+    "path": "game/assets/models/FW_hen_nest.glb",
+    "sha256": "9dde4a9d44658a401e1c82a7fab09d1ece2740ce9739e01b41133fa8d79b1451",
+    "texture": [
+      1024,
+      1024
+    ],
+    "texture_sha256": "d3da3415af0915e8a3fc6d2d6dda3b278519fc48e6b0e395df2d2712503c4f17",
+    "triangles": 36000
+  },
+  {
+    "key": "compost",
+    "source": "https://hyper3d.ai/workspace/rodin/e3b864d9-6808-4d33-a3ab-6c78817991f1",
+    "generation_id": "e3b864d9-6808-4d33-a3ab-6c78817991f1",
+    "params": {
+      "prompt": "A single rustic small square open-topped garden compost crate made of three horizontal rows of rough red cedar slats, dovetailed corners, square corner stakes, dark interior, hand-bound little hemp twine details and small bronze nail heads. Height two thirds of width. Empty, no lid, no plants, no soil or straw, closed bottom, sits on ground. Compact cube silhouette. One single self-contained three-dimensional artisanal object for a high-quality pastoral anime game, authentic construction and lovingly hand-painted textures, soft painted color gradients and fine markings, clean clear silhouette, stylized naturalism. No ground, no pedestal, no other subjects, no vegetation, no water, no equipment, no accessories, no letters, no screen elements, no cartoons outlined on a flat card.",
+      "geometry_file_format": "glb",
+      "mesh_mode": "Raw",
+      "tier": "Gen-2.5-Medium",
+      "quality_override": 36000
+    },
+    "source_sha256": "a1b1d1b6147f1a629e0990bf8d12830a88f57467d6689a51136ffefcaa1cfbba",
+    "geometry_sha256": "33b1b2d44277cc872f6d640fa79c5cfbb11484214acd3978c711846338baabcc",
+    "path": "game/assets/models/FW_compost.glb",
+    "sha256": "2e72a620c6c7057b5332f0736eb11e8af6eef937a280f2bc6b8b2fc43a1a56b0",
+    "texture": [
+      1024,
+      1024
+    ],
+    "texture_sha256": "7a63bdaa1d1ca53977d60a8b1e46191bae87101bd059f845ace9438383906e59",
+    "triangles": 69508
+  },
+  {
+    "key": "feed_basin",
+    "source": "https://hyper3d.ai/workspace/rodin/29be7f92-5a4a-4eb3-85b2-afb6ff113839",
+    "generation_id": "29be7f92-5a4a-4eb3-85b2-afb6ff113839",
+    "params": {
+      "prompt": "A single short broad open round ceramic feeding bowl, circular rim, empty hollow interior, made by a Yunnan potter out of russet red clay, muted dark indigo glazed interior, raised rolled lip, a thin cream hand-painted geometric woven diamond border around the outer wall, simple flat sturdy base. Diameter three times the height. Perfectly round. No contents. No handles, no stand. One single self-contained three-dimensional artisanal object for a high-quality pastoral anime game, authentic construction and lovingly hand-painted textures, soft painted color gradients and fine markings, clean clear silhouette, stylized naturalism. No ground, no pedestal, no other subjects, no vegetation, no water, no equipment, no accessories, no letters, no screen elements, no cartoons outlined on a flat card.",
+      "geometry_file_format": "glb",
+      "mesh_mode": "Raw",
+      "tier": "Gen-2.5-Medium",
+      "quality_override": 36000
+    },
+    "source_sha256": "d1aa9553bc94fd339716efdbdf4d3cb9556e276dfe2ef9d276f555a202dfba09",
+    "geometry_sha256": "d28553f97017cb23e95f5af6aea1a71c243e6c9966ab774b3bb351a839a76233",
+    "path": "game/assets/models/FW_feed_basin.glb",
+    "sha256": "5d77a643bbe4fdf2303b59c44eda3187300481b9a9e836626a4ad917d534e6a7",
+    "texture": [
+      1024,
+      1024
+    ],
+    "texture_sha256": "a4496fcb6a5c97f37ec2da93e11555865c53f24af0fead4980e020cb1c1230bb",
+    "triangles": 36000
+  },
+  {
+    "key": "net_float",
+    "source": "https://hyper3d.ai/workspace/rodin/c643f033-d3c1-4322-8296-afa836ed859e",
+    "generation_id": "c643f033-d3c1-4322-8296-afa836ed859e",
+    "params": {
+      "prompt": "A single small vintage Chinese net float made of turned cork, in the shape of a stout egg, wider bottom end downward, upper half painted persimmon vermilion with two ivory stripes, lower portion natural textured cork, neat narrow band of wound hemp at the shoulder and a small closed brass eye on its very top. No trailing line, no hook. Vertical buoy, height 1.3 times width, stands upright. One single self-contained three-dimensional artisanal object for a high-quality pastoral anime game, authentic construction and lovingly hand-painted textures, soft painted color gradients and fine markings, clean clear silhouette, stylized naturalism. No ground, no pedestal, no other subjects, no vegetation, no water, no equipment, no accessories, no letters, no screen elements, no cartoons outlined on a flat card.",
+      "geometry_file_format": "glb",
+      "mesh_mode": "Raw",
+      "tier": "Gen-2.5-Medium",
+      "quality_override": 36000
+    },
+    "source_sha256": "4c8fef6678a5297efb38add72aeb81b59e292ac3d45e67dd7ea80d8d9a0d440b",
+    "geometry_sha256": "790491d790dc895eaac6dbd2861c1d5173890c923ea63c841622f787ffa2db10",
+    "path": "game/assets/models/FW_net_float.glb",
+    "sha256": "dbb2fd4b7e326a2cd6164012bda3546b81e7462ee5bd505c9b828ff4412e86d9",
+    "texture": [
+      1024,
+      1024
+    ],
+    "texture_sha256": "22dd343c85d669a11de93a2393b840462256526cbc6b1b09278aa06b640e32cf",
+    "triangles": 36000
+  }
+]

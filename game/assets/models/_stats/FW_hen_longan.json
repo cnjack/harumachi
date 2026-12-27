@@ -1,0 +1,16 @@
+{
+  "id": "FW_hen_longan",
+  "src": "raw/fourways/exports/FW_hen_longan.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 52000,
+  "sha256": "9494a4188f8d3c5947e4bac685358fee93a8d93042be873a74117343df97c0da",
+  "bytes": 2847372,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    1.3677,
+    1.9034,
+    1.6308
+  ]
+}

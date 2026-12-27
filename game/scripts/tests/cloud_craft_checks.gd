@@ -4,10 +4,17 @@ static func verify(t: Node) -> void:
 	var world: WorldBuilder=t.main.world
 	var hill: Mountain=world.mountain
 	check_trail_contact(t,world,hill)
+	check_wayfinding(t,world)
 	var signs:=0
 	var lane: Array=[]
 	var loose: Array=[]
-	var outside:=false
+	var outside:=true
+	for step in 17:
+		var x:=17.6+step*.26
+		var hit:=world.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(Vector3(x,.7,-6.5),Vector3(x,.7,-1.9),WorldBuilder.L_SOLID|WorldBuilder.L_BLOCK))
+		if not hit.is_empty():outside=false
+	for post: Node3D in hill.find_children("WayfinderFoot_*","StaticBody3D",true,false):
+		if post.global_position.distance_to(Vector3(16.48,.57,-6.04))<1.5:outside=false
 	var bad: Array=[]
 	var temple: Dictionary={}
 	var overlap: Array=[]
@@ -30,13 +37,6 @@ static func verify(t: Node) -> void:
 			var foot:=item.get_node_or_null(item.get_meta("foot",NodePath())) as StaticBody3D
 			if not foot or foot.collision_layer!=WorldBuilder.L_BLOCK or not ink_supported(face,meshes[0]):
 				loose.append(face.text)
-			if face.text.begins_with("云岭山路"):
-				var clear:=true
-				for step in 17:
-					var x:=17.6+step*.26
-					var hit:=world.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(Vector3(x,.7,-6.5),Vector3(x,.7,-1.9),WorldBuilder.L_SOLID|WorldBuilder.L_BLOCK))
-					if not hit.is_empty():clear=false
-				outside=clear and bounds.end.x<17.43 and bounds.end.z< -5.73 and bounds.size.x<=1.1 and bounds.size.y<=1.23
 			if bounds.size.x>1.52 or bounds.size.y>1.42:lane.append(face.text)
 			for wall: Node3D in walls:
 				var shape:=wall.find_child("WallCollision",true,false) as CollisionShape3D
@@ -55,10 +55,10 @@ static func verify(t: Node) -> void:
 			var pos:=item.global_position
 			var hit:=hill.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(pos+Vector3.UP*.14,pos-Vector3.UP*.14,WorldBuilder.L_GROUND))
 			if hit.is_empty() or absf(hit.position.y-pos.y)>.021:feet.append(item.name)
-	t.check("MOUNTAIN","thirteen readable carved route signs",signs==13 and bad.is_empty(),str([signs,bad]))
-	t.check("MOUNTAIN","measured clearance between all route signs and courtyard walls",signs==13 and walls.size()==35 and overlap.is_empty(),str([walls.size(),overlap]))
-	t.check("MOUNTAIN","compact signs and a clear full-width south lane",signs==13 and outside and lane.is_empty(),str([outside,lane]))
-	t.check("MOUNTAIN","all lettering follows its stone, blackboard or timber face within 5 mm",signs==13 and loose.is_empty(),str(loose))
+	t.check("MOUNTAIN","eight readable trail sign fronts",signs==8 and bad.is_empty(),str([signs,bad]))
+	t.check("MOUNTAIN","measured clearance between all route signs and courtyard walls",signs==8 and walls.size()==35 and overlap.is_empty(),str([walls.size(),overlap]))
+	t.check("MOUNTAIN","compact signs and a clear full-width south lane",signs==8 and outside and lane.is_empty(),str([outside,lane]))
+	t.check("MOUNTAIN","all lettering follows its stone, blackboard or timber face within 5 mm",signs==8 and loose.is_empty(),str(loose))
 	t.check("MOUNTAIN","grill, three bowls and condiments rest on the cart counter",stall_parts==5,str(stall_parts))
 	var modules:=0
 	for wall: Node3D in walls:
@@ -144,7 +144,7 @@ static func check_trail_contact(t: Node,world: WorldBuilder,hill: Mountain) -> v
 				gaps.append([(item.get_node("RouteText") as Label3D).text,gap,depth,samples])
 		else:
 			buckets.append([gap,depth,samples])
-	t.check("MOUNTAIN","all signpost feet meet the slope across the downhill edge",count==13 and gaps.is_empty(),str([count,gaps]))
+	t.check("MOUNTAIN","all signpost feet meet the slope across the downhill edge",count==8 and gaps.is_empty(),str([count,gaps]))
 	var level: bool=buckets.size()==1 and buckets[0][2]>=12 and buckets[0][0]<=.008 and buckets[0][1]>=-.012
 	t.check("MOUNTAIN","collection pail rests level across its whole rim",level,str(buckets))
 
@@ -164,3 +164,55 @@ static func ink_supported(label: Label3D, part: MeshInstance3D) -> bool:
 			if point!=null:closest=maxf(closest,point.z)
 		if closest< -.005 or closest> -.0005:return false
 	return true
+
+
+# Inspect every physical post, including boards below forest / orchard subtrees.
+static func check_wayfinding(t: Node, world: WorldBuilder) -> void:
+	var mouth:=world.get_node("R09") as Node3D
+	var targets: Array=[]
+	var places: Array[Vector3]=[]
+	var crowded: Array=[]
+	var loose: Array=[]
+	var panels:=0
+	var returns:=0
+	var pass_sight:=false
+	var floating: Array=[]
+	for word: Label3D in world.find_children("*","Label3D",true,false):
+		if word.billboard!=BaseMaterial3D.BILLBOARD_DISABLED and word.text in ["河边农园 →","← 回榕湾"]:
+			floating.append(word.text)
+		if word.name!=&"RouteText":continue
+		var panel:=word.get_parent() as Node3D
+		places.append(panel.global_position)
+		var p:=panel.global_position
+		if word.text=="云岭山道":
+			# The back of the stone used to face the end of the wall.
+			var rear_face:=panel.get_node_or_null("ReturnInk") as Label3D
+			pass_sight=rear_face!=null and rear_face.text=="回榕湾寨"
+			if pass_sight:
+				for face: Label3D in [word,rear_face]:
+					var eye:=Vector3(18.2,1.68,82.) if face==word else Vector3(17.65,2.13,88.)
+					for edge: float in [-.23,.0,.23]:
+						var end:=face.to_global(Vector3(edge,0,0))
+						var query:=PhysicsRayQueryParameters3D.create(eye,end,WorldBuilder.L_SOLID|WorldBuilder.L_BLOCK)
+						query.exclude=[(panel.get_node(panel.get_meta("foot")) as StaticBody3D).get_rid()]
+						if not world.get_world_3d().direct_space_state.intersect_ray(query).is_empty():pass_sight=false
+		if p.distance_to(Vector3(19.7,0,-6.35))<5.:crowded.append(word.text)
+		if absf(p.z+31.)<5. and minf(absf(p.x+44.),absf(p.x-19.7))<4.:panels+=1
+		if word.text in ["橡胶林  →","↑ 山口  ·  烧烤","茶坪  ·  寺院  ↑"]:crowded.append(word.text)
+		for rear: Label3D in panel.find_children("ReturnInk*","Label3D",false,false):
+			returns+=1
+			var parts:=WorldBuilder.find_meshes(panel)
+			if rear.global_basis.z.normalized().dot(word.global_basis.z.normalized())>-.999 or parts.size()!=1 or not ink_supported(rear,parts[0]):
+				loose.append(rear.text)
+	for a: Node3D in mouth.find_children("Arrow_*","Node3D",true,false):
+		targets.append(a.get_meta("engraved_text",""))
+	var pair:=mouth.find_child("Arrow_1",true,false) as MeshInstance3D
+	var fourth:=mouth.find_child("Arrow_3",true,false) as MeshInstance3D
+	for i in places.size():
+		for j in i:
+			if places[i].distance_to(places[j])<5.75:crowded.append([places[i],places[j]])
+	t.check("MOUNTAIN","wall end never hides either side of the pass stone",pass_sight)
+	t.check("MOUNTAIN","one post at south lane, four destinations including mountain",targets==["老街","住宅支巷","河边农园","云岭山路"],str(targets))
+	t.check("MOUNTAIN","new arrow reuses the Rodin board and points into the lane",fourth!=null and pair!=null and fourth.mesh==pair.mesh and (fourth.global_basis.x.normalized().dot(Vector3.BACK)>.99) and fourth.get_active_material(0)!=pair.get_active_material(0))
+	t.check("MOUNTAIN","no duplicate floating or neighbouring signs on the village and mountain paths",crowded.is_empty() and floating.is_empty() and places.size()==21,str([crowded,floating,places.size()]))
+	t.check("MOUNTAIN","one two-sided post on each north road, one return on the pass stone, all faces flush",panels==2 and returns==5 and loose.is_empty(),str([panels,returns,loose]))

@@ -57,7 +57,15 @@ static func engrave(root: Node3D,text: String,rect: Vector4,two_sided: bool=fals
 static func directions(root: Node3D,captions: Array[String]) -> void:
  var post:=root.find_child("Post",true,false) as Node3D
  if post:post.set_meta("modular_source","MS01_signpost")
- for index: int in mini(3,captions.size()):
+ # The residential and mountain routes share the initial turn down the residential lane.
+ # Instance the existing Hyper3D board on the same upright, with separate ink.
+ if captions.size()==4 and not root.find_child("Arrow_3",true,false):
+  var lane:=root.find_child("Arrow_1",true,false) as MeshInstance3D
+  var lower:=lane.duplicate(0) as MeshInstance3D
+  lower.name="Arrow_3"
+  lower.position.y-=.808
+  lane.get_parent().add_child(lower)
+ for index: int in captions.size():
   var arrow:=root.find_child("Arrow_%d"%index,true,false) as MeshInstance3D
   if not arrow:continue
   var text:=captions[index]
@@ -80,7 +88,7 @@ static func directions(root: Node3D,captions: Array[String]) -> void:
   arrow.set_meta("engraving_rect",rear)
   arrow.set_meta("engraving_two_sided",true)
   arrow.set_meta("engraved_surfaces",1)
- root.set_meta("supported_direction_count",mini(3,captions.size()))
+ root.set_meta("supported_direction_count",captions.size())
  root.set_meta("modular_signpost",true)
 
 static func cubbies(room: InteriorBuilder,parent: Node3D,label: String,at: Vector3,width: float,height: float,columns: int,rows: int,filled: bool=true) -> void:

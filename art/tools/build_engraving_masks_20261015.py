@@ -4,7 +4,7 @@ import hashlib,json
 from PIL import Image,ImageDraw,ImageFont
 ROOT=Path(__file__).resolve().parents[2];OUT=ROOT/'game/assets/textures/engraving';OUT.mkdir(parents=True,exist_ok=True)
 FONT=ROOT/'game/assets/fonts/LXGWWenKai-Medium.ttf'
-TEXTS=['榕湾','老街','住宅支巷','河边农园','公交站','菜地 · 温室','回榕湾','河边 · 木桥','镜波湖','沿河步道','钓鱼 · 木桥','榕湾 河边菜园','榕湾 小集市','小份试作','点心','现烤','米粮','茶和调料']
+TEXTS=['榕湾','老街','住宅支巷','河边农园','云岭山路','公交站','菜地 · 温室','回榕湾','河边 · 木桥','镜波湖','沿河步道','钓鱼 · 木桥','榕湾 河边菜园','榕湾 小集市','小份试作','点心','现烤','米粮','茶和调料']
 rows=[]
 for text in TEXTS:
  key=hashlib.md5(text.encode()).hexdigest();im=Image.new('L',(1024,256),0);draw=ImageDraw.Draw(im)

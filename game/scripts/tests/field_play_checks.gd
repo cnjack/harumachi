@@ -29,15 +29,7 @@ func run(runner: Node,controls: RefCounted) -> void:
 	g.weather="sunny"
 	g.bag_cap=32
 	await t.frames(4)
-	await _map()
-	await _beds()
-	await _cast()
-	await _aquaculture()
-	await _coop()
-	await _kitchen()
-	await _orders()
-	await _paddy()
-	await _planning()
+	await _scenarios()
 	check("all illustrated pages stay inside the viewport",clipped.is_empty(),clipped)
 	check("all actions are wired to live, enabled controls",missing.is_empty(),missing)
 	if main.ui.modal!="":main.ui.close_modal()
@@ -58,6 +50,17 @@ func run(runner: Node,controls: RefCounted) -> void:
 	main.rig.collide=prior[14]
 	main.rig.snap()
 	await t.frames(5)
+
+func _scenarios() -> void:
+	await _map()
+	await _beds()
+	await _cast()
+	await _aquaculture()
+	await _coop()
+	await _kitchen()
+	await _orders()
+	await _paddy()
+	await _planning()
 
 func _press(id: String) -> bool:
 	var player: Player=main.player

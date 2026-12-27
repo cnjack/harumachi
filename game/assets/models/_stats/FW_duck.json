@@ -1,0 +1,16 @@
+{
+  "id": "FW_duck",
+  "src": "raw/fourways/exports/FW_duck.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 52000,
+  "sha256": "632d4e1eb40905d16fecb56109050be7b749ea19f02f4a48c80c647e9cc9e8be",
+  "bytes": 2421788,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    1.2741,
+    1.8995,
+    1.6927
+  ]
+}

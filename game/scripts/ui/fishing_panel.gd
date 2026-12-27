@@ -27,6 +27,8 @@ var aim: Button
 var options: Array[Button]=[]
 var hint: Label
 var challenge: Label
+var derby: Button
+var chart: SchoolChart
 
 func setup(spot_id: String,view: FishingView) -> void:
 	session=FishingSession.new(spot_id);scene_view=view
@@ -43,11 +45,18 @@ func setup(spot_id: String,view: FishingView) -> void:
 	var body := VBoxContainer.new();body.add_theme_constant_override("separation",8);card.add_child(body)
 	var header := HBoxContainer.new();body.add_child(header)
 	state_label=UITheme.label(str(LakesideLayout.spot(spot_id).name),25);state_label.size_flags_horizontal=Control.SIZE_EXPAND_FILL;header.add_child(state_label)
+	header.add_theme_constant_override("separation",10)
+	derby=_button(header,"Derby","三竿赛  V",_derby)
+	derby.size_flags_horizontal=Control.SIZE_SHRINK_END
+	derby.custom_minimum_size.x=179
+	derby.tooltip_text="每天每处三竿，按落点、跟线和鱼的大小计分。当天首次达到 150 分，得一张饵券。"
 	var leave:=UIKitComponents.button("收竿   Esc",finish,"secondary",true)
 	leave.custom_minimum_size.x=154
 	leave.focus_mode=Control.FOCUS_NONE
 	header.add_child(leave)
 
+	chart=SchoolChart.new()
+	body.add_child(chart)
 	track=FishingTrack.new();track.session=session;track.custom_minimum_size=Vector2(580,70);body.add_child(track)
 	row = HBoxContainer.new();row.add_theme_constant_override("separation",12);body.add_child(row)
 	_result_icon=UITheme.icon("fish_ayu",64);_result_icon.visible=false;row.add_child(_result_icon)
@@ -131,6 +140,10 @@ func _aim() -> void:
 	session.toggle_aim()
 	_options()
 
+func _derby() -> void:
+	session.toggle_derby()
+	_options()
+
 func _assign(net: bool) -> void:
 	var receipt:=session.assign(net)
 	_options()
@@ -139,22 +152,37 @@ func _assign(net: bool) -> void:
 
 func _options() -> void:
 	var idle:=session.between_casts()
-	var aiming:=session.aiming
+	var contest:=session.derby!=null
+	var aiming:=session.aiming or contest
+	var tries:=FishDerby.entries(session.spot).size()
+	derby.visible=idle and not session.aiming
+	derby.disabled=tries>=FishDerby.LIMIT
+	derby.text="取消参赛  V" if contest else ("今日 %d 分"%FishDerby.total(session.spot) if derby.disabled else "三竿赛 %d/3  V"%tries)
+	chart.show_day(session.derby)
 	var caught:=session.state==FishingSession.State.LANDED
-	track.visible=session.state==FishingSession.State.REEL or aiming
+	track.visible=session.state==FishingSession.State.REEL or session.aiming
 	bars.visible=session.state==FishingSession.State.REEL
 	gear.visible=idle and not aiming
 	style.visible=gear.visible
-	aim.visible=idle
+	aim.visible=idle and not contest
 	hint.visible=gear.visible
 	landed.visible=caught and not session.assigned and not aiming
 	_result_icon.visible=caught and not aiming
 	row.visible=not aiming and session.state!=FishingSession.State.READY
 	status_label.visible=row.visible
-	challenge.visible=gear.visible and WaterStamps.site()==session.spot
-	if idle:
+	challenge.visible=gear.visible and (WaterStamps.site()==session.spot or not session.scorecard.is_empty())
+	if contest:
+		challenge.visible=true
+		challenge.text="第 %d / 3 竿  ·  已得 %d 分  ·  %s %d 分钟  ·  抛出才计次"%[tries+1,FishDerby.total(session.spot),FieldTackle.METHODS[session.method],FieldTackle.COST[session.method]]
+		detail_label.text="金圈是鱼群 0.65 秒后的位置。点击金圈抛竿，或用方向键 / WASD 移动准星再按 E。偏了仍有鱼咬钩。"
+		action_button.text="抛向准星   E / 空格"
+		if session.cast_error!="":detail_label.text=session.cast_error
+	elif idle:
 		var method:=session.method
-		if challenge.visible:
+		if not session.scorecard.is_empty():
+			challenge.text=FishDerby.announcement(session.scorecard)
+			if session.result.get("stamp",false):challenge.text+="  ·  巡水已盖章"
+		elif challenge.visible:
 			if WaterStamps.done():
 				challenge.text="今日巡水已盖章　·　饵券 %d 张　·　收竿后按 G 在鱼讯页兑换"%WaterStamps.coupons()
 			else:
@@ -197,6 +225,7 @@ func _options() -> void:
 func _process(delta: float) -> void:
 	if session==null or _closed:return
 	session.step(delta,_held)
+	if session.derby:chart.queue_redraw()
 	scene_view.update_view(session,delta)
 	status_label.text=session.message
 	if session.state==FishingSession.State.REEL and session.saved_line:
@@ -221,6 +250,20 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		finish()
 		return
+	if session.derby:
+		if event is InputEventKey and session.derby.aim_key(event.keycode,event.pressed):
+			get_viewport().set_input_as_handled()
+			return
+		if event is InputEventMouseMotion and chart.get_global_rect().has_point(event.position):
+			session.derby.move_to(event.position-chart.global_position)
+		if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT:
+			if not event.pressed:_held=false
+			if chart.get_global_rect().has_point(event.position):
+				if event.pressed:
+					session.derby.move_to(event.position-chart.global_position)
+					_tap()
+				get_viewport().set_input_as_handled()
+			return
 	if event is InputEventKey:
 		if event.echo:return
 		if event.keycode==KEY_E or event.keycode==KEY_SPACE:
@@ -234,7 +277,9 @@ func _input(event: InputEvent) -> void:
 				if gear.visible:_bait(event.keycode-KEY_1)
 			KEY_C:
 				if style.visible:_method()
-			KEY_R:_aim()
+			KEY_R:
+				if aim.visible:_aim()
+			KEY_V:_derby()
 			KEY_F:
 				if landed.visible:_assign(false)
 			KEY_T:
@@ -247,6 +292,11 @@ func _input(event: InputEvent) -> void:
 		_held=event.pressed
 		if event.pressed:_tap()
 		get_viewport().set_input_as_handled()
+
+func _notification(what: int) -> void:
+	if what==NOTIFICATION_APPLICATION_FOCUS_OUT:
+		_held=false
+		if session and session.derby:session.derby.keys.clear()
 
 func finish() -> void:
 	if _closed:return

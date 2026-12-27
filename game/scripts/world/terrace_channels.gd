@@ -32,10 +32,11 @@ func build(world: WorldBuilder) -> void:
 		splashes.append(jet)
 		# Plant markers sit inside the raised frame, away from walking lanes.
 		var post:=bed+Vector3(.637,0,.609)
-		stick(post,post+Vector3.UP*.542,.041,"966634")
-		box(post+Vector3.UP*.462,Vector3(.541,.246,.048),"8a5936")
-		box(post+Vector3(0,.462,.027),Vector3(.502,.212,.013),"edc584")
-		var tag:=letters(self,"",post+Vector3(0,.464,.037),.00278,"4a301d")
+		var marker:=builder.spawn("RS_cedar",post-Vector3.UP*.004,0,0,self,.475)
+		marker.name="GardenMarker%d"%i
+		var tag:=letters(marker,"",Vector3(0,.914,.066),.0056,"fff0ca")
+		tag.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		tag.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 		tag.visibility_range_end=17.
 		labels.append(tag)
 		var cover:=Node3D.new()
@@ -84,7 +85,7 @@ func refresh() -> void:
 		var state:=g.plot_state(id)
 		var wet: bool=g.plots.get(id,{}).get("water",false)
 		labels[i].text="%d %s"%[i+1,"空" if crop=="" else ("收" if state=="ripe" else ("润" if wet else "干"))]
-		labels[i].modulate=Color("914219" if state=="ripe" else ("185456" if wet else "4a301d"))
+		labels[i].modulate=Color("ffdf72" if state=="ripe" else ("a5ffef" if wet else "fff0ca"))
 		flasks[i].visible=int(TerraceGarden.get_info(id).get("stored",0))>g.day
 		splashes[i].visible=i in flowing and wet and crop!="" and state!="ripe"
 	tank.visible=FieldOrders.installed("reservoir")

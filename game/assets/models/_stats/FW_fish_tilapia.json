@@ -1,0 +1,16 @@
+{
+  "id": "FW_fish_tilapia",
+  "src": "raw/fourways/exports/FW_fish_tilapia.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 36000,
+  "sha256": "91f21a3924c322edaeeb295a04831fe0772184515f7aacafbc6d5de26d106b18",
+  "bytes": 1939216,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    0.5879,
+    0.9174,
+    1.8997
+  ]
+}

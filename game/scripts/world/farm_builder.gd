@@ -451,17 +451,6 @@ func _landmarks() -> void:
 		add_child(l)
 		gate_lights.append(l)
 		lamp_lights.append(l)
-	var back := Label3D.new()
-	back.text = "← 回榕湾"
-	back.font_size = 72
-	back.pixel_size = 0.006
-	back.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	back.modulate = Color(1.0, 0.97, 0.88)
-	back.outline_size = 16
-	back.outline_modulate = Color(0.32, 0.2, 0.12, 0.9)
-	back.position = GATE_POS + Vector3(0, 3.9, 0)
-	back.name = "BackToTown"
-	add_child(back)
 	var sp := wb.spawn("P_signpost", Vector3(-22.6, 0, 1.9), 0.0, 2, self, 1.0)
 	if sp:
 		LakesideMaterials.decorate_bridge(sp)

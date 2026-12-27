@@ -1,0 +1,16 @@
+{
+  "id": "FW_fish_loach",
+  "src": "raw/fourways/exports/FW_fish_loach.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 36000,
+  "sha256": "a6474f6cddf1ede4a35f615d468e3ab3c3aff8e71cf5c6790f88e3717990558a",
+  "bytes": 1958292,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    0.4082,
+    0.5872,
+    1.896
+  ]
+}

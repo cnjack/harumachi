@@ -1,6 +1,9 @@
 shader_type spatial;
 render_mode cull_disabled, diffuse_toon, specular_disabled;
 uniform bool field = false;
+uniform sampler2D bed_depth : hint_depth_texture, repeat_disable, filter_nearest;
+uniform vec4 pens;
+uniform float bed_y = 0.0;
 varying vec2 water_xz;
 void vertex() {
 	water_xz = (MODEL_MATRIX * vec4(VERTEX, 1.)).xz;
@@ -25,4 +28,16 @@ void fragment() {
 	teal = mix(teal, vec3(.62, .87, .671), smoothstep(.949, 1., ring + roll * .012));
 	ALBEDO = teal;
 	EMISSION = teal * .146;
+	// Only the upper few centimetres of the nursery are clear. At the
+	// pond bed the original opaque colour hides the terrain underneath.
+	ALPHA = 1.0;
+	vec2 d = min(abs(p - pens.xy), abs(p - pens.zw));
+	if (!field && d.x < 1.43 && d.y < 1.22) {
+		float depth = textureLod(bed_depth, SCREEN_UV, 0.0).x;
+		vec3 ndc = vec3(SCREEN_UV * 2.0 - 1.0, mix(CLIP_SPACE_FAR, 1.0, depth));
+		vec4 hit = INV_PROJECTION_MATRIX * vec4(ndc, 1.0);
+		float world_y = (INV_VIEW_MATRIX * vec4(hit.xyz / hit.w, 1.0)).y;
+		float clear = smoothstep(bed_y + .005, bed_y + .045, world_y);
+		ALPHA -= clear * (.76 - crest * .18);
+	}
 }

@@ -69,6 +69,7 @@ static func can_rotate(pid: String, crop: String) -> bool:
 static func plant(pid: String, crop: String) -> void:
 	if pid not in BEDS:return
 	var row:=get_info(pid)
+	row.erase("pollen")
 	row.rotated=can_rotate(pid,crop)
 	row.border=false
 	store(pid,row)
@@ -76,7 +77,12 @@ static func plant(pid: String, crop: String) -> void:
 static func bonus(pid: String) -> int:
 	if pid not in BEDS:return 0
 	var row:=get_info(pid)
-	return int(row.get("rotated",false))+int(row.get("border",false))
+	return int(row.get("rotated",false))+int(row.get("border",false))+int(row.get("pollen")=="gold")
+
+static func save_packet(crop: String) -> void:
+	var tin: Dictionary=GameState.flags.get("seed_tin",{})
+	tin[crop]=int(tin.get(crop,0))+1
+	GameState.flags.seed_tin=tin
 
 static func collected(pid: String, crop: String) -> void:
 	if pid not in BEDS:return
@@ -84,6 +90,10 @@ static func collected(pid: String, crop: String) -> void:
 	FieldJournal.record("first_crop")
 	if row.get("border",false):FieldJournal.record("borders")
 	if row.get("rotated",false):FieldJournal.record("rotate")
+	if row.get("pollen")=="blue":
+		save_packet(crop)
+		FieldJournal.record("bee_seed")
+	row.erase("pollen")
 	row.previous=crop
 	row.border=false
 	row.rotated=false
@@ -155,9 +165,11 @@ static func work(pid: String, action: String, arg: String="") -> String:
 		"pick":
 			if state!="ripe":return "还没有成熟。"
 			var gain:=bonus(pid)
+			var kept: bool=get_info(pid).get("pollen")=="blue"
 			var got:=g.harvest(pid)
 			if got.is_empty():return "背包装不下，先留在畦里。"
-			msg="收获%s ×%d%s"%[g.item_name(got.item),got.n,"，其中搭种和轮作多收了 %d 份。"%gain if gain else "。"]
+			msg="收获%s ×%d%s"%[g.item_name(got.item),got.n,"（照料多收 %d 份）。"%gain if gain else "。"]
+			if kept:msg+="种匣里留下了一包种子。"
 		_:return ""
 	FieldJournal.cost(3)
 	return msg

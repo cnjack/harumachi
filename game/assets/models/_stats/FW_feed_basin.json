@@ -1,0 +1,16 @@
+{
+  "id": "FW_feed_basin",
+  "src": "raw/fourways/exports/FW_feed_basin.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 36000,
+  "sha256": "5d77a643bbe4fdf2303b59c44eda3187300481b9a9e836626a4ad917d534e6a7",
+  "bytes": 2208496,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    1.8834,
+    0.7362,
+    1.8988
+  ]
+}

@@ -29,7 +29,7 @@ static func done() -> bool:
 	return int(record_at(site()).get("day",-1))==GameState.day
 
 static func coupons() -> int:
-	return maxi(0,FieldJournal.progress("seals")-FieldJournal.progress("redeemed"))
+	return maxi(0,FieldJournal.progress("seals")+FieldJournal.progress("derby_coupons")-FieldJournal.progress("redeemed"))
 
 static func objective() -> String:
 	return "%s · %s"%[LakesideLayout.spot(site()).name,FieldTackle.METHODS[method()]]
@@ -47,7 +47,7 @@ static func stamp(cast: Dictionary, cm: float, skill: float) -> bool:
 	return true
 
 static func redeem(id: String) -> String:
-	if not COUPONS.has(id) or coupons()==0:return "先在轮到的钓点完成一竿挑战。"
+	if not COUPONS.has(id) or coupons()==0:return "先盖巡水印，或在三竿赛得到奖牌。"
 	var gift:={id:COUPONS[id]}
 	var why:=FieldJournal.block({},gift)
 	if why!="":return why

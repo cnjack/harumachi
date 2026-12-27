@@ -1,0 +1,16 @@
+{
+  "id": "FW_chick",
+  "src": "raw/fourways/exports/FW_chick.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 52000,
+  "sha256": "fad0195c6085fa5a11d43d159e36b254f556f335c6a86e03bc452ac3cafded4f",
+  "bytes": 3131004,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    1.3941,
+    1.905,
+    1.5817
+  ]
+}
