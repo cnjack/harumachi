@@ -165,6 +165,7 @@ static func path_lamp(world: WorldBuilder, lamp: Node3D) -> void:
 			if not cover or cover.resource_name != "Frosted core": continue
 			var core := cover.duplicate() as StandardMaterial3D
 			core.emission_enabled = true
+			core.emission_texture = core.albedo_texture
 			core.emission = Color("ffb557")
 			core.emission_energy_multiplier = 0.
 			cage.set_surface_override_material(i,core)
@@ -181,13 +182,14 @@ static func path_lamp(world: WorldBuilder, lamp: Node3D) -> void:
 static func street_prop(world: WorldBuilder, prop: Node3D, id: String) -> void:
 	if id == "RV_lamppost":
 		for direction in [-1,1]:
-			var pendant := world.spawn("RV_shade",Vector3(.434*direction,3.095,0),0,0,prop)
+			var pendant := world.spawn("RS_lantern",Vector3(.46*direction,2.72,0),0,0,prop)
 			if not pendant: continue
 			for mesh in WorldBuilder.find_meshes(pendant):
 				var cover := mesh.get_active_material(0) as StandardMaterial3D
 				if not cover: continue
 				var lamp := cover.duplicate() as StandardMaterial3D
 				lamp.emission_enabled = true
+				lamp.emission_texture = lamp.albedo_texture
 				lamp.emission = Color("ff9d41")
 				lamp.emission_energy_multiplier = 0.
 				mesh.set_surface_override_material(0,lamp)
@@ -196,7 +198,7 @@ static func street_prop(world: WorldBuilder, prop: Node3D, id: String) -> void:
 		for i in 3:
 			prop.add_child(ClearSignage.label(["可回收","厨余","其他"][i],Vector3((i-1)*.64,.584,.371),0,.097,Color("383326")))
 	else:
-		prop.add_child(ClearSignage.label("冰茶  ·  凉饮",Vector3(0,1.732,.425),0,.125,Color("ffeec1")))
+		prop.add_child(ClearSignage.label("冰茶  ·  凉饮",Vector3(0,1.99,.396),0,.086,Color("ffeec1")))
 
 # A single double-sided surface per span. Both ends are tied to the actual
 # poles so moving a light or the end of the street cannot leave a loose end.

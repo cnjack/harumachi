@@ -1,0 +1,16 @@
+{
+  "id": "RS_basin",
+  "src": "raw/roadside/exports/RS_basin.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 23300,
+  "sha256": "e8b3d09b5c57bebff1adcafb685f9b776ccdf14d5d6f7053623fee063a78589e",
+  "bytes": 2268624,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    1.2,
+    0.379,
+    0.62
+  ]
+}

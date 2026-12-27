@@ -4,7 +4,9 @@
 
 按 **M → 云岭山路**，点地名或右边的列表可以标记目的地。地图朝北，山顶在图的下方。从农园出发要先回寨。山口没有传送点，步行、跑步、存档、读档和拍照都沿用村里的操作。山上按 E 参加活动，按 Esc 或点右上角回到原地。
 
-[本次步行录像与模型来源](../../evidence/cloud_craft_20261227/index.html) · [下载实机视频](../../evidence/cloud_craft_20261227/cloud-trail.mp4)
+[巷口和沿路小物](ROADSIDE.md) · [最新步行录像与分章](../../evidence/roadside_20261227/index.html) · [近景选段](../../evidence/roadside_20261227/nearby.mp4)
+
+[上一版步行录像与模型来源](../../evidence/cloud_craft_20261227/index.html) · [下载实机视频](../../evidence/cloud_craft_20261227/cloud-trail.mp4)
 
 首版存档　[本机实景与试玩记录](../../evidence/rongwan_mountain_20261227/index.html) · [实机短片](../../evidence/rongwan_mountain_20261227/trail.mp4) · [离线三维图鉴](../../evidence/rongwan_mountain_20261227/models.html) · [素材与任务清单](../../art/manifests/models_mountain.json)
 
@@ -27,7 +29,7 @@
 - 乳白树液沿树干的割痕流向胶碗，这个动作取材于勐腊胶林。游戏只呈现已经备好的割线、导流片、陶碗与收取动作，时间、价格和每日次数都是游戏规则。[云南网《云南勐腊橡胶产业夯实群众致富路》](https://yn.yunnan.cn/system/2025/06/04/033502590.shtml)
 - 望天树与铁力木参考版纳植物园的树种资料。猴面包树、多肉和仙人掌放在标明引种的花园里。山林、观兽区和茶园按游玩距离压缩，不能据此推断真实村寨的物种分布。[中国科学院西双版纳热带植物园《部分珍贵树种已蔚然成林》](https://xtbg.cas.cn/2018/xwzx/ylxx/202210/t20221014_6527695.html) [望天树科普活动](https://xtbg.cas.cn/2022/kpjy01/kpbd_1/201801/t20180102_4925282.html)
 
-## 从村口走到供桌前 · 2026-12-27
+## 从村口走到供桌前 · 2026-12-27（上一版）
 
 [连续步行录像](../../evidence/cloud_craft_20261227/cloud-trail.mp4)有 30 个章节。林川从主街起步，经过烧烤摊、胶林和茶坪，从台阶走进殿内。用前进键和镜头朝向控制路线。起步后没有传送、切场景或跳过路程。24 处停步改用游戏内近景机位，收音关闭。可以在[实景页](../../evidence/cloud_craft_20261227/index.html)点选某一块牌子，查看正面、侧面和原件。播放器下方的「旋转近看」跟随章节切换，点选构件会暂停录像并打开对应的三维视图。
 

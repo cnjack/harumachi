@@ -1,0 +1,16 @@
+{
+  "id": "RS_mailbox",
+  "src": "raw/roadside/exports/RS_mailbox.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 70998,
+  "sha256": "9fbe7fd89ac316da853f6545721e5795812c3c3a2bc3aafd0f8aa4da0318d7df",
+  "bytes": 5780284,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1536,
+  "godot_size_m_xyz": [
+    0.54,
+    1.47,
+    0.5692
+  ]
+}

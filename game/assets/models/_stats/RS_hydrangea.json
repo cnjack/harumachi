@@ -1,0 +1,16 @@
+{
+  "id": "RS_hydrangea",
+  "src": "raw/roadside/exports/RS_hydrangea.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 28700,
+  "sha256": "3adda62cdd4b94040450d8bdb655dbdbf98bce181a398e645d4f97368ec50fbb",
+  "bytes": 5071464,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1536,
+  "godot_size_m_xyz": [
+    0.72,
+    0.75,
+    0.61
+  ]
+}

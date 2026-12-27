@@ -1,0 +1,16 @@
+{
+  "id": "RS_grassblade",
+  "src": "raw/roadside/exports/RS_grassblade.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 9920,
+  "sha256": "effa8f2c6fe65e017c87f9a229f1891557331af2c1109767b767791aa7a333ed",
+  "bytes": 1433800,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 768,
+  "godot_size_m_xyz": [
+    0.43,
+    0.42,
+    0.375
+  ]
+}

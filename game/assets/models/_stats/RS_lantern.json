@@ -1,0 +1,16 @@
+{
+  "id": "RS_lantern",
+  "src": "raw/roadside/exports/RS_lantern.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 19399,
+  "sha256": "30cd3463e02cb545da49b2dd0cf001adc32c464f96698c69dcae662914b0329b",
+  "bytes": 1827348,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    0.323,
+    0.72,
+    0.321
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "RS_silvergrass",
+  "src": "raw/roadside/exports/RS_silvergrass.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 14799,
+  "sha256": "4be5e3c5febe716dd090b3ff7053bc6bf6766483bdc976d8a924b760f4f99ca6",
+  "bytes": 2203952,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    0.63,
+    0.9,
+    0.314
+  ]
+}

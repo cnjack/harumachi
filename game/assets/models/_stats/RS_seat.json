@@ -1,0 +1,16 @@
+{
+  "id": "RS_seat",
+  "src": "raw/roadside/exports/RS_seat.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 23599,
+  "sha256": "5a38d745e7f07c6a53d14d2de1b765577045a01865bf345a16f13078ac1b5796",
+  "bytes": 1931908,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    0.55,
+    0.38,
+    0.51
+  ]
+}

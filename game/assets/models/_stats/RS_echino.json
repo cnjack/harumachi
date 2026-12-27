@@ -1,0 +1,16 @@
+{
+  "id": "RS_echino",
+  "src": "raw/roadside/exports/RS_echino.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 27900,
+  "sha256": "a3bd4cebd4917d9878412e73da26e9e07cdecbdff1d646378ec8837838ac7fd2",
+  "bytes": 3134788,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    0.5688,
+    0.51,
+    0.5526
+  ]
+}

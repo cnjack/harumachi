@@ -1,0 +1,16 @@
+{
+  "id": "RS_grass",
+  "src": "raw/roadside/exports/RS_grass.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 5869,
+  "sha256": "899700c22171b42018cae23c6bec4373945c71691a24eedac99c63d012cab191",
+  "bytes": 1700372,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 768,
+  "godot_size_m_xyz": [
+    0.345,
+    0.28,
+    0.32
+  ]
+}

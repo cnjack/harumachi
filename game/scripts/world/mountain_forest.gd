@@ -221,7 +221,7 @@ func _woods() -> void:
 func _garden() -> void:
 	_tree("baobab",9,97.6,.96)
 	_tree("plumeria",15.7,96.4,.99)
-	trail_sign("引种园",CloudTrail.at(15.95,101.5),113,1.16)
+	trail_sign("引种园",CloudTrail.at(15.95,101.5),113,.715,"menu")
 	var beds:=["echeveria","zebra","sedum","jade","barrel","opuntia"]
 	for row in 2:
 		for i in 6:

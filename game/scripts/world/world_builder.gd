@@ -100,14 +100,17 @@ static func model_scene(id: String) -> PackedScene:
 
 ## Instance a generated model. Returns null (and records it) when the GLB is not available yet.
 func spawn(id: String, pos: Vector3, yaw_deg: float, collide: int = 1, parent: Node = null, scale_f: float = 1.0) -> Node3D:
-	var ps := model_scene(id)
+	var origin: Vector3=parent.to_global(pos) if parent is Node3D and parent.is_inside_tree() else pos
+	var asset:=preload("res://scripts/world/roadside.gd").asset(id,origin)
+	var ps := model_scene(asset)
 	if ps == null:
-		if not stats.missing.has(id):
-			stats.missing.append(id)
+		if not stats.missing.has(asset):
+			stats.missing.append(asset)
 		return null
 	var n: Node3D = ps.instantiate()
 	n.name = id
 	n.set_meta("model_id", id)
+	if asset.begins_with("RS_"):n.set_meta("source_model",asset)
 	_spawn_order += 1
 	n.set_meta("spawn_order", _spawn_order)
 	n.set_meta("spawn_ms", Time.get_ticks_msec())
@@ -134,7 +137,7 @@ func spawn(id: String, pos: Vector3, yaw_deg: float, collide: int = 1, parent: N
 		TruckGlazing.apply(n)
 	if id == "T05_old_shade_tree":
 		preload("res://scripts/world/old_tree_lower_foliage.gd").attach(n)
-	if id.begins_with("RV_") or id.begins_with("MT_") or id.begins_with("CC_") or id in ["P_farm_gate", "P_signpost", "P_bridge", "P_yagura", "Y06_market_stage", "Y03_stilt_home", "Y04_postbox", "Y05_shelter", "H01", "H02", "H03", "S06", "S01", "S02", "S03", "S05", "S08", "M01_timber_machiya", "M03_gable_house", "M05_residential"]:
+	if id.begins_with("RV_") or id.begins_with("MT_") or id.begins_with("CC_") or id.begins_with("RS_") or id in ["P_farm_gate", "P_signpost", "P_bridge", "P_yagura", "Y06_market_stage", "Y03_stilt_home", "Y04_postbox", "Y05_shelter", "H01", "H02", "H03", "S06", "S01", "S02", "S03", "S05", "S08", "M01_timber_machiya", "M03_gable_house", "M05_residential"]:
 		HouseBuilder.toonify(n)
 	if id.begins_with("T0"):
 		n.set_meta("tree_geometry_version",2)
@@ -599,26 +602,18 @@ func _build_planter() -> void:
 	pivot.name = "PlantPivot"
 	pivot.position.y = 0.32
 	root.add_child(pivot)
-	var plants := spawn("H12a_plants", Vector3(0, -0.32, 0), 0, 0, pivot)
 	planter_plants = pivot
-	tomatoes = Node3D.new()
-	var red := StandardMaterial3D.new()
-	red.albedo_color = Color(0.9, 0.16, 0.1)
-	red.roughness = 0.5
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 7
-	for i in 11:
-		var s := MeshInstance3D.new()
-		var sp := SphereMesh.new()
-		sp.radius = 0.03
-		sp.height = 0.06
-		s.mesh = sp
-		s.material_override = red
-		s.position = Vector3(rng.randf_range(-0.05, 0.42), rng.randf_range(0.2, 0.45), rng.randf_range(-0.12, 0.12))
-		tomatoes.add_child(s)
+	# Two complete growth stages. Each fruit stays attached to its own stem.
+	var seedlings:=Node3D.new()
+	seedlings.name="Seedlings"
+	tomatoes=Node3D.new()
+	tomatoes.name="Ripe"
+	pivot.add_child(seedlings)
 	pivot.add_child(tomatoes)
-	if plants == null:
-		pivot.visible = false
+	for side in [-1,1]:
+		var base:=Vector3(side*.244,-.017,0.)
+		spawn("RS_vine",base,side*14,0,seedlings)
+		spawn("RS_tomato",base,side*14,0,tomatoes)
 	# after Q03 the planter becomes an ordinary plot ("court") with the same crops as the farm
 	court_plot = PlotView.new()
 	root.add_child(court_plot)
@@ -648,6 +643,7 @@ func set_crop_stage(stage: int, animate: bool = true) -> void:
 		return
 	var sc: float = [0.001, 0.12, 0.45, 1.0][clampi(stage, 0, 3)]
 	planter_plants.visible = stage > 0
+	planter_plants.get_node("Seedlings").visible = stage < 3
 	tomatoes.visible = stage >= 3
 	if animate and is_inside_tree():
 		var tw := create_tween()
@@ -1138,9 +1134,9 @@ func _build_town_v05() -> void:
 
 func _build_nature_accents() -> void:
 	var count:=0
-	for entry: Array in [["V01_fern",-11.7,11.7],["V01_fern",-10.8,20.5],["V01_fern",15.9,19.9],
-		["V02_wildflowers",-9.4,19.3],["V02_wildflowers",-7.7,22.5],["V02_wildflowers",13.4,21.8],
-		["V03_grass_clump",-12.4,13.0],["V03_grass_clump",-12.1,18.9],["V03_grass_clump",15.8,20.8],
+	for entry: Array in [["V01_fern",-11.7,11.7],["V01_fern",-10.8,20.5],["V01_fern",12.43,19.16],
+		["V02_wildflowers",-9.4,19.3],["V02_wildflowers",-7.7,22.5],["V02_wildflowers",11.91,19.92],
+		["V03_grass_clump",-12.4,13.0],["V03_grass_clump",-12.1,18.9],["V03_grass_clump",12.91,19.54],
 		["V01_fern",-1.0,54.0],["V02_wildflowers",25.5,51.5],["V03_grass_clump",37.5,63.0]]:
 		var plant:=spawn(str(entry[0]),Vector3(float(entry[1]),0,float(entry[2])),count*47,0)
 		if plant:plant.name="NatureAccent_%d"%count;rest_on_terrain(plant,.01,.004);count+=1

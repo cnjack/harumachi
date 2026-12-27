@@ -301,7 +301,7 @@ func _start(gentle: bool) -> void:
 		hill.dance.pose(STEPS[0],0,0.)
 		_options({KEY_A:"向左   A",KEY_D:"向右   D"},"开竿时跟步，合竿时停。",true)
 	else:
-		_aim(Vector3(24.8,4.16,95.02),Vector3(26.12,3.462,95.3),38.)
+		_aim(Vector3(24.51,4.34,95.02),Vector3(25.76,3.636,95.3),38.)
 		_options({KEY_SPACE:"翻串   空格"},"白点移进金色区时翻一次。",true)
 	_beat()
 
@@ -420,7 +420,7 @@ func _process(delta: float) -> void:
 		turn_age=maxf(0.,turn_age-delta)
 		for stick: Node3D in hill.skewers:
 			stick.rotation.z=PI*(flips-smoothstep(0.,.33,turn_age))
-			stick.position.y=1.165+.072*sin(PI*turn_age/.33)
+			stick.position.y=Mountain.SKEWER_REST+.072*sin(PI*turn_age/.33)
 	if state!="play":return
 	var duration: float=(2.46 if slow else 1.69) if id=="dance" else 2.25-.19*index
 	var before:=progress
@@ -445,7 +445,7 @@ func _restore() -> void:
 		if id=="fire":
 			for spear: Node3D in hill.skewers:
 				spear.rotation.z=0.
-				spear.position.y=1.165
+				spear.position.y=Mountain.SKEWER_REST
 	if is_instance_valid(camera):camera.queue_free()
 	if is_instance_valid(original):original.make_current()
 	if is_instance_valid(host):

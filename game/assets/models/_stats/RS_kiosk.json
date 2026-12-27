@@ -1,0 +1,16 @@
+{
+  "id": "RS_kiosk",
+  "src": "raw/roadside/exports/RS_kiosk.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 46200,
+  "sha256": "088d43162b7cf1a20e629035a9c39372f4728aacec2d892847867cdd2c2b017b",
+  "bytes": 5809976,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 2048,
+  "godot_size_m_xyz": [
+    1.436,
+    2.54,
+    1.1
+  ]
+}

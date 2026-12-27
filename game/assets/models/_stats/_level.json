@@ -3652,6 +3652,591 @@
     "tilt": 0.0,
     "verts": 7934
   },
+  "RS_agave": {
+    "base_frac": 0.132,
+    "normal": [
+      -0.601,
+      0.2178,
+      -0.769
+    ],
+    "rect_fill": 0.793,
+    "source_sha256": "d35034a1176bfb5ca445dbd83a092c9463ca8078eee9bdbe8261c641633dc879",
+    "square_deg": 20.42,
+    "tilt": 39.74,
+    "verts": 17741
+  },
+  "RS_barrel": {
+    "base_frac": 0.728,
+    "normal": [
+      -0.0029,
+      -0.0019,
+      -1.0
+    ],
+    "rect_fill": 0.809,
+    "source_sha256": "c65d3de72c199332963d215188898a6cb1a322d2570b69e877287b2782df7e49",
+    "square_deg": -39.54,
+    "tilt": 0.2,
+    "verts": 47947
+  },
+  "RS_basin": {
+    "base_frac": 0.599,
+    "normal": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "rect_fill": 0.966,
+    "source_sha256": "e8b3d09b5c57bebff1adcafb685f9b776ccdf14d5d6f7053623fee063a78589e",
+    "square_deg": -0.02,
+    "tilt": 0.0,
+    "verts": 30781
+  },
+  "RS_bench": {
+    "base_frac": 0.692,
+    "normal": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "rect_fill": 0.988,
+    "source_sha256": "2ca9f2cd096031dc9e5fe48f32e1c6db983bcf9718b1cb2ad64b343f588890b8",
+    "square_deg": -0.14,
+    "tilt": 0.0,
+    "verts": 63153
+  },
+  "RS_bicycle": {
+    "base_frac": 0.124,
+    "normal": [
+      0.0036,
+      -0.3448,
+      -0.9387
+    ],
+    "rect_fill": 0.611,
+    "source_sha256": "25f988cebcfdb73e0e2f73c17584e60f24912ba68576ce8a0f9e5a310a16cdcc",
+    "square_deg": -10.91,
+    "tilt": 20.17,
+    "verts": 84024
+  },
+  "RS_booth": {
+    "base_frac": 0.342,
+    "normal": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "rect_fill": 0.941,
+    "source_sha256": "d843b5e47ae31fd994b561e32b58212cd474e2f2afc612fb23b8fc8dfb037293",
+    "square_deg": -0.0,
+    "tilt": 0.0,
+    "verts": 141580
+  },
+  "RS_boulder": {
+    "base_frac": 0.808,
+    "normal": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "rect_fill": 0.83,
+    "source_sha256": "a7c68463e864e071f15c23d80e5d240b5972b635ed342b178ac0ae596934eb1b",
+    "square_deg": -15.16,
+    "tilt": 0.0,
+    "verts": 32887
+  },
+  "RS_camellia": {
+    "base_frac": 0.169,
+    "normal": [
+      -0.4695,
+      -0.2976,
+      -0.8313
+    ],
+    "rect_fill": 0.805,
+    "source_sha256": "320a0c7640bb62db48470f3bedc53d0a0bb8bd5c8b1495635f401ce181396400",
+    "square_deg": -20.46,
+    "tilt": 33.77,
+    "verts": 43116
+  },
+  "RS_cedar": {
+    "base_frac": 0.127,
+    "normal": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "rect_fill": 0.677,
+    "source_sha256": "554755a7a9a02df865ebefeae16e052609190da5dc5e343b0cdff0bcb1a0921d",
+    "square_deg": 0.01,
+    "tilt": 0.0,
+    "verts": 33042
+  },
+  "RS_echino": {
+    "base_frac": 0.03,
+    "normal": [
+      -0.0176,
+      -0.0176,
+      -0.9997
+    ],
+    "rect_fill": 0.793,
+    "source_sha256": "a3bd4cebd4917d9878412e73da26e9e07cdecbdff1d646378ec8837838ac7fd2",
+    "square_deg": -40.03,
+    "tilt": 1.42,
+    "verts": 50784
+  },
+  "RS_fern": {
+    "base_frac": 0.165,
+    "normal": [
+      -0.255,
+      -0.552,
+      -0.7939
+    ],
+    "rect_fill": 0.803,
+    "source_sha256": "c4413ecd5b0e9dcd7a96349c1b6145e8da7a42f5222cc119c25134a1693d83de",
+    "square_deg": -20.29,
+    "tilt": 37.45,
+    "verts": 23065
+  },
+  "RS_flowerbox": {
+    "base_frac": 0.693,
+    "normal": [
+      -0.0003,
+      -0.0197,
+      -0.9998
+    ],
+    "rect_fill": 0.949,
+    "source_sha256": "b27bebb600f3a7a27c45db3c06f2f4982108e92afde2435e601ecac94a7cd4b6",
+    "square_deg": 0.38,
+    "tilt": 1.13,
+    "verts": 43524
+  },
+  "RS_gardenlamp": {
+    "base_frac": 0.575,
+    "normal": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "rect_fill": 0.948,
+    "source_sha256": "c3216d0e1177b5cbfc5b372687cb031ebff8eabb079b09eb6f77fef297075163",
+    "square_deg": 0.02,
+    "tilt": 0.0,
+    "verts": 38108
+  },
+  "RS_grass": {
+    "base_frac": 0.094,
+    "normal": [
+      0.0021,
+      -0.0436,
+      -0.999
+    ],
+    "rect_fill": 0.79,
+    "source_sha256": "899700c22171b42018cae23c6bec4373945c71691a24eedac99c63d012cab191",
+    "square_deg": -29.99,
+    "tilt": 2.5,
+    "verts": 15180
+  },
+  "RS_grassblade": {
+    "base_frac": 0.025,
+    "normal": [
+      0.0274,
+      -0.0132,
+      -0.9995
+    ],
+    "rect_fill": 0.814,
+    "source_sha256": "effa8f2c6fe65e017c87f9a229f1891557331af2c1109767b767791aa7a333ed",
+    "square_deg": 37.43,
+    "tilt": 1.74,
+    "verts": 14014
+  },
+  "RS_hevea": {
+    "base_frac": 0.01,
+    "normal": [
+      -0.0925,
+      -0.0023,
+      -0.9957
+    ],
+    "rect_fill": 0.76,
+    "source_sha256": "8c7e4e7bcf4bd954990ffe800584f0aabce85590f9aa90165b6b59883ff69549",
+    "square_deg": -21.3,
+    "tilt": 5.31,
+    "verts": 135769
+  },
+  "RS_holder": {
+    "base_frac": 0.024,
+    "normal": [
+      0.0,
+      0.2425,
+      -0.9701
+    ],
+    "rect_fill": 0.855,
+    "source_sha256": "1ccde20b37b700b2a31eb433cd0a1ca947709cf485e08c8cfb088b710192f33b",
+    "square_deg": 0.0,
+    "tilt": 14.04,
+    "verts": 11223
+  },
+  "RS_hydrangea": {
+    "base_frac": 0.157,
+    "normal": [
+      0.0043,
+      0.0088,
+      -1.0
+    ],
+    "rect_fill": 0.822,
+    "source_sha256": "3adda62cdd4b94040450d8bdb655dbdbf98bce181a398e645d4f97368ec50fbb",
+    "square_deg": -44.06,
+    "tilt": 0.56,
+    "verts": 62780
+  },
+  "RS_kiosk": {
+    "base_frac": 0.584,
+    "normal": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "rect_fill": 0.984,
+    "source_sha256": "088d43162b7cf1a20e629035a9c39372f4728aacec2d892847867cdd2c2b017b",
+    "square_deg": 0.0,
+    "tilt": 0.0,
+    "verts": 60216
+  },
+  "RS_lamppost": {
+    "base_frac": 0.751,
+    "normal": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "rect_fill": 0.999,
+    "source_sha256": "e2244c5b0623b06c7c4b1f0a7fda9f04b59554eb352b8f7d5597c7cd29a70fea",
+    "square_deg": 0.0,
+    "tilt": 0.0,
+    "verts": 32575
+  },
+  "RS_lantern": {
+    "base_frac": 0.019,
+    "normal": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "rect_fill": 0.79,
+    "source_sha256": "30cd3463e02cb545da49b2dd0cf001adc32c464f96698c69dcae662914b0329b",
+    "square_deg": -5.48,
+    "tilt": 0.0,
+    "verts": 18525
+  },
+  "RS_mailbox": {
+    "base_frac": 0.389,
+    "normal": [
+      0.0034,
+      0.0019,
+      -1.0
+    ],
+    "rect_fill": 0.936,
+    "source_sha256": "9fbe7fd89ac316da853f6545721e5795812c3c3a2bc3aafd0f8aa4da0318d7df",
+    "square_deg": -0.11,
+    "tilt": 0.22,
+    "verts": 57900
+  },
+  "RS_menu": {
+    "base_frac": 0.871,
+    "normal": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "rect_fill": 0.989,
+    "source_sha256": "5beabe03296e0c513a644ad7197b01bb4f7b8f18e48ccdb7e76c1878913ee166",
+    "square_deg": 0.0,
+    "tilt": 0.0,
+    "verts": 33534
+  },
+  "RS_milestone": {
+    "base_frac": 0.882,
+    "normal": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "rect_fill": 0.959,
+    "source_sha256": "3c690dfc9eb7138ebd11bd2f64e01e29a7fe582bf1fb0c3aba4a20fdc1cf8dfa",
+    "square_deg": 0.43,
+    "tilt": 0.0,
+    "verts": 37740
+  },
+  "RS_pennant": {
+    "base_frac": 0.326,
+    "normal": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "rect_fill": 0.727,
+    "source_sha256": "6afe5df8b173922ecf79aeee9935c1a19bfb35c0d29e44694a521ab0a3294a22",
+    "square_deg": 0.04,
+    "tilt": 0.0,
+    "verts": 39086
+  },
+  "RS_peppers": {
+    "base_frac": 0.877,
+    "normal": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "rect_fill": 0.991,
+    "source_sha256": "c2198d9ea36e6479b91ce608a1f65b9157a3265aa3fa8f3f43cc2ffb75bccba1",
+    "square_deg": -0.02,
+    "tilt": 0.0,
+    "verts": 27405
+  },
+  "RS_porcelain": {
+    "base_frac": 0.191,
+    "normal": [
+      -0.0001,
+      0.0058,
+      -1.0
+    ],
+    "rect_fill": 0.806,
+    "source_sha256": "fc13b53a0e4e3254b17a2f65da37d636f1474d75e14b83cd516de06947b6afa4",
+    "square_deg": -43.85,
+    "tilt": 0.33,
+    "verts": 60403
+  },
+  "RS_potted": {
+    "base_frac": 0.099,
+    "normal": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "rect_fill": 0.746,
+    "source_sha256": "7052d4725bedc1d2d3f04074b2a36cd966bc7969cab35a7f78c7f329d643fe3c",
+    "square_deg": -7.49,
+    "tilt": 0.0,
+    "verts": 23831
+  },
+  "RS_prickly": {
+    "base_frac": 0.012,
+    "normal": [
+      0.6207,
+      0.0926,
+      -0.7785
+    ],
+    "rect_fill": 0.685,
+    "source_sha256": "ac8732f43d91e268877eca7651c78133a262ae390267be63b7cf958b5615500e",
+    "square_deg": 2.11,
+    "tilt": 38.87,
+    "verts": 20151
+  },
+  "RS_reed": {
+    "base_frac": 0.256,
+    "normal": [
+      0.0013,
+      0.4491,
+      -0.8935
+    ],
+    "rect_fill": 0.978,
+    "source_sha256": "06218c7dd0ef9e54b63171a75f2d982c00fe3c7b16f632d5c7e4fd32426a507b",
+    "square_deg": 0.0,
+    "tilt": 26.69,
+    "verts": 6453
+  },
+  "RS_rosette": {
+    "base_frac": 0.158,
+    "normal": [
+      -0.2483,
+      -0.517,
+      -0.8192
+    ],
+    "rect_fill": 0.788,
+    "source_sha256": "4993ca465f33f95b8aaec70c05945b02808d9d80f4e822d68d27f2cdd9b40d86",
+    "square_deg": -16.92,
+    "tilt": 35.0,
+    "verts": 14491
+  },
+  "RS_satay": {
+    "base_frac": 0.093,
+    "normal": [
+      0.5354,
+      0.028,
+      -0.8441
+    ],
+    "rect_fill": 0.706,
+    "source_sha256": "a1f5695af5efbcd82add1b52c764cf3b141d864f407e798a4796c064902cc634",
+    "square_deg": 1.47,
+    "tilt": 32.42,
+    "verts": 12991
+  },
+  "RS_seat": {
+    "base_frac": 0.636,
+    "normal": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "rect_fill": 0.992,
+    "source_sha256": "5a38d745e7f07c6a53d14d2de1b765577045a01865bf345a16f13078ac1b5796",
+    "square_deg": 0.01,
+    "tilt": 0.0,
+    "verts": 18811
+  },
+  "RS_sedum": {
+    "base_frac": 0.272,
+    "normal": [
+      0.0,
+      0.0085,
+      -1.0
+    ],
+    "rect_fill": 0.8,
+    "source_sha256": "398157e1e3a1c1082262a2e11f9eb588761cd7009fc55466f0a25379a41f6c81",
+    "square_deg": 3.4,
+    "tilt": 0.49,
+    "verts": 31988
+  },
+  "RS_shed": {
+    "base_frac": 0.536,
+    "normal": [
+      0.0001,
+      -0.011,
+      -0.9999
+    ],
+    "rect_fill": 0.807,
+    "source_sha256": "fbfc0f1722787a82e4e2b74cfac395770aef931dfd1837350e55d9dd45b42b00",
+    "square_deg": -2.6,
+    "tilt": 0.63,
+    "verts": 87893
+  },
+  "RS_shrub": {
+    "base_frac": 0.084,
+    "normal": [
+      0.3946,
+      -0.3878,
+      -0.833
+    ],
+    "rect_fill": 0.789,
+    "source_sha256": "90c7a51109060f2c037ee9e9c3f213f7bce031b56b163a9aabeefc3cab201221",
+    "square_deg": 11.96,
+    "tilt": 33.59,
+    "verts": 28974
+  },
+  "RS_silvergrass": {
+    "base_frac": 0.046,
+    "normal": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "rect_fill": 0.737,
+    "source_sha256": "4be5e3c5febe716dd090b3ff7053bc6bf6766483bdc976d8a924b760f4f99ca6",
+    "square_deg": -3.66,
+    "tilt": 0.0,
+    "verts": 29645
+  },
+  "RS_spout": {
+    "base_frac": 0.101,
+    "normal": [
+      0.004,
+      -0.3061,
+      -0.952
+    ],
+    "rect_fill": 0.966,
+    "source_sha256": "d81b274a8f46cc448930a48e121b5e876632606a06d754abba1c71d3ca114db5",
+    "square_deg": 0.03,
+    "tilt": 17.83,
+    "verts": 16149
+  },
+  "RS_stake": {
+    "base_frac": 0.373,
+    "normal": [
+      -0.0031,
+      0.0231,
+      -0.9997
+    ],
+    "rect_fill": 0.807,
+    "source_sha256": "43c487704439f83d77a037660bd486a6fce9a24b174b5daa39d3c22060390b1f",
+    "square_deg": 17.53,
+    "tilt": 1.33,
+    "verts": 8515
+  },
+  "RS_stool": {
+    "base_frac": 0.486,
+    "normal": [
+      -0.0033,
+      -0.0032,
+      -1.0
+    ],
+    "rect_fill": 0.91,
+    "source_sha256": "c87c2e4743bc898fb846db201c6625012c89befe9c97c38f26314dbdefb60e66",
+    "square_deg": -0.09,
+    "tilt": 0.27,
+    "verts": 22708
+  },
+  "RS_straw": {
+    "base_frac": 0.018,
+    "normal": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "rect_fill": 0.578,
+    "source_sha256": "b1ea5f24cd5650c767b8fb0f22f9a79f1bab300bcd9dc44bb96ce3d73ea07c4d",
+    "square_deg": 8.9,
+    "tilt": 0.0,
+    "verts": 17262
+  },
+  "RS_tomato": {
+    "base_frac": 0.002,
+    "normal": [
+      -0.0385,
+      0.1321,
+      -0.9905
+    ],
+    "rect_fill": 0.79,
+    "source_sha256": "e8f129a5740f5e12c67c58d20f744f31fa43d0b4aba8c00326d91f5a44761e55",
+    "square_deg": -17.65,
+    "tilt": 7.91,
+    "verts": 37496
+  },
+  "RS_vegetables": {
+    "base_frac": 0.932,
+    "normal": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "rect_fill": 0.995,
+    "source_sha256": "067ae7aa6a60f6e11e3b2fb7b522a0bd01e7a848dfb0c8c33986b00d2cb34a6f",
+    "square_deg": -0.02,
+    "tilt": 0.0,
+    "verts": 78855
+  },
+  "RS_vine": {
+    "base_frac": 0.002,
+    "normal": [
+      0.09,
+      0.0379,
+      -0.9952
+    ],
+    "rect_fill": 0.781,
+    "source_sha256": "5bf66f0efc33a1dff2e64e50ca89dcf45797475578e73127ad2bb8c6dda5c334",
+    "square_deg": -34.63,
+    "tilt": 5.61,
+    "verts": 41994
+  },
+  "RS_wildflowers": {
+    "base_frac": 0.07,
+    "normal": [
+      -0.5771,
+      -0.1841,
+      -0.7957
+    ],
+    "rect_fill": 0.827,
+    "source_sha256": "10e9d77c08cdee674248379bd85fdc86da6cc6cfd29e466d98a3d19c11967a3a",
+    "square_deg": 33.56,
+    "tilt": 37.28,
+    "verts": 19046
+  },
   "RV_aoi": {
     "base_frac": 0.214,
     "normal": [

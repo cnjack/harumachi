@@ -1,0 +1,16 @@
+{
+  "id": "RS_cedar",
+  "src": "raw/roadside/exports/RS_cedar.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 43500,
+  "sha256": "554755a7a9a02df865ebefeae16e052609190da5dc5e343b0cdff0bcb1a0921d",
+  "bytes": 3512512,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1536,
+  "godot_size_m_xyz": [
+    1.12,
+    1.22,
+    0.151
+  ]
+}

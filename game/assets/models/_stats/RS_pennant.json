@@ -1,0 +1,16 @@
+{
+  "id": "RS_pennant",
+  "src": "raw/roadside/exports/RS_pennant.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 29699,
+  "sha256": "6afe5df8b173922ecf79aeee9935c1a19bfb35c0d29e44694a521ab0a3294a22",
+  "bytes": 4307512,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1536,
+  "godot_size_m_xyz": [
+    1.36,
+    4.54,
+    0.33
+  ]
+}

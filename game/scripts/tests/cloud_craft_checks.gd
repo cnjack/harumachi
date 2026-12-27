@@ -5,17 +5,21 @@ static func verify(t: Node) -> void:
 	var hill: Mountain=world.mountain
 	check_trail_contact(t,world,hill)
 	var signs:=0
+	var lane: Array=[]
+	var loose: Array=[]
+	var outside:=false
 	var bad: Array=[]
 	var temple: Dictionary={}
 	var overlap: Array=[]
 	var table_errors: Array=[]
 	var supported:=0
+	var stall_parts:=0
 	var feet: Array=[]
 	var walls: Array[Node]=world.find_children("BoundaryWall_*","Node3D",false,false)
 	walls.append_array(world.find_children("GardenWall_*","Node3D",false,false))
 	for item: Node3D in hill.find_children("*","Node3D",true,false):
 		var key:=str(item.get_meta("model_id",""))
-		if key=="CC_sign":
+		if key in ["RS_cedar","RS_milestone","RS_menu"]:
 			signs+=1
 			var face:=item.find_child("RouteText",true,false) as Label3D
 			var meshes:=WorldBuilder.find_meshes(item)
@@ -23,6 +27,17 @@ static func verify(t: Node) -> void:
 				bad.append(item.name)
 				continue
 			var bounds:=meshes[0].global_transform*meshes[0].mesh.get_aabb()
+			var foot:=item.get_node_or_null(item.get_meta("foot",NodePath())) as StaticBody3D
+			if not foot or foot.collision_layer!=WorldBuilder.L_BLOCK or not ink_supported(face,meshes[0]):
+				loose.append(face.text)
+			if face.text.begins_with("云岭山路"):
+				var clear:=true
+				for step in 17:
+					var x:=17.6+step*.26
+					var hit:=world.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(Vector3(x,.7,-6.5),Vector3(x,.7,-1.9),WorldBuilder.L_SOLID|WorldBuilder.L_BLOCK))
+					if not hit.is_empty():clear=false
+				outside=clear and bounds.end.x<17.43 and bounds.end.z< -5.73 and bounds.size.x<=1.1 and bounds.size.y<=1.23
+			if bounds.size.x>1.52 or bounds.size.y>1.42:lane.append(face.text)
 			for wall: Node3D in walls:
 				var shape:=wall.find_child("WallCollision",true,false) as CollisionShape3D
 				if shape==null:continue
@@ -34,20 +49,29 @@ static func verify(t: Node) -> void:
 			var table:=item.get_node_or_null(item.get_meta("support_surface",NodePath())) as Node3D
 			if table and PropAudit.mount_supported(item,table):supported+=1
 			else:table_errors.append(item.name)
+		if key in ["CC_grill","RS_peppers","CC_crock"] and hill.stall.is_ancestor_of(item):
+			if PropAudit.mount_supported(item,hill.stall):stall_parts+=1
 		if key=="CC_mat" or key=="CC_pillar":
 			var pos:=item.global_position
 			var hit:=hill.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(pos+Vector3.UP*.14,pos-Vector3.UP*.14,WorldBuilder.L_GROUND))
 			if hit.is_empty() or absf(hit.position.y-pos.y)>.021:feet.append(item.name)
 	t.check("MOUNTAIN","thirteen readable carved route signs",signs==13 and bad.is_empty(),str([signs,bad]))
 	t.check("MOUNTAIN","measured clearance between all route signs and courtyard walls",signs==13 and walls.size()==30 and overlap.is_empty(),str([walls.size(),overlap]))
+	t.check("MOUNTAIN","compact signs and a clear full-width south lane",signs==13 and outside and lane.is_empty(),str([outside,lane]))
+	t.check("MOUNTAIN","all lettering follows its stone, blackboard or timber face within 5 mm",signs==13 and loose.is_empty(),str(loose))
+	t.check("MOUNTAIN","grill, three bowls and condiments rest on the cart counter",stall_parts==5,str(stall_parts))
 	var modules:=0
 	for wall: Node3D in walls:
 		var tiled:=wall.get_node_or_null("TiledBays") as MultiMeshInstance3D
 		if tiled and tiled.multimesh.mesh is ArrayMesh and tiled.multimesh.mesh.get_faces().size()>=18000:modules+=1
 	t.check("MOUNTAIN","all thirty wall runs use tiled Rodin bays",modules==30,str(modules))
 	var missing: Array=[]
-	for key: String in ["roof","floor","panel","pillar","portal","stairs","buddha","censer","altar","flowers","mat","lamp","offering","vessel","bench","table","pail","plaque","crock","grill","skewer"]:
+	for key: String in ["roof","floor","panel","pillar","portal","stairs","buddha","censer","altar","flowers","mat","lamp","offering","vessel","bench","table","pail","crock","grill","skewer"]:
 		if not temple.has("CC_"+key):missing.append(key)
+	var cart_name:=hill.stall.get_node_or_null("CartName") as Label3D
+	var cart_mesh:=hill.stall.find_child("Hyper3D_booth",false,false) as MeshInstance3D
+	if not cart_name or not cart_mesh or cart_name.text!="云岭烧烤" or not ink_supported(cart_name,cart_mesh):
+		missing.append("integral cart plaque")
 	t.check("MOUNTAIN","hall modules, offerings and hand props in the playable level",missing.is_empty(),str(missing))
 	t.check("MOUNTAIN","censer, offerings and flowers meet real tabletop triangles",supported==9 and table_errors.is_empty(),str([supported,table_errors]))
 	t.check("MOUNTAIN","eight kneeling mats and all fourteen columns meet the landing",feet.is_empty() and temple.get("CC_mat")==8 and temple.get("CC_pillar")==14,str(feet))
@@ -97,7 +121,7 @@ static func check_trail_contact(t: Node,world: WorldBuilder,hill: Mountain) -> v
 	var count:=0
 	for item: Node3D in hill.find_children("*","Node3D",true,false):
 		var key:=str(item.get_meta("model_id",""))
-		if key not in ["CC_pail","CC_sign"]:continue
+		if key not in ["CC_pail","RS_cedar","RS_milestone","RS_menu"]:continue
 		var samples:=0
 		var gap:=-INF
 		var depth:=INF
@@ -114,7 +138,7 @@ static func check_trail_contact(t: Node,world: WorldBuilder,hill: Mountain) -> v
 				gap=maxf(gap,delta)
 				depth=minf(depth,delta)
 				samples+=1
-		if key=="CC_sign":
+		if key in ["RS_cedar","RS_milestone","RS_menu"]:
 			count+=1
 			if gap>.008 or depth<-.16 or samples<12:
 				gaps.append([(item.get_node("RouteText") as Label3D).text,gap,depth,samples])
@@ -123,3 +147,20 @@ static func check_trail_contact(t: Node,world: WorldBuilder,hill: Mountain) -> v
 	t.check("MOUNTAIN","all signpost feet meet the slope across the downhill edge",count==13 and gaps.is_empty(),str([count,gaps]))
 	var level: bool=buckets.size()==1 and buckets[0][2]>=12 and buckets[0][0]<=.008 and buckets[0][1]>=-.012
 	t.check("MOUNTAIN","collection pail rests level across its whole rim",level,str(buckets))
+
+
+# Sample both ends and centre of the printed lettering against rendered
+# triangles. A bounding box alone would miss tilted slate and inset stone.
+static func ink_supported(label: Label3D, part: MeshInstance3D) -> bool:
+	var faces:=part.mesh.get_faces()
+	var extent: Vector2=label.get_meta("physical_ink_size",Vector2.ZERO)
+	if extent.x<=.1:return false
+	var to_print:=label.global_transform.affine_inverse()*part.global_transform
+	for sample in [Vector2(-.44,-.27),Vector2.ZERO,Vector2(.44,.27)]:
+		var from:=Vector3(extent.x*sample.x,extent.y*sample.y,.02)
+		var closest:=-INF
+		for i in range(0,faces.size(),3):
+			var point: Variant=Geometry3D.ray_intersects_triangle(from,Vector3.FORWARD,to_print*faces[i],to_print*faces[i+1],to_print*faces[i+2])
+			if point!=null:closest=maxf(closest,point.z)
+		if closest< -.005 or closest> -.0005:return false
+	return true

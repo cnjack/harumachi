@@ -1,0 +1,16 @@
+{
+  "id": "RS_satay",
+  "src": "raw/roadside/exports/RS_satay.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 22599,
+  "sha256": "a1f5695af5efbcd82add1b52c764cf3b141d864f407e798a4796c064902cc634",
+  "bytes": 1605208,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    0.078,
+    0.08,
+    0.51
+  ]
+}

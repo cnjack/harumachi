@@ -1,0 +1,16 @@
+{
+  "id": "RS_straw",
+  "src": "raw/roadside/exports/RS_straw.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 12999,
+  "sha256": "b1ea5f24cd5650c767b8fb0f22f9a79f1bab300bcd9dc44bb96ce3d73ea07c4d",
+  "bytes": 1858252,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    0.41,
+    0.75,
+    0.21
+  ]
+}

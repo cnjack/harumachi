@@ -1,0 +1,16 @@
+{
+  "id": "RS_vine",
+  "src": "raw/roadside/exports/RS_vine.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 25200,
+  "sha256": "5bf66f0efc33a1dff2e64e50ca89dcf45797475578e73127ad2bb8c6dda5c334",
+  "bytes": 2788412,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    0.479,
+    0.58,
+    0.421
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "RS_shed",
+  "src": "raw/roadside/exports/RS_shed.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 53500,
+  "sha256": "fbfc0f1722787a82e4e2b74cfac395770aef931dfd1837350e55d9dd45b42b00",
+  "bytes": 7235824,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 2048,
+  "godot_size_m_xyz": [
+    2.71,
+    3.13,
+    2.6
+  ]
+}

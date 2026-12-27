@@ -1,0 +1,16 @@
+{
+  "id": "RS_boulder",
+  "src": "raw/roadside/exports/RS_boulder.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 26699,
+  "sha256": "a7c68463e864e071f15c23d80e5d240b5972b635ed342b178ac0ae596934eb1b",
+  "bytes": 4582180,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1536,
+  "godot_size_m_xyz": [
+    1.14,
+    0.7,
+    1.13
+  ]
+}

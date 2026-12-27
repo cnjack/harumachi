@@ -1,0 +1,16 @@
+{
+  "id": "RS_stake",
+  "src": "raw/roadside/exports/RS_stake.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 10600,
+  "sha256": "43c487704439f83d77a037660bd486a6fce9a24b174b5daa39d3c22060390b1f",
+  "bytes": 1398344,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    0.15,
+    1.06,
+    0.15
+  ]
+}

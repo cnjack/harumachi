@@ -1,0 +1,16 @@
+{
+  "id": "RS_agave",
+  "src": "raw/roadside/exports/RS_agave.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 22099,
+  "sha256": "d35034a1176bfb5ca445dbd83a092c9463ca8078eee9bdbe8261c641633dc879",
+  "bytes": 1783128,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    0.5165,
+    0.345,
+    0.534
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "RS_fern",
+  "src": "raw/roadside/exports/RS_fern.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 11200,
+  "sha256": "c4413ecd5b0e9dcd7a96349c1b6145e8da7a42f5222cc119c25134a1693d83de",
+  "bytes": 1769180,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 768,
+  "godot_size_m_xyz": [
+    0.477,
+    0.38,
+    0.52
+  ]
+}

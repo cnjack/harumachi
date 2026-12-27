@@ -1,0 +1,16 @@
+{
+  "id": "RS_milestone",
+  "src": "raw/roadside/exports/RS_milestone.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 55000,
+  "sha256": "3c690dfc9eb7138ebd11bd2f64e01e29a7fe582bf1fb0c3aba4a20fdc1cf8dfa",
+  "bytes": 4366852,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1536,
+  "godot_size_m_xyz": [
+    1.13,
+    0.79,
+    0.305
+  ]
+}

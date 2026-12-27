@@ -1,0 +1,16 @@
+{
+  "id": "RS_spout",
+  "src": "raw/roadside/exports/RS_spout.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 13100,
+  "sha256": "d81b274a8f46cc448930a48e121b5e876632606a06d754abba1c71d3ca114db5",
+  "bytes": 1817020,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    0.211,
+    0.036,
+    0.056
+  ]
+}

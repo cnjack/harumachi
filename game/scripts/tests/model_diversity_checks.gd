@@ -86,7 +86,12 @@ func run() -> void:
 				var original := mesh.mesh.surface_get_material(surface) as StandardMaterial3D
 				if original:
 					clean_materials = clean_materials and original.metallic <= .001 and original.roughness >= .95 and not original.normal_enabled
-		check(id + " respects its real triangle and matte material budget", triangles > 0 and triangles <= int(catalog.get(id, {}).get("triangle_budget", 0)) and clean_materials,
+		var source: String=item.get_meta("source_model","")
+		var budget:=int(catalog.get(id, {}).get("triangle_budget", 0))
+		if source!="":
+			budget=preload("res://scripts/world/roadside.gd").FOREGROUND_BUDGET.get(source,0)
+			clean_materials=clean_materials and triangles>=budget*.98 and item.scene_file_path=="res://assets/models/"+source+".glb"
+		check(id + " respects its real triangle and matte material budget", triangles > 0 and triangles <= budget and clean_materials,
 			"triangles=%d" % triangles)
 		var bounds: AABB = item.global_transform * WorldBuilder.local_aabb(item)
 		if str(entry[4]) != "":

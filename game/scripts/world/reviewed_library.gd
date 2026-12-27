@@ -24,7 +24,7 @@ static func build(world: WorldBuilder) -> void:
 		["P_library_bucket",Vector3(-8.1,0,-4.0),20,0],["P_library_stool",Vector3(-9.0,0,-4.3),-12,1]]:
 		_place(world,farm,entry,true)
 	# Each foliage kind is present in both the horizon and inspectable foreground.
-	var town_points: Array[Vector2]=[Vector2(-12.4,16.2),Vector2(-12.3,17.5),Vector2(16.4,18.9),Vector2(-11.8,21.6),Vector2(16.1,22.3),Vector2(-12.5,23.4),Vector2(-14.9,-15.1),Vector2(16.5,24.6),Vector2(16.3,26.5),Vector2(15.6,23.6)]
+	var town_points: Array[Vector2]=[Vector2(-12.4,16.2),Vector2(-12.3,17.5),Vector2(14.47,16.76),Vector2(-11.8,21.6),Vector2(16.35,21.66),Vector2(-12.5,23.4),Vector2(-14.9,-15.1),Vector2(16.42,25.85),Vector2(16.11,26.72),Vector2(15.71,25.26)]
 	var farm_points: Array[Vector2]=[Vector2(-24,8),Vector2(-22.5,8.5),Vector2(-19,10),Vector2(-23.5,10.7),Vector2(20,-10),Vector2(-15.5,-7.5),Vector2(4.9,4.2),Vector2(133,46),Vector2(135,39),Vector2(22,6)]
 	for index in LandscapeCoverage.PLANTS.size():
 		for is_farm: bool in [false,true]:
@@ -34,6 +34,21 @@ static func build(world: WorldBuilder) -> void:
 			if plant:
 				plant.name="ForegroundPlant_%d"%index
 				WorldBuilder.rest_on_terrain(plant,LakesideLayout.height_at(at) if is_farm else .01,.003)
+	# Reuse the same Rodin blades as a low fringe around the tall seed heads.
+	var fringe: Array[Transform3D]=[]
+	for i in 24:
+		var x:=16.07+.62*sin(2.41*i)
+		var z:=24.68+i*.099
+		var size:=.46+.33*absf(sin(1.31*i))
+		var basis:=Basis(Vector3.UP,i*2.4).scaled(Vector3.ONE*size)
+		fringe.append(Transform3D(basis,Vector3(x,-.005,z)))
+	var clump:=WorldBuilder.model_scene("RS_grass").instantiate() as Node3D
+	HouseBuilder.toonify(clump)
+	var blades:=WorldBuilder.find_meshes(clump)[0]
+	var grass:=blades.mesh.duplicate() as Mesh
+	grass.surface_set_material(0,blades.get_active_material(0))
+	WorldBuilder.YARD.place(town,grass,fringe,"GrassBySeedHeads",26.)
+	clump.free()
 	for index in 12:
 		var at:=Vector2(36.0+index*3.0,-6.0-index*.29)
 		var rock: Node3D=world.spawn("V%02d_path_pebble"%(16+index%3),Vector3(at.x,LakesideLayout.height_at(at),at.y),index*71,0,farm)
@@ -55,7 +70,12 @@ static func _place(world: WorldBuilder,parent: Node3D,entry: Array,farm: bool) -
 	if model==null:return
 	var at: Vector3=entry[1]
 	WorldBuilder.rest_on_terrain(model,LakesideLayout.height_at(Vector2(at.x,at.z)) if farm else .01,.001)
-	finish(model,int(entry[3]))
+	if model.get_meta("source_model","")=="RS_stool":
+		# The reviewed stool has a painted wood atlas of its own.
+		HouseBuilder.toonify(model)
+		model.set_meta("library_finish","rodin_wood")
+	else:
+		finish(model,int(entry[3]))
 	if farm: preload("res://scripts/world/farm_timber.gd").apply(model, str(entry[0]))
 	if str(entry[0])=="P_library_bucket":
 		var water:=MeshInstance3D.new();water.name="ShallowWater"

@@ -1,0 +1,16 @@
+{
+  "id": "RS_booth",
+  "src": "raw/roadside/exports/RS_booth.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 118000,
+  "sha256": "d843b5e47ae31fd994b561e32b58212cd474e2f2afc612fb23b8fc8dfb037293",
+  "bytes": 10113232,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 2048,
+  "godot_size_m_xyz": [
+    3.12,
+    2.84,
+    2.09
+  ]
+}

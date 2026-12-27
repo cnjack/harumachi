@@ -1,0 +1,1395 @@
+{
+  "date": "2026-12-27",
+  "units": "metres, Y-up, front +Z",
+  "tool": "art/tools/roadside/fit.py",
+  "sources": {
+    "agave": {
+      "generation_id": "2d83a966-84cf-40ad-905f-4f38da61b684",
+      "display_url": "https://hyper3d.ai/workspace/rodin/2d83a966-84cf-40ad-905f-4f38da61b684",
+      "method": "generate",
+      "status": "completed",
+      "params": {
+        "prompt": "A single detailed compact Echeveria succulent rosette on very short stem, garden specimen with plump fleshy ice mint blue-green overlapping leaves, delicately flushed rose pink tips. Open rose-like layered spiral, broad radial symmetry, wider than tall. No soil, no pot, no roots, no flowers. A single, self-contained textured hero prop for a high-end stylized Chinese countryside RPG, exquisite painted PBR textures, tactile surface detail, slightly softened edges, natural colour, diffuse daylight, isolated, no text, no logo, no scenery or display stand.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 40000
+      },
+      "original": "art/models/raw/roadside/agave/model.glb",
+      "bytes": 4829804,
+      "sha256": "5dc9a14d70681f6c030ef35063842b7feed4f75e01027a1f631d62938cc668b3",
+      "input": "text"
+    },
+    "barrel": {
+      "generation_id": "e891ee01-c9af-4ba1-927f-8bd3971f0e89",
+      "display_url": "https://hyper3d.ai/workspace/rodin/e891ee01-c9af-4ba1-927f-8bd3971f0e89",
+      "method": "generate",
+      "status": "completed",
+      "params": {
+        "prompt": "A single well-made traditional wooden rain barrel for a Yunnan farmhouse. Warm weathered cedar curved staves, three hammered dark steel hoops and pins, small brass tap low on front. Open at top with visible dark inner surface and thick rim. Slightly taller than wide. Natural subtle grain, water stains, moss patina at bottom, flat base, no supports, no water splash. Front view. A single, self-contained textured hero prop for a high-end stylized Chinese countryside RPG, exquisite painted PBR textures, tactile surface detail, slightly softened edges, natural colour, diffuse daylight, isolated, no text, no logo, no scenery or display stand.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 52000
+      },
+      "original": "art/models/raw/roadside/barrel/model.glb",
+      "bytes": 6614108,
+      "sha256": "e1e55471a4183b45a5559d05ccef4b71cfbae74b699d0ca61be46b9b28fed43b",
+      "input": "text"
+    },
+    "basin": {
+      "generation_id": "009f2fdb-5796-4030-a66c-8b0779872350",
+      "display_url": "https://hyper3d.ai/workspace/rodin/009f2fdb-5796-4030-a66c-8b0779872350",
+      "method": "generate",
+      "status": "completed",
+      "params": {
+        "prompt": "A single low rectangular seedling planter box for the village garden. Long rectangular open-topped burnt sienna terracotta trough with chunky rolled rim, a band of hand impressed rope pattern. Broad level top and flat bottom. Filled to a little below rim with rich dark brown potting soil with tiny flecks of organic material. Exactly 3.5 times wider than it is tall, twice as wide as deep. Viewed from the front long side, slightly above. No plants or sprouts, no water tray, no text. A single, self-contained textured hero prop for a high-end stylized Chinese countryside RPG, exquisite painted PBR textures, tactile surface detail, slightly softened edges, natural colour, diffuse daylight, isolated, no text, no logo, no scenery or display stand.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 48000
+      },
+      "original": "art/models/raw/roadside/basin/model.glb",
+      "bytes": 5832908,
+      "sha256": "cf046da4c5fb7be2bb415ea2fd8cf9a70ee0e2e7fe06d7f4e8566de68d771969",
+      "input": "text"
+    },
+    "bench": {
+      "generation_id": "18a58546-d7e5-4226-8475-d51ec9c2c5ce",
+      "display_url": "https://hyper3d.ai/workspace/rodin/18a58546-d7e5-4226-8475-d51ec9c2c5ce",
+      "method": "generate",
+      "status": "completed",
+      "params": {
+        "prompt": "A single long low outdoor rustic wooden potting workbench in a Yunnan village, parallel front view. Sturdy weathered golden teak wood with a completely clear LEVEL flat rectangular worktop and four squared legs, lower matched plank shelf. Low open rear hutch with two simple back uprights, one narrow ledge along the very top at the rear holding stacked little terracotta pots and twine, a small hand trowel hanging at the far left side. Broad empty primary work surface along the whole front half at about half the total height, bevels, dowels, grain and brass nails. Width 1.5 times total height. No surrounding objects, no plants on worktop. A single, self-contained textured hero prop for a high-end stylized Chinese countryside RPG, exquisite painted PBR textures, tactile surface detail, slightly softened edges, natural colour, diffuse daylight, isolated, no text, no logo, no scenery or display stand.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 73000
+      },
+      "original": "art/models/raw/roadside/bench/model.glb",
+      "bytes": 7877316,
+      "sha256": "8b8b604baeb7d39747d65b2935b68777a1a509fab9234c9eef3ff08812ad7554",
+      "input": "text"
+    },
+    "bicycle": {
+      "generation_id": "2f5c515f-f1ff-4a2c-a1df-968f4ac2f737",
+      "display_url": "https://hyper3d.ai/workspace/rodin/2f5c515f-f1ff-4a2c-a1df-968f4ac2f737",
+      "method": "generate",
+      "status": "completed",
+      "params": {
+        "prompt": "One beautifully detailed old everyday village step-through bicycle facing right, shown from the side. Muted turquoise-green painted slender steel frame, brown leather sprung saddle, coffee-coloured rubber grips, rear luggage rack over back wheel, metal fenders, tidy wicker basket on handlebars, dark rubber tires with beige sidewalls, radial silver spokes and hubs, working pedals, chainring, kickstand. Two perfectly round wheels of the same size in line touching the same level. No rider, no cargo, no ground. Clean silhouette. A single, self-contained textured hero prop for a high-end stylized Chinese countryside RPG, exquisite painted PBR textures, tactile surface detail, slightly softened edges, natural colour, diffuse daylight, isolated, no text, no logo, no scenery or display stand.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 92000
+      },
+      "original": "art/models/raw/roadside/bicycle/model.glb",
+      "bytes": 9186496,
+      "sha256": "5dfa4d1f84d484fad11b86091a63b9319fe6968edd9743a35f4306b671ebc48f",
+      "input": "text"
+    },
+    "booth": {
+      "generation_id": "21ac80f9-496a-42df-8096-0b68d0dd13a5",
+      "display_url": "https://hyper3d.ai/workspace/rodin/21ac80f9-496a-42df-8096-0b68d0dd13a5",
+      "method": "generate",
+      "status": "completed",
+      "params": {
+        "prompt": "A single elegant hand-built Yunnan bamboo and oiled teak street food cart with its own sweeping green tile pitched roof, tiny red braided tassels, two large traditional wooden spoked wheels, fine brass fittings, carved fascia. FRONT VIEW. Real open service window, spice jars organised all along the back shelves; entire wide thick plank serving counter at waist height projects slightly forward, one smooth flat horizontal surface perfectly EMPTY and clear for setting out a grill and dishes. Keep the centre of front roof fascia plain for a future wooden sign. Cabinet panelling and fine bamboo joins. No writing or plates or people or floor. A single, self-contained textured hero prop for a high-end stylized Chinese countryside RPG, exquisite painted PBR textures, tactile surface detail, slightly softened edges, natural colour, diffuse daylight, isolated, no text, no logo, no scenery or display stand.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 145000
+      },
+      "original": "art/models/raw/roadside/booth/model.glb",
+      "bytes": 10994392,
+      "sha256": "6a16c0e9c971b6a366f604f0955e203804616c6e4c405b5b082fa59d762896dd",
+      "input": "text"
+    },
+    "boulder": {
+      "generation_id": "9bd4dda7-aaaa-45e1-9034-a3584f06542b",
+      "display_url": "https://hyper3d.ai/workspace/rodin/9bd4dda7-aaaa-45e1-9034-a3584f06542b",
+      "method": "generate",
+      "status": "completed",
+      "params": {
+        "prompt": "A single low irregular cluster of three connected weathered grey granite boulders at varying heights, dark granular surface with pale streaks, partly green moss on shaded crevices and a few tiny curled fern leaves in one crack. Bottom flat, asymmetrical natural rock grouping, width 1.65 times height. No ground or separate floor. A single, self-contained textured hero prop for a high-end stylized Chinese countryside RPG, exquisite painted PBR textures, tactile surface detail, slightly softened edges, natural colour, diffuse daylight, isolated, no text, no logo, no scenery or display stand.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 51000
+      },
+      "original": "art/models/raw/roadside/boulder/model.glb",
+      "bytes": 8251224,
+      "sha256": "20b26bebc4358d0d7d2f927f3248aad503520a07d55522768964904f6a656131",
+      "input": "text"
+    },
+    "camellia": {
+      "generation_id": "256915ce-c31d-43d5-a782-f66e75190a33",
+      "display_url": "https://hyper3d.ai/workspace/rodin/256915ce-c31d-43d5-a782-f66e75190a33",
+      "method": "generate",
+      "status": "completed",
+      "params": {
+        "prompt": "One low densely branched broad azalea bush, cheerful small bright coral-pink azalea flowers in little bunches amidst hundreds of tiny layered olive and green leaves, several small stems at bottom. Lush asymmetrical shrub silhouette twice as wide as tall. No pot, no soil, no roots. Botanical detail. A single, self-contained textured hero prop for a high-end stylized Chinese countryside RPG, exquisite painted PBR textures, tactile surface detail, slightly softened edges, natural colour, diffuse daylight, isolated, no text, no logo, no scenery or display stand.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 37000
+      },
+      "original": "art/models/raw/roadside/camellia/model.glb",
+      "bytes": 7417024,
+      "sha256": "41b132ebacdc2f0e36638695c69128f48dd7114e7d4be5060436488876b25c6a",
+      "input": "text"
+    },
+    "cedar": {
+      "generation_id": "88d574b0-18c7-4e66-897e-336f96d8fa70",
+      "display_url": "https://hyper3d.ai/workspace/rodin/88d574b0-18c7-4e66-897e-336f96d8fa70",
+      "method": "generate",
+      "status": "completed",
+      "params": {
+        "prompt": "One compact, very understated rural trail sign carved from weathered reddish umber teak on a SINGLE slim square timber post rooted at bottom center. Front orthographic view. Overall height 1.15 times width. One level horizontal rectangular board across the top spanning the full width, 36 percent of total height, clipped upper corners. Very flat entirely BLANK broad solid dark brown front for later lettering, quiet woodgrain, narrow chamfered rim, a tiny brass nail near each end, two slim indigo cord bindings just below the plank, flat post bottom. No decorative roof, no arrow, no base, no stones, no text. A single, self-contained textured hero prop for a high-end stylized Chinese countryside RPG, exquisite painted PBR textures, tactile surface detail, slightly softened edges, natural colour, diffuse daylight, isolated, no text, no logo, no scenery or display stand.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 50000
+      },
+      "original": "art/models/raw/roadside/cedar/model.glb",
+      "bytes": 5422536,
+      "sha256": "f0fedd1f4d896f2680c8c59ca9ab26e6f11f57bd89ec6af8b1d299a7889035ae",
+      "input": "text"
+    },
+    "echino": {
+      "generation_id": "013906e1-1386-4c0d-8e02-34bb995f3c35",
+      "display_url": "https://hyper3d.ai/workspace/rodin/013906e1-1386-4c0d-8e02-34bb995f3c35",
+      "method": "generate",
+      "status": "completed",
+      "params": {
+        "prompt": "One almost spherical golden barrel cactus. Textured deep green vertical wavy fluted ribs, clear rows of warm honey starburst spine clusters, woolly golden crown and two fresh pink blossoms. Natural slightly squat round silhouette, single specimen only. No roots, no pot, no soil, no rocks. A single, self-contained textured hero prop for a high-end stylized Chinese countryside RPG, exquisite painted PBR textures, tactile surface detail, slightly softened edges, natural colour, diffuse daylight, isolated, no text, no logo, no scenery or display stand.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 42000
+      },
+      "original": "art/models/raw/roadside/echino/model.glb",
+      "bytes": 6926432,
+      "sha256": "67335b79a574e33689922e52cfd6df3745cf6910eff7231542fbbe153f12e27c",
+      "input": "text"
+    },
+    "envelope": {
+      "generation_id": "c7debe99-50ae-4448-ace5-afc72f14aac6",
+      "display_url": "https://hyper3d.ai/workspace/rodin/c7debe99-50ae-4448-ace5-afc72f14aac6",
+      "method": "generate",
+      "status": "completed",
+      "params": {
+        "prompt": "ONE single thick slightly padded folded Chinese paper LETTER ENVELOPE. Wide landscape rectangle about 2 times wider than high. Light cream ivory stationery with delicate visible paper fibers and very fine red edging. The folded triangular closing flap at the top is clearly visible, facing FRONT. Almost flat front view with some natural thickness. No seal, no stamp, absolutely no letters, marks, symbols, no background. Only a closed envelope. A single, self-contained textured hero prop for a high-end stylized Chinese countryside RPG, exquisite painted PBR textures, tactile surface detail, slightly softened edges, natural colour, diffuse daylight, isolated, no text, no logo, no scenery or display stand.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 26000
+      },
+      "original": "art/models/raw/roadside/envelope/model.glb",
+      "bytes": 3504840,
+      "sha256": "6c87e6c7c07bf5afc1aa583dc7acc7f24630885b158ed01d5d344a747c472ee0",
+      "input": "text"
+    },
+    "fern": {
+      "generation_id": "5e8b75e0-b7e5-45d8-844e-c59b77a1cc1c",
+      "display_url": "https://hyper3d.ai/workspace/rodin/5e8b75e0-b7e5-45d8-844e-c59b77a1cc1c",
+      "method": "generate",
+      "status": "completed",
+      "params": {
+        "prompt": "A single lush wild fern clump, 12 individual graceful curved arching pinnate green fronds spray outward from one central low crown. Each frond consists of many serrated leaflets, delicate tapering light green tips, darker blue-green older leaves, distinct central veins. Natural low habit, width twice height. Green foliage only, no soil, no pot, no flowers, no roots. A single, self-contained textured hero prop for a high-end stylized Chinese countryside RPG, exquisite painted PBR textures, tactile surface detail, slightly softened edges, natural colour, diffuse daylight, isolated, no text, no logo, no scenery or display stand.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 30000
+      },
+      "original": "art/models/raw/roadside/fern/model.glb",
+      "bytes": 7024200,
+      "sha256": "e0062fb80d5196fd2942ecd099097a04c118f4f51ccef533a110e1842ca869a0",
+      "input": "text"
+    },
+    "flowerbox": {
+      "generation_id": "e72a5e1d-5a32-498c-8912-9a537fbafc62",
+      "display_url": "https://hyper3d.ai/workspace/rodin/e72a5e1d-5a32-498c-8912-9a537fbafc62",
+      "method": "generate",
+      "status": "completed",
+      "params": {
+        "prompt": "A single rectangular window box planter made of rustic golden teak horizontal slats, dark corner straps with brass rivets, short flat feet, home to healthy little yellow marigolds and tiny white flowers between leaves. Long side towards viewer. Total silhouette is 2.4 times as wide as high, flowers occupy upper half, lower half is the wooden box. No hanging leaves near bottom, no scenery. A single, self-contained textured hero prop for a high-end stylized Chinese countryside RPG, exquisite painted PBR textures, tactile surface detail, slightly softened edges, natural colour, diffuse daylight, isolated, no text, no logo, no scenery or display stand.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 55000
+      },
+      "original": "art/models/raw/roadside/flowerbox/model.glb",
+      "bytes": 7761360,
+      "sha256": "19343c4e2271feedaeec8e212253825e3c4964b261701364ff5a55f58e4a798c",
+      "input": "text"
+    },
+    "gardenlamp": {
+      "generation_id": "54e7d520-fe19-44a8-86bc-7795ace08630",
+      "display_url": "https://hyper3d.ai/workspace/rodin/54e7d520-fe19-44a8-86bc-7795ace08630",
+      "method": "generate",
+      "status": "completed",
+      "params": {
+        "prompt": "One complete elegant little standing garden lamp from Yunnan. Dark weathered teak post, pierced brass collars and carved granite footing flat on the bottom. A large sheltered cream paper lantern in a delicate woven bamboo lattice in its top third with small bevelled dark green tiled rain cap and aged brass finial. Height 2.5 times width, centered. Unlit daylight, front, no surrounding environment. A single, self-contained textured hero prop for a high-end stylized Chinese countryside RPG, exquisite painted PBR textures, tactile surface detail, slightly softened edges, natural colour, diffuse daylight, isolated, no text, no logo, no scenery or display stand.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 50000
+      },
+      "original": "art/models/raw/roadside/gardenlamp/model.glb",
+      "bytes": 7373536,
+      "sha256": "1474ad9d83f56b36bdab0ffd98a13bc7491ad2dd5313cad47272ff30bcbffb0a",
+      "input": "text"
+    },
+    "grass": {
+      "generation_id": "ed5c85c6-0301-4c99-b993-8c1a1c920754",
+      "display_url": "https://hyper3d.ai/workspace/rodin/ed5c85c6-0301-4c99-b993-8c1a1c920754",
+      "method": "generate",
+      "status": "completed",
+      "params": {
+        "prompt": "One dense low tufty clump of fresh green roadside wild grass, fine individual grass blades curling and bending outward with tiny yellow tips, varied olive green roots and lime green top, natural distinct edges. Two times as wide as high. No pot, no earth or soil, no flowers. A single, self-contained textured hero prop for a high-end stylized Chinese countryside RPG, exquisite painted PBR textures, tactile surface detail, slightly softened edges, natural colour, diffuse daylight, isolated, no text, no logo, no scenery or display stand.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 19000
+      },
+      "original": "art/models/raw/roadside/grass/model.glb",
+      "bytes": 2708292,
+      "sha256": "a06543a0575d69d0f1cbfe0e25facfeaf08098e7fa58c21dff84861839ac9dba",
+      "input": "text"
+    },
+    "grassblade": {
+      "generation_id": "5a5a1ace-e8b0-416c-8b6a-b5e6c82c0676",
+      "display_url": "https://hyper3d.ai/workspace/rodin/5a5a1ace-e8b0-416c-8b6a-b5e6c82c0676",
+      "method": "generate",
+      "status": "completed",
+      "params": {
+        "prompt": "One single fresh green broad leaf grass tussock beside a forest path. Arching ribbon-shaped long green glossy leaves growing upright then splaying out in different directions from the same crown. Beautiful natural color, tiny sunbleached tips and midribs. Dense low fountain habit wider than high. No flowers, no roots, no pot, no dirt. A single, self-contained textured hero prop for a high-end stylized Chinese countryside RPG, exquisite painted PBR textures, tactile surface detail, slightly softened edges, natural colour, diffuse daylight, isolated, no text, no logo, no scenery or display stand.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 20000
+      },
+      "original": "art/models/raw/roadside/grassblade/model.glb",
+      "bytes": 1606732,
+      "sha256": "159aba3ac35aaf3e68b53cfd8d476d8ac0b618841a9d04974906e47b13c3bc93",
+      "input": "text"
+    },
+    "hevea": {
+      "generation_id": "d834b125-77e9-4d98-a07b-7ce066d625ff",
+      "display_url": "https://hyper3d.ai/workspace/rodin/d834b125-77e9-4d98-a07b-7ce066d625ff",
+      "method": "generate",
+      "status": "completed",
+      "params": {
+        "prompt": "One slender tall agricultural rubber tree Hevea brasiliensis for latex collection in Yunnan. One single upright unbranched almost perfectly straight gray tan trunk in the vertical CENTER up to half height, realistic fine bark veins and a diagonal tapping scar wrapping around low on trunk. No bucket, no spout. Mature airy irregular umbrella shaped crown of many clusters of dark green, layered shiny oval leaves. Cleanly exposed thick straight trunk for lower half, consistent 1/18 total height diameter near the ground. Height 1.6 times crown width. Flat-cut base on the center line, no bulky roots, no earth, no stand. A single, self-contained textured hero prop for a high-end stylized Chinese countryside RPG, exquisite painted PBR textures, tactile surface detail, slightly softened edges, natural colour, diffuse daylight, isolated, no text, no logo, no scenery or display stand.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 145000
+      },
+      "original": "art/models/raw/roadside/hevea/model.glb",
+      "bytes": 13152196,
+      "sha256": "b241903172f63fe5131ae6f876a9062b4410a784cf2835710b550254d7f6aa71",
+      "input": "text"
+    },
+    "holder": {
+      "generation_id": "f98d74ab-c43a-4998-89a7-57415d62aac4",
+      "display_url": "https://hyper3d.ai/workspace/rodin/f98d74ab-c43a-4998-89a7-57415d62aac4",
+      "method": "generate",
+      "status": "completed",
+      "params": {
+        "prompt": "A single dark antiqued iron circular cup holder for a wall, round metal ring with a pair of curved downward supporting brackets attached to a vertical rectangular mounting pad behind it. The ring lies horizontally so it can hold a flowerpot. Open empty center. Bronze rivets in the blackened mounting plate. Small wrought iron curved scrolls, realistic robust handmade tool. Front view slightly down from high enough to clearly see the circular opening. No bowl, no mug, no wall. A single, self-contained textured hero prop for a high-end stylized Chinese countryside RPG, exquisite painted PBR textures, tactile surface detail, slightly softened edges, natural colour, diffuse daylight, isolated, no text, no logo, no scenery or display stand.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 42000
+      },
+      "original": "art/models/raw/roadside/holder/model.glb",
+      "bytes": 5525320,
+      "sha256": "ab27f1aa98123c1ae43d9c8913d6e72b3f37ecb6519bad52bc4fafeb83a0e6b6",
+      "input": "text"
+    },
+    "hydrangea": {
+      "generation_id": "6ecc1d5b-a435-44db-be3e-899beba28abf",
+      "display_url": "https://hyper3d.ai/workspace/rodin/6ecc1d5b-a435-44db-be3e-899beba28abf",
+      "method": "generate",
+      "status": "completed",
+      "params": {
+        "prompt": "One beautiful big blue hydrangea in a small weathered terracotta planter, upright and naturally rounded, many clusters of tiny periwinkle blue and lavender flowers at different heights, fresh deep green serrated layered leaves, sturdy connected curved stems clearly growing out of dark soil, elegant rustic unglazed tapered clay flower pot with rolled lip, feet ring. Compact, height 1.2 times width. Pot covers only bottom third. No saucer or ground. A single, self-contained textured hero prop for a high-end stylized Chinese countryside RPG, exquisite painted PBR textures, tactile surface detail, slightly softened edges, natural colour, diffuse daylight, isolated, no text, no logo, no scenery or display stand.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 59000
+      },
+      "original": "art/models/raw/roadside/hydrangea/model.glb",
+      "bytes": 9404872,
+      "sha256": "736f64d35ad758f376aa5c2bc3c6a83423167c972745580238d24975b3834c7d",
+      "input": "text"
+    },
+    "kiosk": {
+      "generation_id": "8887053d-9d92-43ad-9519-89484bb35592",
+      "display_url": "https://hyper3d.ai/workspace/rodin/8887053d-9d92-43ad-9519-89484bb35592",
+      "method": "generate",
+      "status": "completed",
+      "params": {
+        "prompt": "A self-contained compact unmanned tea booth vending chilled drinks, vertical freestanding wood cabinet in Yunnan village, narrow 1.75:1 tall vs wide. Small traditional overhanging dark green tiled canopy at top. Front view, centered, varnished dark honey bamboo casing, upper recessed display window stocked with three neat rows of assorted glass tea bottles, small round brass buttons and serving hatch below, green-painted panels, subtle white flower ornaments. Blank fascia under canopy, absolutely no lettering. A flat bottom. A single, self-contained textured hero prop for a high-end stylized Chinese countryside RPG, exquisite painted PBR textures, tactile surface detail, slightly softened edges, natural colour, diffuse daylight, isolated, no text, no logo, no scenery or display stand.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 78000
+      },
+      "original": "art/models/raw/roadside/kiosk/model.glb",
+      "bytes": 7124308,
+      "sha256": "5b6b008259c9260155b060e4c7f28261c4a439d0339658dca9e69193f1008020",
+      "input": "text"
+    },
+    "lamppost": {
+      "generation_id": "d1568af1-4973-494e-adce-ff9fffd1b003",
+      "display_url": "https://hyper3d.ai/workspace/rodin/d1568af1-4973-494e-adce-ff9fffd1b003",
+      "method": "generate",
+      "status": "completed",
+      "params": {
+        "prompt": "A single symmetrical tall Yunnan lantern street lamp post WITHOUT light fixtures. An elegant detailed slender dark mahogany post with a single horizontal gently curved carved projecting wooden crossbeam, centered about 85 percent up, two upturned ends from which lamps will hang later. Slim brass lotus finial and small gilded collars, fluted shaft with visible wood grain, carved warm gray stone square pedestal with a wide, flat bottom one fifth of total width, at bottom 14 percent of shaft. Orthographic front view, like a T. Total height 3.5 times full span. No wires, no lamp shades, no lanterns, no background. A single, self-contained textured hero prop for a high-end stylized Chinese countryside RPG, exquisite painted PBR textures, tactile surface detail, slightly softened edges, natural colour, diffuse daylight, isolated, no text, no logo, no scenery or display stand.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 62000
+      },
+      "original": "art/models/raw/roadside/lamppost/model.glb",
+      "bytes": 5478936,
+      "sha256": "78418361fbe4b481718d96089005cc2f04e86ac0472e577a0cd4b50edb903c64",
+      "input": "text"
+    },
+    "lantern": {
+      "generation_id": "e4abb30f-ebfa-4bb1-b631-843ebb6517d0",
+      "display_url": "https://hyper3d.ai/workspace/rodin/e4abb30f-ebfa-4bb1-b631-843ebb6517d0",
+      "method": "generate",
+      "status": "completed",
+      "params": {
+        "prompt": "One closed traditional Yunnan hanging lantern in bright daylight. Elegant slightly elongated pear shape, lower half round. Real three dimensional interwoven slender honey bamboo ribs over a warm cream rice paper globe, dark teak top with one simple sturdy loop handle for hanging, lower brass collar, short red hand-knotted tassel. Symmetric and carefully crafted. Clear lattice against warm paper. Unlit daylight, insulated object ready to hang, not on a table. No bracket, no wire. A single, self-contained textured hero prop for a high-end stylized Chinese countryside RPG, exquisite painted PBR textures, tactile surface detail, slightly softened edges, natural colour, diffuse daylight, isolated, no text, no logo, no scenery or display stand.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 53000
+      },
+      "original": "art/models/raw/roadside/lantern/model.glb",
+      "bytes": 5121032,
+      "sha256": "1469fc5c05815a8fd4a567d5a510be33ceeca00316ddcaf433c6011d46611e7a",
+      "input": "text"
+    },
+    "letter": {
+      "generation_id": "08cef796-366a-4155-9856-53721169c346",
+      "display_url": "https://hyper3d.ai/workspace/rodin/08cef796-366a-4155-9856-53721169c346",
+      "method": "generate",
+      "status": "completed",
+      "params": {
+        "prompt": "A single sealed thick ivory paper envelope seen from the flap side, warm handmade textured rice paper with tiny fibres, distinct scored triangular folded flap overlapping lower corners, centered small circular red vermilion wax seal stamped with a raised flower. A real thin mail envelope in landscape 2:1 proportion, flat, centered front view, completely blank. Nothing else, no postage, no text. A single, self-contained textured hero prop for a high-end stylized Chinese countryside RPG, exquisite painted PBR textures, tactile surface detail, slightly softened edges, natural colour, diffuse daylight, isolated, no text, no logo, no scenery or display stand.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 26000
+      },
+      "original": "art/models/raw/roadside/letter/model.glb",
+      "bytes": 3953952,
+      "sha256": "534a2dc5f458dacb0a6a540ec54afc6fecf22d21226636417256d937d5270724",
+      "input": "text"
+    },
+    "mailbox": {
+      "generation_id": "9710a1c1-792a-4060-9e71-2c7cd728a007",
+      "display_url": "https://hyper3d.ai/workspace/rodin/9710a1c1-792a-4060-9e71-2c7cd728a007",
+      "method": "generate",
+      "status": "completed",
+      "params": {
+        "prompt": "A charming old turquoise jade GREEN enamel village mailbox mounted on a single tall solid weathered honey-brown square cedar post on a small flat-bottomed carved stone ferrule. Front view. Total height is twice the width. The box spans 100 percent width, occupies only top 40 percent of height, rectangular with curved rain canopy, broad jade enamel hinged door facing front. Dark recessed horizontal letter slot under upper lip, antique brass latch and two small brass hinges. Chips expose metal, subtle speckling, no letters, empty slot, no emblem, no emblem flag, no lettering. A single, self-contained textured hero prop for a high-end stylized Chinese countryside RPG, exquisite painted PBR textures, tactile surface detail, slightly softened edges, natural colour, diffuse daylight, isolated, no text, no logo, no scenery or display stand.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 58000
+      },
+      "original": "art/models/raw/roadside/mailbox/model.glb",
+      "bytes": 6159660,
+      "sha256": "7a01d3a4b9621e7cf61351349ba8ca86ff31dd943544628beefe03cdaab9b949",
+      "input": "text"
+    },
+    "menu": {
+      "generation_id": "feb09a86-450b-4d1f-ad47-5697f1eb640a",
+      "display_url": "https://hyper3d.ai/workspace/rodin/feb09a86-450b-4d1f-ad47-5697f1eb640a",
+      "method": "generate",
+      "status": "completed",
+      "params": {
+        "prompt": "One little tabletop-width wooden A-frame chalkboard, a single connected miniature market menu sign, width 88 percent of its height. Upright, front view, real trestle at rear. Four flat feet level on floor. Large completely BLANK rectangular flat charcoal teal writing slate spanning three quarters of height, simple slender softly bevelled warm ochre teak frame, subtle brass hinges on top, pin heads, very small chalk shelf. No picture, no lettering, no tall post. A single, self-contained textured hero prop for a high-end stylized Chinese countryside RPG, exquisite painted PBR textures, tactile surface detail, slightly softened edges, natural colour, diffuse daylight, isolated, no text, no logo, no scenery or display stand.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 46000
+      },
+      "original": "art/models/raw/roadside/menu/model.glb",
+      "bytes": 5215164,
+      "sha256": "bed6502ba302eb07e21ad4d8460e66776d08fb7e43e3498add78c70ef2bd4016",
+      "input": "text"
+    },
+    "milestone": {
+      "generation_id": "a63f69e2-909f-4aed-9904-134c22624aa9",
+      "display_url": "https://hyper3d.ai/workspace/rodin/a63f69e2-909f-4aed-9904-134c22624aa9",
+      "method": "generate",
+      "status": "completed",
+      "params": {
+        "prompt": "A modest upright squat granite milestone cut from one block of local pale warm grey weathered stone, height 85% of width. Low rustic mountain path waymarker. Front view. Broad vertical FLAT smoothly honed rectangular BLANK light sand-colored writing face occupies 82 percent of width and 54 percent of total height, broad and clear. Very slight chips on top corners, stepped chisel marks and tiny yellow lichen patches only on outer edges. Subtle irregular top. Large horizontal sawn flat underside, no separate base, no symbols, no frame, no text, no ground. A single, self-contained textured hero prop for a high-end stylized Chinese countryside RPG, exquisite painted PBR textures, tactile surface detail, slightly softened edges, natural colour, diffuse daylight, isolated, no text, no logo, no scenery or display stand.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 55000
+      },
+      "original": "art/models/raw/roadside/milestone/model.glb",
+      "bytes": 6948856,
+      "sha256": "09558086d43f5e3580efe0de0ddee2ee93558c84269ff13bb873240d692b52ba",
+      "input": "text"
+    },
+    "pennant": {
+      "generation_id": "2abed905-ba03-4b56-966c-6cf1ca2f859d",
+      "display_url": "https://hyper3d.ai/workspace/rodin/2abed905-ba03-4b56-966c-6cf1ca2f859d",
+      "method": "generate",
+      "status": "completed",
+      "params": {
+        "prompt": "One slim upright Yunnan Dai festival pennant assembly, front view. Tall slender varnished dark bamboo pole with an elegant pointed golden lotus finial at the very top, tiny brass collars and square stone socket on a flat bottom. A short horizontal bar near top projects right, hanging a single long slim vertical handwoven silk banner on its right side. Emerald green brocade with strong scarlet and gold rows of diamond pattern and mustard fringe at bottom. Total height FOUR times width. Banner descends only to mid height. Clear detailed textile, relaxed natural folds, no text. A single, self-contained textured hero prop for a high-end stylized Chinese countryside RPG, exquisite painted PBR textures, tactile surface detail, slightly softened edges, natural colour, diffuse daylight, isolated, no text, no logo, no scenery or display stand.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 56000
+      },
+      "original": "art/models/raw/roadside/pennant/model.glb",
+      "bytes": 7175700,
+      "sha256": "ddda749cc5cc1397c23fcced70a8b0f4e68dbc3d54dd60cdd75dcbb289232831",
+      "input": "text"
+    },
+    "peppers": {
+      "generation_id": "e7d461cc-3729-4aee-9e5a-0de3e5cb62c0",
+      "display_url": "https://hyper3d.ai/workspace/rodin/e7d461cc-3729-4aee-9e5a-0de3e5cb62c0",
+      "method": "generate",
+      "status": "completed",
+      "params": {
+        "prompt": "One small low rectangular handcrafted dark bamboo condiment caddy holding a tiny set of three ceramic glazed spice jars, one open with red chili flakes, one small soy bottle with a cork, bamboo spoons. All jars supported on one flat tray, a single culinary utensil for a Chinese BBQ street vendor. Contrasting glazes and painted details. A single, self-contained textured hero prop for a high-end stylized Chinese countryside RPG, exquisite painted PBR textures, tactile surface detail, slightly softened edges, natural colour, diffuse daylight, isolated, no text, no logo, no scenery or display stand.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 44000
+      },
+      "original": "art/models/raw/roadside/peppers/model.glb",
+      "bytes": 5662052,
+      "sha256": "e55da19acd77982a6941dcb34ac790466e0668bba5d21df098725fe583780a34",
+      "input": "text"
+    },
+    "porcelain": {
+      "generation_id": "2cdedd1b-7a2d-4a78-8012-16091c27bd73",
+      "display_url": "https://hyper3d.ai/workspace/rodin/2cdedd1b-7a2d-4a78-8012-16091c27bd73",
+      "method": "generate",
+      "status": "completed",
+      "params": {
+        "prompt": "One white flowering hydrangea plant, naturally asymmetrical rounded habit. Ivory flower umbels composed of hundreds of tiny petals above layered medium green leaves, clearly planted in dark soil in one broad round low blue and white glazed Chinese ceramic flowerpot with cobalt-blue hand painted curling leaf pattern, ring foot and rolled lip. One single potted specimen, height about equal to width, planter bottom third. No ground. A single, self-contained textured hero prop for a high-end stylized Chinese countryside RPG, exquisite painted PBR textures, tactile surface detail, slightly softened edges, natural colour, diffuse daylight, isolated, no text, no logo, no scenery or display stand.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 55000
+      },
+      "original": "art/models/raw/roadside/porcelain/model.glb",
+      "bytes": 8665712,
+      "sha256": "46b4db805b16187faf501399449bc562dbef9f5f2bb3419e1ac998da334067e3",
+      "input": "text"
+    },
+    "potted": {
+      "generation_id": "d1a1d24d-5c24-4e93-9c71-39e92044f5bc",
+      "display_url": "https://hyper3d.ai/workspace/rodin/d1a1d24d-5c24-4e93-9c71-39e92044f5bc",
+      "method": "generate",
+      "status": "completed",
+      "params": {
+        "prompt": "A vibrant small lush tropical ginger plant with broad emerald and lime green lanceolate curled leaves, separated blades with realistic veins, two short upstanding coral red ginger blooms, in one small squat tapered garden pot of warm brown terracotta, antiqued hand-incised chevron band, weathered rolled rim. Soil inside. Single compact frontal arrangement, taller than wide, pot at bottom third. No ground, no surrounding objects. A single, self-contained textured hero prop for a high-end stylized Chinese countryside RPG, exquisite painted PBR textures, tactile surface detail, slightly softened edges, natural colour, diffuse daylight, isolated, no text, no logo, no scenery or display stand.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 48000
+      },
+      "original": "art/models/raw/roadside/potted/model.glb",
+      "bytes": 5456580,
+      "sha256": "6e5662e58df11778f53b974f1cb18f2d0d8392cdef57f8901f37fa995acada28",
+      "input": "text"
+    },
+    "prickly": {
+      "generation_id": "0639a4cd-ba30-476a-a8c4-843fdbcf146b",
+      "display_url": "https://hyper3d.ai/workspace/rodin/0639a4cd-ba30-476a-a8c4-843fdbcf146b",
+      "method": "generate",
+      "status": "completed",
+      "params": {
+        "prompt": "One handsome little Opuntia prickly pear cactus. Irregular branching silhouette of six overlapping joined thick green oval paddle pads, each marked with fine little raised pale gold spine clusters. Two tiny bright orange blossoms growing on uppermost pad, one fruit. Botanical plant subtly waxy textured, clearly standing on narrow bottom paddle, tall and balanced. No earth, no pedestal, no pot, no roots. A single, self-contained textured hero prop for a high-end stylized Chinese countryside RPG, exquisite painted PBR textures, tactile surface detail, slightly softened edges, natural colour, diffuse daylight, isolated, no text, no logo, no scenery or display stand.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 46000
+      },
+      "original": "art/models/raw/roadside/prickly/model.glb",
+      "bytes": 4900236,
+      "sha256": "9b7930fa16fbf3f3deda141675dcd4f57dbfcefb7a1d0027c26893172b848ed2",
+      "input": "text"
+    },
+    "reed": {
+      "generation_id": "44f15350-5b6d-446b-8084-df13a1e65cd2",
+      "display_url": "https://hyper3d.ai/workspace/rodin/44f15350-5b6d-446b-8084-df13a1e65cd2",
+      "method": "generate",
+      "status": "completed",
+      "params": {
+        "prompt": "One strong straight cut section of golden honey bamboo pole with three distinctive slightly protruding ring nodes, weathered green and ochre longitudinal texture and fine splits, uniform bamboo cylinder with small cut hollow ends, lying exactly horizontally left to right, diameter around one fifteenth of length. Smooth natural pole surface, no twigs, leaves, stand or props. A single, self-contained textured hero prop for a high-end stylized Chinese countryside RPG, exquisite painted PBR textures, tactile surface detail, slightly softened edges, natural colour, diffuse daylight, isolated, no text, no logo, no scenery or display stand.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 29000
+      },
+      "original": "art/models/raw/roadside/reed/model.glb",
+      "bytes": 5033172,
+      "sha256": "946c2d10ce7e7e55cb65c35585f1d427671fb4181793545ff323b4e6c90c6a3f",
+      "input": "text"
+    },
+    "rosette": {
+      "generation_id": "c9b7d62a-609a-4aa8-b20f-88f76fa73690",
+      "display_url": "https://hyper3d.ai/workspace/rodin/c9b7d62a-609a-4aa8-b20f-88f76fa73690",
+      "method": "generate",
+      "status": "completed",
+      "params": {
+        "prompt": "One small wild broad-leaf bromeliad rosette. Radial crown, 20 smooth tapered thick bright green strap leaves arcing outward from single center, yellow-green margins striped with cream, dew sheen, natural subtle curled tips. A low asymmetric plant twice as broad as high. No soil, no flowers, no roots, no pot. A single, self-contained textured hero prop for a high-end stylized Chinese countryside RPG, exquisite painted PBR textures, tactile surface detail, slightly softened edges, natural colour, diffuse daylight, isolated, no text, no logo, no scenery or display stand.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 28000
+      },
+      "original": "art/models/raw/roadside/rosette/model.glb",
+      "bytes": 4530528,
+      "sha256": "c9d151a6b413c6d20144ebc053ccba02581a247d244c16c81dce007e298e3409",
+      "input": "text"
+    },
+    "satay": {
+      "generation_id": "f8f180a1-2167-4989-99bc-4fbfdd76e9b5",
+      "display_url": "https://hyper3d.ai/workspace/rodin/f8f180a1-2167-4989-99bc-4fbfdd76e9b5",
+      "method": "generate",
+      "status": "completed",
+      "params": {
+        "prompt": "Exactly ONE individual slender straight long flat bamboo skewer, displayed horizontally from left to right, threaded with irregular golden grilled chunks of Yunnan spiced roast pork caramelized with char marks and small red green peppers. Mouthwatering gloss, chili flakes and sesame seeds. Aspect ratio 8:1, long bare wooden stick handle protrudes on the LEFT, pointed bamboo tip on the right. No plate, no other objects. A single, self-contained textured hero prop for a high-end stylized Chinese countryside RPG, exquisite painted PBR textures, tactile surface detail, slightly softened edges, natural colour, diffuse daylight, isolated, no text, no logo, no scenery or display stand.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 39000
+      },
+      "original": "art/models/raw/roadside/satay/model.glb",
+      "bytes": 4244488,
+      "sha256": "9d6900b69c5359b2bc8cc97ad3c0abc3ab5836ee0bc093ece35b739d0ebd1d3d",
+      "input": "text"
+    },
+    "seat": {
+      "generation_id": "61d4990d-7f2d-43ce-bc96-60ca91a24167",
+      "display_url": "https://hyper3d.ai/workspace/rodin/61d4990d-7f2d-43ce-bc96-60ca91a24167",
+      "method": "generate",
+      "status": "completed",
+      "params": {
+        "prompt": "Single low and wide rustic small wooden stool from a village garden. Square butcher block thick flat planked seat, four short legs joined with low stretchers. Golden mango wood, visible mortise and tenon joinery, small pins, rounded edges, warm grain and weathered end grain. Flat seat and level feet. Width approximately one and a half times height. No back, no other objects. Facing front. A single, self-contained textured hero prop for a high-end stylized Chinese countryside RPG, exquisite painted PBR textures, tactile surface detail, slightly softened edges, natural colour, diffuse daylight, isolated, no text, no logo, no scenery or display stand.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 35600
+      },
+      "original": "art/models/raw/roadside/seat/model.glb",
+      "bytes": 5343960,
+      "sha256": "a94feafd57e02d425aef9b7de16b702e1558f9bab2acea90eef50977837b2c37",
+      "input": "text"
+    },
+    "sedum": {
+      "generation_id": "1ad7a522-bf53-43af-a621-110a8ae41895",
+      "display_url": "https://hyper3d.ai/workspace/rodin/1ad7a522-bf53-43af-a621-110a8ae41895",
+      "method": "generate",
+      "status": "completed",
+      "params": {
+        "prompt": "One small clustered mound of Sedum rubrotinctum succulent jelly-bean plant. A dozen tiny rosettes of crowded round plump leaf fingers, pale apple green with warm coral red ends, many little distinct fleshy beads and several separate stems. Wider than high, natural compact stance, no pot, no rocks, no soil, no roots or flowers. A single, self-contained textured hero prop for a high-end stylized Chinese countryside RPG, exquisite painted PBR textures, tactile surface detail, slightly softened edges, natural colour, diffuse daylight, isolated, no text, no logo, no scenery or display stand.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 41000
+      },
+      "original": "art/models/raw/roadside/sedum/model.glb",
+      "bytes": 5699092,
+      "sha256": "12ccc3e4807cb69bb991e7d4402d3b1397481c02d3e0dcb3b28320ed42447bce",
+      "input": "text"
+    },
+    "shed": {
+      "generation_id": "2f8ab77e-4be6-4693-92b2-4436d7d55a94",
+      "display_url": "https://hyper3d.ai/workspace/rodin/2f8ab77e-4be6-4693-92b2-4436d7d55a94",
+      "method": "generate",
+      "status": "completed",
+      "params": {
+        "prompt": "One small enclosed village gardener's bamboo tool hut on low flat stone feet, width similar to height, facade facing viewer. A neat slightly overhanging thatched hip roof made from golden palm leaves in layers, slender ridge finial. Beautiful amber woven bamboo walls, dark wooden posts, a centered pair of CLOSED brown slat doors with dark iron hinges, a small brass padlock and a short wooden step. Clean stylized architecture, visible panel seams and thatch bundles, warm ochre and dark wood trim. No open door, no external ground, nothing attached at sides, no text. A single, self-contained textured hero prop for a high-end stylized Chinese countryside RPG, exquisite painted PBR textures, tactile surface detail, slightly softened edges, natural colour, diffuse daylight, isolated, no text, no logo, no scenery or display stand.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 79500
+      },
+      "original": "art/models/raw/roadside/shed/model.glb",
+      "bytes": 8289860,
+      "sha256": "b742940f356166ed60cb553f4b19cbb5e968f99332009a4ec75d3678793cdd5a",
+      "input": "text"
+    },
+    "shrub": {
+      "generation_id": "5f8c09fa-c3db-489b-bc4a-afebe5da4239",
+      "display_url": "https://hyper3d.ai/workspace/rodin/5f8c09fa-c3db-489b-bc4a-afebe5da4239",
+      "method": "generate",
+      "status": "completed",
+      "params": {
+        "prompt": "One compact evergreen Chinese tea garden hedge shrub. Dome-like crown, hundreds of small ribbed emerald leaf pairs on dense irregular woody stems, dark lower foliage and lime new growth. Roughly 1.6 times as wide as high, no flowers, no pot, no grass, no ground. A single, self-contained textured hero prop for a high-end stylized Chinese countryside RPG, exquisite painted PBR textures, tactile surface detail, slightly softened edges, natural colour, diffuse daylight, isolated, no text, no logo, no scenery or display stand.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 33500
+      },
+      "original": "art/models/raw/roadside/shrub/model.glb",
+      "bytes": 8129624,
+      "sha256": "20beb391bf4645b8153270f5a607867ce9b6d0ef8097affc7b91d890d9ea2769",
+      "input": "text"
+    },
+    "silvergrass": {
+      "generation_id": "5b2cb101-3cf0-4aa9-92ec-4c5cb1d4b95c",
+      "display_url": "https://hyper3d.ai/workspace/rodin/5b2cb101-3cf0-4aa9-92ec-4c5cb1d4b95c",
+      "method": "generate",
+      "status": "completed",
+      "params": {
+        "prompt": "A clump of Yunnan silver plume grass, gracefully arching ribbons of sage green and yellowing leaves around five feathery ivory pampas flower plumes, different heights, waving in same direction, narrow upright habit 1.6 times as tall as wide, one base of stems, no pot, no ground, no soil. A single, self-contained textured hero prop for a high-end stylized Chinese countryside RPG, exquisite painted PBR textures, tactile surface detail, slightly softened edges, natural colour, diffuse daylight, isolated, no text, no logo, no scenery or display stand.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 33000
+      },
+      "original": "art/models/raw/roadside/silvergrass/model.glb",
+      "bytes": 5857144,
+      "sha256": "c60a58b54439e64b8003266a4b465a0a0f2448fb20dfd981c29b9109a62e6ad1",
+      "input": "text"
+    },
+    "spout": {
+      "generation_id": "311e57d3-6ed7-4aac-a383-760e7befd012",
+      "display_url": "https://hyper3d.ai/workspace/rodin/311e57d3-6ed7-4aac-a383-760e7befd012",
+      "method": "generate",
+      "status": "completed",
+      "params": {
+        "prompt": "One small traditional latex tapping spout, from rubber tree plantation. A single slender piece of weathered galvanized steel sheet folded into a shallow V-shaped open top rain gutter channel. One end cut diagonally to a pouring lip, other end has two short hammered tabs to drive into bark. Long axis horizontal from left to right, length three and a half times width. Satin silver and bronze patina, folded thick rolled edges, slight dried milky white latex on lip. Side three quarter view. Show only the little metal trough tool, no tree, no bucket, no stand, no water. A single, self-contained textured hero prop for a high-end stylized Chinese countryside RPG, exquisite painted PBR textures, tactile surface detail, slightly softened edges, natural colour, diffuse daylight, isolated, no text, no logo, no scenery or display stand.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 28000
+      },
+      "original": "art/models/raw/roadside/spout/model.glb",
+      "bytes": 5050292,
+      "sha256": "6b37c3392cd36f5d0bfced123751fe9f42d22f0112f1e79fe9a048df07593b67",
+      "input": "text"
+    },
+    "stake": {
+      "generation_id": "ebdbacbd-9ee4-4fb9-a607-09a72a8a28fe",
+      "display_url": "https://hyper3d.ai/workspace/rodin/ebdbacbd-9ee4-4fb9-a607-09a72a8a28fe",
+      "method": "generate",
+      "status": "completed",
+      "params": {
+        "prompt": "One standing stout bamboo railing post, golden yellow-green cut bamboo cane. Two thick tight jute rope lashing bands with woven knots one near the top and one halfway up, a visible bamboo ring at the bottom, level blunt top, flat base cut off straight. Natural weathering. Upright single short pole five times taller than thick. No branches, no rails, no other objects. A single, self-contained textured hero prop for a high-end stylized Chinese countryside RPG, exquisite painted PBR textures, tactile surface detail, slightly softened edges, natural colour, diffuse daylight, isolated, no text, no logo, no scenery or display stand.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 28000
+      },
+      "original": "art/models/raw/roadside/stake/model.glb",
+      "bytes": 4185832,
+      "sha256": "db71b2c3f6db1ded9f05576d6b0c00dfac9bda180f0be2c0f0cefbe7b2676723",
+      "input": "text"
+    },
+    "stool": {
+      "generation_id": "880f4fe0-44f8-499c-9402-4a23299820ee",
+      "display_url": "https://hyper3d.ai/workspace/rodin/880f4fe0-44f8-499c-9402-4a23299820ee",
+      "method": "generate",
+      "status": "completed",
+      "params": {
+        "prompt": "One small round dark honey teak milking stool on four short slightly splayed wooden legs with candle-turned grooves and horizontal stretchers. Smoothly chamfered circular flat solid wooden seat with visible round dowels, modest hand crafted furniture, warm woodgrain, lightly used corners, feet all on one plane, no backrest, no cushion. Stool a little taller than wide. Empty. Front view. A single, self-contained textured hero prop for a high-end stylized Chinese countryside RPG, exquisite painted PBR textures, tactile surface detail, slightly softened edges, natural colour, diffuse daylight, isolated, no text, no logo, no scenery or display stand.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 40000
+      },
+      "original": "art/models/raw/roadside/stool/model.glb",
+      "bytes": 6188956,
+      "sha256": "0f43d48395295192e6ab7647620a8040ba70c5ee372b60b7ef759eedc057bc3e",
+      "input": "text"
+    },
+    "straw": {
+      "generation_id": "d9528579-cc26-468a-8b68-6d606f531690",
+      "display_url": "https://hyper3d.ai/workspace/rodin/d9528579-cc26-468a-8b68-6d606f531690",
+      "method": "generate",
+      "status": "completed",
+      "params": {
+        "prompt": "One small natural clump of six slender ripe wheat stems bearing golden ears of grain with individual kernels and fine awns, three upright and three slightly bowed, long narrow green-gold leaves, joined at base. Height twice width. No soil, no flour, no roots, no pot, no wrapping. A single, self-contained textured hero prop for a high-end stylized Chinese countryside RPG, exquisite painted PBR textures, tactile surface detail, slightly softened edges, natural colour, diffuse daylight, isolated, no text, no logo, no scenery or display stand.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 25500
+      },
+      "original": "art/models/raw/roadside/straw/model.glb",
+      "bytes": 5074340,
+      "sha256": "18a1a3c8c07a75f8cede4ad251355507ecf3952deae96145c5f00150ab0ba4c9",
+      "input": "text"
+    },
+    "tomato": {
+      "generation_id": "f8b46fd7-4a91-4140-81d6-c374b1664e1b",
+      "display_url": "https://hyper3d.ai/workspace/rodin/f8b46fd7-4a91-4140-81d6-c374b1664e1b",
+      "method": "generate",
+      "status": "completed",
+      "params": {
+        "prompt": "One ripe dwarf tomato plant, bright clusters of glossy red and golden red cherry tomatoes each with a green calyx attached to drooping racemes under the lush green serrated leaves, botanical accuracy, compact dense plant, cut stem protrudes down as the base, no soil, no pot or basket. A single, self-contained textured hero prop for a high-end stylized Chinese countryside RPG, exquisite painted PBR textures, tactile surface detail, slightly softened edges, natural colour, diffuse daylight, isolated, no text, no logo, no scenery or display stand.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 63000
+      },
+      "original": "art/models/raw/roadside/tomato/model.glb",
+      "bytes": 6928860,
+      "sha256": "735fca88954ecb8dd3285dfceecec74c6bb96bae588de8c2bae8f4260e66038b",
+      "input": "text"
+    },
+    "vegetables": {
+      "generation_id": "8d626a42-aefd-494b-b225-c3e0eb31b777",
+      "display_url": "https://hyper3d.ai/workspace/rodin/8d626a42-aefd-494b-b225-c3e0eb31b777",
+      "method": "generate",
+      "status": "completed",
+      "params": {
+        "prompt": "One rectangular raised vegetable bed in a country garden, low solid planter made of weathered golden cedar boards with iron brackets and big hand-cut corner posts, exposed dark soil, two rows of lush crisp bok choy leaves and ripe red peppers, narrow bamboo trellis with three beams at the BACK ONLY with a few small climbing bean vines training on them, front unobstructed. Beautiful detailed joinery, visible front planks, no background, no ground. A single, self-contained textured hero prop for a high-end stylized Chinese countryside RPG, exquisite painted PBR textures, tactile surface detail, slightly softened edges, natural colour, diffuse daylight, isolated, no text, no logo, no scenery or display stand.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 93000
+      },
+      "original": "art/models/raw/roadside/vegetables/model.glb",
+      "bytes": 8971612,
+      "sha256": "a27c630bbcae31b3a0cbfb87f509a36a4fc7a32065dc6102579d87e28c267b0a",
+      "input": "text"
+    },
+    "vine": {
+      "generation_id": "fa3f630f-59f4-4006-84b8-fab9e5aa47f3",
+      "display_url": "https://hyper3d.ai/workspace/rodin/fa3f630f-59f4-4006-84b8-fab9e5aa47f3",
+      "method": "generate",
+      "status": "completed",
+      "params": {
+        "prompt": "A single lush young dwarf tomato plant, all green leaves with tiny yellow flowers, branching stems, botanical thick serrated leaflets, naturally splayed in a compact bush, grown upwards, NO fruit, no pot or soil or roots, bottom is the cut central stem only. A single, self-contained textured hero prop for a high-end stylized Chinese countryside RPG, exquisite painted PBR textures, tactile surface detail, slightly softened edges, natural colour, diffuse daylight, isolated, no text, no logo, no scenery or display stand.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 54000
+      },
+      "original": "art/models/raw/roadside/vine/model.glb",
+      "bytes": 7098436,
+      "sha256": "075d3d2b912099c8228b33c6d3250ac063e44352d2c0dbf9a1d3b3695d8dc286",
+      "input": "text"
+    },
+    "wildflowers": {
+      "generation_id": "fe086782-4b9e-4ab7-9b53-602e483ba0f0",
+      "display_url": "https://hyper3d.ai/workspace/rodin/fe086782-4b9e-4ab7-9b53-602e483ba0f0",
+      "method": "generate",
+      "status": "completed",
+      "params": {
+        "prompt": "A single small spreading wild daisy clump, angular green leaf blades and seven connected stems of varied height carrying white daisy blooms with bright saffron centers and one yellow flower. Individual soft petals. Compact, plenty of space between flowers. No pot, no roots, no ground. A single, self-contained textured hero prop for a high-end stylized Chinese countryside RPG, exquisite painted PBR textures, tactile surface detail, slightly softened edges, natural colour, diffuse daylight, isolated, no text, no logo, no scenery or display stand.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 28000
+      },
+      "original": "art/models/raw/roadside/wildflowers/model.glb",
+      "bytes": 5377080,
+      "sha256": "9f835ecd7aecc2b6d9f76bc8d93ea583751c892da31d4b19eff0f980f564c71b",
+      "input": "text"
+    }
+  },
+  "assets": {
+    "RS_agave": {
+      "file": "game/assets/models/RS_agave.glb",
+      "sha256": "d35034a1176bfb5ca445dbd83a092c9463ca8078eee9bdbe8261c641633dc879",
+      "triangles": 22099,
+      "dimensions_m": [
+        0.5165,
+        0.345,
+        0.534
+      ],
+      "sources": [
+        "agave"
+      ]
+    },
+    "RS_barrel": {
+      "file": "game/assets/models/RS_barrel.glb",
+      "sha256": "c65d3de72c199332963d215188898a6cb1a322d2570b69e877287b2782df7e49",
+      "triangles": 34700,
+      "dimensions_m": [
+        0.72,
+        0.95,
+        0.86
+      ],
+      "sources": [
+        "barrel"
+      ]
+    },
+    "RS_basin": {
+      "file": "game/assets/models/RS_basin.glb",
+      "sha256": "e8b3d09b5c57bebff1adcafb685f9b776ccdf14d5d6f7053623fee063a78589e",
+      "triangles": 23300,
+      "dimensions_m": [
+        1.2,
+        0.379,
+        0.62
+      ],
+      "sources": [
+        "basin"
+      ]
+    },
+    "RS_bench": {
+      "file": "game/assets/models/RS_bench.glb",
+      "sha256": "2ca9f2cd096031dc9e5fe48f32e1c6db983bcf9718b1cb2ad64b343f588890b8",
+      "triangles": 52499,
+      "dimensions_m": [
+        2.807,
+        1.675,
+        1.405
+      ],
+      "sources": [
+        "bench"
+      ]
+    },
+    "RS_bicycle": {
+      "file": "game/assets/models/RS_bicycle.glb",
+      "sha256": "25f988cebcfdb73e0e2f73c17584e60f24912ba68576ce8a0f9e5a310a16cdcc",
+      "triangles": 64000,
+      "dimensions_m": [
+        1.74,
+        1.06,
+        0.62
+      ],
+      "sources": [
+        "bicycle"
+      ]
+    },
+    "RS_booth": {
+      "file": "game/assets/models/RS_booth.glb",
+      "sha256": "d843b5e47ae31fd994b561e32b58212cd474e2f2afc612fb23b8fc8dfb037293",
+      "triangles": 118000,
+      "dimensions_m": [
+        3.12,
+        2.84,
+        2.09
+      ],
+      "sources": [
+        "booth"
+      ]
+    },
+    "RS_boulder": {
+      "file": "game/assets/models/RS_boulder.glb",
+      "sha256": "a7c68463e864e071f15c23d80e5d240b5972b635ed342b178ac0ae596934eb1b",
+      "triangles": 26699,
+      "dimensions_m": [
+        1.14,
+        0.7,
+        1.13
+      ],
+      "sources": [
+        "boulder"
+      ]
+    },
+    "RS_camellia": {
+      "file": "game/assets/models/RS_camellia.glb",
+      "sha256": "320a0c7640bb62db48470f3bedc53d0a0bb8bd5c8b1495635f401ce181396400",
+      "triangles": 19398,
+      "dimensions_m": [
+        1.03,
+        0.85,
+        1.05
+      ],
+      "sources": [
+        "camellia"
+      ]
+    },
+    "RS_cedar": {
+      "file": "game/assets/models/RS_cedar.glb",
+      "sha256": "554755a7a9a02df865ebefeae16e052609190da5dc5e343b0cdff0bcb1a0921d",
+      "triangles": 43500,
+      "dimensions_m": [
+        1.12,
+        1.22,
+        0.151
+      ],
+      "sources": [
+        "cedar"
+      ]
+    },
+    "RS_echino": {
+      "file": "game/assets/models/RS_echino.glb",
+      "sha256": "a3bd4cebd4917d9878412e73da26e9e07cdecbdff1d646378ec8837838ac7fd2",
+      "triangles": 27900,
+      "dimensions_m": [
+        0.5688,
+        0.51,
+        0.5526
+      ],
+      "sources": [
+        "echino"
+      ]
+    },
+    "RS_fern": {
+      "file": "game/assets/models/RS_fern.glb",
+      "sha256": "c4413ecd5b0e9dcd7a96349c1b6145e8da7a42f5222cc119c25134a1693d83de",
+      "triangles": 11200,
+      "dimensions_m": [
+        0.477,
+        0.38,
+        0.52
+      ],
+      "sources": [
+        "fern"
+      ]
+    },
+    "RS_flowerbox": {
+      "file": "game/assets/models/RS_flowerbox.glb",
+      "sha256": "b27bebb600f3a7a27c45db3c06f2f4982108e92afde2435e601ecac94a7cd4b6",
+      "triangles": 23900,
+      "dimensions_m": [
+        1.1,
+        0.494,
+        0.466
+      ],
+      "sources": [
+        "flowerbox"
+      ]
+    },
+    "RS_gardenlamp": {
+      "file": "game/assets/models/RS_gardenlamp.glb",
+      "sha256": "c3216d0e1177b5cbfc5b372687cb031ebff8eabb079b09eb6f77fef297075163",
+      "triangles": 23200,
+      "dimensions_m": [
+        0.49,
+        1.27,
+        0.48
+      ],
+      "sources": [
+        "gardenlamp"
+      ]
+    },
+    "RS_grass": {
+      "file": "game/assets/models/RS_grass.glb",
+      "sha256": "899700c22171b42018cae23c6bec4373945c71691a24eedac99c63d012cab191",
+      "triangles": 5869,
+      "dimensions_m": [
+        0.345,
+        0.28,
+        0.32
+      ],
+      "sources": [
+        "grass"
+      ]
+    },
+    "RS_grassblade": {
+      "file": "game/assets/models/RS_grassblade.glb",
+      "sha256": "effa8f2c6fe65e017c87f9a229f1891557331af2c1109767b767791aa7a333ed",
+      "triangles": 9920,
+      "dimensions_m": [
+        0.43,
+        0.42,
+        0.375
+      ],
+      "sources": [
+        "grassblade"
+      ]
+    },
+    "RS_hevea": {
+      "file": "game/assets/models/RS_hevea.glb",
+      "sha256": "8c7e4e7bcf4bd954990ffe800584f0aabce85590f9aa90165b6b59883ff69549",
+      "triangles": 76000,
+      "dimensions_m": [
+        6.367,
+        8.6,
+        5.78
+      ],
+      "sources": [
+        "hevea"
+      ]
+    },
+    "RS_holder": {
+      "file": "game/assets/models/RS_holder.glb",
+      "sha256": "1ccde20b37b700b2a31eb433cd0a1ca947709cf485e08c8cfb088b710192f33b",
+      "triangles": 18000,
+      "dimensions_m": [
+        0.321,
+        0.39,
+        0.097
+      ],
+      "sources": [
+        "holder"
+      ]
+    },
+    "RS_hydrangea": {
+      "file": "game/assets/models/RS_hydrangea.glb",
+      "sha256": "3adda62cdd4b94040450d8bdb655dbdbf98bce181a398e645d4f97368ec50fbb",
+      "triangles": 28700,
+      "dimensions_m": [
+        0.72,
+        0.75,
+        0.61
+      ],
+      "sources": [
+        "hydrangea"
+      ]
+    },
+    "RS_kiosk": {
+      "file": "game/assets/models/RS_kiosk.glb",
+      "sha256": "088d43162b7cf1a20e629035a9c39372f4728aacec2d892847867cdd2c2b017b",
+      "triangles": 46200,
+      "dimensions_m": [
+        1.436,
+        2.54,
+        1.1
+      ],
+      "sources": [
+        "kiosk"
+      ]
+    },
+    "RS_lamppost": {
+      "file": "game/assets/models/RS_lamppost.glb",
+      "sha256": "e2244c5b0623b06c7c4b1f0a7fda9f04b59554eb352b8f7d5597c7cd29a70fea",
+      "triangles": 34699,
+      "dimensions_m": [
+        1.24,
+        4.55,
+        0.52
+      ],
+      "sources": [
+        "lamppost"
+      ]
+    },
+    "RS_lantern": {
+      "file": "game/assets/models/RS_lantern.glb",
+      "sha256": "30cd3463e02cb545da49b2dd0cf001adc32c464f96698c69dcae662914b0329b",
+      "triangles": 19399,
+      "dimensions_m": [
+        0.323,
+        0.72,
+        0.321
+      ],
+      "sources": [
+        "lantern"
+      ]
+    },
+    "RS_mailbox": {
+      "file": "game/assets/models/RS_mailbox.glb",
+      "sha256": "9fbe7fd89ac316da853f6545721e5795812c3c3a2bc3aafd0f8aa4da0318d7df",
+      "triangles": 70998,
+      "dimensions_m": [
+        0.54,
+        1.47,
+        0.5692
+      ],
+      "sources": [
+        "mailbox",
+        "envelope",
+        "letter"
+      ]
+    },
+    "RS_menu": {
+      "file": "game/assets/models/RS_menu.glb",
+      "sha256": "5beabe03296e0c513a644ad7197b01bb4f7b8f18e48ccdb7e76c1878913ee166",
+      "triangles": 32800,
+      "dimensions_m": [
+        0.73,
+        0.93,
+        0.45
+      ],
+      "sources": [
+        "menu"
+      ]
+    },
+    "RS_milestone": {
+      "file": "game/assets/models/RS_milestone.glb",
+      "sha256": "3c690dfc9eb7138ebd11bd2f64e01e29a7fe582bf1fb0c3aba4a20fdc1cf8dfa",
+      "triangles": 55000,
+      "dimensions_m": [
+        1.13,
+        0.79,
+        0.305
+      ],
+      "sources": [
+        "milestone"
+      ]
+    },
+    "RS_pennant": {
+      "file": "game/assets/models/RS_pennant.glb",
+      "sha256": "6afe5df8b173922ecf79aeee9935c1a19bfb35c0d29e44694a521ab0a3294a22",
+      "triangles": 29699,
+      "dimensions_m": [
+        1.36,
+        4.54,
+        0.33
+      ],
+      "sources": [
+        "pennant"
+      ]
+    },
+    "RS_peppers": {
+      "file": "game/assets/models/RS_peppers.glb",
+      "sha256": "c2198d9ea36e6479b91ce608a1f65b9157a3265aa3fa8f3f43cc2ffb75bccba1",
+      "triangles": 27800,
+      "dimensions_m": [
+        0.297,
+        0.262,
+        0.213
+      ],
+      "sources": [
+        "peppers"
+      ]
+    },
+    "RS_porcelain": {
+      "file": "game/assets/models/RS_porcelain.glb",
+      "sha256": "fc13b53a0e4e3254b17a2f65da37d636f1474d75e14b83cd516de06947b6afa4",
+      "triangles": 27899,
+      "dimensions_m": [
+        0.626,
+        0.649,
+        0.607
+      ],
+      "sources": [
+        "porcelain"
+      ]
+    },
+    "RS_potted": {
+      "file": "game/assets/models/RS_potted.glb",
+      "sha256": "7052d4725bedc1d2d3f04074b2a36cd966bc7969cab35a7f78c7f329d643fe3c",
+      "triangles": 22799,
+      "dimensions_m": [
+        0.605,
+        0.8,
+        0.605
+      ],
+      "sources": [
+        "potted"
+      ]
+    },
+    "RS_prickly": {
+      "file": "game/assets/models/RS_prickly.glb",
+      "sha256": "ac8732f43d91e268877eca7651c78133a262ae390267be63b7cf958b5615500e",
+      "triangles": 30399,
+      "dimensions_m": [
+        1.0486,
+        1.14,
+        0.544
+      ],
+      "sources": [
+        "prickly"
+      ]
+    },
+    "RS_reed": {
+      "file": "game/assets/models/RS_reed.glb",
+      "sha256": "06218c7dd0ef9e54b63171a75f2d982c00fe3c7b16f632d5c7e4fd32426a507b",
+      "triangles": 9400,
+      "dimensions_m": [
+        2.2,
+        0.102,
+        0.105
+      ],
+      "sources": [
+        "reed"
+      ]
+    },
+    "RS_rosette": {
+      "file": "game/assets/models/RS_rosette.glb",
+      "sha256": "4993ca465f33f95b8aaec70c05945b02808d9d80f4e822d68d27f2cdd9b40d86",
+      "triangles": 16399,
+      "dimensions_m": [
+        0.56,
+        0.4,
+        0.6
+      ],
+      "sources": [
+        "rosette"
+      ]
+    },
+    "RS_satay": {
+      "file": "game/assets/models/RS_satay.glb",
+      "sha256": "a1f5695af5efbcd82add1b52c764cf3b141d864f407e798a4796c064902cc634",
+      "triangles": 22599,
+      "dimensions_m": [
+        0.078,
+        0.08,
+        0.51
+      ],
+      "sources": [
+        "satay"
+      ]
+    },
+    "RS_seat": {
+      "file": "game/assets/models/RS_seat.glb",
+      "sha256": "5a38d745e7f07c6a53d14d2de1b765577045a01865bf345a16f13078ac1b5796",
+      "triangles": 23599,
+      "dimensions_m": [
+        0.55,
+        0.38,
+        0.51
+      ],
+      "sources": [
+        "seat"
+      ]
+    },
+    "RS_sedum": {
+      "file": "game/assets/models/RS_sedum.glb",
+      "sha256": "398157e1e3a1c1082262a2e11f9eb588761cd7009fc55466f0a25379a41f6c81",
+      "triangles": 26499,
+      "dimensions_m": [
+        0.4168,
+        0.32,
+        0.32
+      ],
+      "sources": [
+        "sedum"
+      ]
+    },
+    "RS_shed": {
+      "file": "game/assets/models/RS_shed.glb",
+      "sha256": "fbfc0f1722787a82e4e2b74cfac395770aef931dfd1837350e55d9dd45b42b00",
+      "triangles": 53500,
+      "dimensions_m": [
+        2.71,
+        3.13,
+        2.6
+      ],
+      "sources": [
+        "shed"
+      ]
+    },
+    "RS_shrub": {
+      "file": "game/assets/models/RS_shrub.glb",
+      "sha256": "90c7a51109060f2c037ee9e9c3f213f7bce031b56b163a9aabeefc3cab201221",
+      "triangles": 12300,
+      "dimensions_m": [
+        0.91,
+        0.75,
+        0.932
+      ],
+      "sources": [
+        "shrub"
+      ]
+    },
+    "RS_silvergrass": {
+      "file": "game/assets/models/RS_silvergrass.glb",
+      "sha256": "4be5e3c5febe716dd090b3ff7053bc6bf6766483bdc976d8a924b760f4f99ca6",
+      "triangles": 14799,
+      "dimensions_m": [
+        0.63,
+        0.9,
+        0.314
+      ],
+      "sources": [
+        "silvergrass"
+      ]
+    },
+    "RS_spout": {
+      "file": "game/assets/models/RS_spout.glb",
+      "sha256": "d81b274a8f46cc448930a48e121b5e876632606a06d754abba1c71d3ca114db5",
+      "triangles": 13100,
+      "dimensions_m": [
+        0.211,
+        0.036,
+        0.056
+      ],
+      "sources": [
+        "spout"
+      ]
+    },
+    "RS_stake": {
+      "file": "game/assets/models/RS_stake.glb",
+      "sha256": "43c487704439f83d77a037660bd486a6fce9a24b174b5daa39d3c22060390b1f",
+      "triangles": 10600,
+      "dimensions_m": [
+        0.15,
+        1.06,
+        0.15
+      ],
+      "sources": [
+        "stake"
+      ]
+    },
+    "RS_stool": {
+      "file": "game/assets/models/RS_stool.glb",
+      "sha256": "c87c2e4743bc898fb846db201c6625012c89befe9c97c38f26314dbdefb60e66",
+      "triangles": 24700,
+      "dimensions_m": [
+        0.46,
+        0.58,
+        0.46
+      ],
+      "sources": [
+        "stool"
+      ]
+    },
+    "RS_straw": {
+      "file": "game/assets/models/RS_straw.glb",
+      "sha256": "b1ea5f24cd5650c767b8fb0f22f9a79f1bab300bcd9dc44bb96ce3d73ea07c4d",
+      "triangles": 12999,
+      "dimensions_m": [
+        0.41,
+        0.75,
+        0.21
+      ],
+      "sources": [
+        "straw"
+      ]
+    },
+    "RS_tomato": {
+      "file": "game/assets/models/RS_tomato.glb",
+      "sha256": "e8f129a5740f5e12c67c58d20f744f31fa43d0b4aba8c00326d91f5a44761e55",
+      "triangles": 28500,
+      "dimensions_m": [
+        0.479,
+        0.58,
+        0.421
+      ],
+      "sources": [
+        "tomato"
+      ]
+    },
+    "RS_vegetables": {
+      "file": "game/assets/models/RS_vegetables.glb",
+      "sha256": "067ae7aa6a60f6e11e3b2fb7b522a0bd01e7a848dfb0c8c33986b00d2cb34a6f",
+      "triangles": 67000,
+      "dimensions_m": [
+        2.4,
+        1.79,
+        1.67
+      ],
+      "sources": [
+        "vegetables"
+      ]
+    },
+    "RS_vine": {
+      "file": "game/assets/models/RS_vine.glb",
+      "sha256": "5bf66f0efc33a1dff2e64e50ca89dcf45797475578e73127ad2bb8c6dda5c334",
+      "triangles": 25200,
+      "dimensions_m": [
+        0.479,
+        0.58,
+        0.421
+      ],
+      "sources": [
+        "vine"
+      ]
+    },
+    "RS_wildflowers": {
+      "file": "game/assets/models/RS_wildflowers.glb",
+      "sha256": "10e9d77c08cdee674248379bd85fdc86da6cc6cfd29e466d98a3d19c11967a3a",
+      "triangles": 11499,
+      "dimensions_m": [
+        0.29,
+        0.4,
+        0.31
+      ],
+      "sources": [
+        "wildflowers"
+      ]
+    }
+  }
+}

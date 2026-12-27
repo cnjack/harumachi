@@ -54,12 +54,12 @@ const PROPS := [
 	["RV_lamppost", 30.0, -6.0, 180, 2], ["RV_lamppost", 17.8, 3.0, 90, 2], ["RV_lamppost", 17.8, 20.0, 90, 2],
 	["RV_pennant", -30.0, -14.9, 0, 2], ["RV_pennant", -6.0, -14.9, 0, 2], ["RV_pennant", 18.5, -14.9, 0, 2],
 	["RV_tea", 5.9, -15.95, 0, 1],
-	["A11_bicycle", 19.2, -15.9, 12, 0],
+	["A11_bicycle", 20.52, -15.7, 8, 0],
 	["A13_chalkboard", 9.5, -14.8, -15, 2],   # v0.7.2: was next to the bakery's bread cart; its baked soba-shop sign read wrong there
 	["A16_planter_box", -14.3, -14.95, 0, 2], ["A16_planter_box", -9.7, -14.95, 0, 2],
 	["A15_potted_plant", -4.0, -15.0, 0, 2], ["A15_potted_plant", 4.1, -15.0, 0, 2],
 	["A14_hydrangea_pot", 21.8, 8.6, -90, 2], ["A14_hydrangea_pot", 21.9, 3.4, -90, 2],
-	["Y04_postbox", 21.86, 1.4, -90, 2],     # mailbox at the player's gate (v0.7.3: off the wall end)
+	["Y04_postbox", 21.79, 1.8, -90, 2],     # mailbox at the player's gate (v0.7.3: off the wall end)
 	["R09", 22.6, -6.89, -90, 2],     # direction sign at the lane mouth
 	# The old end bollards are removed; the lane continues to South Town.       # chain bollards closing the lane end
 	["RV_cycle", -30.0, -21.9, 0, 0],     # bicycle shelter tucked between shops
@@ -77,7 +77,7 @@ const PROPS := [
 	["P08", 16.0, 15.2, -90, 1],     # potting bench
 	["P12", 9.0, 22.9, 0, 2],        # drinking tap (fill the can)
 	["RV_recycle", 3.4, 23.3, 180, 1],      # recycling station
-	["RV_shed", 15.4, 1.0, -90, 1],      # garden shed
+	["RV_shed", 15.4, 1.0, 90, 1],      # garden shed
 	["A12_bench", -2.0, 23.3, 180, 2],
 	["A16_planter_box", 11.0, -4.5, 180, 2], ["A16_planter_box", 14.6, -4.5, 180, 2],
 	["A15_potted_plant", -12.2, -4.3, 0, 2],
@@ -100,7 +100,7 @@ const PLANTS := [
 	["T12_street_zelkova", -18.0, -16.2, 10, 1.0], ["T01_courtyard_tree", 32.1, -28.2, 150, 0.42], # rear greenbelt; apartment stair is unobstructed
 	["M12d_flower_bush", -11.6, -3.0, 200, 1.0], ["M12d_flower_bush", 16.1, -3.4, 70, 0.95],
 	["M12d_flower_bush", 6.9, -16.3, 300, 0.9], ["M12d_flower_bush", -16.2, -3.0, 260, 0.9],
-	["M12d_flower_bush", 16.3, 19.0, 40, 0.8], ["M12d_flower_bush", -12.2, 12.6, 100, 0.85],
+	["M12d_flower_bush", 13.64, 18.99, 40, 0.8], ["M12d_flower_bush", -12.2, 12.6, 100, 0.85],
 	["M12b_shrub", 9.6, 18.8, 0, 1.0], ["M12b_shrub", -12.3, 9.8, 60, 1.0], ["M12b_shrub", -12.2, 17.0, 120, 0.9],
 	["M12b_shrub", 12.0, 23.2, 200, 0.9], ["M12b_shrub", -7.2, -4.4, 30, 0.8], ["M12b_shrub", 6.6, -4.4, 90, 0.8],
 ]
@@ -115,7 +115,7 @@ const GROUND := [
 	["stone", -52.2, -25.2, 42.7, -5.5],     # street, sidewalks and north lots
 	["stone", 17.2, -5.5, 22.2, 32.0],       # lane
 	["grass", -13.0, 10.0, -5.8, 24.0],      # lawn by pergola and stage
-	["grass", 10.2, 18.6, 17.2, 24.0],       # garden lawn
+	["grass", 10.2, 18.6, 17.2, 27.35],      # include the planted verge behind the wall
 	["grass", 22.2, -5.5, 42.7, 32.2],       # house gardens east of the lane
 	["grass", -52.2, -2.0, -13.2, 1.5],      # back gardens of the south row
 ]
@@ -144,7 +144,7 @@ const WALLS := [
 
 ## Interactables that are not NPCs: [id, x, z, y, radius]
 const POINTS := [
-	["mailbox", 21.3, 1.4, 1.0, 1.8],
+	["mailbox", 21.3, 1.8, 1.0, 1.8],
 	["home_door", 21.8, 5.9, 1.0, 2.0],
 	["board", -8.5, -7.0, 1.2, 2.2],
 	["stall", 2.0, 13.9, 1.0, 2.2],

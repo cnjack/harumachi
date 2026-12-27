@@ -1,0 +1,16 @@
+{
+  "id": "RS_stool",
+  "src": "raw/roadside/exports/RS_stool.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 24700,
+  "sha256": "c87c2e4743bc898fb846db201c6625012c89befe9c97c38f26314dbdefb60e66",
+  "bytes": 2123640,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    0.46,
+    0.58,
+    0.46
+  ]
+}

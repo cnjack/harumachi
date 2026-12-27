@@ -1,0 +1,16 @@
+{
+  "id": "RS_shrub",
+  "src": "raw/roadside/exports/RS_shrub.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 12300,
+  "sha256": "90c7a51109060f2c037ee9e9c3f213f7bce031b56b163a9aabeefc3cab201221",
+  "bytes": 2610436,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    0.91,
+    0.75,
+    0.932
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "RS_bicycle",
+  "src": "raw/roadside/exports/RS_bicycle.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 64000,
+  "sha256": "25f988cebcfdb73e0e2f73c17584e60f24912ba68576ce8a0f9e5a310a16cdcc",
+  "bytes": 8257468,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 2048,
+  "godot_size_m_xyz": [
+    1.74,
+    1.06,
+    0.62
+  ]
+}

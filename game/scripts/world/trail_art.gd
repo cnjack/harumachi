@@ -97,32 +97,55 @@ func craft(key: String, pos: Vector3, yaw:=0., size:=1., holder: Node3D=null) ->
 	return model
 
 
-func trail_sign(value: String, pos: Vector3, yaw: float, width:=1.7, hue:="20605a") -> Node3D:
-	# On the bends the downhill lip of the carved post is lower than its centre.
-	var embed:=.008
+# The three face planes are measured on the imported front triangles (local +Z).
+# A blackboard leans back, stone has an inset and cedar sits on a single foot.
+func trail_sign(value: String, pos: Vector3, yaw: float, width: float, kind:="cedar") -> Node3D:
+	var face:=Vector3(0,.914,.066)
+	var usable:=Vector2(.967,.354)
+	var tint:="fff0ca"
+	var height:=1.22
+	var footprint:=Vector2(.17,.128)
+	var slope:=0.
+	if kind=="milestone":
+		face=Vector3(-.01,.43,.076)
+		usable=Vector2(.546,.388)
+		tint="44352b"
+		height=.79
+		footprint=Vector2(1.13,.305)
+	elif kind=="menu":
+		face=Vector3(0,.557,.0865)
+		usable=Vector2(.574,.509)
+		slope=atan(-.2026)
+		height=.93
+		footprint=Vector2(.73,.45)
+	var factor:=width/({"cedar":1.12,"milestone":1.13,"menu":.73}[kind] as float)
+	var stretch:=Vector3(factor,minf(1.,factor),1.)
+	footprint.x*=factor
+	height*=stretch.y
+	var root:=builder.spawn("RS_"+kind,pos,yaw,0,self)
+	var embed:=.004
 	if CloudTrail.on_hill(pos):
-		var low:=CloudTrail.height_at(pos.x,pos.z-.15)
-		var high:=CloudTrail.height_at(pos.x,pos.z+.15)
-		embed+=minf(.046,absf(high-low)*.47)
-	var root:=craft("sign",pos-Vector3.UP*embed,yaw)
-	var span:=clampf(width+.25,1.58,2.36)
-	root.scale=Vector3(span/1.92,1.04,.86)
-	var ink:=letters(root,value,Vector3(0,1.069,.131),.0059)
+		# Seat the downhill edge of the actual post. The off-centre foot
+		# is substantially narrower than the board above it.
+		var model:=WorldBuilder.find_meshes(root)[0]
+		var verts: PackedVector3Array=model.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+		for v in verts:
+			if v.y>.025:continue
+			var p:=root.transform*(stretch*(model.transform*v))
+			embed=maxf(embed,p.y-CloudTrail.height_at(p.x,p.z)-v.y*stretch.y+.003)
+	root.position.y-=embed
+	counts.sign=int(counts.get("sign",0))+1
+	root.name="Wayfinder_%02d"%counts.sign
+	root.scale=stretch
+	var ink:=letters(root,value,face,.0059,tint)
 	ink.name="RouteText"
-	ink.rotation.x=-.008
+	ink.rotation.x=slope
 	ink.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	ink.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
-	ClearSignage.fit(ink,Vector2(1.45,.423),.024)
-	# Preserve the location colour without staining the carved eaves.
-	if hue!="20605a":
-		var mesh:=WorldBuilder.find_meshes(root)[0]
-		var mat:=ShaderMaterial.new()
-		mat.shader=preload("res://shaders/cloud_enamel.gdshader")
-		var base:=mesh.mesh.surface_get_material(0) as StandardMaterial3D
-		mat.set_shader_parameter("paint",base.albedo_texture)
-		mat.set_shader_parameter("lacquer",Color(hue))
-		mesh.set_surface_override_material(0,mat)
-	barrier(pos+Vector3.UP*.87,Vector3(.33,1.74,.29),WorldBuilder.L_BLOCK,yaw)
+	ClearSignage.fit(ink,usable,.018)
+	var hit:=barrier(root.position+Vector3.UP*height*.5,Vector3(footprint.x,height,footprint.y),WorldBuilder.L_BLOCK,yaw)
+	hit.name="WayfinderFoot_%02d"%counts.sign
+	root.set_meta("foot",root.get_path_to(hit))
 	return root
 
 

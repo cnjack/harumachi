@@ -1,0 +1,16 @@
+{
+  "id": "RS_tomato",
+  "src": "raw/roadside/exports/RS_tomato.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 28500,
+  "sha256": "e8f129a5740f5e12c67c58d20f744f31fa43d0b4aba8c00326d91f5a44761e55",
+  "bytes": 3975292,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1536,
+  "godot_size_m_xyz": [
+    0.479,
+    0.58,
+    0.421
+  ]
+}

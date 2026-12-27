@@ -9,6 +9,7 @@ const WILDLIFE := [
 var forest: MountainForest
 var taps: Array[Dictionary]=[]
 var wildlife: Array[Dictionary]=[]
+const SKEWER_REST:=.205
 var skewers: Array[Node3D]=[]
 var flames: Array[Node3D]=[]
 var embers: OmniLight3D
@@ -24,12 +25,12 @@ func build() -> void:
 	forest.name="Forest"
 	add_child(forest)
 	forest.build()
-	trail_sign("云岭山路  ↑",Vector3(18.65,.007,-3.26),180,1.32)
-	trail_sign("↑ 山口  ·  烧烤",Vector3(17.98,.002,72.7),169,1.72)
-	trail_sign("云岭  ·  进山",CloudTrail.at(17.35,87.25),149,1.82)
-	trail_sign("回榕湾寨",CloudTrail.at(22.43,86.5),-18,1.53)
-	trail_sign("茶坪  ·  寺院  ↑",CloudTrail.at(18.28,142),-171,2.18)
-	trail_sign("↑  山寺",CloudTrail.at(22.6,172.1),-167,1.34)
+	trail_sign("云岭山路  ↑",Vector3(16.48,.007,-6.04),156,1.035)
+	trail_sign("↑ 山口  ·  烧烤",Vector3(16.62,.002,72.7),158,1.22)
+	trail_sign("云岭山道",Vector3(16.92,.002,84.49),157,1.21,"milestone")
+	trail_sign("回榕湾寨  ←",Vector3(22.92,.002,80.55),-90,1.06)
+	trail_sign("茶坪  ·  寺院  ↑",CloudTrail.at(12.42,142),156,1.31)
+	trail_sign("↑  山寺",CloudTrail.at(22.6,172.1),-155,1.04)
 	_grill()
 	_rubber_grove()
 	_wildlife()
@@ -47,24 +48,47 @@ func build() -> void:
 func _grill() -> void:
 	stall=prop("barbecue",CloudTrail.at(26.52,95.5),-90)
 	barrier(stall.position+Vector3(0,1.23,0),Vector3(1.34,2.53,2.46),WorldBuilder.L_SOLID|WorldBuilder.L_CAMERA)
-	craft("grill",Vector3(-.19,.972,.42),0.,1.,stall)
+	# One local frame follows the actual serving plank, which falls 5 cm
+	# per metre towards the guest. Flip animations remain relative to it.
+	var counter:=Node3D.new()
+	stall.add_child(counter)
+	counter.name="ServiceCounter"
+	counter.position=Vector3(0,1.12,.773)
+	counter.rotation.x=.0509
+	var dishes: Array[Node3D]=[]
+	var grill:=craft("grill",Vector3(-.19,0,0),0.,1.,counter)
+	grill.scale.z=.925
+	dishes.append(grill)
 	for i in 8:
-		var spear:=craft("skewer",Vector3(-.63+i*.124,1.177,.455+.014*sin(i*1.8)),1.8*sin(i*2.46),1.,stall)
+		var seat:=Vector3(-.63+i*.124,SKEWER_REST,.022+.014*sin(i*1.8))
+		var yaw:=1.8*sin(i*2.46)
+		var spear: Node3D
+		if i in [1,3,4,7]:
+			spear=builder.spawn("RS_satay",seat,yaw,0,counter)
+		else:
+			spear=craft("skewer",seat,yaw,1.,counter)
+			var food:=WorldBuilder.find_meshes(spear)[0]
+			var glaze:=ShaderMaterial.new()
+			glaze.shader=preload("res://shaders/roasted_vegetables.gdshader")
+			glaze.set_shader_parameter("painting",(food.mesh.surface_get_material(0) as StandardMaterial3D).albedo_texture)
+			glaze.set_shader_parameter("seasoning",float(i%4))
+			food.set_surface_override_material(0,glaze)
 		spear.rotation.x=deg_to_rad(-8.03)
-		var food:=WorldBuilder.find_meshes(spear)[0]
-		var glaze:=ShaderMaterial.new()
-		glaze.shader=preload("res://shaders/roasted_vegetables.gdshader")
-		glaze.set_shader_parameter("painting",(food.mesh.surface_get_material(0) as StandardMaterial3D).albedo_texture)
-		glaze.set_shader_parameter("seasoning",float(i%4))
-		food.set_surface_override_material(0,glaze)
 		skewers.append(spear)
-		var cone:=cylinder(Vector3(-.632+i*.124,1.098,.386+i%2*.081),.025,.105,paint("ff782b",1.54),stall,.16)
+		var cone:=cylinder(Vector3(-.632+i*.124,.126,-.034+i%2*.081),.025,.105,paint("ff782b",1.54),counter,.16)
 		flames.append(cone)
 	for i in 3:
-		craft("crock",Vector3(.456+i*.198,.972,.553),i*33.,.61,stall)
-	var plaque:=craft("plaque",Vector3(.045,2.026,.967),0.,1.,stall)
-	letters(plaque,"云 岭 烧 烤",Vector3(0,0,.043),.0046)
-	trail_sign("炭火烤串",CloudTrail.at(24.7,92.55),-126,1.33,"a8472c")
+		dishes.append(craft("crock",Vector3(.47+i*.203,0,.026),i*33.,.61,counter))
+	dishes.append(builder.spawn("RS_peppers",Vector3(-.942,0,.028),155,0,counter,.9))
+	for dish in dishes:
+		dish.set_meta("support_surface",dish.get_path_to(stall))
+		dish.set_meta("support_ceiling",stall.global_position.y+1.148)
+	# Rodin supplied a blank integral fascia directly over the window.
+	var writing:=letters(stall,"云岭烧烤",Vector3(0,2.116,.866),.0036,"633b26")
+	writing.name="CartName"
+	writing.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	ClearSignage.fit(writing,Vector2(.745,.189),.012)
+	trail_sign("炭火烤串",CloudTrail.at(24.77,94.38),-122,.79,"menu")
 	embers=OmniLight3D.new()
 	stall.add_child(embers)
 	embers.position=Vector3(-.26,1.39,.49)
@@ -87,11 +111,11 @@ func _grill() -> void:
 
 
 func _rubber_grove() -> void:
-	trail_sign("收胶点",CloudTrail.at(13.36,116),132,1.33)
+	trail_sign("收胶点",CloudTrail.at(12.88,116.66),132,1.1)
 	var crate:=CloudTrail.at(12.06,115.9)
 	craft("pail",crate,155.)
 	barrier(crate+Vector3.UP*.43,Vector3(.48,.89,.48),WorldBuilder.L_BLOCK)
-	trail_sign("橡胶林  →",CloudTrail.at(13.63,120.32),141,1.53)
+	trail_sign("橡胶林  →",CloudTrail.at(13.63,120.32),141,1.16)
 	for i in CloudTrail.TAPS.size():
 		var root:=prop("rubber",CloudTrail.tap_at(i),90)
 		root.name="RubberTree%d"%i
@@ -102,27 +126,13 @@ func _rubber_grove() -> void:
 		liquid.name="LatexSurface"
 		var drip:=cylinder(center,.007,.03,paint("fff9ed",.52),root,.17)
 		drip.name="Drop"
-		var groove:=Vector3.ZERO
-		var rim:=Vector3.ZERO
-		for j in 29:
-			var t:=j/28.
-			var a:=t*TAU
-			var edge:=center+Vector3(.125*sin(a),.068,.125*cos(a))
-			var cut:=Vector3(.053-(.185-.01*t)*sin(t*2.78),1.261+.41*t,.02+(.187-.015*t)*cos(t*2.78))
-			if j:
-				stick(root.to_global(groove),root.to_global(cut),.021,"ae6335")
-				stick(root.to_global(groove+Vector3.UP*.015),root.to_global(cut+Vector3.UP*.015),.012,"f4ca89")
-				stick(root.to_global(rim),root.to_global(edge),.006,"695949")
-			rim=edge
-			groove=cut
-		for side in [-1,1]:
-			var foot:=center+Vector3(.125*side,.068,0.)
-			var bend:=center+Vector3(.166*side,.107,-.048)
-			stick(root.to_global(foot),root.to_global(bend),.007,"594739")
-			stick(root.to_global(bend),root.to_global(Vector3(.054+.12*side,1.03,.144)),.007,"594739")
-		var spout:=box(Vector3(.054,1.216,.269),Vector3(.061,.012,.2),"9c9b89",root)
-		spout.rotation.x=.41
-		box(Vector3(.053,1.17,.354),Vector3(.038,.02,.042),"cccbb2",root)
+		# The imported tree already carries its own descending tapping scar.
+		# Turn the forged retaining ring up under the crock and pitch the
+		# open channel down to the live latex stream.
+		var ring:=builder.spawn("RS_holder",Vector3(.054,.905,.315),0,0,root)
+		ring.rotation.x=-PI*.5
+		var chute:=builder.spawn("RS_spout",Vector3(.054,1.206,.259),0,0,root)
+		chute.basis=Basis(Vector3.RIGHT,.36)*Basis(Vector3.UP,-PI*.5)
 		taps.append({"tree":root,"cup":cup,"milk":liquid,"drop":drip,"center":center})
 
 
@@ -141,7 +151,7 @@ func update_cups() -> void:
 
 
 func _wildlife() -> void:
-	trail_sign("静观  ·  勿投食",CloudTrail.at(25.42,133),-90,2.)
+	trail_sign("静观  ·  勿投食",CloudTrail.at(25.42,133),-90,1.29)
 	for row: Array in WILDLIFE:
 		var body:=prop(row[0],CloudTrail.at(row[1],row[2]),row[3])
 		CharAnim._filter_materials(body)
@@ -235,7 +245,7 @@ func _temple() -> void:
 		if piece_node.get_meta("model_id","") in ["CC_pillar","CC_panel","CC_portal","CC_lamp","CC_roof"]:
 			piece_node.reparent(building,true)
 	_shrine(entry)
-	trail_sign("山寺  ·  请轻声",CloudTrail.at(18.62,189.2),-148,1.91,"875033")
+	trail_sign("入寺轻声",CloudTrail.at(18.62,189.2),-148,1.28,"milestone")
 
 
 func _shrine(entry: Vector3) -> void:

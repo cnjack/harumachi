@@ -1,0 +1,16 @@
+{
+  "id": "RS_barrel",
+  "src": "raw/roadside/exports/RS_barrel.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 34700,
+  "sha256": "c65d3de72c199332963d215188898a6cb1a322d2570b69e877287b2782df7e49",
+  "bytes": 4046316,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1536,
+  "godot_size_m_xyz": [
+    0.72,
+    0.95,
+    0.86
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "RS_hevea",
+  "src": "raw/roadside/exports/RS_hevea.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 76000,
+  "sha256": "8c7e4e7bcf4bd954990ffe800584f0aabce85590f9aa90165b6b59883ff69549",
+  "bytes": 10541748,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 2048,
+  "godot_size_m_xyz": [
+    6.367,
+    8.6,
+    5.78
+  ]
+}

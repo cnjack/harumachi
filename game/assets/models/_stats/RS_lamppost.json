@@ -1,0 +1,16 @@
+{
+  "id": "RS_lamppost",
+  "src": "raw/roadside/exports/RS_lamppost.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 34699,
+  "sha256": "e2244c5b0623b06c7c4b1f0a7fda9f04b59554eb352b8f7d5597c7cd29a70fea",
+  "bytes": 3171048,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1536,
+  "godot_size_m_xyz": [
+    1.24,
+    4.55,
+    0.52
+  ]
+}

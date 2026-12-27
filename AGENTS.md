@@ -10,7 +10,7 @@
 - 设计文档：`docs/game-design/`，入口 [README.md](docs/game-design/README.md)，当前事实集中在 [CURRENT_STATUS.md](docs/game-design/CURRENT_STATUS.md)
 - 素材源文件和工具：`art/`
 - 录像、截图、测试结果：`evidence/`
-- 桌面包 `builds/HareMachi.zip` 使用 Godot 4.8-dev7，云岭山路交付见 `evidence/cloud_craft_20261227/delivery.json`。
+- 桌面包 `builds/HareMachi.zip` 使用 Godot 4.8-dev7，云岭山路交付见 `evidence/roadside_20261227/delivery.json`。
 - 官方网站与网页试玩：`site/`，说明在 `site/README.md`
 
 ## builds 只保留最新交付（2026-10-05）
@@ -45,9 +45,11 @@ PY=/Users/jack/.copilot/session-state/ca10e179-b441-4d77-b938-250cea2ee4c6/files
 BLENDER=/Applications/Blender.app/Contents/MacOS/Blender
 
 $GODOT --headless --path game --import                               # 加了素材或 class_name 之后必须先跑
-$GODOT --headless --path game res://scenes/tests.tscn -- --out=/tmp/t.json   # 全部测试（当前3060项，单独运行，套timeout）
+$GODOT --headless --path game res://scenes/tests.tscn -- --out=/tmp/t.json   # 全部测试（当前3063项，单独运行，套timeout）
 python3 tools/check_mountain.py   # 25 个模型、绑定、材质与导出来源
 HARUMACHI_SAVE_DIR="$(mktemp -d)" timeout 1200 "$GODOT" --headless --audio-driver Dummy --path game res://scenes/tests.tscn -- --only=mountain --climb  # 实走山路并检查活动
+python3 tools/check_roadside.py   # 沿途近景的 47 个 Hyper3D 任务、45 个成品和贴图
+HARUMACHI_SAVE_DIR="$(mktemp -d)" timeout 1200 "$GODOT" --headless --audio-driver Dummy --path game res://scenes/tests.tscn -- --only=roadside   # 通行、物件支撑、字面与近景资产
 python3 tools/check_cloud_craft.py   # 木牌、院墙、山寺和山路摆件的 Hyper3D 实际来源、面向和贴图
 python3 tools/check_village.py   # 20处地块、七副独立骨架、70段预置、来源与成品摘要
 $GODOT --headless --audio-driver Dummy --path game res://scenes/tests.tscn -- --only=village # 56项，实按键、两场节日、存档、街屋和织饰
@@ -128,7 +130,7 @@ $GODOT --headless --path game --export-release "Windows Desktop" "$HARUMACHI_BUI
 
 ## 必须知道的坑
 
-- **引擎固定4.8-dev7**：精确版本`4.8.dev7.official.c971f93e7`，配置在`tools/godot-version.json`；优先运行`./tools/godot`，它会校验版本。不要依赖可能被自动更新的`/Applications/Godot.app`。`project.godot` features为"4.8"，导出模板为`4.8.dev7`。这是用户要求的开发快照迁移。当前榕湾寨版本单独运行的 3060 项功能回归和解压应用的 211 项夏季演示通过。验收记录不能与历史4.7.2混用。
+- **引擎固定4.8-dev7**：精确版本`4.8.dev7.official.c971f93e7`，配置在`tools/godot-version.json`；优先运行`./tools/godot`，它会校验版本。不要依赖可能被自动更新的`/Applications/Godot.app`。`project.godot` features为"4.8"，导出模板为`4.8.dev7`。这是用户要求的开发快照迁移。当前榕湾寨版本单独运行的 3063 项功能回归和解压应用的 211 项夏季演示通过。验收记录不能与历史4.7.2混用。
 - **卡顿要查真实时钟和渲染帧**：未使用的晚会桌面不能随每个游戏分钟重扫三角面；桌面测量按实例、变换与来源缓存。只有玩家和跟随镜头启用物理插值，普通移动不能误清插值快照；传送与镜头snap须复位。见`docs/game-design/DESKTOP_STUTTER_20261008.md`。大榕树镜头球扫使用实测1.6万面独立代理，不能重新生成17万面可见树皮碰撞，见`docs/game-design/TREE_LOCOMOTION_20261012.md`。
 - **警告当错误**：推断成 Variant 的变量要写明类型（`var p: Vector3 = ...`）；同一个函数里变量不能重名（嵌套循环里也不行）；字典字面量不能有重复键；不要写叫 `_set` 的方法。
 - **画面与耗电**：默认均衡 60 帧，节能 30 帧；近处人物、源动画与足部支撑保持完整。暂停/后台/最小化为 30/10/5 帧，5 帧时必须保留 60 Hz 物理补算。不限帧性能对照使用 `--graphics-benchmark --benchmark-uncapped` 与 `tools/performance/power_compare.py`，不能把正常档位的限帧误判为性能退步；方法与边界见 `docs/game-design/POWER_PROFILES_20261024.md`。

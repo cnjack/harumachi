@@ -52,6 +52,13 @@ func _ready() -> void:
 	await frames(10)
 	if OS.get_cmdline_user_args().has("--only=mountain"):
 		await load("res://scripts/tests/mountain_checks.gd").new(self).run()
+	elif OS.get_cmdline_user_args().has("--only=roadside"):
+		preload("res://scripts/tests/cloud_craft_checks.gd").verify(self)
+		await load("res://scripts/tests/furniture_wood_checks.gd").new(self).run()
+		await load("res://scripts/tests/landscape_coverage_checks.gd").new(self).run()
+		await load("res://scripts/tests/scene_quality_checks.gd").new(self).run()
+		await props_checks()
+		await load("res://scripts/tests/model_diversity_checks.gd").new(self).run()
 	elif OS.get_cmdline_user_args().has("--only=village"):
 		await load("res://scripts/tests/festival_album_checks.gd").new(self).run()
 	elif OS.get_cmdline_user_args().has("--only=rongwan"):

@@ -77,7 +77,7 @@ func build() -> void:
 	leader=_actor("ayan",Vector3.ZERO,-135.)
 	partner=_actor("RV_sora",Vector3.ZERO,-135.)
 	barrier(Vector3(0,.7,0),Vector3(5.06,1.43,2.66),WorldBuilder.L_BLOCK)
-	trail_sign("茶坪  ·  竹竿舞",Vector3(-3.29,0,2.07),-106.,1.97,"374773")
+	trail_sign("茶坪  ·  竹竿舞",Vector3(-3.29,0,2.07),-106.,1.28)
 	rest()
 
 

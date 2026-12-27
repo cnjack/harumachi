@@ -131,13 +131,22 @@ func run() -> void:
 			for index: int in mini(minima.size(), maxima.size()):
 				var extent: Vector4 = maxima[index] - minima[index]
 				if extent.x < -.0001 or extent.y < -.0001 or extent.z < -.0001: components.append(label + " reversed board")
-				if root != null and root.get_meta("model_id", "") == "P08" and extent.x > 2.5 and extent.z > 1.2 and extent.y > .07 and extent.y < .09: top_board = true
+				if root != null and root.get_meta("model_id", "") == "P08" and extent.x > 2.5 and extent.z > 1.2:
+					# This atlas covers a continuous bench. Measure both physical
+					# faces of its top instead of the bounds of a separate plank.
+					top_board = root.get_meta("source_model","")=="RS_bench"
+					for x in [-1.22,0.,1.22]:
+						for z in [-.26,.25,.62]:
+							var probe:=root.to_global(Vector3(x,0,z))
+							var y:=WorldBuilder.rendered_support_height(root,probe,1.1,true)
+							var under:=WorldBuilder.rendered_support_height(root,probe,.96,true)
+							top_board = top_board and absf(y-1.)<.004 and absf(y-under-.063)<.006
 			var wear: float = float(parameter(material, "wear_strength", 0.))
 			var sheen: float = float(parameter(material, "sheen_strength", 0.))
 			if wear <= 0. or wear > .65 or sheen <= 0. or sheen > .5: restrained.append(label + " unbounded finish")
 	check("finished timber preserves original images, UVs and untextured oak fallback grain", bindings > 30 and preserved_images > 15 and preserved_fallback_grains > 1 and textures.is_empty(), str({"bindings": bindings, "images": preserved_images, "oak_fallbacks": preserved_fallback_grains, "errors": textures}))
 	check("every wood mat4 is a real Projection matching all16 root-space elements and points", bindings > 30 and transformed > 0 and matrices.is_empty(), str({"bindings": bindings, "nonidentity": transformed, "errors": matrices}))
-	check("joined wooden parts carry individual bounds including the measured80mm potting top", bindings > 30 and components.is_empty() and top_board, str({"potting_top": top_board, "errors": components}))
+	check("joined parts preserve material bounds and the potting top measures 63 mm across nine spans", bindings > 30 and components.is_empty() and top_board, str({"potting_top": top_board, "errors": components}))
 	check("all finish intensities stay within restrained anime material limits", bindings > 30 and restrained.is_empty(), str(restrained))
 	var nonwood: Array[String] = []
 	var skipped: int = 0

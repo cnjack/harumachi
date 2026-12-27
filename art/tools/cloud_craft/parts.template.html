@@ -222,7 +222,7 @@ function describe(id,row){
   }
 }
 async function show(id){
-  if(!Object.hasOwn(cards,id))id='hall'
+  if(!Object.hasOwn(cards,id))id=Object.keys(cards)[0]
   const ticket=++serial
   const row=cards[id]
   $('select').value=id

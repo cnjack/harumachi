@@ -1,0 +1,16 @@
+{
+  "id": "RS_porcelain",
+  "src": "raw/roadside/exports/RS_porcelain.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 27899,
+  "sha256": "fc13b53a0e4e3254b17a2f65da37d636f1474d75e14b83cd516de06947b6afa4",
+  "bytes": 4788468,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1536,
+  "godot_size_m_xyz": [
+    0.626,
+    0.649,
+    0.607
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "RS_reed",
+  "src": "raw/roadside/exports/RS_reed.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 9400,
+  "sha256": "06218c7dd0ef9e54b63171a75f2d982c00fe3c7b16f632d5c7e4fd32426a507b",
+  "bytes": 1374640,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    2.2,
+    0.102,
+    0.105
+  ]
+}

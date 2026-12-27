@@ -1,0 +1,16 @@
+{
+  "id": "RS_sedum",
+  "src": "raw/roadside/exports/RS_sedum.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 26499,
+  "sha256": "398157e1e3a1c1082262a2e11f9eb588761cd7009fc55466f0a25379a41f6c81",
+  "bytes": 2441108,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    0.4168,
+    0.32,
+    0.32
+  ]
+}

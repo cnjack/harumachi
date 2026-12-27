@@ -1,0 +1,16 @@
+{
+  "id": "RS_peppers",
+  "src": "raw/roadside/exports/RS_peppers.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 27800,
+  "sha256": "c2198d9ea36e6479b91ce608a1f65b9157a3265aa3fa8f3f43cc2ffb75bccba1",
+  "bytes": 3414488,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1536,
+  "godot_size_m_xyz": [
+    0.297,
+    0.262,
+    0.213
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "RS_camellia",
+  "src": "raw/roadside/exports/RS_camellia.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 19398,
+  "sha256": "320a0c7640bb62db48470f3bedc53d0a0bb8bd5c8b1495635f401ce181396400",
+  "bytes": 2909200,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    1.03,
+    0.85,
+    1.05
+  ]
+}

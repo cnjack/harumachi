@@ -1,0 +1,16 @@
+{
+  "id": "RS_flowerbox",
+  "src": "raw/roadside/exports/RS_flowerbox.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 23900,
+  "sha256": "b27bebb600f3a7a27c45db3c06f2f4982108e92afde2435e601ecac94a7cd4b6",
+  "bytes": 2792896,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    1.1,
+    0.494,
+    0.466
+  ]
+}

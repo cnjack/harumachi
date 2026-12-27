@@ -1,0 +1,16 @@
+{
+  "id": "RS_gardenlamp",
+  "src": "raw/roadside/exports/RS_gardenlamp.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 23200,
+  "sha256": "c3216d0e1177b5cbfc5b372687cb031ebff8eabb079b09eb6f77fef297075163",
+  "bytes": 2782508,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    0.49,
+    1.27,
+    0.48
+  ]
+}

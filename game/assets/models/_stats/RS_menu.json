@@ -1,0 +1,16 @@
+{
+  "id": "RS_menu",
+  "src": "raw/roadside/exports/RS_menu.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 32800,
+  "sha256": "5beabe03296e0c513a644ad7197b01bb4f7b8f18e48ccdb7e76c1878913ee166",
+  "bytes": 3351392,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1536,
+  "godot_size_m_xyz": [
+    0.73,
+    0.93,
+    0.45
+  ]
+}

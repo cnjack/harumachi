@@ -1,0 +1,16 @@
+{
+  "id": "RS_wildflowers",
+  "src": "raw/roadside/exports/RS_wildflowers.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 11499,
+  "sha256": "10e9d77c08cdee674248379bd85fdc86da6cc6cfd29e466d98a3d19c11967a3a",
+  "bytes": 1444568,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 768,
+  "godot_size_m_xyz": [
+    0.29,
+    0.4,
+    0.31
+  ]
+}

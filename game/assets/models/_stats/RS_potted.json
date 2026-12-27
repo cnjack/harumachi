@@ -1,0 +1,16 @@
+{
+  "id": "RS_potted",
+  "src": "raw/roadside/exports/RS_potted.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 22799,
+  "sha256": "7052d4725bedc1d2d3f04074b2a36cd966bc7969cab35a7f78c7f329d643fe3c",
+  "bytes": 2059704,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    0.605,
+    0.8,
+    0.605
+  ]
+}

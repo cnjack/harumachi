@@ -1,0 +1,16 @@
+{
+  "id": "RS_holder",
+  "src": "raw/roadside/exports/RS_holder.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 18000,
+  "sha256": "1ccde20b37b700b2a31eb433cd0a1ca947709cf485e08c8cfb088b710192f33b",
+  "bytes": 1694504,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    0.321,
+    0.39,
+    0.097
+  ]
+}

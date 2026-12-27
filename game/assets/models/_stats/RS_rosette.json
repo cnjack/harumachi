@@ -1,0 +1,16 @@
+{
+  "id": "RS_rosette",
+  "src": "raw/roadside/exports/RS_rosette.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 16399,
+  "sha256": "4993ca465f33f95b8aaec70c05945b02808d9d80f4e822d68d27f2cdd9b40d86",
+  "bytes": 1638204,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    0.56,
+    0.4,
+    0.6
+  ]
+}

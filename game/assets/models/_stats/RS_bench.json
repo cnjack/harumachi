@@ -1,0 +1,16 @@
+{
+  "id": "RS_bench",
+  "src": "raw/roadside/exports/RS_bench.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 52499,
+  "sha256": "2ca9f2cd096031dc9e5fe48f32e1c6db983bcf9718b1cb2ad64b343f588890b8",
+  "bytes": 6908308,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 2048,
+  "godot_size_m_xyz": [
+    2.807,
+    1.675,
+    1.405
+  ]
+}
