@@ -45,7 +45,7 @@ func run() -> void:
 	var shortcuts: Control=ui.get("shortcuts_bar") if supports(ui,"shortcuts_bar") else null
 	var commands: Array[Node]=[]
 	if shortcuts:commands.assign(shortcuts.find_children("Shortcut_*","Button",true,false))
-	check("seven HUD shortcuts have illustrated icons and clickable controls",commands.size()==7 and commands.all(func(button: Node):return (button as Button).icon is AtlasTexture))
+	check("eight illustrated shortcuts include the field book",commands.size()==8 and shortcuts.find_child("Shortcut_farm",true,false)!=null and commands.all(func(button: Node):return (button as Button).icon is AtlasTexture))
 	GameState.weather="rain";GameState.minute=610;ui.refresh_clock()
 	check("clock separates readable time from date and changes illustrated weather",ui.clock_label.text==GameState.clock_text() and ui.weather_icon.texture is AtlasTexture)
 	var canvas: Node=ui.minimap.canvas
@@ -82,11 +82,11 @@ func run() -> void:
 	main.world.set_region("town");ui.open_world_map();await t.frames(6)
 	var town_canvas: WorldMapCanvas=ui.get("map_panel").canvas
 	var label_rects: Array[Rect2]=town_canvas._labels
-	var labels_clear: bool=true
+	var label_collisions: Array=[]
 	for first_label: int in label_rects.size():
 		for second_label: int in range(first_label+1,label_rects.size()):
-			if label_rects[first_label].grow(2).intersects(label_rects[second_label]):labels_clear=false
-	check("town map labels do not overlap each other in the actual rendered layout",label_rects.size()>10 and labels_clear)
+			if label_rects[first_label].grow(2).intersects(label_rects[second_label]):label_collisions.append([label_rects[first_label],label_rects[second_label]])
+	check("town map labels do not overlap each other in the actual rendered layout",label_rects.size()==MapPlaces.places("town").size() and label_collisions.is_empty(),str(label_collisions))
 	check("relocated town labels stay inside the actual map canvas",label_rects.all(func(rect:Rect2):return Rect2(Vector2.ZERO,town_canvas.size).encloses(rect)))
 	ui.close_modal();await t.frames(3)
 	ui.open_world_map();await t.frames(4)

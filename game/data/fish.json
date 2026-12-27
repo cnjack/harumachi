@@ -3,7 +3,8 @@
     "name": "鲫鱼",
     "habitats": [
       "river",
-      "lake"
+      "lake",
+      "pond"
     ],
     "weight": 44,
     "hours": [
@@ -18,7 +19,7 @@
       28
     ],
     "difficulty": 0.22,
-    "desc": "银亮的鳞片带一点草青色，河湾和湖边都能遇见。",
+    "desc": "青银色的鲫鱼。寨北荷塘南岸、河湾和湖边都能钓到。",
     "behaviour": "steady"
   },
   "fish_carp": {
@@ -136,5 +137,100 @@
     "difficulty": 0.72,
     "desc": "天色暗下来才肯露面，滑溜溜的，得耐心收线。",
     "behaviour": "dive"
+  },
+  "pond_shrimp": {
+    "name": "河虾",
+    "habitats": [
+      "pond"
+    ],
+    "weight": 38,
+    "hours": [
+      [
+        6,
+        24
+      ]
+    ],
+    "sell": 14,
+    "cm": [
+      5,
+      11
+    ],
+    "difficulty": 0.32,
+    "desc": "荷塘东岸，水草里一闪一闪。收线时留意它突然往后弹。",
+    "behaviour": "flick"
+  },
+  "fish_tilapia": {
+    "name": "罗非鱼",
+    "habitats": [
+      "pond"
+    ],
+    "weight": 44,
+    "hours": [
+      [
+        6,
+        24
+      ]
+    ],
+    "sell": 25,
+    "cm": [
+      17,
+      39
+    ],
+    "difficulty": 0.38,
+    "desc": "荷塘西岸整天都能见到，爱在水草旁兜圈。用菜籽饵更易收线。",
+    "behaviour": "circle",
+    "rain_bonus": 1.0
+  },
+  "fish_loach": {
+    "name": "泥鳅",
+    "habitats": [
+      "pond"
+    ],
+    "weight": 32,
+    "hours": [
+      [
+        6,
+        10
+      ],
+      [
+        16,
+        24
+      ]
+    ],
+    "sell": 26,
+    "cm": [
+      9,
+      23
+    ],
+    "difficulty": 0.52,
+    "desc": "荷塘西岸清早和傍晚活跃，爱钻进泥里，雨天更常见。",
+    "behaviour": "burrow",
+    "rain_bonus": 1.65
+  },
+  "fish_lotus": {
+    "name": "金背鲫",
+    "habitats": [
+      "pond"
+    ],
+    "weight": 8,
+    "hours": [
+      [
+        7,
+        9
+      ],
+      [
+        17,
+        19
+      ]
+    ],
+    "sell": 55,
+    "cm": [
+      22,
+      42
+    ],
+    "difficulty": 0.68,
+    "desc": "一条背鳞带金色的鲫鱼。荷塘西岸早七到九点和傍晚五到七点出没，忽左忽右。",
+    "behaviour": "swerve",
+    "rain_bonus": 1.4
   }
 }

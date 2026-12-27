@@ -56,7 +56,7 @@ static func verify(t: Node) -> void:
 			var hit:=hill.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(pos+Vector3.UP*.14,pos-Vector3.UP*.14,WorldBuilder.L_GROUND))
 			if hit.is_empty() or absf(hit.position.y-pos.y)>.021:feet.append(item.name)
 	t.check("MOUNTAIN","thirteen readable carved route signs",signs==13 and bad.is_empty(),str([signs,bad]))
-	t.check("MOUNTAIN","measured clearance between all route signs and courtyard walls",signs==13 and walls.size()==30 and overlap.is_empty(),str([walls.size(),overlap]))
+	t.check("MOUNTAIN","measured clearance between all route signs and courtyard walls",signs==13 and walls.size()==35 and overlap.is_empty(),str([walls.size(),overlap]))
 	t.check("MOUNTAIN","compact signs and a clear full-width south lane",signs==13 and outside and lane.is_empty(),str([outside,lane]))
 	t.check("MOUNTAIN","all lettering follows its stone, blackboard or timber face within 5 mm",signs==13 and loose.is_empty(),str(loose))
 	t.check("MOUNTAIN","grill, three bowls and condiments rest on the cart counter",stall_parts==5,str(stall_parts))
@@ -64,7 +64,7 @@ static func verify(t: Node) -> void:
 	for wall: Node3D in walls:
 		var tiled:=wall.get_node_or_null("TiledBays") as MultiMeshInstance3D
 		if tiled and tiled.multimesh.mesh is ArrayMesh and tiled.multimesh.mesh.get_faces().size()>=18000:modules+=1
-	t.check("MOUNTAIN","all thirty wall runs use tiled Rodin bays",modules==30,str(modules))
+	t.check("MOUNTAIN","all thirty-five wall runs use tiled Rodin bays",modules==35,str(modules))
 	var missing: Array=[]
 	for key: String in ["roof","floor","panel","pillar","portal","stairs","buddha","censer","altar","flowers","mat","lamp","offering","vessel","bench","table","pail","crock","grill","skewer"]:
 		if not temple.has("CC_"+key):missing.append(key)
@@ -74,7 +74,7 @@ static func verify(t: Node) -> void:
 		missing.append("integral cart plaque")
 	t.check("MOUNTAIN","hall modules, offerings and hand props in the playable level",missing.is_empty(),str(missing))
 	t.check("MOUNTAIN","censer, offerings and flowers meet real tabletop triangles",supported==9 and table_errors.is_empty(),str([supported,table_errors]))
-	t.check("MOUNTAIN","eight kneeling mats and all fourteen columns meet the landing",feet.is_empty() and temple.get("CC_mat")==8 and temple.get("CC_pillar")==14,str(feet))
+	t.check("MOUNTAIN","42 kneeling mats and all 44 columns meet the landing",feet.is_empty() and temple.get("CC_mat")==42 and temple.get("CC_pillar")==44,str(feet))
 	var batched:=0
 	for rod: Node3D in hill.dance.rods:
 		var pieces:=rod.get_node_or_null("BambooGrips") as MultiMeshInstance3D
@@ -82,7 +82,7 @@ static func verify(t: Node) -> void:
 			batched+=1
 	t.check("MOUNTAIN","all four moving bamboo poles have both wrist grips and rendered handles",batched==4,str(batched))
 	var blocked: Array=[]
-	for i in range(13):
+	for i in range(47):
 		var z:=193.9+i*.37
 		var at:=Vector3(15,27.87,z)
 		var hit:=hill.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(at+Vector3.UP*1.6,at-Vector3.UP*.2,WorldBuilder.L_GROUND|WorldBuilder.L_SOLID|WorldBuilder.L_BLOCK))

@@ -31,7 +31,12 @@ static func edge(p: Vector2) -> float:
 		d=minf(d,p.distance_to(Vector2(28.6,157))-5.12)
 		d=minf(d,absf(p.y-157)-1.26+maxf(0,absf(p.x-22.9)-3.4))
 	if p.y>181:
-		d=minf(d,absf(p.x-15)-6.6+maxf(0,absf(p.y-194)-5.75)*3.1)
+		# A stone circuit continues behind the shrine. The old centreline stops at the hall.
+		d=absf(p.x-15)-1.92 if p.y<195 else 50.
+		for walk: Array in CloudTrail.COURT_PATHS:
+			d=minf(d,maxf(absf(p.x-walk[0])-walk[2],absf(p.y-walk[1])-walk[3]))
+		d=minf(d,absf(p.distance_to(Vector2(18,241))-8.8)-2.1)
+	if p.y>98 and p.y<106:d=minf(d,maxf(absf(p.x-26)-7.,absf(p.y-103)-1.))
 	return d
 
 
@@ -42,14 +47,14 @@ func _land() -> void:
 	var indices:=PackedInt32Array()
 	var normals:=PackedVector3Array()
 	const WIDTH:=177
-	const DEPTH:=176
+	const DEPTH:=246
 	for row in DEPTH:
 		var z:=maxf(85.2,85.+row)
 		for col in WIDTH:
 			var x:=float(col-68)
 			var i:=p.size()
 			p.append(CloudTrail.at(x,z))
-			uv.append(Vector2(edge(Vector2(x,z)),smoothstep(182,187,z)*(1.-smoothstep(198,202,z))))
+			uv.append(Vector2(edge(Vector2(x,z)),smoothstep(182,187,z)*(1.-smoothstep(274,280,z))))
 			var rx:=CloudTrail.at(x+1,z)-CloudTrail.at(x-1,z)
 			var rz:=CloudTrail.at(x,z+1)-CloudTrail.at(x,z-1)
 			normals.append(rz.cross(rx).normalized())
@@ -79,7 +84,7 @@ func _land() -> void:
 	var carpet:=GrassField.new()
 	carpet.name="MountainGrass"
 	add_child(carpet)
-	carpet.lawn([[-12.,86.,53.,208.]],[],"lawn",1.85,62703,0,
+	carpet.lawn([[-12.,86.,53.,278.]],[],"lawn",1.85,62703,0,
 		func(point: Vector2):return CloudTrail.height_at(point.x,point.y)-.013,
 		func(point: Vector2):return edge(point)>.28)
 
@@ -146,9 +151,9 @@ func fence(a: Vector2,b: Vector2,height: float,spacing:=2.6,block:=true) -> void
 
 func _border() -> void:
 	for x in [-5.8,45.8]:
-		fence(Vector2(x,85.2),Vector2(x,204),1.05)
+		fence(Vector2(x,85.2),Vector2(x,274),1.05)
 		fence(Vector2(x,85.2),Vector2(-3.9 if x<0 else 42.6,85.2),1.05)
-	fence(Vector2(-5.8,204),Vector2(45.8,204),1.05)
+	fence(Vector2(-5.8,274),Vector2(45.8,274),1.05)
 	fence(Vector2(26,120.5),Vector2(26,137.6),.93,2.)
 	for z in [120.5,137.6]:
 		fence(Vector2(26,z),Vector2(45.8,z),.93)
@@ -182,28 +187,28 @@ func _tree(key: String,x: float,z: float,size: float) -> void:
 
 
 func _woods() -> void:
-	for row in range(89,241,6):
+	for row in range(89,311,6):
 		for col in range(-41,88,6):
 			var x:=col+rng.randf_range(-1.8,1.8)
 			var z:=row+rng.randf_range(-1.7,1.7)
-			if absf(x-20)<15.4 and z<202 or (z<206 and absf(x-15)<7.):continue
+			if absf(x-20)<15.4 and z<202 or (z>=184 and z<278 and absf(x-20)<27.):continue
 			if SANCTUARY.grow(1).has_point(Vector2(x,z)) and x<39:continue
 			if z<126 and rng.randf()<.24:continue
 			var index:=rng.randi_range(0,5 if z<121 else 3)
 			if absf(x-20)>32 or z>198:index=rng.randi_range(0,1)
 			_tree(BANK[index],x,z,rng.randf_range(.73,1.28))
-	for row: Array in [["coconut",15,91],["coconut",30,94],["palm",24,90],["bamboo",31,100],
+	for row: Array in [["coconut",15,91],["coconut",30,94],["palm",24,90],["bamboo",33,96],
 			["plumeria",25,101.6],["bamboo",9,110],["ironwood",30,111],["parashorea",28,118],
 			["palm",24,115],["ironwood",10,136],["bamboo",9,142],["parashorea",31,146],
 			["plumeria",12,150],["ironwood",31,169],["bamboo",13,167],["parashorea",8,176],
-			["ironwood",27,181],["palm",9,187],["coconut",25,190],["ironwood",31,194],
-			["plumeria",8.4,193],["plumeria",21.9,194],["bamboo",8,199],["bamboo",23,199]]:
+			["ironwood",27,181],["palm",1,187],["coconut",39,190],["ironwood",42,194],
+			["plumeria",5,186.7],["plumeria",25,186.7],["bamboo",-3,199],["bamboo",39,199]]:
 		_tree(row[0],row[1],row[2],rng.randf_range(.89,1.15))
 	for z in [120.,124.,128.,132.,135.]:
 		for x in [6.,9.5]:
 			_tree("rubber",x+rng.randf_range(-.53,.53),z,rng.randf_range(.9,1.1))
 	for i in 128:
-		var z:=rng.randf_range(88,200)
+		var z:=rng.randf_range(88,183)
 		var x:=rng.randf_range(-5,44)
 		if absf(x-20)<15.8 or SANCTUARY.has_point(Vector2(x,z)):continue
 		var r:=rng.randf_range(.4,1.8)

@@ -60,6 +60,16 @@ func npc_name(id: String) -> String:
 
 # ================================================================== prompts
 func prompt_for(id: String) -> String:
+	if id=="paddy_board":return "稻花田 · 插秧、放鱼、赶鸭捉虫"
+	if id=="field_crate":return "收菜亭 · 送菜篮、做农具"
+	if id=="net_board":return "荷塘网箱 · 放养、投喂、起网"
+	if id=="hen_board":return "照料鸡群 · 拌青料、孵小鸡、收堆肥"
+	if id.begins_with("plot_bed"):
+		var pid:=id.trim_prefix("plot_")
+		if pid in TerraceGarden.BEDS:
+			var plot: Dictionary=GameState.plots[pid]
+			return "荷塘菜园 · 第 %d 畦　%s"%[TerraceGarden.BEDS.find(pid)+1,GameState.item_name(plot.crop) if plot.crop!="" else "播种"]
+	if id.begins_with("harvest_"):return VillageFood.prompt(id)
 	if id.begins_with("trail_"):return TrailLedger.prompt(id)
 	if id in ["stall", "opening_site"] and is_instance_valid(world.lifecycle) and not world.lifecycle.stalls.available(): return ""
 	var counter_shop: String = {"store_counter": "store", "bakery_counter": "bakery"}.get(id, "")
@@ -371,6 +381,21 @@ func _regional(p: Vector3) -> Variant:
 func interact(it: Interactable) -> void:
 	if busy:
 		return
+	if it.id=="paddy_board":
+		ui.open_fields("rice")
+		return
+	if it.id=="field_crate":
+		ui.open_fields("market")
+		return
+	if it.id=="net_board":
+		ui.open_fields("pens")
+		return
+	if it.id=="hen_board":
+		ui.open_fields("hens")
+		return
+	if it.id.begins_with("plot_bed"):
+		ui.open_fields("beds",TerraceGarden.BEDS.find(it.id.trim_prefix("plot_")))
+		return
 	if it.id.begins_with("ambient_cat_"):
 		main.life.pet_cat(int(it.id.trim_prefix("ambient_cat_")));return
 	busy = true
@@ -395,6 +420,8 @@ func interact(it: Interactable) -> void:
 		await farm._counter_unstaffed(counter_shop)
 	elif personal_handled:
 		pass
+	elif it.id.begins_with("harvest_"):
+		GameState.toast.emit(VillageFood.gather(it.id))
 	elif it.id.begins_with("trail_"):
 		var visit:=TrailVisit.new()
 		add_child(visit)

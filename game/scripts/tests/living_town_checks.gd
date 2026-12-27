@@ -80,8 +80,8 @@ func run() -> void:
 	for species: String in GameState.fish_db:
 		var texture: Texture2D=UITheme.icon_texture(species)
 		fish_art=fish_art and texture is AtlasTexture and texture.get_image().get_pixel(0,0).a<.10
-	check("fish rewards use six transparent anime sprites",fish_art)
-	check("every fish species has a distinct movement profile",GameState.fish_db.values().all(func(row: Dictionary):return row.has("behaviour")) and GameState.fish_db.size()==6)
+	check("ten transparent fish and shrimp icons",fish_art)
+	check("every fish species has a distinct movement profile",GameState.fish_db.values().all(func(row: Dictionary):return row.has("behaviour")) and GameState.fish_db.size()==10 and GameState.fish_db.fish_lotus.behaviour=="swerve" and GameState.fish_db.pond_shrimp.behaviour=="flick")
 	var today: Dictionary=GameState.daily.get("fish_items",{})
 	check("landed fish are counted in today's report",tracking and today.values().reduce(func(a: int,b: int):return a+b,0)==4)
 	var summary_script: Script=load("res://scripts/ui/day_summary.gd") if ResourceLoader.exists("res://scripts/ui/day_summary.gd") else null

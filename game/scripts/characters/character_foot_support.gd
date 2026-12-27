@@ -269,7 +269,7 @@ static func shader_noise(point: Vector2) -> float:
 
 static func visible_town_height(point: Vector2) -> float:
 	# Rooms (z=400), farm (x=700), the exit slope and all higher physical supports keep their rays.
-	if point.x < -52.2 or point.x > 42.7 or point.y < -25.2 or point.y > 85.2: return -INF
+	if point.x < -52.2 or point.x > 42.7 or point.y < LakesideLayout.NORTH.position.y or point.y > 85.2: return -INF
 	for patch: Dictionary in town_patches:
 		var rectangle: Rect2 = patch.rect
 		if not rectangle.has_point(point): continue

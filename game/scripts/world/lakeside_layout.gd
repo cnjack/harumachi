@@ -4,7 +4,9 @@ extends RefCounted
 const OLD_BOUNDS := Rect2(-30.0, -16.0, 58.0, 47.0)
 const BOUNDS := Rect2(-30.0, -34.0, 172.0, 96.0)
 const ORIGINAL_TOWN_BOUNDS := Rect2(-52.2, -25.2, 94.9, 57.4)
-const TOWN_BOUNDS := Rect2(-52.2, -25.2, 94.9, 110.4)
+const OLD_VILLAGE := Rect2(-52.2, -25.2, 94.9, 110.4)
+const NORTH := Rect2(-52.2,-135.6,94.9,110.4)
+const TOWN_BOUNDS := Rect2(-52.2,-135.6,94.9,220.8)
 const LAKE_CENTER := Vector2(101.0, 18.0)
 const LAKE_RADII := Vector2(32.0, 23.0)
 const WATER_Y := -0.28
@@ -22,6 +24,10 @@ const SPOTS := {
 	"fish_reeds": {"species": ["fish_crucian", "fish_bass", "fish_eel"], "name": "芦苇东岸", "habitat": "lake", "stand": Vector2(136.8, 17.0), "float": Vector2(129.0, 17.5)},
 }
 const SUPPLIES := Vector2(24.0, 1.8)
+
+static func spot(id: String) -> Dictionary:
+	if id=="pond_west":return VillageFood.WEST
+	return SPOTS.get(id, VillageFood.SPOTS.get(id,{}))
 
 static func river_z(x: float) -> float:
 	var t := clampf((x - 28.0) / 46.0, 0.0, 1.0)

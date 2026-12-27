@@ -55,7 +55,7 @@ func expected_bounds(context: String) -> Rect2:
 			bounds = piece if index == 0 else bounds.merge(piece)
 		bounds.position += Vector2(HouseBuilder.ORIGIN.x, HouseBuilder.ORIGIN.z)
 		return bounds.grow(7.0)
-	return Rect2(-58, -35, 106, 125) if context == "town" else Rect2(FarmBuilder.ORIGIN.x - 35, -40, 185, 110)
+	return Rect2(-58, -145, 106, 235) if context == "town" else Rect2(FarmBuilder.ORIGIN.x - 35, -40, 185, 110)
 
 
 func within(position: Vector3, bounds: Rect2) -> bool:

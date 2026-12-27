@@ -47,10 +47,10 @@ static func build(ui: GameUI) -> void:
 	for symbol: Array in [["move","WASD / 方向键 移动"],["run","Shift 奔跑"],["mouse","右键转镜头"],["zoom","滚轮缩放"]]:hints.add_child(ControlGlyph.make(str(symbol[0]),str(symbol[1]),30))
 	ui.hint_label=UITheme.label("",1);ui.hint_label.visible=false;hints.add_child(ui.hint_label)
 	ui.shortcuts_bar=PanelContainer.new();ui.shortcuts_bar.name="Shortcuts";ui.shortcuts_bar.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	ui.shortcuts_bar.offset_left=-486;ui.shortcuts_bar.offset_right=-28;ui.shortcuts_bar.offset_top=-65;ui.shortcuts_bar.offset_bottom=-19
+	ui.shortcuts_bar.offset_left=-548;ui.shortcuts_bar.offset_right=-28;ui.shortcuts_bar.offset_top=-65;ui.shortcuts_bar.offset_bottom=-19
 	ui.shortcuts_bar.add_theme_stylebox_override("panel",UITheme.paper("hud",12));ui.hud.add_child(ui.shortcuts_bar)
 	var commands:=HBoxContainer.new();commands.add_theme_constant_override("separation",5);ui.shortcuts_bar.add_child(commands)
-	for spec: Array in [["map","地图","M"],["backpack","背包","Tab"],["quest","委托","J"],["calendar","日历","C"],["book","图鉴","K"],["camera","拍照","F8"],["settings","菜单","Esc"]]:
+	for spec: Array in [["map","地图","M"],["farm","田园手记","G"],["backpack","背包","Tab"],["quest","委托","J"],["calendar","日历","C"],["book","图鉴","K"],["camera","拍照","F8"],["settings","菜单","Esc"]]:
 		var id: String=spec[0]
 		var button:=Button.new();button.name="Shortcut_"+id;button.text=str(spec[2]);button.icon=UITheme.icon_texture(id)
 		button.expand_icon=true;button.add_theme_constant_override("icon_max_width",24);button.add_theme_font_size_override("font_size",18)
@@ -65,6 +65,7 @@ static func _command(ui: GameUI,id: String) -> void:
 	if ui.modal!="" or GameState.input_locked():return
 	match id:
 		"map":ui.open_world_map()
+		"farm":ui.open_fields()
 		"backpack":ui.open_inventory()
 		"quest":ui.open_quests()
 		"calendar":ui.panels.open_calendar()

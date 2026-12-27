@@ -85,7 +85,7 @@ func _camera_bounds() -> Rect2:
 		bounds.position += Vector2(HouseBuilder.ORIGIN.x, HouseBuilder.ORIGIN.z)
 		return bounds.grow(7.0)
 	if MapPlaces.region_for(main)=="mountain":return CloudTrail.BOUNDS.grow(12)
-	if main.world.region == "town": return Rect2(-58, -35, 106, 125)
+	if main.world.region == "town": return LandscapeCoverage.TOWN_PHOTO
 	return Rect2(FarmBuilder.ORIGIN.x - 35, -40, 185, 110)
 
 

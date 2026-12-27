@@ -336,8 +336,11 @@ func open_bakery_order() -> void:
 var _station := ""
 
 
+var _local_menu: String=""
+
 func open_craft(station: String) -> void:
 	_station = station
+	_local_menu=""
 	var p := ui._open_modal("craft")
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 10)
@@ -348,6 +351,18 @@ func open_craft(station: String) -> void:
 	var spc := Control.new()
 	spc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(spc)
+	if station=="kitchen":
+		var tabs:=ButtonGroup.new()
+		tabs.allow_unpress=true
+		for option: Array in [["VillageMenu","榕湾风味"],["FieldMenu","田园小菜"]]:
+			var tab:=UIKitComponents.button(option[1],Callable(),"quiet",true)
+			tab.name=option[0]
+			tab.toggle_mode=true
+			tab.button_group=tabs
+			tab.custom_minimum_size=Vector2(140,44)
+			tab.add_theme_font_size_override("font_size",21)
+			tab.toggled.connect(_local_recipes.bind(tab,str(option[0]),str(option[1])))
+			top.add_child(tab)
 	var clock := UITheme.label("", 22, UITheme.INK_SOFT)
 	top.add_child(clock)
 	v.add_child(top)
@@ -414,6 +429,14 @@ func _shape_home_meal() -> void:
 	GameState.toast.emit("两份饭团包好了。回饭桌决定吃一份还是收好。")
 
 
+func _local_recipes(pressed: bool,tab: Button,id: String,label: String) -> void:
+	tab.text="全部菜谱" if pressed else label
+	if pressed:_local_menu=id
+	elif _local_menu==id:_local_menu=""
+	_refresh_craft()
+	var scroller:=_list.get_parent() as ScrollContainer
+	scroller.scroll_vertical=0
+
 func _refresh_craft() -> void:
 	if _list == null:
 		return
@@ -422,6 +445,8 @@ func _refresh_craft() -> void:
 	var G := GameState
 	_money.text = "%s %s" % [G.date_text(), G.clock_text()]
 	var ids := G.station_recipes(_station)
+	if _local_menu=="VillageMenu":ids=ids.filter(func(rid: String):return G.recipe(rid).has("source") and not G.recipe(rid).get("field",false))
+	elif _local_menu=="FieldMenu":ids=ids.filter(func(rid: String):return G.recipe(rid).get("field",false))
 	ids.sort_custom(func(a, b):
 		var pa: int = (4 if a == "first_home_onigiri" and G.craft_block(a, 1) == "" else 0) + (2 if G.craft_block(a, 1) == "" else 0) + int(G.recipe_known(a))
 		var pb: int = (4 if b == "first_home_onigiri" and G.craft_block(b, 1) == "" else 0) + (2 if G.craft_block(b, 1) == "" else 0) + int(G.recipe_known(b))
@@ -454,6 +479,8 @@ func _craft_row(rid: String) -> PanelContainer:
 			chips.add_child(_chip(k, G.count(k), int(r.inputs[k])))
 		chips.custom_minimum_size = Vector2(560, 0)
 		tv.add_child(chips)
+		if r.has("source"):
+			tv.add_child(UITheme.label(str(r.source),19,UITheme.INK_SOFT))
 	else:
 		tv.add_child(UITheme.label("🔒 " + G.recipe_hint(rid), 20, UITheme.INK_SOFT))
 	h.add_child(tv)

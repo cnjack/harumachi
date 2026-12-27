@@ -17,23 +17,36 @@ var card: PanelContainer
 var track: FishingTrack
 var bars: VBoxContainer
 var row: HBoxContainer
+var gear: HBoxContainer
+var angling: HBoxContainer
+var landed: HBoxContainer
+var release: Button
+var stock: Button
+var style: Button
+var aim: Button
+var options: Array[Button]=[]
+var hint: Label
+var challenge: Label
 
 func setup(spot_id: String,view: FishingView) -> void:
 	session=FishingSession.new(spot_id);scene_view=view
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);mouse_filter=Control.MOUSE_FILTER_IGNORE
 	card = PanelContainer.new()
-	card.custom_minimum_size.x = 660
+	card.custom_minimum_size.x = 732
 	card.minimum_size_changed.connect(card.reset_size,CONNECT_DEFERRED)
 	card.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	card.grow_vertical=Control.GROW_DIRECTION_BEGIN
 	card.grow_horizontal=Control.GROW_DIRECTION_BOTH
-	card.offset_left=-330;card.offset_right=330;card.offset_top=-30;card.offset_bottom=-30
+	card.offset_left=-366;card.offset_right=366;card.offset_top=-30;card.offset_bottom=-30
 	card.add_theme_stylebox_override("panel",UITheme.paper("modal",18))
 	add_child(card)
 	var body := VBoxContainer.new();body.add_theme_constant_override("separation",8);card.add_child(body)
 	var header := HBoxContainer.new();body.add_child(header)
-	state_label=UITheme.label(str(LakesideLayout.SPOTS[spot_id].name),25);state_label.size_flags_horizontal=Control.SIZE_EXPAND_FILL;header.add_child(state_label)
-	var leave := Button.new();leave.text="收竿  Esc";leave.pressed.connect(finish);header.add_child(leave)
+	state_label=UITheme.label(str(LakesideLayout.spot(spot_id).name),25);state_label.size_flags_horizontal=Control.SIZE_EXPAND_FILL;header.add_child(state_label)
+	var leave:=UIKitComponents.button("收竿   Esc",finish,"secondary",true)
+	leave.custom_minimum_size.x=154
+	leave.focus_mode=Control.FOCUS_NONE
+	header.add_child(leave)
 
 	track=FishingTrack.new();track.session=session;track.custom_minimum_size=Vector2(580,70);body.add_child(track)
 	row = HBoxContainer.new();row.add_theme_constant_override("separation",12);body.add_child(row)
@@ -45,12 +58,47 @@ func setup(spot_id: String,view: FishingView) -> void:
 	bars = VBoxContainer.new();bars.size_flags_horizontal=Control.SIZE_EXPAND_FILL;body.add_child(bars)
 	progress_bar=_bar(UITheme.GOOD);bars.add_child(progress_bar)
 	tension_bar=_bar(Color(.82,.58,.28));bars.add_child(tension_bar)
+	gear=HBoxContainer.new()
+	gear.add_theme_constant_override("separation",8)
+	body.add_child(gear)
+	for i in 3:
+		var option:=_button(gear,"Bait%d"%i,"",_bait.bind(i))
+		var id: String=FieldTackle.BAITS[i]
+		for kind in ["normal","hover","pressed","disabled"]:
+			var trim:=option.get_theme_stylebox(kind)
+			trim.content_margin_left=17
+			trim.content_margin_right=16
+		option.add_theme_stylebox_override("pressed",UIKitStyles.button("primary","normal",true))
+		option.get_theme_stylebox("pressed").content_margin_left=17
+		option.icon=UITheme.icon_texture(GameState.item(id).icon)
+		option.expand_icon=true
+		option.add_theme_constant_override("icon_max_width",27)
+		option.tooltip_text=GameState.item(id).desc
+		option.toggle_mode=true
+		options.append(option)
+	landed=HBoxContainer.new()
+	body.add_child(landed)
+	release=_button(landed,"Release","放流  F",_assign.bind(false))
+	stock=_button(landed,"Stock","送去网箱  T",_assign.bind(true))
+	hint=UITheme.label("",20,UITheme.INK_SOFT)
+	hint.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	body.add_child(hint)
+	challenge=UITheme.label("",20,Color("8d4c20"))
+	challenge.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	body.add_child(challenge)
 	detail_label=UITheme.label("按住 →  ·  松开 ←  ·  让鱼影留在绿色区间",21,UITheme.INK_SOFT)
 	detail_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;body.add_child(detail_label)
-	action_button=Button.new();action_button.text="抛竿  E / 空格";action_button.custom_minimum_size.y=42
-	action_button.button_down.connect(func():_held=true;session.tap())
+	angling=HBoxContainer.new()
+	angling.add_theme_constant_override("separation",8)
+	body.add_child(angling)
+	style=_button(angling,"Method","换钓法  C",_method)
+	aim=_button(angling,"Aim","瞄准  R",_aim)
+	action_button=UIKitComponents.button("抛竿  E / 空格",Callable(),"primary",true)
+	action_button.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	action_button.add_theme_font_size_override("font_size",22)
+	action_button.button_down.connect(func():_held=true;_tap())
 	action_button.button_up.connect(func():_held=false)
-	body.add_child(action_button)
+	angling.add_child(action_button)
 	_process(0.)
 
 func _bar(colour: Color) -> ProgressBar:
@@ -58,67 +106,153 @@ func _bar(colour: Color) -> ProgressBar:
 	bar.add_theme_stylebox_override("background",UIKitStyles.progress())
 	bar.add_theme_stylebox_override("fill",UIKitStyles.progress("fill",colour));return bar
 
+func _button(parent: Control,id: String,text: String,call: Callable) -> Button:
+	var b:=UIKitComponents.button(text,call,"secondary",true)
+	b.name=id
+	b.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	b.add_theme_font_size_override("font_size",20)
+	b.focus_mode=Control.FOCUS_NONE
+	parent.add_child(b)
+	return b
+
+func _tap() -> void:
+	session.tap()
+	if session.between_casts():_options()
+
+func _bait(i: int) -> void:
+	session.select_bait(i)
+	_options()
+
+func _method() -> void:
+	session.switch_method()
+	_options()
+
+func _aim() -> void:
+	session.toggle_aim()
+	_options()
+
+func _assign(net: bool) -> void:
+	var receipt:=session.assign(net)
+	_options()
+	if receipt.has("error"):detail_label.text=receipt.error
+	else:Audio.ui("click")
+
+func _options() -> void:
+	var idle:=session.between_casts()
+	var aiming:=session.aiming
+	var caught:=session.state==FishingSession.State.LANDED
+	track.visible=session.state==FishingSession.State.REEL or aiming
+	bars.visible=session.state==FishingSession.State.REEL
+	gear.visible=idle and not aiming
+	style.visible=gear.visible
+	aim.visible=idle
+	hint.visible=gear.visible
+	landed.visible=caught and not session.assigned and not aiming
+	_result_icon.visible=caught and not aiming
+	row.visible=not aiming and session.state!=FishingSession.State.READY
+	status_label.visible=row.visible
+	challenge.visible=gear.visible and WaterStamps.site()==session.spot
+	if idle:
+		var method:=session.method
+		if challenge.visible:
+			if WaterStamps.done():
+				challenge.text="今日巡水已盖章　·　饵券 %d 张　·　收竿后按 G 在鱼讯页兑换"%WaterStamps.coupons()
+			else:
+				challenge.text="巡水印　·　用%s钓上一尾，瞄准进圈或跟线达 65%%"%FieldTackle.METHODS[WaterStamps.method()]
+		for i in 3:
+			var key: String=FieldTackle.BAITS[i]
+			options[i].set_pressed_no_signal(key==session.lure)
+			var count:=GameState.unreserved_count(key)
+			options[i].text="%d  %s ×%d"%[i+1,GameState.item_name(key),count]
+		style.text=FieldTackle.METHODS[method]+" · %d 分钟  C"%FieldTackle.COST[method]
+		style.tooltip_text=FieldTackle.TIPS[method]
+		hint.text="下一竿　"+FieldTackle.forecast(session.spot,session.lure,method)
+		aim.text="取消瞄准  R" if aiming else "瞄准涟漪  R"
+		action_button.text="抛竿  E / 空格" if session.state==FishingSession.State.READY or aiming else "再抛一竿  E / 空格"
+		if aiming:
+			detail_label.text="红线进绿圈时抛竿，鱼会更大，收线也更容易。"
+		elif caught:
+			var result:=session.result
+			_result_icon.texture=UITheme.icon_texture(str(result.fish))
+			stock.visible=FieldTackle.can_queue(session.spot,result.fish)
+			if stock.visible:stock.text="送去%s · 4 分钟  T"%PondNets.NAMES[FieldTackle.empty_net()]
+			var price:=GameState.unit_price(str(result.fish),1.)
+			detail_label.text=str(result.get("disposition","已入包%s  ·  可售 %d 生活币  ·  也可带回家做菜"%["  ·  新纪录" if result.new_record else "",price]))
+		else:
+			detail_label.text=FieldTackle.TIPS[method]+" 按 C 换钓法。"
+		if session.cast_error!="":detail_label.text=session.cast_error
+	else:
+		match session.state:
+			FishingSession.State.CAST,FishingSession.State.WAIT:
+				action_button.text="等浮漂下沉"
+				detail_label.text="看水面，等浮漂下沉再提竿。"
+			FishingSession.State.BITE:
+				action_button.text="提竿  E / 空格"
+				detail_label.text="浮漂沉下后，%.1f 秒内点 E / 空格或左键提竿"%session.bite_window()
+			FishingSession.State.REEL:
+				action_button.text="按住 →   /   松开 ←"
+				detail_label.text="按住 →  ·  松开 ←  ·  红线时先松开"+("　·　抄网能救一次断线" if session.safety_net else "　·　短暂出界能追回")
+	card.reset_size.call_deferred()
+
 func _process(delta: float) -> void:
 	if session==null or _closed:return
 	session.step(delta,_held)
 	scene_view.update_view(session,delta)
 	status_label.text=session.message
-	progress_bar.value=session.reel_progress;tension_bar.value=session.tension
+	if session.state==FishingSession.State.REEL and session.saved_line:
+		detail_label.text="抄网已用过了　·　按住 →　松开 ←　·　别让红线绷太久"
+	if session.state==FishingSession.State.LANDED:
+		status_label.text="%s　%.1f 厘米　·　跟线 %d%%"%[GameState.item_name(session.result.fish),session.result.cm,roundi(session.control_quality*100)]
+	progress_bar.value=session.reel_progress
+	tension_bar.value=session.tension
 	tension_bar.modulate=Color(1,.45,.40) if session.tension>.84 else Color.WHITE
 	if _last_state!=session.state:
 		_last_state=session.state
-		track.visible=session.state==FishingSession.State.REEL
-		bars.visible=track.visible
-		status_label.visible=session.state!=FishingSession.State.READY
-		row.visible=status_label.visible
 		if session.state==FishingSession.State.BITE:Audio.ui("click")
 		if session.state==FishingSession.State.LANDED:
 			Audio.sting("sparkle")
 			if scene_view.player.anim:scene_view.player.anim.play_once("cheer")
-			_result_icon.texture=UITheme.icon_texture(str(session.result.fish))
-			_result_icon.visible=true
-			var price := GameState.unit_price(str(session.result.fish),1.0)
-			detail_label.text="已入包%s  ·  可售 %d 生活币  ·  也可带回家做菜" % ["  ·  新纪录" if session.result.new_record else "",price]
-		else:
-			_result_icon.visible=false
-			if session.state==FishingSession.State.READY:
-				detail_label.text=GameState.spot_fish_hint(session.spot)
-			elif session.state==FishingSession.State.BITE:
-				detail_label.text="浮漂沉下后，%.1f 秒内点 E / 空格或左键提竿"%FishingSession.BITE_WINDOW
-			elif session.state==FishingSession.State.REEL:
-				detail_label.text="按住 →  ·  松开 ←  ·  短暂出界可以追回，红线时先松开"
-			else:
-				detail_label.text="看水面，等浮漂下沉再提竿"
-		action_button.text="再抛一竿  E / 空格"
-		match session.state:
-			FishingSession.State.READY:action_button.text="抛竿  E / 空格"
-			FishingSession.State.CAST,FishingSession.State.WAIT:action_button.text="等浮漂下沉"
-			FishingSession.State.BITE:action_button.text="提竿  E / 空格"
-			FishingSession.State.REEL:action_button.text="按住 →   /   松开 ←"
-		card.reset_size.call_deferred()
-	if session.state==FishingSession.State.READY and session.message!="按 E / 空格抛竿":
-		detail_label.text=session.message
-	state_label.text="%s  ·  鱼饵 %d" % [LakesideLayout.SPOTS[session.spot].name,GameState.count("fishing_bait")]
+		_options()
+	state_label.text="%s  ·  %s %d"%[LakesideLayout.spot(session.spot).name,GameState.item_name(session.lure),GameState.unreserved_count(session.lure)]
 
 func _input(event: InputEvent) -> void:
 	if session==null or _closed:return
 	if event.is_action_pressed("pause"):
-		get_viewport().set_input_as_handled();finish();return
-	if event is InputEventKey and (event.keycode==KEY_E or event.keycode==KEY_SPACE):
+		get_viewport().set_input_as_handled()
+		finish()
+		return
+	if event is InputEventKey:
 		if event.echo:return
-		_held=event.pressed
-		if event.pressed:session.tap()
+		if event.keycode==KEY_E or event.keycode==KEY_SPACE:
+			_held=event.pressed
+			if event.pressed:_tap()
+			get_viewport().set_input_as_handled()
+			return
+		if not event.pressed or not session.between_casts():return
+		match event.keycode:
+			KEY_1,KEY_2,KEY_3:
+				if gear.visible:_bait(event.keycode-KEY_1)
+			KEY_C:
+				if style.visible:_method()
+			KEY_R:_aim()
+			KEY_F:
+				if landed.visible:_assign(false)
+			KEY_T:
+				if landed.visible and stock.visible:_assign(true)
+			_:return
 		get_viewport().set_input_as_handled()
 	elif event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT:
-		# Clicks on buttons are handled by their own signals; empty scene clicks reel.
+		if not event.pressed:_held=false
 		if get_viewport().gui_get_hovered_control() is Button:return
 		_held=event.pressed
-		if event.pressed:session.tap()
+		if event.pressed:_tap()
 		get_viewport().set_input_as_handled()
 
 func finish() -> void:
 	if _closed:return
-	_closed=true;_held=false;session.close()
+	_closed=true
+	_held=false
+	session.close()
 	if is_instance_valid(scene_view):scene_view.queue_free()
 	closed.emit()
 

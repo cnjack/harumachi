@@ -31,6 +31,7 @@ var book: BookPanel
 var minimap: GameMinimap
 var world_main: Node
 var _fishing_tags: Array[Dictionary]=[]
+var _field_overlays: Array[CanvasItem]=[]
 var fishing_panel: FishingPanel
 var level_label: Label
 var xp_bar: ProgressBar
@@ -489,6 +490,10 @@ func close_modal(emit: bool = true) -> void:
 	for c in modal_layer.get_children():
 		c.queue_free()
 	var was := modal
+	if was=="fields":
+		for item in _field_overlays:
+			if is_instance_valid(item):item.show()
+		_field_overlays.clear()
 	modal = ""
 	dim.visible = false
 	GameState.unlock_input("modal")
@@ -541,6 +546,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				or (modal == "inventory" and event.is_action_pressed("inventory")) \
 				or (modal == "quests" and event.is_action_pressed("quests")) \
 				or (modal == "calendar" and event.is_action_pressed("calendar")) \
+				or (modal == "fields" and event.is_action_pressed("fields")) \
 				or (modal == "book" and event.is_action_pressed("book")) \
 				or (modal == "map" and event.is_action_pressed("world_map")):
 			get_viewport().set_input_as_handled()
@@ -554,7 +560,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		world_main.story.public_life.stand()
 		return
-	if event.is_action_pressed("world_map"):
+	if event.is_action_pressed("fields"):
+		get_viewport().set_input_as_handled()
+		open_fields()
+	elif event.is_action_pressed("world_map"):
 		get_viewport().set_input_as_handled()
 		open_world_map()
 	elif event.is_action_pressed("inventory"):
@@ -579,6 +588,31 @@ func setup_world_map(main: Node) -> void:
 	minimap=GameMinimap.new()
 	hud.add_child(minimap)
 	minimap.setup(main)
+
+func open_fields(section: String="", index: int=0) -> void:
+	if world_main==null or GameState.input_locked() or modal!="":return
+	if section=="":
+		var at: Vector3=world_main.player.global_position
+		section="beds"
+		if Vector2(at.x,at.z).distance_to(VillageFood.COOP)<8.:section="hens"
+		elif PondNets.near(at):section="pens"
+		elif RicePaddy.near(at) and not world_main.in_room:section="rice"
+		elif FieldOrders.near(at) and not TerraceGarden.near(at):section="market"
+		elif world_main.world.region=="farm":section="angling"
+		elif not world_main.in_room:
+			for spot: Dictionary in VillageFood.all_spots().values():
+				if Vector2(at.x,at.z).distance_to(spot.stand)<6.:section="angling"
+	var paper:=_open_modal("fields")
+	# A reward can still be animating over the stove when G is pressed.
+	# Keep the journal above unrelated signals and restore only live layers.
+	for child in root.get_children():
+		if (child==ambient_layer or child is Celebration) and child.visible:
+			_field_overlays.append(child)
+			child.hide()
+	var fields:=FieldBook.new()
+	paper.add_child(fields)
+	fields.setup(self,paper,section,index)
+	_center(paper)
 
 func open_world_map() -> void:
 	if world_main==null or GameState.input_locked():return
@@ -1448,6 +1482,9 @@ func fade_in(t: float = 0.45) -> void:
 func celebrate(title: String, icon_id: String, detail: String="") -> void:
 	if instant:return
 	var burst:=Celebration.new();root.add_child(burst);burst.setup(title,icon_id,detail)
+	if modal=="fields":
+		_field_overlays.append(burst)
+		burst.hide()
 
 func _project_detail(box: VBoxContainer) -> void:
 	for child in box.get_children(): child.queue_free()

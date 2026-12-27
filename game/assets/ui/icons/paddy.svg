@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="128" viewBox="0 0 512 128" stroke-linejoin="round" stroke-linecap="round">
+<g stroke="#533623" stroke-width="4">
+<!-- Brown duck with a buff eye stripe and a blue-green speculum. -->
+<ellipse cx="60" cy="105" rx="48" ry="9" fill="#7bc6b8" stroke="none"/>
+<path d="M72 46 Q52 8 87 13 Q114 15 107 49 Q100 54 95 65 C114 102 60 115 28 91 Q13 82 7 59 L33 67 Q52 56 70 64Z" fill="#b27843"/>
+<path d="M72 31Q90 20 106 29L106 40Q88 34 72 41M66 57Q85 62 99 49L96 64Q115 93 71 99Q48 101 30 88 Q63 90 66 57" fill="#ffe4ac" stroke="none"/>
+<path d="M101 37Q106 43 121 45Q119 54 101 50L97 46Z" fill="#ffad29"/>
+<circle cx="92" cy="32" r="5" fill="#312121" stroke="none"/><circle cx="94" cy="30" r="2" fill="white" stroke="none"/>
+<path d="M24 67 Q57 49 71 69Q75 82 61 85Q44 89 24 67Z" fill="#925634"/>
+<path d="M30 71Q53 79 64 66L57 78Q47 85 30 71" stroke="none" fill="#55a89f"/>
+<path d="M27 108Q46 116 71 108M6 101H24M98 101H118" stroke="#30868a"/>
+<!-- Duck eggs and rice straw. -->
+<g transform="translate(128)">
+<path d="M12 89Q68 52 116 88L100 109L32 114Z" fill="#c07838"/>
+<g transform="rotate(23 85 57)"><path d="M81 16C109 16 131 91 83 94C39 93 60 16 81 16Z" fill="#81c7bc"/><path d="M68 42Q75 19 88 27" fill="none" stroke="#d2f1d9" stroke-width="7"/></g>
+<path d="M37 31C65 24 103 88 59 100C15 113 12 38 37 31Z" fill="#b6dfc9"/>
+<path d="M32 48Q21 66 33 80" fill="none" stroke="#fffde5" stroke-width="7"/>
+<path d="M11 91Q36 88 68 107L52 112Q25 109 11 91M61 99Q81 89 118 90Q103 105 59 111" fill="#f8c860"/>
+<path d="M21 86L54 96M72 103L109 88" stroke="#a56429"/>
+</g>
+<!-- Toasted egg rice, served in the village green-rimmed bowl. -->
+<g transform="translate(256)">
+<path d="M14 61Q19 113 62 112Q101 115 115 61" fill="#559995"/>
+<path d="M26 76Q63 94 103 76C95 108 39 113 26 76" stroke="none" fill="#88c7b8"/>
+<ellipse cx="64" cy="62" rx="53" ry="25" fill="#fff5d2"/>
+<path d="M18 59Q16 45 30 45Q32 36 42 36Q47 24 66 28Q92 25 98 45Q110 42 110 60Q82 87 18 59" fill="#f0ab40"/>
+<path d="M25 54L37 60M52 66L60 68M86 64L94 59M41 46L49 40" stroke="#fff6b5" stroke-width="7"/>
+<path d="M61 25Q75 15 83 29C102 44 84 61 63 61C33 58 37 32 61 25Z" fill="#fff4d5"/>
+<ellipse cx="69" cy="41" rx="13" ry="11" fill="#ff9329" stroke="#ce6918"/>
+<path d="M28 40Q14 31 18 26Q31 26 37 36Q33 19 47 14Q52 30 36 41Z" fill="#81b948"/>
+<path d="M88 65L78 69M32 53L41 55M101 52L93 46" stroke="#568838" stroke-width="6"/>
+</g>
+<!-- Egg halves on a grilled banana leaf. -->
+<g transform="translate(384)">
+<path d="M6 83L19 34L91 18L121 71L88 105L24 108Z" fill="#6a9842"/>
+<path d="M18 87L110 48M43 31L43 72L74 105M99 87L61 69L74 23" stroke="#b4bf54" fill="none"/>
+<g transform="rotate(29 81 55)">
+<ellipse cx="82" cy="54" rx="27" ry="35" fill="#d58534"/>
+<ellipse cx="82" cy="48" rx="25" ry="31" fill="#ffe6a1"/>
+<circle cx="82" cy="53" r="15" stroke="#d47124" fill="#f79026"/>
+<path d="M71 30L82 33M91 36L97 32" stroke="#63993a" stroke-width="6"/>
+</g>
+<g transform="rotate(-30 48 64)">
+<ellipse cx="48" cy="64" rx="27" ry="35" fill="#c8742c"/>
+<ellipse cx="48" cy="58" rx="25" ry="31" fill="#ffe6a1"/>
+<circle cx="48" cy="62" r="15" stroke="#d47124" fill="#f79026"/>
+<path d="M39 42L48 38M55 81L65 78" stroke="#63993a" stroke-width="6"/>
+</g></g>
+</g></svg>

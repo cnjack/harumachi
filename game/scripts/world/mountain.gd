@@ -188,64 +188,97 @@ func _animals(delta: float) -> void:
 
 func _temple() -> void:
 	# Separate imported modules. Nothing spans the open arch at player height.
-	var base:=CloudTrail.at(15.,198.24)
+	var base:=CloudTrail.at(15.,204.58)
 	var hall:=base+Vector3.UP*1.314
 	var solid:=WorldBuilder.L_SOLID|WorldBuilder.L_CAMERA
 	var building:=craft("floor",base-Vector3.UP*.011,180.)
+	building.scale=Vector3(2.27,1.,2.39)
 	building.set_meta("assembly_geometry",true)
-	var steps:=craft("stairs",base+Vector3(0,0,-5.68),180.)
+	var steps:=craft("stairs",base+Vector3(0,0,-12.02),180.)
 	steps.scale.y=1.033
 	var landing:=_walk_surface(base)
 	landing.reparent(building,true)
 	building.set_meta("walkable_surface",building.get_path_to(landing))
 	steps.reparent(building,true)
 	for side: float in [-1.,1.]:
-		barrier(base+Vector3(3.59*side,.65,-4.46),Vector3(2.94,1.31,.16))
-		barrier(base+Vector3(5.*side,.65,0),Vector3(.14,1.31,8.98))
-		var pot:=base+Vector3(side*4.19,0,-6.97)
+		barrier(base+Vector3(6.80*side,.65,-10.80),Vector3(9.36,1.31,.16))
+		barrier(base+Vector3(11.48*side,.65,0),Vector3(.14,1.31,21.68))
+		var pot:=base+Vector3(side*4.19,0,-13.31)
 		var vase:=craft("vessel",pot,side*31.)
 		var orchid:=prop("orchid",pot+Vector3.UP*.62,side*116.,1.6)
 		orchid.set_meta("support_surface",orchid.get_path_to(vase))
 		barrier(pot+Vector3.UP*.45,Vector3(.85,1.,.85),WorldBuilder.L_BLOCK)
-	barrier(base+Vector3(0,.65,4.46),Vector3(10.,1.31,.14))
-	var entry:=hall+Vector3(0,0,-3.4)
+	barrier(base+Vector3(0,.65,10.80),Vector3(22.96,1.31,.14))
+	var entry:=hall+Vector3(0,0,-9.74)
 	craft("portal",entry,180.)
 	barrier(entry+Vector3.UP*3.73,Vector3(3.2,1.02,.59),solid)
 	for side: float in [-1.,1.]:
-		craft("panel",entry+Vector3(3.18*side,0,0),180.)
-		barrier(entry+Vector3(2.97*side,2.11,0),Vector3(3.78,4.22,.35),solid)
-		for i in 3:
-			var panel:=craft("panel",entry+Vector3(4.76*side,0,(i+.5)*7.6/3.),-side*90.)
+		for bay in range(1,4):
+			craft("panel",entry+Vector3(3.18*side*bay,0,0),180.)
+		barrier(entry+Vector3(6.11*side,2.11,0),Vector3(10.12,4.22,.35),solid)
+		for i in 8:
+			var panel:=craft("panel",entry+Vector3(11.13*side,0,(i+.5)*2.535),-side*90.)
 			panel.scale.x=.793
-		barrier(entry+Vector3(4.76*side,2.11,3.8),Vector3(.37,4.22,7.65),solid)
-		for offset: float in [0.,2.533,5.067,7.60]:
-			craft("pillar",entry+Vector3(4.76*side,0,offset),180.)
-		craft("pillar",entry+Vector3(1.59*side,0,7.60),180.)
-		for offset: float in [2.21,5.36]:
-			var post:=entry+Vector3(2.59*side,0,offset)
-			craft("pillar",post,180.)
-			barrier(post+Vector3.UP*2.11,Vector3(.49,4.22,.49),solid)
-		for offset: float in [.75,3.8,6.85]:
-			var lamp:=entry+Vector3(3.58*side,3.147,offset)
-			craft("lamp",lamp,side*17.)
+		barrier(entry+Vector3(11.13*side,2.11,10.14),Vector3(.37,4.22,20.33),solid)
+		for bay in 9:
+			craft("pillar",entry+Vector3(11.13*side,0,bay*2.535),180.)
+		for col: float in [1.59,4.77,7.95]:
+			craft("pillar",entry+Vector3(col*side,0,20.28),180.)
+		for offset: float in [2.21,6.5,10.8,15.09,18.04]:
+			for aisle: float in [3.6,8.6]:
+				var post:=entry+Vector3(aisle*side,0,offset)
+				craft("pillar",post,180.)
+				barrier(post+Vector3.UP*2.11,Vector3(.49,4.22,.49),solid)
+		for offset: float in [.75,4.7,8.9,13.,17.4]:
+			for span: float in [2.45,6.2,9.82]:
+				craft("lamp",entry+Vector3(span*side,3.147,offset),side*17.)
 		craft("lamp",entry+Vector3(2.45*side,3.12,-.51),side*17.)
-		for offset: float in [1.94,3.31]:
-			craft("mat",entry+Vector3(1.18*side,.009,offset),180.)
-			craft("mat",entry+Vector3(3.63*side,.009,offset),180.)
-		_temple_light(entry+Vector3(2.07*side,2.8,4.7),1.73,5.15)
+		for offset: float in [3.31,5.3,7.29,9.28,11.27,13.26,15.25]:
+			for aisle: float in [1.67,5.27,6.96]:
+				craft("mat",entry+Vector3(aisle*side,.009,offset),180.)
+		for lit: float in [4.,10.1,16.5]:
+			_temple_light(entry+Vector3(5.4*side,2.8,lit),1.5,7.6)
 		_temple_light(entry+Vector3(2.45*side,3.,-.55),.73,2.7)
-	for x: float in [-3.18,0.,3.18]:
-		craft("panel",entry+Vector3(x,0,7.6),180.)
-	barrier(entry+Vector3(0,2.11,7.6),Vector3(9.56,4.22,.36),solid)
-	craft("roof",entry+Vector3(0,4.12,3.8),180.)
-	barrier(entry+Vector3(0,4.33,3.8),Vector3(10.,.28,8.03),WorldBuilder.L_CAMERA)
+	for bay in range(-3,4):
+		craft("panel",entry+Vector3(3.18*bay,0,20.28),180.)
+	barrier(entry+Vector3(0,2.11,20.28),Vector3(22.32,4.22,.36),solid)
+	var roof:=craft("roof",entry+Vector3(0,4.12,10.14),180.)
+	roof.scale=Vector3(2.16,1.74,2.20)
+	_hall_ceiling(entry,building)
+	barrier(entry+Vector3(0,4.33,10.14),Vector3(22.73,.28,20.8),WorldBuilder.L_CAMERA)
 	# The structural members share a transform with the foundation. Furnishings
 	# remain independent so the normal prop audit can test the occupied room.
 	for piece_node in get_children():
 		if piece_node.get_meta("model_id","") in ["CC_pillar","CC_panel","CC_portal","CC_lamp","CC_roof"]:
 			piece_node.reparent(building,true)
-	_shrine(entry)
+	_shrine(entry+Vector3.BACK*12.68)
+	_tower_garden()
 	trail_sign("入寺轻声",CloudTrail.at(18.62,189.2),-148,1.28,"milestone")
+
+
+func _hall_ceiling(entry: Vector3,building: Node3D) -> void:
+	# The roof's underside curves up from the eaves. The horizontal cedar
+	# lining sits directly on the capitals and seals all four wall heads.
+	var centre:=entry+Vector3(0,0,10.14)
+	var lining:=Node3D.new()
+	lining.name="HallTimber"
+	add_child(lining)
+	var wood:=paint("dc573d").duplicate() as StandardMaterial3D
+	wood.albedo_texture=preload("res://assets/textures/architecture/cedar-grain.jpg")
+	wood.uv1_scale=Vector3(6,7,1)
+	var ceiling:=box(centre+Vector3.UP*4.25,Vector3(22.66,.28,20.65),"8b261b",lining)
+	ceiling.name="CedarCeiling"
+	ceiling.material_override=wood
+	# Gilt lower lips pick up the light from the lamps between beam rows.
+	for z: float in [0.,2.21,6.5,10.8,15.09,18.04,20.28]:
+		var across:=entry+Vector3(0,4.065,z)
+		box(across,Vector3(22.43,.174,.245),"821f1d",lining)
+		box(across-Vector3.UP*.06,Vector3(22.45,.026,.261),"e8ac47",lining)
+	for x: float in [-11.13,-8.6,-3.6,3.6,8.6,11.13]:
+		var along:=centre+Vector3(x,4.092,0)
+		box(along,Vector3(.224,.15,20.52),"9d2b20",lining)
+		box(along-Vector3.UP*.045,Vector3(.244,.024,20.54),"edb452",lining)
+	lining.reparent(building,true)
 
 
 func _shrine(entry: Vector3) -> void:
@@ -294,7 +327,7 @@ func _walk_surface(base: Vector3) -> StaticBody3D:
 	var support:=CollisionShape3D.new()
 	var shape:=ConcavePolygonShape3D.new()
 	var triangles:=PackedVector3Array()
-	for section: Array in [[-6.85,-.018,-4.50,1.314,2.10],[-4.50,1.314,4.49,1.314,5.02]]:
+	for section: Array in [[-13.19,-.018,-10.84,1.314,2.10],[-10.84,1.314,10.84,1.314,11.48]]:
 		var a:=Vector3(0,section[1],section[0])
 		var b:=Vector3(0,section[3],section[2])
 		var w:=Vector3(section[4],0,0)
@@ -324,3 +357,87 @@ func _process(delta: float) -> void:
 		update_cups()
 		_animals(delta)
 	if z>124 and z<192:dance.tick(delta)
+
+# A bell-shaped, stepped stupa on a processional ring. Each course meets the next.
+func _tower_garden() -> void:
+	var centre:=CloudTrail.at(18,241)
+	var tower:=Node3D.new()
+	tower.name="GoldenStupa"
+	tower.position=centre
+	add_child(tower)
+	var ivory:=paint("fff0ce")
+	var gold:=paint("f5b944",.13)
+	var shade:=paint("b86728")
+	var height:=0.
+	for course: Array in [[4.85,4.7,.36,ivory],[4.5,4.35,.38,ivory],[4.18,4.,.42,ivory],
+			[4.,3.9,.18,shade],[3.88,3.05,1.35,ivory],[3.3,3.27,.25,gold],
+			[3.2,2.7,.62,ivory],[2.93,2.95,.16,shade],[2.96,2.82,.27,gold],
+			[2.66,2.53,1.,gold],[2.53,2.12,1.05,gold],[2.12,1.52,.82,gold],
+			[1.52,.94,.62,gold],[1.24,1.21,.24,shade],[1.22,1.1,.19,gold]]:
+		cylinder(Vector3.UP*(height+course[2]*.5),course[0],course[2],course[3],tower,course[1]/course[0])
+		height+=course[2]
+	for i in 10:
+		var radius:=1.17-i*.094
+		cylinder(Vector3.UP*(height+.162),radius,.324,gold,tower,.76)
+		height+=.324
+	cylinder(Vector3.UP*(height+1.38),.22,2.76,gold,tower,.06)
+	for i in 3:
+		cylinder(Vector3.UP*(height+.48+i*.55),.81-i*.17,.21,gold,tower,.36)
+	# Gold ribs, a raised lotus band and matching corner pinnacles.
+	for row: Array in [[.4,4.52],[.8,4.23],[1.2,4.06],[2.7,3.41],[3.65,3.05],[4.02,2.87],[6.93,1.59]]:
+		var bead:=TorusMesh.new()
+		bead.inner_radius=row[1]-.085
+		bead.outer_radius=row[1]+.055
+		bead.rings=60
+		bead.ring_segments=7
+		piece(bead,Vector3.UP*row[0],gold,tower)
+	for j in 40:
+		var a:=j*TAU/40.
+		var radial:=Vector3(sin(a),0,cos(a))
+		var lotus:=MealModels.part(tower,"Lotus%d"%j,"round",Vector3(.54,.91,.20),radial*3.50+Vector3.UP*2.,Color("f4b646") if j%2 else Color("ffda71"))
+		lotus.rotation=Vector3(-.54,a,0)
+		stick(centre+radial*2.68+Vector3.UP*4.14,centre+radial*2.11+Vector3.UP*6.23,.055,"ffda78")
+		stick(centre+radial*2.11+Vector3.UP*6.23,centre+radial*.99+Vector3.UP*7.52,.047,"ffe08f")
+	for sx: float in [-1.,1.]:
+		for sz: float in [-1.,1.]:
+			var foot:=centre+Vector3(sx*4.59,0,sz*4.59)
+			cylinder(foot+Vector3.UP*.17,.88,.34,ivory,null,.85)
+			cylinder(foot+Vector3.UP*.68,.64,.68,ivory,null,.76)
+			cylinder(foot+Vector3.UP*1.11,.62,.18,gold)
+			cylinder(foot+Vector3.UP*1.64,.52,.88,ivory,null,.48)
+			cylinder(foot+Vector3.UP*2.66,.3,1.16,gold,null,.1)
+			for k in 4:cylinder(foot+Vector3.UP*(2.13+k*.18),.39-k*.07,.11,gold,null,.83)
+			barrier(foot+Vector3.UP*1.4,Vector3(1.26,2.8,1.26))
+	var core:=StaticBody3D.new()
+	core.collision_layer=WorldBuilder.L_SOLID|WorldBuilder.L_CAMERA
+	core.set_meta("model_part",true)
+	var hit:=CollisionShape3D.new()
+	var drum:=CylinderShape3D.new()
+	drum.radius=4.73
+	drum.height=4.
+	hit.shape=drum
+	hit.position.y=2.
+	core.add_child(hit)
+	tower.add_child(core)
+	for side: float in [-1.,1.]:
+		for z in [226.,233.,241.,249.,257.,266.]:
+			var x:=18.+side*14.
+			plant("plumeria",CloudTrail.at(x,z,-.035),z,.85)
+			barrier(CloudTrail.at(x,z,1.5),Vector3(.49,3.,.49))
+			for k in 4:
+				plant("orchid",CloudTrail.at(x-side*(1.2+.18*sin(k)),z-1.36+k*.86,-.025),z+k*.4,1.3,55)
+		for z in [193.,205.,216.,228.,240.,252.,264.,272.]:
+			plant("bamboo",CloudTrail.at(19.8+side*23.,z,-.04),z,1.15)
+		for z in [223.,257.,268.]:
+			var bench:=CloudTrail.at(18.+side*6,z)
+			craft("bench",bench,180.)
+			barrier(bench+Vector3.UP*.25,Vector3(1.57,.50,.43),WorldBuilder.L_BLOCK)
+		for z in [220.,229.,255.,264.]:
+			var foot:=CloudTrail.at(18+side*3.1,z)
+			cylinder(foot+Vector3.UP*.53,.082,1.06,shade)
+			cylinder(foot+Vector3.UP*.1,.21,.20,ivory,null,.69)
+			var cap:=cylinder(foot+Vector3.UP*1.02,.135,.12,gold,null,1.65)
+			var lantern:=craft("lamp",foot+Vector3.UP*1.08,0.,.66)
+			lantern.set_meta("support_surface",lantern.get_path_to(cap))
+			barrier(foot+Vector3.UP*.8,Vector3(.21,1.6,.21),WorldBuilder.L_BLOCK)
+			_temple_light(foot+Vector3.UP*1.58,.61,3.2)

@@ -31,7 +31,8 @@ func crop_name(cid: String) -> String:
 ## Returns the prompt, "" to disable, or null when Story should decide.
 func prompt(id: String) -> Variant:
 	var G := GameState
-	if LakesideLayout.SPOTS.has(id):return "在%s钓鱼" % str(LakesideLayout.SPOTS[id].name)
+	if id=="pond_east":return "荷塘东岸 · 钓河虾"
+	if not LakesideLayout.spot(id).is_empty():return "在%s钓鱼" % str(LakesideLayout.spot(id).name)
 	if id=="lakeside_supplies":return "借钓竿 · 买鱼饵 / 卖鲜鱼"
 	if id.begins_with("plot_"):
 		return plot_prompt(id.substr(5))
@@ -130,7 +131,7 @@ func plot_prompt(pid: String) -> String:
 
 
 func handles(id: String) -> bool:
-	if LakesideLayout.SPOTS.has(id) or id=="lakeside_supplies":return true
+	if not LakesideLayout.spot(id).is_empty() or id=="lakeside_supplies":return true
 	if id.begins_with("plot_"):
 		return true
 	var G := GameState
@@ -150,7 +151,7 @@ func handles(id: String) -> bool:
 
 
 func handle(id: String) -> void:
-	if LakesideLayout.SPOTS.has(id):
+	if not LakesideLayout.spot(id).is_empty():
 		s.ui.dialogue_end()
 		await s.main.start_fishing(id)
 		s.ui.dialogue_begin()

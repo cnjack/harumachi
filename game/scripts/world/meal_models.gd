@@ -50,7 +50,11 @@ static func solid_dish(item_id: String) -> Node3D:
 	var red := Color(.85,.25,.16)
 	var gold := Color(.87,.61,.28)
 	var brown := Color(.48,.27,.12)
-	if icon == "dish_pickles":
+	if (icon in FishArt.FIELDS or icon in FishArt.PADDY) and GameState.item(item_id).has("dish"):
+		_field_plate(root,icon)
+	elif icon in FishArt.VILLAGE and GameState.item(item_id).has("dish"):
+		_village_plate(root,icon)
+	elif icon == "dish_pickles":
 		for index: int in 3:
 			var at := Vector3((index-1)*.037,.012,index*.006)
 			part(root,"Peel_%d"%index,"disk",Vector3(.07,.012,.07),at,green)
@@ -117,3 +121,137 @@ static func part(root: Node3D, label: String, shape: String, size: Vector3, at: 
 		var mesh := BoxMesh.new(); mesh.size=size; piece.mesh=mesh
 	piece.position=at; piece.material_override=LivingAction.matte(color); root.add_child(piece)
 	return piece
+
+static func _village_plate(node: Node3D, id: String) -> void:
+	var leaf:=Color("6b9936")
+	var cream:=Color("fff1cb")
+	var gold:=Color("e29b46")
+	var tomato:=Color("c84b29")
+	var sear:=Color("9d4a23")
+	var bed:=0.
+	if id=="bamboo_rice":
+		for side: int in [-1,1]:
+			var base:=Vector3(side*.032,.033,0)
+			part(node,"Cane%d"%side,"disk",Vector3(.061,.066,.061),base,leaf)
+			part(node,"Ring%d"%side,"disk",Vector3(.064,.009,.064),base+Vector3.UP*.017,gold)
+			part(node,"Rice%d"%side,"round",Vector3(.054,.016,.054),base+Vector3.UP*.033,cream)
+		return
+	if id in ["leaf_prawn","leaf_feast"]:
+		part(node,"Leaf","round",Vector3(.16,.009,.108),Vector3.UP*.0045,leaf)
+		part(node,"Vein","round",Vector3(.144,.003,.003),Vector3.UP*.009,leaf.lightened(.38))
+		bed=.009
+	if id=="mint_egg":
+		part(node,"Omelette","round",Vector3(.132,.023,.114),Vector3.UP*.0115,Color("f8b729"))
+		bed=.021
+	elif id=="grass_fish":
+		var crust:=Color("844429")
+		part(node,"Skin","round",Vector3(.127,.031,.065),Vector3.UP*.0155,Color("bb6731"))
+		part(node,"Head","round",Vector3(.039,.025,.042),Vector3(.047,.015,.001),Color("8e512e"))
+		part(node,"Belly","round",Vector3(.085,.014,.021),Vector3(.001,.013,.024),Color("eda34e"))
+		part(node,"Eye","round",Vector3(.012,.005,.012),Vector3(.051,.027,-.004),cream)
+		part(node,"Pupil","round",Vector3(.007,.003,.007),Vector3(.052,.029,-.004),Color("2f211c"))
+		part(node,"Mouth","round",Vector3(.009,.002,.018),Vector3(.064,.015,.003),crust)
+		for side in [-1,1]:
+			for n in 5:
+				var ray:=part(node,"Tail%d_%d"%[side,n],"round",Vector3(.046,.004,.007),Vector3(-.068,.015,side*(.003+n*.002)),gold.darkened(.08*n))
+				ray.rotation.y=side*(.13+n*.132)
+			part(node,"Fin%d"%side,"round",Vector3(.037,.006,.013),Vector3(-.021,.014,side*.032),crust).rotation.y=side*.26
+		for i in 3:
+			var x:=(i-1)*.017
+			var y:=.031-.001*i
+			part(node,"Sear%d"%i,"round",Vector3(.006,.003,.03),Vector3(x,y-.002,.002),crust).rotation.y=.45
+			part(node,"Score%d"%i,"round",Vector3(.003,.003,.024),Vector3(x+.001,y-.001,.002),gold).rotation.y=.45
+		for i in 2:
+			var x:=.027 if i else -.033
+			part(node,"Tie%d"%i,"round",Vector3(.006,.031,.062),Vector3(x,.015,0),leaf.lightened(.18)).rotation.y=-.12
+			part(node,"Knot%d"%i,"round",Vector3(.009,.006,.013),Vector3(x,.031,-.005),leaf).rotation.y=1.12
+		return
+	elif id in ["lime_prawn","leaf_prawn"]:
+		for j in 3:
+			for k in 6:
+				var angle:=k*.69
+				part(node,"Shrimp%d_%d"%[j,k],"round",Vector3(.02-k*.0016,.015,.022),Vector3((j-1)*.038+.016*sin(angle),bed+.008,.029*cos(angle)),Color("f1793e").lightened(.18*(k%2)))
+			part(node,"Eye%d"%j,"round",Vector3(.004,.004,.004),Vector3((j-1)*.038,.014+bed,.032),Color("382819"))
+			for side in [-1.,1.]:
+				part(node,"Fan%d_%d"%[j,side],"round",Vector3(.009,.005,.021),Vector3((j-1)*.038-.008+side*.004,bed+.007,-.036),tomato).rotation.y=.48+side*.53
+		if id=="lime_prawn":
+			part(node,"Lime","disk",Vector3(.035,.008,.035),Vector3(.023,.018,-.018),leaf)
+			part(node,"Juice","disk",Vector3(.03,.004,.03),Vector3(.023,.023,-.018),Color("d0dc55"))
+			for i in 3:part(node,"Pith%d"%i,"box",Vector3(.001,.001,.029),Vector3(.023,.025,-.018),cream).rotation.y=i*PI/3.
+		bed+=.016
+	elif id=="grass_chicken":
+		for j in 2:
+			var z:=(j-.5)*.043
+			part(node,"Stick%d"%j,"box",Vector3(.16,.004,.004),Vector3(0,.015,z),gold)
+			for k in 4:part(node,"Chicken%d_%d"%[j,k],"round",Vector3(.033,.032,.035),Vector3((k-1.5)*.03,.016,z),gold if k%2 else sear)
+		bed=.03
+	else:
+		if id=="leaf_feast":
+			part(node,"Rice","round",Vector3(.071,.041,.076),Vector3(-.026,.028,0),cream)
+		for j in 10:
+			var x:=(.024 if id=="leaf_feast" else -.019)+.011*(j%5)
+			part(node,"Chicken%d"%j,"round",Vector3(.013,.018,.052),Vector3(x,bed+.01+.011*(j/5),sin(j)*.014),gold.lightened(.16*(j%3))).rotation.y=sin(j)*.75
+		bed+=.026
+	for j in 7:
+		var sprig:=part(node,"Herb%d"%j,"round",Vector3(.008,.005,.015),Vector3(.009*(j-3),bed+.002,.014*sin(j)),tomato if j%3==0 else leaf)
+		sprig.rotation.y=j*1.38
+
+static func _field_plate(node: Node3D,id: String) -> void:
+	var green:=Color("71983a")
+	var yellow:=Color("f7bd41")
+	var brown:=Color("a65128")
+	var cream:=Color("fff2cc")
+	if id in ["tilapia_fire","lotus_lime"]:
+		part(node,"Leaf","round",Vector3(.196,.009,.098),Vector3.UP*.004,green)
+		var fish:=Node3D.new()
+		node.add_child(fish)
+		fish.position.y=.009
+		_village_plate(fish,"grass_fish")
+		if id=="lotus_lime":
+			for i in 2:
+				var p:=Vector3(-.024+i*.021,.047,-.008+i*.018)
+				part(node,"Lime%d"%i,"disk",Vector3(.04,.007,.04),p,green)
+				part(node,"Slice%d"%i,"disk",Vector3(.036,.002,.036),p+Vector3.UP*.004,Color("d6df58"))
+				for k in 3:part(node,"Flesh%d_%d"%[i,k],"box",Vector3(.0017,.001,.034),p+Vector3.UP*.006,cream).rotation.y=k*PI/3.
+		else:
+			for i in 5:
+				var a:=i*TAU/5.
+				part(node,"Mint%d"%i,"round",Vector3(.015,.006,.038),Vector3(.035+.014*sin(a),.042,.016+.014*cos(a)),green.lightened(.055*i)).rotation.y=a
+	elif id=="roast_egg":
+		part(node,"Leaf","round",Vector3(.174,.012,.117),Vector3.UP*.006,green)
+		for i in 2:
+			var p:=Vector3((i-.5)*.058,.018,(i-.5)*.032)
+			part(node,"Toast%d"%i,"round",Vector3(.062,.034,.082),p,brown).rotation.y=-.23
+			part(node,"White%d"%i,"round",Vector3(.061,.012,.08),p+Vector3.UP*.016,cream).rotation.y=-.23
+			part(node,"Yolk%d"%i,"round",Vector3(.035,.014,.042),p+Vector3.UP*.02,Color("f6931e"))
+			for j in 3:part(node,"Chive%d_%d"%[i,j],"box",Vector3(.012,.003,.005),p+Vector3(sin(j)*.012,.025,-.026),green).rotation.y=j
+	elif id=="corn_cakes":
+		for i in 3:
+			var p:=Vector3((i%2-.5)*.062 if i<2 else 0.,.009+(i/2)*.019,0.)
+			part(node,"Toast%d"%i,"disk",Vector3(.061,.018,.061),p,brown)
+			part(node,"Cake%d"%i,"round",Vector3(.065,.016,.065),p+Vector3.UP*.005,yellow)
+			for j in 7:
+				var a:=j*2.4
+				part(node,"Corn%d_%d"%[i,j],"round",Vector3(.009,.006,.008),p+Vector3(.007*sqrt(j)*cos(a),.013,.007*sqrt(j)*sin(a)),cream)
+	else:
+		part(node,"Bowl","disk",Vector3(.124,.034,.124),Vector3.UP*.017,Color("76ae98"))
+		if id=="loach_pot":
+			part(node,"Stock","disk",Vector3(.113,.004,.113),Vector3.UP*.034,Color("ed872e"))
+			for j in 2:
+				for i in 8:
+					part(node,"Loach%d_%d"%[j,i],"round",Vector3(.015,.011,.015),Vector3((i-3.5)*.01,.037,.014*sin(.77*i)+.027*(j-.5)),brown)
+			for i in 7:
+				var a:=i*TAU/7.
+				part(node,"Herb%d"%i,"round",Vector3(.012,.007,.02),Vector3(.042*sin(a),.039,.042*cos(a)),green if i%2 else Color("cf482b")).rotation.y=a
+		else:
+			part(node,"Rice","round",Vector3(.112,.046,.112),Vector3.UP*.033,yellow)
+			if id=="paddy_rice":
+				part(node,"EggWhite","round",Vector3(.084,.013,.062),Vector3.UP*.059,cream)
+				part(node,"Yolk","round",Vector3(.043,.022,.043),Vector3.UP*.067,Color("f49026"))
+				for j in 3:
+					var a:=j*TAU/3.
+					part(node,"Mint%d"%j,"round",Vector3(.014,.005,.027),Vector3(sin(a)*.04,.064,cos(a)*.035),green).rotation.y=a
+			for i in 34:
+				var a:=i*2.4
+				var p:=Vector3(.008*sqrt(i)*cos(a),.055-.00031*i,.008*sqrt(i)*sin(a))
+				part(node,"Grain%d"%i,"round",Vector3(.009,.009,.016),p,green if i%4==0 else cream).rotation.y=a

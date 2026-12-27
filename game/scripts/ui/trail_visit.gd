@@ -50,6 +50,9 @@ var points:=0
 var answer:=0
 var slow:=false
 var turn_age:=0.
+var dish_index:=0
+var cooking: Node3D
+var cook_height:=0.
 var flips:=0.
 var feedback:=""
 var _last_pulse:=-1
@@ -62,6 +65,9 @@ func begin(owner_story: Story, place: String) -> void:
 	host=owner_story
 	hill=host.world.mountain
 	id=place.trim_prefix("trail_")
+	if id in ["tower","vista"]:
+		page=6 if id=="tower" else 7
+		id="temple"
 	if id=="hall":
 		id="temple"
 		page=2
@@ -225,7 +231,7 @@ func _cup() -> void:
 
 func _read() -> void:
 	state="read"
-	var pages: int=GUIDE.size() if id=="garden" else (6 if id=="temple" else 3)
+	var pages: int=GUIDE.size() if id=="garden" else (8 if id=="temple" else 3)
 	page=posmod(page,pages)
 	var counter:="%02d  /  %02d"%[page+1,pages]
 	var name_key:=id+str(page)
@@ -247,7 +253,9 @@ func _read() -> void:
 			"檐下挂着一排灯。再往里走，金色的佛像就在花窗前。",
 			"香炉两侧摆着鲜果和供花。近看，炉耳上还有一道细纹。",
 			"一张张拜垫沿着柱子排开，中间留着过道。",
-			"回头望去，榕湾寨的屋脊就在树梢之间。"
+			"回头望去，榕湾寨的屋脊就在树梢之间。",
+			"石道绕了一圈，金色的塔刹在花枝间时隐时现。",
+			"走到石道尽头，塔影和山寺的重檐终于叠在了一起。"
 		][page]
 		_vista()
 	_options({KEY_A:"上一处   A",KEY_D:"下一处   D"},"也可以用左右方向键切换")
@@ -265,21 +273,36 @@ func _watch() -> void:
 func _vista() -> void:
 	var sway:=sin(timer*.16)
 	match page:
-		0:_aim(Vector3(14.6+sway*1.8,30.65,178.6),Vector3(15,31.38,197),43.)
+		0:_aim(Vector3(14.6+sway*1.8,34.4,173.2),Vector3(15,32.9,200),49.)
 		1:_aim(Vector3(14.6+sway*.51,29.61,191.15),Vector3(15.,29.77,196.3),53.)
-		2:_aim(Vector3(15.+sway*.42,29.61,195.77),Vector3(15.,29.69,201.),46.)
-		3:_aim(Vector3(14.31+sway*.23,29.52,198.02),Vector3(15,29.23,199.59),36.)
-		4:_aim(Vector3(14.12+sway*.15,29.84,198.66),Vector3(12.95,28.21,196.6),52.)
+		2:_aim(Vector3(15.+sway*.42,29.61,205.07),Vector3(15.,29.69,213.68),46.)
+		3:_aim(Vector3(14.31+sway*.23,29.52,210.70),Vector3(15,29.23,212.27),36.)
+		4:_aim(Vector3(14.12+sway*.15,29.84,198.66),Vector3(12.95,28.21,198.16),52.)
 		5:_aim(Vector3(14.8+sway*1.7,31.4,191),Vector3(20,11.7,110),46.)
+		6:_aim(Vector3(31+sway,31,225),Vector3(18,33,241),48.)
+		7:_aim(Vector3(13+sway,35,269),Vector3(18,32,230),43.)
 
 
 func _intro() -> void:
 	state="intro"
 	if id=="fire":
-		_header("云岭烧烤","炭烤蔬菜串")
+		_header("云岭烧烤","帮工 · 炭烤蔬菜串" if dish_index==0 else "自带食材 · "+GameState.recipe_name(VillageFood.FIRE[dish_index]))
 		_aim(Vector3(22.43,4.07,94.37),Vector3(26.42,3.55,95.33),46.)
 		detail.text="等白点进入金色区域再翻串。四次里烤好三次，今天就能领帮工钱。"
-		_options({KEY_E:"接过烤串   E"},"每日首次达标可得 %d 生活币   ·   最好成绩  %d / 4"%[TrailLedger.REWARD,TrailLedger.book().get("fire_best",0)])
+		_stage_dish()
+		var choices:={KEY_A:"上一道   A",KEY_D:"下一道   D"}
+		var tip:="帮工每天首次达标得 %d 生活币   ·   左右换自带食材的菜"%TrailLedger.REWARD
+		if dish_index==0:choices[KEY_E]="接过烤串   E"
+		else:
+			var rid: String=VillageFood.FIRE[dish_index]
+			var why:=GameState.craft_block(rid)
+			var recipe:=GameState.recipe(rid)
+			var needs:=PackedStringArray()
+			for key: String in recipe.inputs:needs.append(GameState.item_name(key)+" ×"+str(int(recipe.inputs[key])))
+			detail.text="  +  ".join(needs)+"    ·    "+str(int(recipe.minutes))+" 分钟"
+			tip=why+"  ·  "+recipe.source if why!="" else "四次翻面烤好三次即可装盘。没烤好或中途离开，材料都还在。"
+			if why=="":choices[KEY_E]="开始烤制   E"
+		_options(choices,tip)
 	else:
 		_header("茶坪竹竿舞","领舞  ·  阿妍")
 		_aim(Vector3(26.97,17.39,156.85),Vector3(28.28,17.27,157),45.)
@@ -287,7 +310,33 @@ func _intro() -> void:
 		_options({KEY_E:"跟着跳   E",KEY_R:"慢拍练习   R"},"开竿按 A 向左或 D 向右，合竿自动收步   ·   最好成绩  %d / 8"%TrailLedger.book().get("dance_best",0))
 
 
+func _stage_dish() -> void:
+	if is_instance_valid(cooking):cooking.free()
+	for skewer: Node3D in hill.skewers:skewer.visible=dish_index==0
+	if dish_index==0:return
+	cooking=Node3D.new()
+	cooking.name="GrillPreview"
+	# Anchor to the grate, including carts with a sloped serving board.
+	var first: Node3D=hill.skewers.front()
+	var last: Node3D=hill.skewers.back()
+	first.get_parent().add_child(cooking)
+	cooking.position=(first.position+last.position)*.5+Vector3(0,-.006,-.022)
+	cook_height=cooking.position.y
+	var rid: String=VillageFood.FIRE[dish_index]
+	var portions:=3 if rid=="bamboo_rice" else 2
+	for i in portions:
+		var portion:=MealModels.spawn(hill.builder,cooking,rid,.242 if portions==3 else .4)
+		portion.position.x+=(i-(portions-1)*.5)*(.29 if portions==3 else .439)
+	_food_camera()
+
+func _food_camera() -> void:
+	var at:=cooking.global_position+Vector3.UP*.047
+	_aim(at+Vector3(-1.12,.91,-.42),at,39.)
+
 func _start(gentle: bool) -> void:
+	if dish_index>0 and GameState.craft_block(VillageFood.FIRE[dish_index])!="":
+		_intro()
+		return
 	state="play"
 	slow=gentle
 	points=0
@@ -302,7 +351,8 @@ func _start(gentle: bool) -> void:
 		_options({KEY_A:"向左   A",KEY_D:"向右   D"},"开竿时跟步，合竿时停。",true)
 	else:
 		_aim(Vector3(24.51,4.34,95.02),Vector3(25.76,3.636,95.3),38.)
-		_options({KEY_SPACE:"翻串   空格"},"白点移进金色区时翻一次。",true)
+		if dish_index>0:_food_camera()
+		_options({KEY_SPACE:"翻串   空格" if dish_index==0 else "翻面   空格"},"白点移进金色区时翻一次。",true)
 	_beat()
 
 
@@ -311,7 +361,7 @@ func _beat() -> void:
 	if _last_pulse!=index:
 		_last_pulse=index
 		Audio.sfx("mg_count",-6.0)
-	_header("茶坪竹竿舞" if dance else "云岭烧烤","第 %d / %d %s    ·    成功 %d"%[index+1,8 if dance else 4,"拍" if dance else "次",points])
+	_header("茶坪竹竿舞" if dance else ("云岭烧烤" if dish_index==0 else GameState.recipe_name(VillageFood.FIRE[dish_index])),"第 %d / %d %s    ·    成功 %d"%[index+1,8 if dance else 4,"拍" if dance else "次",points])
 	if dance:
 		var cue: String="←  A    向左跳" if STEPS[index]<0 else "向右跳    D  →"
 		detail.text=cue if progress<.34 and answer==0 else ("收步    ·    下一拍  "+("左" if STEPS[index+1]<0 else "右") if index<7 else "最后一拍  ·  收步")
@@ -344,6 +394,14 @@ func _strike(key: int) -> void:
 
 func _finish() -> void:
 	state="result"
+	if dish_index>0:
+		var rid: String=VillageFood.FIRE[dish_index]
+		var why: String=GameState.craft(rid) if points>=3 else "火候没掌握好，食材留下再试。"
+		_header(GameState.recipe_name(rid),"翻面成功 %d / 4"%points)
+		detail.text="装盘了！"+GameState.recipe_name(rid)+" ×1 已放进背包。" if why=="" else why
+		_options({KEY_E:"返回菜单   E",KEY_ESCAPE:"回山路   Esc"},"家里也能做。带回去吃，或留着赶集。")
+		Audio.sfx("mg_result",-5.)
+		return
 	var gain:=TrailLedger.record(id,points)
 	var dance:=id=="dance"
 	var success:=points>=(6 if dance else 3)
@@ -376,6 +434,13 @@ func action(key: int) -> void:
 	if not active:return
 	if key==KEY_ESCAPE:
 		leave()
+		return
+	if id=="fire" and state=="intro" and key in [KEY_A,KEY_D]:
+		dish_index=posmod(dish_index+(1 if key==KEY_D else -1),VillageFood.FIRE.size())
+		_intro()
+		return
+	if state=="result" and key==KEY_E and dish_index>0:
+		_intro()
 		return
 	if state=="read" and key in [KEY_A,KEY_D]:
 		page+=1 if key==KEY_D else -1
@@ -418,6 +483,10 @@ func _process(delta: float) -> void:
 		bar.queue_redraw()
 	if id=="fire":
 		turn_age=maxf(0.,turn_age-delta)
+		if is_instance_valid(cooking):
+			var phase:=smoothstep(0.,.33,turn_age)
+			cooking.rotation.x=TAU*phase
+			cooking.position.y=cook_height+(.266 if VillageFood.FIRE[dish_index]=="bamboo_rice" else .18)*sin(PI*phase)
 		for stick: Node3D in hill.skewers:
 			stick.rotation.z=PI*(flips-smoothstep(0.,.33,turn_age))
 			stick.position.y=Mountain.SKEWER_REST+.072*sin(PI*turn_age/.33)
@@ -443,7 +512,9 @@ func _restore() -> void:
 	if is_instance_valid(hill):
 		if id=="dance":hill.dance.rest()
 		if id=="fire":
+			if is_instance_valid(cooking):cooking.free()
 			for spear: Node3D in hill.skewers:
+				spear.visible=true
 				spear.rotation.z=0.
 				spear.position.y=Mountain.SKEWER_REST
 	if is_instance_valid(camera):camera.queue_free()

@@ -116,6 +116,19 @@ func _ready() -> void:
 	add_child(story.morning)
 	story.morning.setup(story)
 	story.public_life.setup()
+	for i in TerraceGarden.BEDS.size():
+		_add_point("plot_"+TerraceGarden.BEDS[i],TerraceGarden.position(i)+Vector3.UP*.53,1.76)
+	for id: String in VillageFood.PATCHES:
+		var patch: Vector2=VillageFood.PATCHES[id][1]
+		_add_point(id,Vector3(patch.x,.7,patch.y),1.65)
+	for id: String in VillageFood.all_spots():
+		var shore: Vector2=LakesideLayout.spot(id).stand
+		_add_point(id,Vector3(shore.x,.76,shore.y),1.95)
+	_add_point("paddy_board",Vector3(RicePaddy.BOARD.x,.91,RicePaddy.BOARD.y),2.19)
+	_add_point("field_crate",Vector3(FieldOrders.STALL.x,.91,FieldOrders.STALL.y),1.97)
+	_add_point("net_board",Vector3(PondNets.BANK.x,.88,PondNets.BANK.y),2.26)
+	_add_point("hen_board",CloudTrail.at(HillFlock.BOARD.x,HillFlock.BOARD.y,1.1),1.75)
+	_add_point("harvest_coop",CloudTrail.at(VillageFood.COOP.x,VillageFood.COOP.y,.83),2.15)
 	for id: String in CloudTrail.POINTS:
 		var stop: Array=CloudTrail.POINTS[id]
 		_add_point(id,CloudTrail.at(stop[0],stop[1],stop[2]),stop[3])
@@ -640,24 +653,26 @@ func leave_farm() -> void:
 
 
 func start_fishing(spot_id:String) -> void:
-	if not LakesideLayout.SPOTS.has(spot_id) or world.region!="farm":return
+	var pond:=VillageFood.all_spots().has(spot_id)
+	if LakesideLayout.spot(spot_id).is_empty() or world.region!=("town" if pond else "farm"):return
 	var why:=GameState.borrow_fishing_kit()
 	if why!="":
 		GameState.toast.emit(why)
 		return
-	var spot:Dictionary=LakesideLayout.SPOTS[spot_id]
+	var spot:=LakesideLayout.spot(spot_id)
 	var at:Vector2=spot["float"]
-	var water:=FarmBuilder.ORIGIN+Vector3(at.x,LakesideLayout.WATER_Y,at.y)
+	var water:=Vector3(at.x,VillageFood.WATER_Y,at.y) if pond else FarmBuilder.ORIGIN+Vector3(at.x,LakesideLayout.WATER_Y,at.y)
 	player.face_towards(water)
 	var old_view:=Vector3(rig.yaw,rig.pitch,rig.dist)
 	var direction:=water-player.global_position
 	rig.yaw=rad_to_deg(atan2(-direction.x,-direction.z))+22.0;rig.pitch=25.0;rig.dist=7.4;rig.snap()
 	var view:=FishingView.new();view.name="Fishing_view";add_child(view);view.setup(player,water)
-	var marker := world.farm.lakeside.get_node("Fishing_marker_"+spot_id) as MeshInstance3D
+	var bank: Node3D=world.harvest if pond else world.farm.lakeside
+	var marker := bank.get_node("Fishing_marker_"+spot_id) as MeshInstance3D
 	marker.hide()
-	world.farm.water_mat.set_shader_parameter("angling",true)
+	if not pond:world.farm.water_mat.set_shader_parameter("angling",true)
 	await ui.open_fishing(spot_id,view)
-	world.farm.water_mat.set_shader_parameter("angling",false)
+	if not pond:world.farm.water_mat.set_shader_parameter("angling",false)
 	marker.show()
 	rig.yaw=old_view.x;rig.pitch=old_view.y;rig.dist=old_view.z;rig.snap()
 

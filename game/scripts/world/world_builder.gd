@@ -349,6 +349,7 @@ func build_steps() -> Array[Callable]:
 
 
 var mountain: Mountain
+var harvest: VillageOrchard
 
 
 func _build_mountain() -> void:
@@ -356,6 +357,10 @@ func _build_mountain() -> void:
 	mountain.name="CloudMountain"
 	add_child(mountain)
 	mountain.build()
+	harvest=VillageOrchard.new()
+	harvest.name="VillageOrchard"
+	add_child(harvest)
+	harvest.build(self)
 
 
 func _build_scene_lifecycle() -> void:
@@ -887,8 +892,11 @@ func _build_backdrop() -> void:
 	# Actual model trees beside the boundary walls; distant hills remain painted scenery.
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 11
+	# The north edge is on rolling scenery. Sample the final, triangulated
+	# surface only after those meshes exist so roots meet the visible slope.
+	var north_trees: Array[Node3D]=[]
 	var ring := [
-		[Vector3(-58, 0, -31), Vector3(48, 0, -31), 0.0], [Vector3(-58, 0, -28), Vector3(-58, 0, 12), 90.0],
+		[Vector3(-58, 0, -141), Vector3(48, 0, -141), 0.0], [Vector3(-58, 0, -28), Vector3(-58, 0, 12), 90.0],
 		[Vector3(48, 0, -28), Vector3(48, 0, 89), -90.0], [Vector3(-56, 0, 13), Vector3(-15, 0, 13), 180.0],
 		[Vector3(-5, 0, 92), Vector3(46, 0, 92), 180.0],
 	]
@@ -907,9 +915,11 @@ func _build_backdrop() -> void:
 			var tree := spawn(tree_id, p, yaw, 0, self, tree_scale)
 			if tree:
 				tree.set_meta("near_background_tree", true)
-				rest_on_terrain(tree,-.03)
+				if p.z<LakesideLayout.TOWN_BOUNDS.position.y:north_trees.append(tree)
+				else:rest_on_terrain(tree,-.03)
 	FoliageBackdrop.build(self)
 	LandscapeCoverage.build(self,self,false)
+	for tree in north_trees:rest_on_terrain(tree,-.03)
 
 
 # ------------------------------------------------------------------ v0.5 town dressing

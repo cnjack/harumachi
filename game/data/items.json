@@ -334,7 +334,7 @@
     "name": "米",
     "key": false,
     "icon": "ing_rice",
-    "desc": "一小袋新米。",
+    "desc": "寨北稻场每日可舂三袋米。留一袋上山喂鸡，也可以在小卖部买。",
     "price": 10,
     "sell": 5,
     "ingredient": true
@@ -971,7 +971,7 @@
     "name": "鲫鱼",
     "key": false,
     "icon": "fish_crucian",
-    "desc": "银亮的鳞片带一点草青色，河湾和湖边都能遇见。",
+    "desc": "青银色的鲫鱼。寨北荷塘南岸、河湾和湖边都能钓到。",
     "sell": 18,
     "fish": true,
     "ingredient": true
@@ -1025,7 +1025,7 @@
     "name": "榕湾河钓竿",
     "key": true,
     "icon": "fish_ayu",
-    "desc": "村小组借给居民的轻钓竿。到有浮漂标记的河岸或湖岸按 E 使用。"
+    "desc": "荷塘、河边和镜波湖都能用。走到浮漂边按 E。"
   },
   "fishing_bait": {
     "name": "鱼饵",
@@ -1243,5 +1243,238 @@
     "sell": 20,
     "dish": "oven",
     "model": "B05_anpan"
+  },
+  "pond_shrimp": {
+    "name": "河虾",
+    "key": false,
+    "icon": "pond_shrimp",
+    "desc": "荷塘东岸，水草里一闪一闪。收线时留意它突然往后弹。",
+    "sell": 14,
+    "fish": true,
+    "ingredient": true
+  },
+  "lemongrass": {
+    "name": "香茅草",
+    "key": false,
+    "icon": "lemongrass",
+    "desc": "奶奶家门外剪下的香茅草。留着根，明早还能再剪。",
+    "sell": 4,
+    "ingredient": true
+  },
+  "mint": {
+    "name": "薄荷",
+    "key": false,
+    "icon": "mint",
+    "desc": "家门口的薄荷嫩尖。配青柠拌鸡丝，或打进鸡蛋里。",
+    "sell": 4,
+    "ingredient": true
+  },
+  "bamboo_tube": {
+    "name": "香竹筒",
+    "key": false,
+    "icon": "bamboo_tube",
+    "desc": "寨北竹林留好的青竹段。装上米，烤到竹皮微焦。",
+    "sell": 6,
+    "ingredient": true
+  },
+  "banana_leaf": {
+    "name": "芭蕉叶",
+    "key": false,
+    "icon": "banana_leaf",
+    "desc": "从寨北蕉林采的宽叶，能包烧，也能铺在桌上盛手抓饭。",
+    "sell": 4,
+    "ingredient": true
+  },
+  "lime": {
+    "name": "青柠",
+    "key": false,
+    "icon": "lime",
+    "desc": "寨北果园的青柠。挤一点汁，正好给烤虾和鸡丝添酸味。",
+    "sell": 5,
+    "ingredient": true
+  },
+  "hill_chicken": {
+    "name": "山地鸡肉",
+    "key": false,
+    "icon": "hill_chicken",
+    "desc": "在山腰鸡舍喂米，隔天收蛋。每照料两次，山场另分一份鸡肉。",
+    "sell": 32,
+    "ingredient": true
+  },
+  "bamboo_rice": {
+    "name": "香竹筒饭",
+    "key": false,
+    "icon": "bamboo_rice",
+    "dish": "kitchen",
+    "sell": 29,
+    "desc": "顺着竹节一掰，竹膜裹着米饭，闻得出清香。"
+  },
+  "mint_egg": {
+    "name": "薄荷煎蛋",
+    "key": false,
+    "icon": "mint_egg",
+    "dish": "kitchen",
+    "sell": 24,
+    "desc": "边缘烙得焦脆，中间夹着几片嫩薄荷。"
+  },
+  "grass_fish": {
+    "name": "香茅草烤鱼",
+    "key": false,
+    "icon": "grass_fish",
+    "dish": "kitchen",
+    "sell": 57,
+    "desc": "草叶扎紧鱼身，炭火把鱼皮烤成了金褐色。"
+  },
+  "lime_prawn": {
+    "name": "青柠烤虾",
+    "key": false,
+    "icon": "lime_prawn",
+    "dish": "kitchen",
+    "sell": 46,
+    "desc": "挤开一瓣青柠，汁水顺着虾壳流下去。"
+  },
+  "leaf_prawn": {
+    "name": "芭蕉叶包烧虾",
+    "key": false,
+    "icon": "leaf_prawn",
+    "dish": "kitchen",
+    "sell": 55,
+    "desc": "解开芭蕉叶，虾汁和香茅的味道一起冒出来。"
+  },
+  "grass_chicken": {
+    "name": "香茅烤鸡串",
+    "key": false,
+    "icon": "grass_chicken",
+    "dish": "kitchen",
+    "sell": 80,
+    "desc": "竹签穿起鸡肉和香茅，边烤边翻，油脂滴到炭上。"
+  },
+  "lime_chicken": {
+    "name": "青柠薄荷拌鸡丝",
+    "key": false,
+    "icon": "lime_chicken",
+    "dish": "kitchen",
+    "sell": 86,
+    "desc": "熟鸡肉顺纹撕细，拌上青柠和薄荷尖。"
+  },
+  "leaf_feast": {
+    "name": "绿叶手抓饭",
+    "key": false,
+    "icon": "leaf_feast",
+    "dish": "kitchen",
+    "sell": 79,
+    "desc": "芭蕉叶铺开，竹筒饭和鸡丝各分一半。留一份给一起吃饭的人。"
+  },
+  "bait_green": {
+    "name": "菜籽饵",
+    "desc": "青菜和米揉成的饵团。引来鲫鱼、鲤鱼和罗非鱼，收线时容错更大。",
+    "icon": "bait_green",
+    "key": false,
+    "sell": 0
+  },
+  "bait_prawn": {
+    "name": "鲜虾饵",
+    "desc": "河虾和米做成的沉底饵。引来鳗鱼、湖鲈等，也有机会钓到大个头。",
+    "icon": "bait_prawn",
+    "key": false,
+    "sell": 0
+  },
+  "feed_mix": {
+    "name": "青料包",
+    "desc": "把新鲜蔬菜拌进谷物，给鸡群加餐，也能投进网箱喂鱼。",
+    "icon": "feed_mix",
+    "key": false,
+    "sell": 0
+  },
+  "fish_tilapia": {
+    "name": "罗非鱼",
+    "key": false,
+    "icon": "fish_tilapia",
+    "desc": "荷塘西岸整天都能见到，爱在水草旁兜圈。用菜籽饵更易收线。",
+    "sell": 25,
+    "fish": true,
+    "ingredient": true
+  },
+  "fish_loach": {
+    "name": "泥鳅",
+    "key": false,
+    "icon": "fish_loach",
+    "desc": "荷塘西岸清早和傍晚活跃，爱钻进泥里，雨天更常见。",
+    "sell": 26,
+    "fish": true,
+    "ingredient": true
+  },
+  "fish_lotus": {
+    "name": "金背鲫",
+    "key": false,
+    "icon": "fish_lotus",
+    "desc": "一条背鳞带金色的鲫鱼。荷塘西岸早七到九点和傍晚五到七点出没，忽左忽右。",
+    "sell": 55,
+    "fish": true,
+    "ingredient": true
+  },
+  "tilapia_fire": {
+    "name": "香茅烤罗非",
+    "key": false,
+    "icon": "tilapia_fire",
+    "dish": "kitchen",
+    "sell": 74,
+    "desc": "罗非鱼烤得外焦里嫩，趁热放上一撮薄荷。"
+  },
+  "loach_pot": {
+    "name": "薄荷泥鳅锅",
+    "key": false,
+    "icon": "loach_pot",
+    "dish": "kitchen",
+    "sell": 82,
+    "desc": "番茄煮出酸汤，泥鳅滑嫩，起锅时撒上几片薄荷。"
+  },
+  "lotus_lime": {
+    "name": "青柠金背鲫",
+    "key": false,
+    "icon": "lotus_lime",
+    "dish": "kitchen",
+    "sell": 111,
+    "desc": "用芭蕉叶裹住鱼身，揭开叶子再挤青柠。"
+  },
+  "corn_cakes": {
+    "name": "玉米南瓜饼",
+    "key": false,
+    "icon": "corn_cakes",
+    "dish": "kitchen",
+    "sell": 257,
+    "desc": "捣好的南瓜拌进玉米粒和鸡蛋，在平锅里煎出一圈金边。"
+  },
+  "garden_rice": {
+    "name": "菜园蛋炒饭",
+    "key": false,
+    "icon": "garden_rice",
+    "dish": "kitchen",
+    "sell": 52,
+    "desc": "锅里的米粒裹着鸡蛋和青菜，清清爽爽的一碗。"
+  },
+  "duck_egg": {
+    "name": "鸭蛋",
+    "key": false,
+    "icon": "duck_egg",
+    "sell": 30,
+    "desc": "在稻花田带小鸭捉两次虫，收稻时从窝里拾到。",
+    "ingredient": true
+  },
+  "paddy_rice": {
+    "name": "稻香鸭蛋饭",
+    "key": false,
+    "icon": "paddy_rice",
+    "dish": "kitchen",
+    "sell": 70,
+    "desc": "把煎出脆边的鸭蛋铺在刚舂的新米上，最后放两片薄荷。"
+  },
+  "roast_egg": {
+    "name": "香叶烤鸭蛋",
+    "key": false,
+    "icon": "roast_egg",
+    "dish": "kitchen",
+    "sell": 73,
+    "desc": "芭蕉叶裹着鸭蛋烘烤，香茅草的清香留在蛋黄里。"
   }
 }

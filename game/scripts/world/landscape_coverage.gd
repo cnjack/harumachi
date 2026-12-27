@@ -6,7 +6,7 @@ const HAZE_BEGIN := 85.0
 const HAZE_END := 190.0
 const TILE := 32.0
 const PLANTS := ["V06_fine_grass","V07_grass_card","V08_blade_rosette","V09_fern_cluster","V10_leaf_shrub","V11_fallen_leaf","V12_tulip","V13_pampas","V14_broad_grass","V15_wheat_stem"]
-const TOWN_PHOTO := Rect2(-58,-35,106,125)
+const TOWN_PHOTO := Rect2(-58,-145,106,235)
 const FARM_PHOTO := Rect2(-35,-40,185,110)
 
 static func configure_haze(environment: Environment,weather_density: float=.0035) -> void:
@@ -171,7 +171,7 @@ static func _add_plants(world: WorldBuilder,root: Node3D,farm: bool) -> void:
 
 static func _add_rocks(world: WorldBuilder,root: Node3D,farm: bool) -> void:
 	for index in 5:
-		var point: Vector2=Vector2(45+index*24,-68-index%2*14) if farm else Vector2(-115+index*48,-74-index%2*14)
+		var point: Vector2=Vector2(45+index*24,-68-index%2*14) if farm else Vector2(-115+index*48,-179-index%2*14)
 		var rock: Node3D=world.spawn("V19_distant_cliff",Vector3(point.x,height_at(point,farm)-.3,point.y),float(index)*71,0,root,.7+index*.12)
 		if rock:rock.name="DistantCliff_%d"%index
 

@@ -220,7 +220,7 @@ func verify_ground(world: WorldBuilder, tree: Node3D) -> void:
 	world.update_time(1250,"sunny",true)
 	for core in lamps: evening.append(core.emission_energy_multiplier)
 	world.update_time(600,"sunny",true)
-	check("the three path lamps and nine pairs of basket lanterns turn on at dusk",lamps.size()==3+9*2 and daylight.max()<.02 and evening.min()>.3,"day=%s evening=%s"%[daylight,evening])
+	check("three path lamps and all seventeen lantern pairs including eight in the north turn on at dusk",lamps.size()==3+(9+8)*2 and daylight.max()<.02 and evening.min()>.3,"day=%s evening=%s"%[daylight,evening])
 
 func layout_view(tree: Node3D) -> void:
 	var layout: PlacementSystem = main.placement

@@ -90,6 +90,7 @@ var fish_db: Dictionary = {}
 var fishing: Dictionary = {"casts":0,"landed":0,"caught":{},"best_cm":{}}
 var _fishing_ticket: Dictionary = {}
 var _fishing_serial := 0
+var _fresh_catch: Dictionary = {}
 var quest_order: Array = []
 
 var coins := START_COINS
@@ -203,7 +204,7 @@ func _setup_input() -> void:
 		"quests": [KEY_J], "pause": [KEY_ESCAPE], "rotate_ccw": [KEY_Q], "rotate_cw": [KEY_E],
 		"undo": [KEY_Z], "pickup": [KEY_F], "cam_left": [KEY_COMMA], "cam_right": [KEY_PERIOD],
 		"build": [KEY_B], "calendar": [KEY_C], "book": [KEY_K],
-		"world_map": [KEY_M],
+		"world_map": [KEY_M], "fields": [KEY_G],
 	}
 	for action in keys:
 		if not InputMap.has_action(action):
@@ -282,6 +283,7 @@ func new_game() -> void:
 	zukan = {"crops": {}, "dishes": {}}
 	fishing = {"casts":0,"landed":0,"caught":{},"best_cm":{}}
 	_fishing_ticket.clear()
+	_fresh_catch.clear()
 	DailyLife.initialize(true)
 	SummerProjects.initialize(true)
 	SummerGathering.state()
@@ -909,6 +911,11 @@ func craft_block(rid: String, n: int = 1) -> String:
 		return "还差：" + "、".join(miss)
 	if minute + float(r.minutes) * n > float(DAY_END) - 30.0:
 		return "太晚了，明天再做吧"
+	if r.has("source"):
+		var exchange: Dictionary={}
+		for k: String in r.inputs:exchange[k]=-int(r.inputs[k])*n
+		for k: String in r.output:exchange[k]=int(exchange.get(k,0))+int(r.output[k])*n
+		return "" if can_add_bundle(exchange) else "背包满了"
 	for k in r.output:
 		if not can_add(k, int(r.output[k]) * n):
 			return "背包满了"
@@ -1101,6 +1108,11 @@ func advance_day(wake_at: float = WAKE_MIN) -> bool:
 	if calendar_pending_save == day and not save_game(true):
 		return false
 	flags["last_day_summary"]=DaySummary.capture()
+	TerraceGarden.dusk()
+	HillFlock.dusk()
+	PondNets.dusk()
+	RicePaddy.dusk()
+	_fresh_catch.clear()
 	for id in plots:
 		var p: Dictionary = plots[id]
 		if not p.open or p.crop == "":
@@ -1123,6 +1135,8 @@ func advance_day(wake_at: float = WAKE_MIN) -> bool:
 		for id in plots:
 			if plots[id].open and plot_region(id) != "greenhouse":
 				plots[id].water = true
+	TerraceGarden.dawn()
+	HillFlock.dawn()
 	flags["last_ledger"] = {"in": int(ledger.get("in", 0)), "out": int(ledger.get("out", 0)), "xp": int(daily.get("xp", 0))}
 	ledger = {"in": 0, "out": 0}
 	var pending_request: Dictionary = request().duplicate(true)
@@ -1168,10 +1182,12 @@ static func plot_ids() -> Array:
 		ids.append("farm%d" % i)
 	for i in 4:
 		ids.append("gh%d" % i)
+	ids.append_array(TerraceGarden.BEDS)
 	return ids
 
 
 static func plot_region(id: String) -> String:
+	if id in TerraceGarden.BEDS:return "terrace"
 	if id == "court":
 		return "courtyard"
 	if id.begins_with("yard"):
@@ -1184,7 +1200,7 @@ static func plot_region(id: String) -> String:
 func _fresh_plots() -> Dictionary:
 	var d := {}
 	for id in plot_ids():
-		d[id] = {"open": false, "tilled": false, "crop": "", "days": 0, "water": false, "fert": false, "boost": false, "regrown": false}
+		d[id] = {"open": id in TerraceGarden.BEDS, "tilled": id in TerraceGarden.BEDS, "crop": "", "days": 0, "water": false, "fert": false, "boost": false, "regrown": false}
 	return d
 
 
@@ -1265,6 +1281,7 @@ func sow(id: String, seed_item: String) -> String:
 	remove_item(seed_item, 1)
 	var p: Dictionary = plots[id]
 	p.crop = cid
+	TerraceGarden.plant(id,cid)
 	p.days = 0
 	p.regrown = false
 	add_xp(XP_SOW)
@@ -1328,12 +1345,13 @@ func harvest(id: String) -> Dictionary:
 		return {}
 	var p: Dictionary = plots[id]
 	var c := crop_def(p.crop)
-	var n := int(c.get("yield", 1)) + (1 if p.fert else 0)
+	var n := int(c.get("yield", 1)) + (1 if p.fert else 0) + TerraceGarden.bonus(id)
 	if level() >= 8 and randf() < 0.25:
 		n += 1
 	var pid: String = p.crop
 	if not add_item(pid, n, true):
 		return {}
+	TerraceGarden.collected(id,pid)
 	var regrow := int(c.get("regrow", 0))
 	if regrow > 0:
 		p.days = int(c.days) - regrow
@@ -1637,8 +1655,8 @@ func fish_pool(habitat: String, at_hour: float = -1.0, in_weather: String = "") 
 	return result
 
 func spot_fish_pool(spot_id: String, at_hour: float = -1.0, in_weather: String = "") -> Array:
-	if not LakesideLayout.SPOTS.has(spot_id):return []
-	var spec: Dictionary=LakesideLayout.SPOTS[spot_id]
+	var spec:=LakesideLayout.spot(spot_id)
+	if spec.is_empty():return []
 	return fish_pool(str(spec.habitat),at_hour,in_weather).filter(func(row: Dictionary):return str(row.id) in spec.species)
 
 ## A report reads exactly the eligible pool. It never rolls a ticket or consumes bait.
@@ -1654,13 +1672,15 @@ func spot_fish_hint(spot_id: String, at_hour: float = -1.0, in_weather: String =
 	return "水面安静，晚些再来" if names.is_empty() else "可能遇到" + "、".join(names)
 
 
-func begin_fishing(spot_id: String, roll: float = -1.0, size_roll: float = -1.0) -> Dictionary:
+func begin_fishing(spot_id: String, roll: float = -1.0, size_roll: float = -1.0, lure: String="fishing_bait", method: int=0, precision:=0.) -> Dictionary:
 	if not _fishing_ticket.is_empty():return {"error":"已经抛下了一竿"}
-	if not LakesideLayout.SPOTS.has(spot_id):return {"error":"这里没有钓点"}
+	if LakesideLayout.spot(spot_id).is_empty():return {"error":"这里没有钓点"}
 	if not has("fishing_rod"):return {"error":"先到湖畔补给处借一支钓竿"}
-	if not has("fishing_bait"):return {"error":"鱼饵用完了，商店和湖畔补给处都有卖"}
-	if minute+12.0>DAY_END-30.0:return {"error":"夜深了，明天再来钓鱼吧"}
-	var pool := spot_fish_pool(spot_id)
+	if lure not in FieldTackle.BAITS or method<0 or method>=FieldTackle.METHODS.size():return {"error":"先选好鱼饵和钓法"}
+	if unreserved_count(lure)<1:return {"error":item_name(lure)+"用完了。按 1 至 3 换饵，或收竿后按 G 制饵。"}
+	var minutes: int=FieldTackle.COST[method]
+	if minute+minutes>DAY_END-30.0:return {"error":"夜深了，明天再来钓鱼吧"}
+	var pool:=FieldTackle.pool(spot_id,lure,method)
 	if pool.is_empty():return {"error":"现在水面很安静，换个时间再试吧"}
 	var total := 0.0
 	for candidate: Dictionary in pool:total+=float(candidate.weight)
@@ -1671,16 +1691,20 @@ func begin_fishing(spot_id: String, roll: float = -1.0, size_roll: float = -1.0)
 		if ticket_roll<=0:
 			fish_id=str(candidate.id)
 			break
-	if not can_add(fish_id,1):return {"error":"背包满了，先留一格给钓到的鱼"}
-	remove_item("fishing_bait",1)
+	if not can_add_bundle({lure:-1,fish_id:1}):return {"error":"背包满了，先留一格给钓到的鱼"}
+	precision=clampf(precision,0.,1.)
+	var size_value:=FieldTackle.quality_roll(randf() if size_roll<0 else clampf(size_roll,0,1),lure,method,precision)
+	_fresh_catch.clear()
 	_fishing_serial+=1
-	_fishing_ticket={"ticket":_fishing_serial,"fish":fish_id,"roll":randf() if size_roll<0 else clampf(size_roll,0,1)}
+	_fishing_ticket={"ticket":_fishing_serial,"fish":fish_id,"roll":size_value,"bait":lure,"spot":spot_id,"method":method,"precision":precision}
 	fishing.casts=int(fishing.casts)+1
-	skip_to(minute+12.0)
+	remove_item(lure,1)
+	skip_to(minute+minutes)
 	state_changed.emit()
 	return {"ticket":_fishing_serial,"difficulty":float(fish_db[fish_id].difficulty),"behaviour":str(fish_db[fish_id].get("behaviour","steady"))}
 
 func cancel_fishing(ticket: int) -> void:
+	if int(_fresh_catch.get("ticket",-1))==ticket:_fresh_catch.clear()
 	if int(_fishing_ticket.get("ticket",-1))==ticket:
 		_fishing_ticket.clear()
 
@@ -1699,8 +1723,30 @@ func land_fish(ticket: int, quality: float) -> Dictionary:
 	fishing.caught[id]=int(fishing.caught.get(id,0))+1
 	var record := size_value>float(fishing.best_cm.get(id,0))
 	fishing.best_cm[id]=maxf(size_value,float(fishing.best_cm.get(id,0)))
+	FieldJournal.mark_spot(saved.spot)
+	if saved.bait!="fishing_bait":FieldJournal.record("baits")
+	if float(saved.precision)>=.8:FieldJournal.record("aimed")
+	var stamp:=WaterStamps.stamp(saved,size_value,quality)
+	_fresh_catch={"ticket":ticket,"fish":id,"spot":saved.spot}
 	state_changed.emit()
-	return {"fish":id,"cm":size_value,"new_record":record,"sell":int(item(id).sell)}
+	return {"fish":id,"cm":size_value,"new_record":record,"sell":int(item(id).sell),"stamp":stamp}
+
+## A disposition is valid only while this landing is still displayed. Save
+## and load retain the catch in the bag but never restore a live offer.
+func assign_catch(ticket: int,net:=false) -> Dictionary:
+	if ticket<1 or int(_fresh_catch.get("ticket",-1))!=ticket:return {"error":"这一竿已经处理过了。"}
+	var landing:=_fresh_catch.duplicate()
+	var fish:=str(landing.fish)
+	if unreserved_count(fish)<1:return {"error":"这份鱼获已经用于别处或已预留。"}
+	if net and not FieldTackle.can_queue(landing.spot,fish):return {"error":"没有适合这份鱼获的空网箱。"}
+	if net and not FieldJournal.can_work(4):return {"error":"天色晚了，明天再去放养。"}
+	_fresh_catch.clear()
+	if net:
+		var index:=FieldTackle.empty_net()
+		return {"message":PondNets.stock(index,fish),"net":index}
+	FieldJournal.record("release")
+	remove_item(fish,1)
+	return {"message":"把"+item_name(fish)+"放回水里了，图鉴和尺寸纪录会保留。","released":true}
 
 # ---------------------------------------------------------------- save / load
 func to_dict() -> Dictionary:
@@ -1820,6 +1866,7 @@ func from_dict(d: Dictionary) -> bool:
 			var length := maxf(0,float(old_fishing.get("best_cm",{}).get(fish_id,0)))
 			if length>0:fishing.best_cm[fish_id]=length
 	_fishing_ticket.clear()
+	_fresh_catch.clear()
 	clear_locks()
 	DailyLife.initialize(false)
 	SummerProjects.initialize(false, true)

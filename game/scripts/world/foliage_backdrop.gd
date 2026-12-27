@@ -2,7 +2,7 @@ class_name FoliageBackdrop
 extends RefCounted
 ## Low meadow and uneven shrub groups join the real tree ring to the distant hills.
 const BANDS: Array = [[-110.0,-85.0,110.0,-28.0],[-110.0,-28.0,-55.0,145.0],[-55.0,33.0,-7.0,145.0],[-7.0,88.0,45.0,145.0],[45.0,-28.0,110.0,145.0]]
-const PLAY_RECTS := [Rect2(-52.2,-25.2,94.9,57.4),Rect2(-4.0,32.0,46.7,53.2)]
+const PLAY_RECTS := [LakesideLayout.NORTH,Rect2(-52.2,-25.2,94.9,57.4),Rect2(-4.0,32.0,46.7,53.2)]
 const OUTER_ORIGIN := Vector2(-148,-120)
 const OUTER_SIZE := Vector2(328,312)
 
@@ -37,7 +37,12 @@ static func _outer_rise(point: Vector2) -> float:
 		distance=minf(distance,Vector2(opening_dx,opening_dz).length())
 	var edge: float=minf(minf(point.x-OUTER_ORIGIN.x,OUTER_ORIGIN.x+OUTER_SIZE.x-point.x),minf(point.y-OUTER_ORIGIN.y,OUTER_ORIGIN.y+OUTER_SIZE.y-point.y))
 	var ridge: float=2.1+.55*sin(point.x*.043+point.y*.031)+.32*cos(point.y*.071-point.x*.023)
-	return -.03+smoothstep(8.0,26.0,distance)*smoothstep(0.0,20.0,edge)*ridge
+	# The expanded west edge is only eight metres from the first meadow
+	# crest. Start the visible slope outside the three-metre clear strip,
+	# keeping the road and old village transition unchanged.
+	var west:=smoothstep(0.,9.,-52.2-point.x)*smoothstep(28.,43.,-point.y)
+	var shoulder:=lerpf(smoothstep(8.,26.,distance),smoothstep(3.,21.,distance),west)
+	return -.03+shoulder*smoothstep(0.0,20.0,edge)*ridge
 
 static func _outer_cell_present(cell: Rect2) -> bool:
 	if Rect2(52,0,128,132).encloses(cell) or WorldBuilder.EXIT_CUT.grow(2.0).intersects(cell):return false

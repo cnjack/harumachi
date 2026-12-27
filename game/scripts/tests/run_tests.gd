@@ -50,7 +50,11 @@ func _ready() -> void:
 	main.ui.instant = true
 	main.ui.auto_work_priority = true # this suite follows its declared work route; the topic-choice suite overrides it
 	await frames(10)
-	if OS.get_cmdline_user_args().has("--only=mountain"):
+	if OS.get_cmdline_user_args().has("--only=fields"):
+		await load("res://scripts/tests/fields_checks.gd").new().run(self)
+	elif OS.get_cmdline_user_args().has("--only=harvest"):
+		await load("res://scripts/tests/harvest_checks.gd").new().run(self)
+	elif OS.get_cmdline_user_args().has("--only=mountain"):
 		await load("res://scripts/tests/mountain_checks.gd").new(self).run()
 	elif OS.get_cmdline_user_args().has("--only=roadside"):
 		preload("res://scripts/tests/cloud_craft_checks.gd").verify(self)
@@ -328,6 +332,8 @@ func _ready() -> void:
 		await load("res://scripts/tests/scene_polish_checks.gd").new(self).run()
 		await load("res://scripts/tests/save_slot_checks.gd").new(self).run()
 		await load("res://scripts/tests/foliage_library_checks.gd").new(self).run()
+		await load("res://scripts/tests/harvest_checks.gd").new().run(self)
+		await load("res://scripts/tests/fields_checks.gd").new().run(self)
 		await load("res://scripts/tests/mountain_checks.gd").new(self).run()
 		await load("res://scripts/tests/festival_album_checks.gd").new(self).run()
 		await load("res://scripts/tests/rongwan_checks.gd").new(self).run()

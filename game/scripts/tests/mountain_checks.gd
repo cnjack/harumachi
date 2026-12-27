@@ -132,7 +132,7 @@ func track() -> void:
 	var summit: Dictionary=all.back()
 	panel.select_place(summit)
 	await frame("01-map")
-	check("the third tab routes the village player to the open pass",panel.canvas.map_region()=="mountain" and all.size()==8 and MapPlaces.next_target(main).id=="mountain_exit")
+	check("the third tab routes the village player to the open pass",panel.canvas.map_region()=="mountain" and all.size()==10 and MapPlaces.next_target(main).id=="mountain_exit")
 	main.ui.close_modal()
 	main.world.set_region("farm")
 	check("the farm reaches the mountain via town",MapPlaces.next_target(main).id=="town_exit" and not hill.visible)
@@ -202,16 +202,16 @@ func walk() -> void:
 func climb_steps() -> void:
 	main.rig.yaw=180.
 	input(KEY_W,true)
-	for i in 440:
+	for i in 740:
 		await t.frames(1)
-		if main.player.global_position.z>198.13:break
+		if main.player.global_position.z>210.81:break
 	input(KEY_W,false)
 	await t.frames(6)
 	check("five stone risers lead to a supported landing",main.player.global_position.y>27.79 and main.player.global_position.z>193.91,main.player.global_position)
-	check("walk through the open portal and reach the altar",main.player.global_position.z>198.1 and absf(main.player.global_position.y-27.864)<.05,main.player.global_position)
+	check("walk through the open portal and reach the altar",main.player.global_position.z>210.78 and absf(main.player.global_position.y-27.864)<.05,main.player.global_position)
 	main.rig.yaw=0.
 	input(KEY_W,true)
-	for i in 420:
+	for i in 720:
 		await t.frames(1)
 		if main.player.global_position.z<189.54:break
 	input(KEY_W,false)
@@ -355,21 +355,21 @@ func visit_top() -> void:
 		await leave("dance")
 	page=await visit("temple",15.,191.24)
 	if page:
-		for i in 6:
+		for i in 8:
 			await frame("13-temple-%d"%i)
 			await key(KEY_RIGHT)
 		await leave("mountaintop")
-	page=await visit("hall",15.,197.92)
+	page=await visit("hall",15.,210.60)
 	if page:
 		check("the interior interaction opens at the statue",page.page==2 and page.camera.global_position.z>195.)
 		await key(KEY_D)
-		check("an altar close-up remains in front of the censer",page.page==3 and page.camera.global_position.z>197.5 and page.camera.global_position.z<199.)
+		check("an altar close-up remains in front of the censer",page.page==3 and page.camera.global_position.z>210.18 and page.camera.global_position.z<211.68)
 		await leave("inner hall")
 	var written:=GameState.save_game()
 	GameState.new_game()
 	var loaded:=GameState.load_game()
 	var book:=TrailLedger.book()
-	check("all mountain records survive a fresh load",written and loaded and book.get("dance_best")==8 and book.get("fire_best")==4 and book.get("delivered")==2 and book.get("seen",{}).size()==19,book)
+	check("all mountain records survive a fresh load",written and loaded and book.get("dance_best")==8 and book.get("fire_best")==4 and book.get("delivered")==2 and book.get("seen",{}).size()==21 and range(8).all(func(i):return book.seen.has("temple"+str(i))),book)
 
 
 func run() -> void:

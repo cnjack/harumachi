@@ -110,13 +110,13 @@ func _refresh() -> void:
 				var n := int(G.zukan.crops.get(cid, 0))
 				grid.add_child(_item_tile(cid, n > 0, "%s　收获过 %d 个" % [G.item_name(cid), n] if n > 0 else "还没种出来：%s级可以种" % str(G.crop_def(cid).get("level", 1))))
 		"fish":
-			_count.text="鱼类 %d / %d · 钓起 %d 条" % [G.fishing.caught.size(),G.fish_db.size(),int(G.fishing.landed)]
+			_count.text="鱼虾 %d / %d · 钓起 %d 条" % [G.fishing.caught.size(),G.fish_db.size(),int(G.fishing.landed)]
 			var fish_grid:=_grid(3)
 			for fish_id:String in G.fish_db:
 				var definition:Dictionary=G.fish_db[fish_id]
 				var caught:=int(G.fishing.caught.get(fish_id,0))
 				var waters:Array=[]
-				for habitat:String in definition.habitats:waters.append("榕湾河" if habitat=="river" else "镜波湖")
+				for habitat:String in definition.habitats:waters.append({"river":"榕湾河","lake":"镜波湖","pond":"寨北荷塘"}[habitat])
 				var hours:Array=[]
 				for interval:Array in definition.hours:hours.append("%02d:00–%02d:00" % [int(interval[0]),int(interval[1])])
 				var detail:="%s\n%s\n常见时间：%s\n%s\n钓起 %d 条 · 最长 %.1f cm" % [G.item_name(fish_id)," / ".join(waters),"、".join(hours),definition.desc,caught,float(G.fishing.best_cm.get(fish_id,0))]
@@ -129,7 +129,12 @@ func _refresh() -> void:
 				var out: String = r.output.keys()[0]
 				var n := int(G.zukan.dishes.get(rid, 0))
 				var where: String = {"kitchen": "家里的厨房", "oven": "阿松的烤箱", "mill": "石磨"}.get(str(r.station), "")
-				grid.add_child(_item_tile(out, n > 0, "%s　在%s做过 %d 次" % [G.item_name(out), where, n] if n > 0 else "还没做过（%s）" % where))
+				var note: String="%s　在%s做过 %d 次" % [G.item_name(out), where, n] if n > 0 else "还没做过（%s）" % where
+				if r.has("source"):
+					if rid in VillageFood.FIRE:where="厨房或山脚烧烤摊"
+					var progress: String="做过 %d 次"%n if n>0 else "还没做过"
+					note="%s · %s\n%s · %s"%[G.item_name(out),r.source,where,progress]
+				grid.add_child(_item_tile(out, n > 0 or r.has("source"), note))
 
 
 func _grid(cols: int) -> GridContainer:

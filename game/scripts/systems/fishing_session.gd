@@ -26,6 +26,57 @@ var _tracked_time := 0.0
 var _reel_time := 0.0
 var _velocity := 0.0
 var _off_track_time := 0.0
+var lure: String="fishing_bait"
+var method:=0
+var aiming:=false
+var aim_time:=0.
+var accuracy:=0.
+var assigned:=false
+var cast_error:=""
+var aim_target:=.69
+var safety_net:=false
+var saved_line:=false
+var saved_at:=-10.
+
+func between_casts() -> bool:
+	return state in [State.READY,State.LANDED,State.MISSED]
+
+func bite_window() -> float:
+	return BITE_WINDOW+(1. if FieldOrders.installed("float") else 0.)
+
+func focus_radius() -> float:
+	return .132 if FieldOrders.installed("float") else .08
+
+func aim_position() -> float:
+	return .5+.48*sin(aim_time*3.25-PI*.5)
+
+func toggle_aim() -> void:
+	if not between_casts():return
+	cast_error=""
+	aiming=not aiming
+	aim_target=.27+.46*fmod(GameState.day*.33+int(GameState.fishing.casts)*.47,1.)
+	aim_time=0.
+	message="准星进圈就抛竿" if aiming else "按 E / 空格抛竿"
+
+func select_bait(index: int) -> void:
+	if not between_casts() or index<0 or index>=FieldTackle.BAITS.size():return
+	lure=FieldTackle.BAITS[index]
+	cast_error=""
+	message="按 E / 空格抛竿"
+
+func switch_method() -> void:
+	if not between_casts():return
+	method=(method+1)%3
+	cast_error=""
+	message="按 E / 空格抛竿"
+
+func assign(net: bool) -> Dictionary:
+	if state!=State.LANDED or assigned or aiming:return {"error":"这一竿已经处理过了。"}
+	var answer:=GameState.assign_catch(ticket,net)
+	if not answer.has("error"):
+		assigned=true
+		result["disposition"]=str(answer.message)
+	return answer
 
 func tracking() -> bool:
 	return absf(cursor-fish_position)<track_width*.5
@@ -35,18 +86,29 @@ func suggested_hold() -> bool:
 
 func _init(spot_id: String = "fish_river") -> void:
 	spot=spot_id
+	lure=FieldTackle.bait()
+	method=FieldTackle.method()
 
 func tap(roll: float = -1.0, length_roll: float = -1.0) -> void:
 	if state in [State.READY,State.LANDED,State.MISSED]:
-		var start := GameState.begin_fishing(spot,roll,length_roll)
+		cast_error=""
+		accuracy=clampf(1.-absf(aim_position()-aim_target)*.2/focus_radius(),0.,1.) if aiming else 0.
+		aiming=false
+		var start:=GameState.begin_fishing(spot,roll,length_roll,lure,method,accuracy)
 		if start.has("error"):
-			message=str(start.error)
+			cast_error=str(start.error)
+			message=cast_error
 			return
 		ticket=int(start.ticket);difficulty=float(start.difficulty);behaviour=str(start.get("behaviour","steady"));track_width=lerpf(.40,.28,difficulty)
+		track_width+=FieldTackle.benefit(lure,method,accuracy)
+		assigned=false
+		safety_net=WaterStamps.count()==WaterStamps.TOUR.size()
+		saved_line=false
+		saved_at=-10.
 		state=State.CAST;timer=0.0;reel_progress=0.0;tension=.28;danger=0.0;_mistakes=0.0;result={}
 		cursor=.5;fish_position=.5;_velocity=0.0;_tracked_time=0.0;_reel_time=0.0;control_quality=0.0;_off_track_time=0.0
-		wait_seconds=randf_range(2.2,4.8)
-		message="抛下鱼饵……"
+		wait_seconds=randf_range(2.2,4.8)*(.72 if method==1 else 1.)
+		message="正中涟漪！更容易稳住鱼影。" if accuracy>=.8 else "抛下鱼饵……"
 	elif state==State.BITE:
 		state=State.REEL;timer=0.0
 		message="按住收线；张力偏高时松开，让鱼缓一缓"
@@ -57,6 +119,7 @@ func step(delta: float, held: bool) -> void:
 	if delta<=0.0:return
 	var dt := minf(delta,.10)
 	timer+=dt
+	if aiming:aim_time+=dt
 	match state:
 		State.CAST:
 			if timer>=.65:
@@ -65,13 +128,17 @@ func step(delta: float, held: bool) -> void:
 			if timer>=wait_seconds:
 				state=State.BITE;timer=0.0;message="咬钩了！现在点 E / 空格！"
 		State.BITE:
-			if timer>BITE_WINDOW:_miss("鱼游开了。下一次看到浮漂下沉时再收线")
+			if timer>bite_window():_miss("鱼游开了。下一次看到浮漂下沉时再收线")
 		State.REEL:
 			_reel_time+=dt
 			var speed:=1.35+difficulty*1.7
 			var wave:=sin(timer*speed)*.18+sin(timer*speed*.57+1.4)*.07
 			if behaviour=="dart":wave+=sin(timer*speed*1.85)*.065
 			elif behaviour=="dive":wave+=sin(timer*.85)*.10
+			elif behaviour=="flick":wave-=.095*pow(maxf(0.,sin(timer*4.1)),4.)
+			elif behaviour=="circle":wave=.236*sin(timer*1.72)+.058*sin(timer*3.44)
+			elif behaviour=="burrow":wave=.152*sin(timer*2.3)-.151*pow(maxf(0.,sin(timer*3.6)),3.)
+			elif behaviour=="swerve":wave=.205*sin(timer*2.8)*cos(timer*.45)+.079*sin(timer*6.1)
 			fish_position=clampf(.5+wave,.12,.88)
 			_velocity=move_toward(_velocity,.60 if held else -.60,dt*3.6)
 			cursor=clampf(cursor+_velocity*dt,.04,.96)
@@ -95,13 +162,19 @@ func step(delta: float, held: bool) -> void:
 			else:
 				danger=maxf(0.0,danger-dt*1.2)
 				message="跟住鱼影" if not on_fish else "稳住！"
-			if danger>LINE_BREAK_DELAY:_miss("鱼线断了")
+			if danger>LINE_BREAK_DELAY and safety_net and not saved_line:
+				danger=0.
+				tension=.36
+				saved_line=true
+				saved_at=timer
+			elif danger>LINE_BREAK_DELAY:_miss("鱼线断了")
 			elif reel_progress>=1.0:
 				result=GameState.land_fish(ticket,control_quality)
 				if result.has("error"):_miss(str(result.error))
 				else:
 					state=State.LANDED;timer=0.0;message="%s · %.1f cm" % [GameState.item_name(str(result.fish)),float(result.cm)]
 			elif timer>38.0:_miss("鱼游回了深水")
+			if timer-saved_at<1.55 and state==State.REEL:message="抄网接住了！松一松再收"
 
 func _miss(reason: String) -> void:
 	GameState.cancel_fishing(ticket)
@@ -109,4 +182,5 @@ func _miss(reason: String) -> void:
 
 func close() -> void:
 	GameState.cancel_fishing(ticket)
+	aiming=false
 	state=State.CLOSED

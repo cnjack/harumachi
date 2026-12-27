@@ -20,7 +20,10 @@ func run() -> void:
 	var old_position:Vector3=main.player.global_position
 	var old_region:String=main.world.region
 	G.new_game();G.clock_paused=true;G.minute=600.0
-	check("outdoor land includes the lake and new residential street",LakesideLayout.expansion_ratio()>=2.0 and LakesideLayout.expansion_ratio()<=4.0,"%.3f"%LakesideLayout.expansion_ratio())
+	var original:=LakesideLayout.ORIGINAL_TOWN_BOUNDS.get_area()+LakesideLayout.outdoors_area(LakesideLayout.OLD_BOUNDS,true)
+	var streets:=(LakesideLayout.OLD_VILLAGE.get_area()+LakesideLayout.outdoors_area(LakesideLayout.BOUNDS))/original
+	var growth:=LakesideLayout.expansion_ratio()
+	check("lake and south street retain their original expansion, north adds one complete village footprint",streets>=2. and streets<=4. and is_equal_approx(growth,streets+LakesideLayout.OLD_VILLAGE.get_area()/original),"%.3f + %.3f"%[streets,growth-streets])
 	check("lake has an actual depression below its water surface",LakesideLayout.height_at(LakesideLayout.LAKE_CENTER)<LakesideLayout.WATER_Y-.5)
 	check("river flows continuously into the lake",LakesideLayout.water_distance(Vector2(72,19))<0 and LakesideLayout.water_distance(Vector2(78,19))<0)
 	var spots_ok:=true
@@ -28,7 +31,7 @@ func run() -> void:
 		var spec:Dictionary=LakesideLayout.SPOTS[spot_id]
 		spots_ok=spots_ok and t.point(spot_id)!=null and LakesideLayout.BOUNDS.has_point(spec.stand) and LakesideLayout.water_distance(spec["float"])<-.5
 	check("all four fishing spots exist and cast into actual water",spots_ok)
-	check("six fish and usable kitchen recipes are configured",G.fish_db.size()==6 and G.recipe_known("grilled_ayu") and G.recipe_known("crucian_soup") and G.recipe_known("trout_rice"))
+	check("nine fish, pond shrimp and usable kitchen recipes are configured",G.fish_db.size()==10 and G.fish_db.has("fish_tilapia") and G.fish_db.has("fish_loach") and G.fish_db.has("fish_lotus") and G.fish_db.has("pond_shrimp") and G.recipe_known("grilled_ayu") and G.recipe_known("crucian_soup") and G.recipe_known("trout_rice"))
 	var noon_lake:=_pool_ids(G.fish_pool("lake",12,"sunny"))
 	var noon_river:=_pool_ids(G.fish_pool("river",12,"sunny"))
 	check("lake and river have distinct fish pools",noon_lake.has("fish_carp") and not noon_river.has("fish_carp") and noon_river.has("fish_ayu") and not noon_lake.has("fish_ayu"))

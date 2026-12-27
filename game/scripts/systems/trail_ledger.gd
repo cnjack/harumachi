@@ -78,7 +78,8 @@ static func prompt(id: String) -> String:
 			"filling":return "乳胶滴入碗中 · 还要 %d 秒"%ceili((1.-fill(i))*FILL_SECONDS)
 			"spent":return "已收胶 · 明天再来"
 		return "橡胶树 · 接一碗乳胶"
-	return {"trail_fire":"炭火烧烤 · 试试翻串","trail_garden":"翻阅引种园手册",
+	return {"trail_fire":"炭火烧烤 · 帮工或自带食材","trail_garden":"翻阅引种园手册",
 		"trail_depot":"林边收胶点 · 每碗 %d 生活币"%PRICE, "trail_watch":"隔栏观察林间动物",
 		"trail_dance":"跟阿妍学哈尼族竹竿舞","trail_temple":"山寺石阶 · 看山听风",
+		"trail_tower":"绕塔赏花 · 看金色塔刹","trail_vista":"望山台 · 回望塔院",
 		"trail_hall":"云岭山寺 · 细看殿内陈设"}.get(id,"")

@@ -45,18 +45,20 @@ func local_player() -> Vector2:
 
 func configure_view() -> void:
 	_bounds=LakesideLayout.BOUNDS.grow(4.0) if map_region()=="farm" else LakesideLayout.TOWN_BOUNDS.grow(7.0)
-	if map_region()=="mountain":_bounds=Rect2(-6,76,52,124)
+	if map_region()=="mountain":_bounds=CloudTrail.BOUNDS.grow(6)
 	_centre=_bounds.get_center() if full else local_player()
 	_scale=minf((size.x-68)/_bounds.size.x,(size.y-52)/_bounds.size.y) if full else size.x/72.0
 
 func project(p: Vector2) -> Vector2:
 	var delta: Vector2=(p-_centre)*_scale
 	if full and map_region()=="mountain":delta.x*=2.43
+	if full and map_region()=="town":delta.x*=3.35
 	return delta+size*.5
 
 func unproject(p: Vector2) -> Vector2:
 	var delta: Vector2=(p-size*.5)/_scale
 	if full and map_region()=="mountain":delta.x/=2.43
+	if full and map_region()=="town":delta.x/=3.35
 	return delta+_centre
 
 func navigation_indicator() -> Dictionary:
@@ -158,10 +160,11 @@ func _ridge() -> void:
 
 
 func _trail_label(place: Dictionary, at: Vector2) -> void:
-	var targets: Dictionary={"trail_back":Vector2(239,46),"trail_fire":Vector2(649,80),
-		"trail_garden":Vector2(239,122),"trail_depot":Vector2(649,153),
-		"trail_rubber":Vector2(239,207),"trail_watch":Vector2(649,225),
-		"trail_dance":Vector2(649,302),"trail_temple":Vector2(239,394)}
+	var targets: Dictionary={"trail_back":Vector2(239,33),"trail_fire":Vector2(649,36),
+		"trail_garden":Vector2(239,88),"trail_depot":Vector2(239,143),
+		"trail_rubber":Vector2(239,198),"trail_watch":Vector2(649,147),
+		"trail_dance":Vector2(649,206),"trail_temple":Vector2(239,273),
+		"harvest_coop":Vector2(649,91),"trail_tower":Vector2(649,360)}
 	var pos: Vector2=targets[place.id]
 	var selected: bool=main.ui.map_destination.get("id","")==place.id
 	var extent:=Vector2(163,43)
@@ -177,6 +180,39 @@ func _trail_label(place: Dictionary, at: Vector2) -> void:
 	draw_string(_font,label.position+Vector2(47.,29.),place.name,HORIZONTAL_ALIGNMENT_LEFT,-1,21,text_color)
 
 
+# The complete town is long and narrow. Keep dots at true world positions,
+# and make the offset name cards clickable even for adjacent doorways.
+const TOWN_LABELS:={
+	"harvest_lime":Vector2(451,35),"harvest_leaf":Vector2(641,75),
+	"field_crate":Vector2(776,58),"paddy_board":Vector2(828,199),
+	"net_board":Vector2(357,88),"pond_west":Vector2(176,137),
+	"harvest_bamboo":Vector2(203,74),"pond_east":Vector2(588,133),
+	"plot_bed4":Vector2(754,108),"pond_south":Vector2(324,151),"harvest_rice":Vector2(744,155),
+	"store":Vector2(135,201),"bakery":Vector2(277,201),
+	"florist":Vector2(411,201),"zakka":Vector2(526,201),"post":Vector2(641,201),
+	"bus":Vector2(95,261),"library":Vector2(188,310),"hall":Vector2(343,303),
+	"courtyard":Vector2(437,348),"farm_exit":Vector2(801,239),
+	"home":Vector2(735,283),"home_haru":Vector2(748,326),
+	"home_mio":Vector2(504,303),"home_tanaka":Vector2(743,369),
+	"residential":Vector2(483,389),"mountain_exit":Vector2(738,430)
+}
+
+func _village_label(place: Dictionary, at: Vector2) -> void:
+	var center: Vector2=TOWN_LABELS[place.id]*size/Vector2(880,470)
+	var extent:=Vector2(38.+_font.get_string_size(place.name,HORIZONTAL_ALIGNMENT_LEFT,-1,17).x,32.)
+	var rect:=Rect2(center-extent*.5,extent)
+	_labels.append(rect)
+	_trail_buttons[place.id]=rect
+	var pick: bool=main.ui.map_destination.get("id","")==place.id
+	var ink:=Color("275648")
+	var anchor:=Vector2(clampf(at.x,rect.position.x+4.,rect.end.x-4.),clampf(at.y,rect.position.y,rect.end.y))
+	draw_line(at,anchor,Color("69855f"),1.45,true)
+	draw_circle(at,6.,Color("fff8db"))
+	draw_circle(at,4.,Color("c57025") if pick else ink)
+	draw_style_box(UITheme.box(ink if pick else Color("fffae9"),Color("a8b890"),1,9,0,false),rect)
+	_icon(rect.position+Vector2(16,16),place.icon,23)
+	draw_string(_font,rect.position+Vector2(29,22),place.name,HORIZONTAL_ALIGNMENT_LEFT,-1,17,Color("fff4cf") if pick else ink)
+
 func _draw() -> void:
 	if main==null or main.player==null:return
 	configure_view();_labels.clear();_trail_buttons.clear()
@@ -189,6 +225,9 @@ func _draw() -> void:
 		var trail:=CloudTrail.trail_points()
 		_path(trail,5.4,Color(.60,.61,.42))
 		_path(trail,4.3,PATH)
+		_path(PackedVector2Array([Vector2(15,190),Vector2(.7,190),Vector2(.7,221),Vector2(30.3,221),Vector2(30.3,190),Vector2(15,190)]),3.,PATH)
+		_path(PackedVector2Array([Vector2(18,221),Vector2(18,266)]),3.,PATH)
+		draw_circle(project(Vector2(18,241)),_scale*7.,Color("daa349"))
 		for stop: Dictionary in CloudTrail.STOPS:
 			_path(PackedVector2Array([Vector2(CloudTrail.lane(stop.at.y),stop.at.y),stop.at]),2,PATH)
 		if full:
@@ -209,20 +248,25 @@ func _draw() -> void:
 			_label(project(Vector2(101,16)),"镜波湖",26)
 			_label(project(Vector2(30,30)),"榕湾河",21)
 	else:
+		_water(VillageFood.outline())
+		for lane: Array in VillageFood.ROADS:
+			_path(PackedVector2Array([Vector2(lane[0],lane[1]),Vector2(lane[2],lane[3])]),3.4,PATH)
 		_path(PackedVector2Array([Vector2(-52,-11),Vector2(46,-11)]),8.2,Color(.72,.75,.62))
 		_path(PackedVector2Array([Vector2(-52,-11),Vector2(46,-11)]),7.0,PATH)
 		_path(PackedVector2Array([Vector2(19.7,-11),Vector2(19.7,85)]),5.8,PATH)
 		_path(PackedVector2Array([Vector2(-3,-11),Vector2(-3,2),Vector2(4,7),Vector2(4,14)]),2.8,PATH)
 		for lane_z in [51.2,68.2]:_path(PackedVector2Array([Vector2(-1,lane_z),Vector2(39,lane_z)]),2.5,PATH)
-		if full:_label(project(Vector2(19.7,57)),"寨南民居",22)
 		for roof: Rect2 in _roofs:
-			var box:=Rect2(project(roof.position),roof.size*_scale)
+			var box:=Rect2(project(roof.position),project(roof.end)-project(roof.position))
 			draw_style_box(UITheme.box(Color(.69,.70,.62),Color(.49,.58,.51),1,3,0,false),box)
 			draw_line(box.position+Vector2(1,box.size.y*.5),box.position+Vector2(box.size.x-1,box.size.y*.5),Color(.88,.88,.74),1)
 	var viewport:=Rect2(Vector2(-24,-24),size+Vector2(48,48))
 	for place: Dictionary in MapPlaces.places(map_region()):
 		var at:=project(place.at)
 		if not viewport.has_point(at):continue
+		if full and map_region()=="town" and TOWN_LABELS.has(place.id):
+			_village_label(place,at)
+			continue
 		if full and map_region()=="mountain":
 			draw_circle(at,14.,Color("fffbeb"))
 			draw_circle(at,8.,Color("4c8066"))

@@ -18,10 +18,10 @@ static func capture_views() -> Dictionary:
 		["bend",Vector3(19.8,14.75,144),Vector3(23,17,156),48],
 		["tea",Vector3(22.5,19,153.2),Vector3(28.5,16.99,157),41],
 		["leader",Vector3(25.83,17.21,156.72),Vector3(28.27,17.05,157),43],
-		["temple",Vector3(17.85,30.4,179.2),Vector3(15,31.41,196),43],
+		["temple",Vector3(17.85,35.4,172),Vector3(15,33.44,200),50],
 		["gate",Vector3(14.18,29.69,191.87),Vector3(15.,29.84,196.3),52],
-		["hall",Vector3(15.16,29.52,195.42),Vector3(15.,29.74,201.),49],
-		["censer",Vector3(14.56,29.5,198.19),Vector3(15.,29.25,199.54),40],
+		["hall",Vector3(15.16,29.52,195.42),Vector3(15.,29.74,213.68),49],
+		["censer",Vector3(14.56,29.5,210.87),Vector3(15.,29.25,212.22),40],
 		["lanterns",Vector3(15.9,29.45,196.59),Vector3(11.41,30.28,198.62),62],
 		["sign",Vector3(17.59,1.39,-8.19),Vector3(16.48,.64,-6.04),36],
 		["wall",Vector3(19.11,1.67,23.34),Vector3(17.2,1.18,24.42),39],
@@ -34,4 +34,24 @@ static func capture_views() -> Dictionary:
 		var p: Vector3=row[1]
 		views["mountain_"+row[0]]={"time":10.55,"weather":"sunny","player":CloudTrail.at(19.7,p.z,.09),
 			"camera_at":p,"camera_focus":row[2],"fov":row[3]}
+	for shot: Array in [
+		["north",Vector3(34,62,-10),Vector3(-6,0,-72),59],
+		["pond",Vector3(-17,3.5,-42),Vector3(-11,.74,-59),58],
+		["shrimp",Vector3(10,3,-60),Vector3(-1,.68,-63),58],
+		["rice",Vector3(17.6,3.1,-39),Vector3(24,1.,-44),55],
+		["lime",Vector3(6,3.4,-118),Vector3(2,.71,-110),55],
+		["grove",Vector3(-34,2.1,-81),Vector3(-28,1.21,-88),55],
+		["banana",Vector3(15.,3.4,-80),Vector3(12,1.,-89),55],
+		["herbs",Vector3(19.3,1.47,9.5),Vector3(21.79,.48,10.76),52],
+		["terrace",Vector3(18.2,6.4,-38.5),Vector3(11.61,.12,-46.23),53],
+		["nets",Vector3(-9.8,4.9,-78.52),Vector3(-13,.15,-72.0),54],
+		["market",Vector3(10.41,2.67,-34.63),Vector3(14.12,1.17,-39.6),47],
+		["west",Vector3(-34.12,2.13,-60.16),Vector3(-25,.45,-63.5),53],
+		["hens",Vector3(28.,4.43,102.84),Vector3(31.67,2.95,101.96),50],
+		["tower",Vector3(32,32.8,224),Vector3(18,33.1,241),46],
+		["summit",Vector3(63,81,241),Vector3(16,27,225),66]
+	]:
+		var focus: Vector3=shot[2]
+		views["harvest_"+shot[0]]={"time":10.55,"weather":"sunny","player":Vector3(focus.x,focus.y+2,focus.z),
+			"camera_at":shot[1],"camera_focus":focus,"fov":shot[3]}
 	return views

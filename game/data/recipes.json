@@ -507,5 +507,262 @@
     "unlock": {
       "story": true
     }
+  },
+  "bamboo_rice": {
+    "name": "香竹筒饭",
+    "station": "kitchen",
+    "inputs": {
+      "rice": 1,
+      "bamboo_tube": 1
+    },
+    "output": {
+      "bamboo_rice": 1
+    },
+    "minutes": 25,
+    "unlock": {
+      "default": true
+    },
+    "source": "稻场舂米，竹林取筒"
+  },
+  "mint_egg": {
+    "name": "薄荷煎蛋",
+    "station": "kitchen",
+    "inputs": {
+      "mint": 1,
+      "egg": 1
+    },
+    "output": {
+      "mint_egg": 1
+    },
+    "minutes": 10,
+    "unlock": {
+      "default": true
+    },
+    "source": "门前摘薄荷，山腰收蛋或小卖部买蛋"
+  },
+  "grass_fish": {
+    "name": "香茅草烤鱼",
+    "station": "kitchen",
+    "inputs": {
+      "fish_crucian": 1,
+      "lemongrass": 1
+    },
+    "output": {
+      "grass_fish": 1
+    },
+    "minutes": 25,
+    "unlock": {
+      "default": true
+    },
+    "source": "荷塘南岸钓鲫鱼，门前剪香茅草"
+  },
+  "lime_prawn": {
+    "name": "青柠烤虾",
+    "station": "kitchen",
+    "inputs": {
+      "pond_shrimp": 1,
+      "lime": 1
+    },
+    "output": {
+      "lime_prawn": 1
+    },
+    "minutes": 15,
+    "unlock": {
+      "default": true
+    },
+    "source": "荷塘东岸钓虾，果园摘青柠"
+  },
+  "leaf_prawn": {
+    "name": "芭蕉叶包烧虾",
+    "station": "kitchen",
+    "inputs": {
+      "pond_shrimp": 1,
+      "banana_leaf": 1,
+      "lemongrass": 1
+    },
+    "output": {
+      "leaf_prawn": 1
+    },
+    "minutes": 20,
+    "unlock": {
+      "default": true
+    },
+    "source": "荷塘东岸钓虾，蕉林取叶，门前剪香茅草"
+  },
+  "grass_chicken": {
+    "name": "香茅烤鸡串",
+    "station": "kitchen",
+    "inputs": {
+      "hill_chicken": 1,
+      "lemongrass": 1
+    },
+    "output": {
+      "grass_chicken": 1
+    },
+    "minutes": 25,
+    "unlock": {
+      "default": true
+    },
+    "source": "山腰喂鸡两次，门前剪香茅草"
+  },
+  "lime_chicken": {
+    "name": "青柠薄荷拌鸡丝",
+    "station": "kitchen",
+    "inputs": {
+      "hill_chicken": 1,
+      "mint": 1,
+      "lime": 1
+    },
+    "output": {
+      "lime_chicken": 1
+    },
+    "minutes": 20,
+    "unlock": {
+      "default": true
+    },
+    "source": "山腰喂鸡两次，门前摘薄荷，果园取青柠"
+  },
+  "leaf_feast": {
+    "name": "绿叶手抓饭",
+    "station": "kitchen",
+    "inputs": {
+      "bamboo_rice": 1,
+      "lime_chicken": 1,
+      "banana_leaf": 1
+    },
+    "output": {
+      "leaf_feast": 2
+    },
+    "minutes": 10,
+    "unlock": {
+      "default": true
+    },
+    "source": "先做好竹筒饭和鸡丝，再取一片芭蕉叶"
+  },
+  "tilapia_fire": {
+    "name": "香茅烤罗非",
+    "station": "kitchen",
+    "inputs": {
+      "fish_tilapia": 1,
+      "lemongrass": 1,
+      "mint": 1
+    },
+    "output": {
+      "tilapia_fire": 1
+    },
+    "minutes": 26,
+    "unlock": {
+      "default": true
+    },
+    "source": "荷塘西岸钓罗非鱼，家门口摘香茅和薄荷",
+    "field": true
+  },
+  "loach_pot": {
+    "name": "薄荷泥鳅锅",
+    "station": "kitchen",
+    "inputs": {
+      "fish_loach": 1,
+      "tomato": 1,
+      "mint": 1
+    },
+    "output": {
+      "loach_pot": 1
+    },
+    "minutes": 28,
+    "unlock": {
+      "default": true
+    },
+    "source": "清早或傍晚去西岸，带上菜园的番茄和门前的薄荷",
+    "field": true
+  },
+  "lotus_lime": {
+    "name": "青柠金背鲫",
+    "station": "kitchen",
+    "inputs": {
+      "fish_lotus": 1,
+      "lime": 1,
+      "banana_leaf": 1
+    },
+    "output": {
+      "lotus_lime": 1
+    },
+    "minutes": 30,
+    "unlock": {
+      "default": true
+    },
+    "source": "西岸早七至九点或傍晚五至七点，另去寨北摘青柠和芭蕉叶",
+    "field": true
+  },
+  "corn_cakes": {
+    "name": "玉米南瓜饼",
+    "station": "kitchen",
+    "inputs": {
+      "corn": 1,
+      "pumpkin": 1,
+      "egg": 1
+    },
+    "output": {
+      "corn_cakes": 1
+    },
+    "minutes": 24,
+    "unlock": {
+      "default": true
+    },
+    "source": "种玉米和南瓜，再去山腰鸡舍捡蛋",
+    "field": true
+  },
+  "garden_rice": {
+    "name": "菜园蛋炒饭",
+    "station": "kitchen",
+    "inputs": {
+      "rice": 1,
+      "komatsuna": 1,
+      "egg": 1
+    },
+    "output": {
+      "garden_rice": 1
+    },
+    "minutes": 16,
+    "unlock": {
+      "default": true
+    },
+    "source": "寨北舂米，菜园收青菜，山腰鸡舍取蛋",
+    "field": true
+  },
+  "paddy_rice": {
+    "name": "稻香鸭蛋饭",
+    "station": "kitchen",
+    "inputs": {
+      "rice": 1,
+      "duck_egg": 1,
+      "mint": 1
+    },
+    "output": {
+      "paddy_rice": 1
+    },
+    "minutes": 20,
+    "unlock": {
+      "default": true
+    },
+    "source": "稻花田赶鸭巡田两晚，收稻取鸭蛋，舂米并摘薄荷",
+    "field": true
+  },
+  "roast_egg": {
+    "name": "香叶烤鸭蛋",
+    "station": "kitchen",
+    "inputs": {
+      "duck_egg": 1,
+      "banana_leaf": 1,
+      "lemongrass": 1
+    },
+    "output": {
+      "roast_egg": 1
+    },
+    "minutes": 22,
+    "unlock": {
+      "default": true
+    },
+    "source": "稻花田赶鸭巡田两晚，收稻取鸭蛋，再剪芭蕉叶和香茅草",
+    "field": true
   }
 }

@@ -43,18 +43,22 @@ func support(root: Node,at: Vector2,ceiling: float) -> float:
 func run() -> void:
 	var all: Array[Node3D]=[];models(main,all)
 	var barrel: Node3D
+	var terrace_barrel: Node3D
 	var stone: Node3D
 	var apartment: Node3D
 	var cats: Array[Node3D]=[];var trees: Array[Node3D]=[]
 	for model: Node3D in all:
 		var id: String=model.get_meta("model_id")
-		if id=="D02_rain_barrel" and model.global_position.x<200:barrel=model
+		if id=="D02_rain_barrel" and model.global_position.x<200:
+			if main.world.harvest.is_ancestor_of(model):terrace_barrel=model
+			else:barrel=model
 		if id=="D10_rocks" and model.global_position.x>14 and model.global_position.x<18:stone=model
 		if id=="RV_rental":apartment=model
 		if id in ["AN_cat_orange_walk","AN_cat_calico_walk"]:cats.append(model)
 		if id.begins_with("T0"):trees.append(model)
 	check("deep census includes nested shop stock and AmbientLife",all.size()>550 and cats.size()==2,"%d tagged models; %d cats"%[all.size(),cats.size()])
 	check("rain barrel stands in the garden clear of the residential lane",barrel!=null and bounds(barrel).position.x>=22.35)
+	check("north rain barrel stands outside the first row and the path to the field stall",terrace_barrel!=null and bounds(terrace_barrel).end.x<TerraceGarden.position(0).x-.7 and bounds(terrace_barrel).end.z<FieldOrders.STALL.y-2)
 	var barrel_clear:=barrel!=null
 	for model: Node3D in all:
 		if model.get_meta("model_id")=="RV_garden" and model.global_position.x>22 and model.global_position.x<30:barrel_clear=barrel_clear and not bounds(barrel).intersects(bounds(model))
