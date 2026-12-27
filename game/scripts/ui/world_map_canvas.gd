@@ -13,6 +13,7 @@ var _centre := Vector2.ZERO
 var _font: Font
 var _labels: Array[Rect2]=[]
 var _roofs: Array[Rect2]=[]
+var _trail_buttons: Dictionary={}
 const LAND := Color(.83,.88,.71)
 const WATER := Color(.46,.71,.77)
 const PATH := Color(.97,.90,.72)
@@ -35,7 +36,7 @@ func _process(delta: float) -> void:
 		_clock=0.0;queue_redraw()
 
 func map_region() -> String:
-	return region_override if region_override!="" else str(main.world.region)
+	return region_override if region_override!="" else MapPlaces.region_for(main)
 
 func local_player() -> Vector2:
 	var p: Vector3=main.player.global_position
@@ -44,14 +45,19 @@ func local_player() -> Vector2:
 
 func configure_view() -> void:
 	_bounds=LakesideLayout.BOUNDS.grow(4.0) if map_region()=="farm" else LakesideLayout.TOWN_BOUNDS.grow(7.0)
+	if map_region()=="mountain":_bounds=Rect2(-6,76,52,124)
 	_centre=_bounds.get_center() if full else local_player()
 	_scale=minf((size.x-68)/_bounds.size.x,(size.y-52)/_bounds.size.y) if full else size.x/72.0
 
 func project(p: Vector2) -> Vector2:
-	return (p-_centre)*_scale+size*.5
+	var delta: Vector2=(p-_centre)*_scale
+	if full and map_region()=="mountain":delta.x*=2.43
+	return delta+size*.5
 
 func unproject(p: Vector2) -> Vector2:
-	return (p-size*.5)/_scale+_centre
+	var delta: Vector2=(p-size*.5)/_scale
+	if full and map_region()=="mountain":delta.x/=2.43
+	return delta+_centre
 
 func navigation_indicator() -> Dictionary:
 	configure_view()
@@ -116,14 +122,78 @@ func _water(points: PackedVector2Array) -> void:
 	for p in points:edge.append(project(p))
 	if not edge.is_empty():edge.append(edge[0]);draw_polyline(edge,Color(.70,.86,.83),2,true)
 
+const RIDGE_FILLS:=[0,3,6,8]
+
+
+func ridge_band(edge: float, n: int) -> PackedVector2Array:
+	# A filled line must stay inside the edge it closes against. At n=8
+	# its maximum offset is 107 + 8*40 + 23 + 28 = 478 pixels per side.
+	var horizontal:=minf(1.,size.x/980.)
+	var line:=PackedVector2Array()
+	for j in 81:
+		var t:=float(j)/80.
+		var inset: float=23.*cos(t*7.+.21*n)+28.*sin(t*12.+edge*1.6+.13*n)
+		var x: float=size.x*.5+edge*horizontal*(107.+40.*n+inset)
+		line.append(Vector2(x,t*size.y))
+	var border:=0. if edge<0 else size.x
+	line.append(Vector2(border,size.y))
+	line.append(Vector2(border,0))
+	return line
+
+
+func _ridge() -> void:
+	draw_rect(Rect2(Vector2.ZERO,size),Color("e2e9c7"))
+	if not full:return
+	for edge: float in [-1.,1.]:
+		for n in 10:
+			var line:=ridge_band(edge,n)
+			if n in RIDGE_FILLS:
+				draw_colored_polygon(line,Color(.23,.52,.32,.108))
+			line.resize(line.size()-2)
+			draw_polyline(line,Color(.24,.47,.31,.16),1.7,true)
+		for point in [Vector2(317,52),Vector2(352,195),Vector2(275,317),Vector2(290,426)]:
+			var pos:=Vector2(size.x*.5+edge*point.x,point.y)
+			for k in [-1.,0.,1.]:
+				_icon(pos+Vector2(k*24,abs(k)*17), "tree",34 if k else 47)
+
+
+func _trail_label(place: Dictionary, at: Vector2) -> void:
+	var targets: Dictionary={"trail_back":Vector2(239,46),"trail_fire":Vector2(649,80),
+		"trail_garden":Vector2(239,122),"trail_depot":Vector2(649,153),
+		"trail_rubber":Vector2(239,207),"trail_watch":Vector2(649,225),
+		"trail_dance":Vector2(649,302),"trail_temple":Vector2(239,394)}
+	var pos: Vector2=targets[place.id]
+	var selected: bool=main.ui.map_destination.get("id","")==place.id
+	var extent:=Vector2(163,43)
+	var label:=Rect2(pos-extent*.5,extent)
+	_trail_buttons[place.id]=label
+	_labels.append(label)
+	var anchor:=Vector2(label.end.x if pos.x<at.x else label.position.x,pos.y)
+	draw_polyline(PackedVector2Array([anchor,Vector2(lerpf(anchor.x,at.x,.57),anchor.y),at]),Color("748d65"),2.,true)
+	var bg:=Color("265947") if selected else Color("fff9e9")
+	var text_color:=Color("fff3cf") if selected else UITheme.INK
+	draw_style_box(UITheme.box(bg,Color("a4b38e"),1,13,0,false),label)
+	_icon(label.position+Vector2(25.,21.),place.icon,30.)
+	draw_string(_font,label.position+Vector2(47.,29.),place.name,HORIZONTAL_ALIGNMENT_LEFT,-1,21,text_color)
+
+
 func _draw() -> void:
 	if main==null or main.player==null:return
-	configure_view();_labels.clear()
+	configure_view();_labels.clear();_trail_buttons.clear()
 	var farm:=map_region()=="farm"
 	draw_rect(Rect2(Vector2.ZERO,size),LAND)
 	for at: Vector2 in [Vector2(-28,2),Vector2(-3,3),Vector2(12,21),Vector2(37,-22),Vector2(76,-28),Vector2(130,47)]:
 		draw_circle(project(at),8*_scale,Color(.75,.83,.62))
-	if farm:
+	if map_region()=="mountain":
+		_ridge()
+		var trail:=CloudTrail.trail_points()
+		_path(trail,5.4,Color(.60,.61,.42))
+		_path(trail,4.3,PATH)
+		for stop: Dictionary in CloudTrail.STOPS:
+			_path(PackedVector2Array([Vector2(CloudTrail.lane(stop.at.y),stop.at.y),stop.at]),2,PATH)
+		if full:
+			for stop: Dictionary in CloudTrail.STOPS:_trail_label(stop,project(stop.at))
+	elif farm:
 		_water(LakesideLayout.river_outline());_water(LakesideLayout.lake_outline())
 		for route: PackedVector2Array in LakesideLayout.walk_paths():
 			_path(route,3.4,Color(.74,.72,.52));_path(route,2.6,PATH)
@@ -153,10 +223,14 @@ func _draw() -> void:
 	for place: Dictionary in MapPlaces.places(map_region()):
 		var at:=project(place.at)
 		if not viewport.has_point(at):continue
+		if full and map_region()=="mountain":
+			draw_circle(at,14.,Color("fffbeb"))
+			draw_circle(at,8.,Color("4c8066"))
+			continue
 		draw_circle(at,17 if full else 13,Color(.99,.97,.88,.90))
 		_icon(at,place.icon,34 if full else 25)
 		if full:_label(at,place.name,16)
-	if str(main.world.region)==map_region() and not main.in_room:
+	if MapPlaces.region_for(main)==map_region() and not main.in_room:
 		var player_at:=project(local_player())
 		var yaw: float=main.player._face_yaw
 		var facing:=Vector2(sin(yaw),cos(yaw))
@@ -184,6 +258,10 @@ func _gui_input(event: InputEvent) -> void:
 		var nearest: Dictionary={}
 		var distance:=26.0
 		for place: Dictionary in MapPlaces.places(map_region()):
+			if _trail_buttons.has(place.id) and _trail_buttons[place.id].has_point(event.position):
+				place_selected.emit(place)
+				accept_event()
+				return
 			var candidate: float=project(place.at).distance_to(event.position)
 			if candidate<distance:nearest=place;distance=candidate
 		if not nearest.is_empty():place_selected.emit(nearest);accept_event()

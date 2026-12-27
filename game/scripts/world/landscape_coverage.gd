@@ -64,6 +64,7 @@ static func _tree_allowed(point: Vector2,farm: bool) -> bool:
 		if point.x < -20 and absf(point.y-FarmBuilder.LANE_Z)<9:return false
 		if point.x < -30 and LakesideLayout.water_distance(point)<7.0:return false
 		return true
+	if CloudTrail.BOUNDS.grow(6).has_point(point):return false
 	if point.x < -52 and absf(point.y+11)<10:return false
 	if not _terrain_allowed(point,false):return false
 	for rect: Rect2 in FoliageBackdrop.PLAY_RECTS:

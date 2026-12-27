@@ -60,6 +60,7 @@ func npc_name(id: String) -> String:
 
 # ================================================================== prompts
 func prompt_for(id: String) -> String:
+	if id.begins_with("trail_"):return TrailLedger.prompt(id)
 	if id in ["stall", "opening_site"] and is_instance_valid(world.lifecycle) and not world.lifecycle.stalls.available(): return ""
 	var counter_shop: String = {"store_counter": "store", "bakery_counter": "bakery"}.get(id, "")
 	if counter_shop != "" and not main.shopkeeper_present(counter_shop): return "看看空着的柜台"
@@ -394,6 +395,11 @@ func interact(it: Interactable) -> void:
 		await farm._counter_unstaffed(counter_shop)
 	elif personal_handled:
 		pass
+	elif it.id.begins_with("trail_"):
+		var visit:=TrailVisit.new()
+		add_child(visit)
+		visit.begin(self,it.id)
+		await visit.finished
 	elif visits.handles(it.id):
 		await visits.handle(it.id)
 	elif public_life.handles(it.id):

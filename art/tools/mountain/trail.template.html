@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>云岭图鉴 · 榕下等你</title>
+<style>
+:root{--paper:#f8f5e9;--ink:#183f35;--mute:#627568;--rule:#b5c4aa88;--red:#a34224;--serif:"Songti SC","Noto Serif CJK SC",serif}
+*{box-sizing:border-box} body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.5 "PingFang SC","Noto Sans CJK SC",sans-serif}
+button,select,a{font:inherit;color:inherit;cursor:pointer}a{text-decoration:none}button,select{background:none;border:0}button:hover,a:hover{color:var(--red)}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}[hidden]{display:none!important}
+main{height:100dvh;min-height:655px;display:grid;grid-template-columns:249px 1fr}
+nav{padding:28px 0 18px 24px;border-right:1px solid var(--rule);display:flex;flex-direction:column;min-height:0}
+.brand{display:flex;align-items:center;gap:11px;margin-bottom:22px}
+.seal{width:34px;height:49px;background:#a64930;color:var(--paper);border-radius:4px;box-shadow:inset 0 0 0 3px #a64930,inset 0 0 0 4px #f4e8ce;text-align:center;padding-top:4px;line-height:1.04;font:18px/1.11 var(--serif);transform:rotate(-4deg)}
+.brand b{font:600 27px/1.22 var(--serif);letter-spacing:3px}.brand small{display:block;color:var(--mute);font-size:12px;letter-spacing:3px}
+#catalog{overflow:auto;padding-right:17px;scrollbar-color:#9baa9755 transparent;scrollbar-width:thin}
+h3{display:flex;align-items:center;gap:12px;font-weight:500;font-size:12px;letter-spacing:3px;color:var(--mute);margin:18px 5px 9px}
+h3:first-child{margin-top:0}h3:after{content:'';height:1px;flex:1;background:var(--rule)}
+#catalog button{width:100%;display:flex;gap:14px;align-items:center;padding:8px 11px;text-align:left;line-height:1.52;border-radius:5px}
+#catalog small,#serial,.fig{font:italic 16px "Baskerville","Times New Roman",serif;letter-spacing:1px}
+#catalog small{opacity:.66;font-size:14px}
+#catalog button:hover{background:#eaeadd}#catalog button[aria-current=true]{background:#1d5544;color:var(--paper)}
+#catalog button[aria-current=true]:after{content:'✧';margin-left:auto;color:#ffc68a}
+article{min-width:0;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;isolation:isolate;position:relative;background:linear-gradient(175deg,#d3e5dd,#f9f6df 62%,#ecebd9)}
+article:before{content:'';position:absolute;inset:0;opacity:.18;filter:url(#grain);z-index:-1;pointer-events:none}
+header{display:flex;align-items:center;gap:14px;padding:25px 34px 10px;color:#285743}
+header span:last-of-type{margin-left:auto}
+header a{display:inline-block;letter-spacing:1px;font-size:14px}
+select{border-radius:4px;border:1px solid #899f8c88;background:#fffdf26e;padding:7px 11px}
+#picker{display:none}
+#stage{min-height:0;position:relative;overflow:hidden}
+canvas{touch-action:none;display:block;width:100%;height:100%;cursor:grab;position:absolute;inset:0}
+canvas:active{cursor:grabbing}
+h1{position:absolute;top:3%;left:5%;margin:0;font:500 clamp(44px,4vw,71px)/1.17 var(--serif);letter-spacing:.1em;writing-mode:vertical-rl;pointer-events:none}
+#serial{color:#9b4529;font-size:20px}.meta{font-size:13px;letter-spacing:2px}
+.land{position:absolute;bottom:0;left:0;width:100%;height:56%;z-index:-1;opacity:.67}
+#stage>button{position:absolute;top:49%;height:45px;width:45px;display:grid;place-items:center;background:#fffcee83;border:1px solid #74917b55;border-radius:50%;font:33px/1 var(--serif);transition:.2s}
+#stage>button:hover{background:#fffbec}#prev{left:4.5%}#next{right:4.5%}
+#info{position:absolute;top:46%;width:100%;text-align:center;pointer-events:none}
+#hint{position:absolute;right:4.5%;bottom:4%;letter-spacing:2px;font-size:13px;color:#4d6c5b;pointer-events:none}
+footer{background:#faf8eced;border-top:1px solid var(--rule);padding:21px 4% 24px}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#tools{margin-bottom:18px}#tools button{border:1px solid var(--rule);border-radius:4px;padding:7px 15px;letter-spacing:.05em}
+#tools button[aria-pressed=true]{background:#24634f;color:var(--paper)}
+#tools button.hilite{background:#9f4229;color:white}
+#tools span{flex:1}.fig{color:#9d4831}
+#save{font:inherit;font-size:14px;color:#215f52;border-bottom:1px solid #215f525c;padding:0;margin-left:auto}#save:hover{color:var(--red)}
+#spec{color:#4c6959;font-size:14px;letter-spacing:.02em}
+#details{margin:7px 0 0;font-size:16px;line-height:1.6;letter-spacing:.03em}#source{font-size:14px;color:#913b23}
+#range{width:min(17vw,196px);accent-color:var(--ink);margin:0 5px}
+@media(max-width:1030px){main{grid-template-columns:197px 1fr}nav{padding-left:14px}#tools{gap:6px}#tools button{padding:6px 11px;font-size:14px}#range{width:106px}h1{left:3%;font-size:40px}}
+@media(max-width:810px){nav{display:none}main{display:block;min-height:0;height:auto}article{min-height:100dvh;grid-template-rows:auto minmax(385px,1fr) auto}#picker{display:block;max-width:47vw;font-size:15px}header{padding:14px 15px 0;gap:9px}header .meta{display:none}header a{letter-spacing:0}#serial{font-size:14px}h1{left:16px;top:6%;font-size:27px}#hint{font-size:12px;bottom:12px;letter-spacing:0}#stage>button{width:35px;height:35px;top:68%;font-size:26px}#tools{margin-bottom:12px}#tools span{display:none}#tools button{padding:7px 11px}#tools select{padding:5px 6px}#range{width:125px}footer{padding:14px 18px 22px}#spec,#source,#save{font-size:12px}#details{font-size:14px}.row{gap:5px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".94" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter></svg>
+<main>
+<nav aria-label="山路图鉴"><div class="brand"><span class="seal">榕<br>湾</span><div><b>云岭图鉴</b><small>榕下等你 · 夏</small></div></div><div id="catalog"></div></nav>
+<article>
+<header><select id="picker" aria-label="选择模型"></select><span id="serial"></span><span class="meta" id="category"></span><span></span><a href="index.html">巡山实景 ↗</a></header>
+<section id="stage">
+<svg viewBox="0 0 1300 440" preserveAspectRatio="none" class="land" aria-hidden="true">
+<path d="M0 129Q52 142 141 192T274 244Q391 213 438 259T698 345C819 304 893 262 979 252Q1043 230 1108 190T1300 135V440H0" fill="#638f79" opacity=".13"/>
+<path d="M0 195C158 255 131 296 302 291S572 375 733 361Q881 348 981 299T1152 226Q1241 216 1300 173V440H0" fill="#618670" opacity=".16"/>
+<path d="M0 308Q150 303 258 352T603 391C817 416 998 342 1120 327Q1234 318 1300 288V440H0" fill="#91ac89" opacity=".31"/>
+<path d="M0 395Q180 357 430 386T837 399T1300 368V440H0" fill="#ebe8cf" opacity=".92"/>
+</svg>
+<canvas aria-label="可旋转的三维模型"></canvas><h1 id="name"></h1>
+<button id="prev" aria-label="上一件">‹</button><button id="next" aria-label="下一件">›</button>
+<span id="hint">拖动旋转　·　滚轮或双指缩放</span>
+<div id="info" role="status">正在打开图鉴…</div>
+</section>
+<footer>
+<div class="row" id="tools">
+<button id="reset">复位</button><button id="spin" aria-pressed="false">自转</button><button id="mesh" aria-pressed="false">线框</button><button id="bones" aria-pressed="false" hidden>骨骼</button>
+<span></span><button class="hilite" id="assembly" hidden>装配近景</button>
+<select id="motions" aria-label="动作" hidden></select><button id="play" hidden>暂停</button><input type="range" aria-label="动作进度" id="range" min="0" max="1000" value="0" hidden>
+</div>
+<div class="row"><span class="fig">3D</span><span id="spec"></span><a id="source" rel="noreferrer" target="_blank"></a><button id="save" title="导出当前单体的游戏模型，包含原材质和动作">保存单体 GLB ↓</button></div>
+<p id="details"></p>
+</footer>
+</article>
+</main>
+<!-- {{license}} -->
+<script type="importmap">{{imports}}</script>
+{{objects}}
+<script type="module">
+import * as T from 'three'
+import {GLTFLoader} from 'gltf'
+import {OrbitControls} from 'orbit'
+const catalog={{catalog}}
+const ids=Object.keys(catalog)
+const $=id=>document.getElementById(id)
+const phrase={idle:'站立',walk:'行走',look:'张望',listen:'聆听',trot:'小跑',gallop:'奔跑',amble:'漫步',rest:'休息',forage:'觅食',dance:'舞蹈',cast:'挥臂',happy:'开心',jump:'跳跃',point:'指向',throw:'投掷',sit:'坐下',run:'跑步',wave:'招手',bow:'鞠躬',talk:'交谈',stretch:'伸展',cheer:'欢呼',tend:'照料',scoop:'舀水',splash:'泼水',sprinkle:'洒水',beat:'击鼓',circle:'跟步'}
+const label=i=>String(i+1).padStart(2,'0')
+const press=(b,on)=>b.setAttribute('aria-pressed',String(on))
+const toggle=b=>{const on=b.getAttribute('aria-pressed')!=='true';press(b,on);return on}
+const buttons={}
+let chapter,group
+for(const [i,id] of ids.entries()){
+ const item=catalog[id]
+ if(chapter!==item.group){
+  chapter=item.group
+  const h=document.createElement('h3');h.textContent=chapter;$('catalog').append(h)
+  group=document.createElement('optgroup');group.label=chapter;$('picker').append(group)
+ }
+ const b=document.createElement('button')
+ b.innerHTML='<small>'+label(i)+'</small>'+item.name
+ b.id='select-'+id
+ b.onclick=()=>show(id)
+ $('catalog').append(b);buttons[id]=b;group.append(new Option(item.name,id))
+}
+const renderer=new T.WebGLRenderer({canvas:document.querySelector('canvas'),alpha:true,antialias:true})
+renderer.setPixelRatio(Math.min(2,devicePixelRatio))
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap
+const scene=new T.Scene(),camera=new T.OrthographicCamera(-1,1,1,-1,.001,300)
+const orbit=new OrbitControls(camera,renderer.domElement)
+orbit.maxPolarAngle=Math.PI*.54;orbit.minPolarAngle=.06;orbit.minZoom=.29;orbit.maxZoom=9
+orbit.autoRotateSpeed=1.45;orbit.enableDamping=true
+const sun=new T.DirectionalLight(0xfff4dc,2.06)
+sun.position.set(-5,8,5);sun.castShadow=true
+Object.assign(sun.shadow.camera,{top:2,bottom:-2,left:-2,right:2,near:.01,far:25})
+sun.shadow.mapSize.set(1024,1024);sun.shadow.normalBias=.0035
+sun.shadow.bias=-.00018
+const rim=new T.DirectionalLight(0xffeed7,.94);rim.position.set(3,3,-3)
+const sky=new T.HemisphereLight(0xfffff6,0xfde0c7,1.7)
+const floor=new T.Mesh(new T.PlaneGeometry(23,23),new T.ShadowMaterial({color:0x164c39,opacity:.19}))
+floor.rotation.x=-Math.PI/2;floor.receiveShadow=true
+scene.add(sun,sky,rim,floor)
+const loader=new GLTFLoader()
+const decode=s=>Uint8Array.fromBase64?Uint8Array.fromBase64(s):Uint8Array.from(atob(s),c=>c.charCodeAt(0))
+const read=id=>loader.parseAsync(decode($('mesh-'+id).textContent).buffer,'')
+let active,root,solo,rig,mixer,action,seq=0,time=0
+let play=!matchMedia('(prefers-reduced-motion:reduce)').matches
+let horizontal=1,vertical=1,height=0,zoom=1,assembly=false
+const baseAngle={elephant:.77,macaque:.78,muntjac:.86,barbecue:.32,temple:.36,ayan:.18}
+function resize(){
+ const w=$('stage').clientWidth,h=$('stage').clientHeight
+ if(!w||!h)return
+ renderer.setSize(w,h,false)
+ const extent=Math.max(vertical*.64,horizontal*h/w*(w<610?.82:.68))
+ Object.assign(camera,{left:-extent*w/h,right:extent*w/h,top:extent,bottom:-extent})
+ camera.updateProjectionMatrix()
+}
+new ResizeObserver(resize).observe($('stage'))
+function reset(){
+ const a=baseAngle[active]??.51
+ const tilt=(vertical<horizontal*.71||active==='cup')?.52:.19
+ orbit.target.set(0,height*.49,0)
+ camera.position.copy(orbit.target).add(new T.Vector3(6*Math.sin(a),tilt*6,6*Math.cos(a)))
+ if(assembly&&active==='rubber'){
+  const aim=new T.Vector3(.045,1.13,.19).applyMatrix4(solo.matrixWorld)
+  orbit.target.copy(aim)
+  camera.position.copy(aim).add(new T.Vector3(1.42,1.79,6))
+ }
+ camera.zoom=zoom;orbit.update();resize()
+}
+function part(root,a,b,r,color){
+ const delta=b.clone().sub(a)
+ const item=new T.Mesh(new T.CylinderGeometry(r,r,delta.length(),10),new T.MeshStandardMaterial({color}))
+ item.position.addVectors(a,b).multiplyScalar(.5);item.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),delta.normalize())
+ root.add(item)
+}
+async function join(holder,id){
+ if(id==='rubber'){
+  const bowl=(await read('cup')).scene
+  bowl.position.set(.054,.817,.355);holder.add(bowl)
+  let previous
+  for(let i=0;i<=32;i++){
+   const t=i/32
+   const pt=new T.Vector3(.053-(.185-.01*t)*Math.sin(t*2.78),1.261+.41*t,.02+(.187-.015*t)*Math.cos(t*2.78))
+   if(previous)part(holder,previous,pt,.021,0xae6335)
+   previous=pt
+  }
+  const metal=new T.MeshStandardMaterial({color:0x88897c})
+  const spout=new T.Mesh(new T.BoxGeometry(.061,.012,.20),metal)
+  spout.position.set(.054,1.216,.269);spout.rotation.x=.41;holder.add(spout)
+  const rim=new T.Mesh(new T.TorusGeometry(.125,.006,8,40),metal)
+  rim.rotation.x=Math.PI/2;rim.position.set(.054,.885,.355);holder.add(rim)
+  for(const s of [-1,1]){
+   const start=new T.Vector3(.054+s*.125,.885,.355),corner=new T.Vector3(.054+s*.166,.924,.307)
+   part(holder,start,corner,.007,0x594739)
+   part(holder,corner,new T.Vector3(.054+s*.12,1.03,.144),.007,0x594739)
+  }
+  const milk=new T.Mesh(new T.CylinderGeometry(.117,.115,.004,48),new T.MeshStandardMaterial({color:0xfffee8}))
+  milk.position.set(.054,.94,.355);holder.add(milk)
+ }else{
+  const [grill,stick,cup]=await Promise.all(['grill','skewer','cup'].map(read))
+  grill.scene.position.set(-.19,.972,.42);holder.add(grill.scene)
+  for(let j=0;j<8;j++){
+   const one=stick.scene.clone();one.position.set(-.63+j*.124,1.165,.412);holder.add(one)
+  }
+  for(let j=0;j<3;j++){
+   const one=cup.scene.clone();one.scale.setScalar(.62);one.position.set(.43+j*.21,.972,.553);holder.add(one)
+  }
+ }
+}
+function clear(){
+ if(!root)return
+ if(mixer){mixer.stopAllAction();mixer.uncacheRoot(solo);mixer=null;action=null}
+ if(rig){scene.remove(rig);rig.dispose();rig=null}
+ scene.remove(root)
+ root.traverse(node=>{
+  if(!node.isMesh)return
+  node.geometry.dispose()
+  for(const mat of [node.material].flat()){
+   mat.map?.dispose();mat.map?.source?.data?.close?.();mat.dispose()
+  }
+  node.skeleton?.dispose()
+ })
+ root=null
+}
+function animate(name){
+ if(!mixer)return
+ if(action)action.stop()
+ action=mixer.clipAction(T.AnimationClip.findByName(solo.animations,name))
+ action.reset().play();mixer.update(0);$('motions').value=name
+}
+function playback(enable){play=enable;$('play').textContent=play?'暂停':'播放'}
+function wire(on){
+ if(!root)return
+ root.traverse(n=>{if(n.isMesh)for(const m of [n.material].flat())m.wireframe=on})
+}
+async function show(id,joinParts=false){
+ if(!Object.hasOwn(catalog,id))id='elephant'
+ const ticket=++seq
+ $('info').hidden=false;$('info').textContent='正在取出模型…'
+ $('stage').dataset.loaded=''
+ try{
+  const file=await read(id)
+  if(joinParts)await join(file.scene,id)
+  if(ticket!==seq)return
+  clear()
+  assembly=joinParts;active=id
+  const entry=catalog[id]
+  solo=file.scene;solo.animations=file.animations
+  solo.traverse(n=>{if(n.isMesh){n.castShadow=true;n.receiveShadow=true}})
+  root=new T.Group();root.add(solo);scene.add(root)
+  const [x,y,z]=entry.size
+  const bbox=new T.Box3().setFromObject(solo,true),center=bbox.getCenter(new T.Vector3())
+  const scale=1.83/Math.max(x,y,z)
+  root.scale.setScalar(scale)
+  root.position.set(-center.x,-bbox.min.y,-center.z).multiplyScalar(scale)
+  horizontal=Math.max(x,z)*scale;vertical=y*scale;height=vertical
+  if(id==='ayan'){horizontal=1.55*scale;vertical*=1.1}
+  if(id==='skewer')vertical=horizontal*.72
+  root.updateMatrixWorld(true)
+  zoom=assembly&&id==='rubber'?8.25:1
+  if(id==='rubber'&&assembly){horizontal=.18;vertical=.23;zoom=1}
+  for(const name of ['bones','motions','play','range'])$(name).hidden=!entry.bones
+  $('motions').replaceChildren()
+  if(entry.bones){
+   rig=new T.SkeletonHelper(solo);rig.visible=false;rig.material.depthTest=false;rig.renderOrder=100
+   scene.add(rig);mixer=new T.AnimationMixer(solo)
+   for(const take of entry.motion)$('motions').append(new Option(phrase[take]||take,take))
+   animate(id==='ayan'?'circle':'idle')
+   playback(play)
+  }
+  $('serial').textContent=label(ids.indexOf(id))+' / 25'
+  $('picker').value=id
+  $('category').textContent=entry.group+'　·　'+entry.author
+  $('name').textContent=entry.name
+  $('spec').textContent='高 '+y.toFixed(2)+' m　·　'+entry.triangles.toLocaleString('zh-CN')+' 个三角面'+(entry.bones?'　·　'+entry.bones+' 个关节　·　'+entry.motion.length+' 段动作':'')
+  $('source').hidden=!entry.source
+  $('source').textContent='建模记录 ↗';$('source').href=entry.source
+  $('details').textContent=entry.detail
+  $('assembly').hidden=!['barbecue','rubber'].includes(id)
+  $('assembly').textContent=assembly?'回到单体':id==='rubber'?'查看接胶装置':'装上炉子和烤串'
+  for(const label of ['spin','mesh','bones'])press($(label),false)
+  for(const [k,b] of Object.entries(buttons))b.setAttribute('aria-current',String(k===id))
+  buttons[id].scrollIntoView({block:'nearest'})
+  orbit.autoRotate=false;reset()
+  history.replaceState(null,'','#'+id)
+  $('stage').dataset.loaded=id
+  $('info').hidden=true
+ }catch(e){
+  $('info').textContent='未能载入模型。请使用支持 WebGL 的浏览器。'
+  console.error(e)
+ }
+}
+function shift(direction){show(ids[(ids.indexOf(active)+direction+ids.length)%ids.length])}
+$('spin').onclick=()=>orbit.autoRotate=toggle($('spin'))
+$('mesh').onclick=()=>wire(toggle($('mesh')))
+$('bones').onclick=()=>rig.visible=toggle($('bones'))
+$('play').onclick=()=>playback(!play)
+$('motions').onchange=()=>{animate($('motions').value);playback(true)}
+$('range').oninput=()=>{playback(false);action.time=Number($('range').value)/1000*action.getClip().duration;mixer.update(0)}
+$('picker').onchange=()=>show($('picker').value)
+$('assembly').onclick=()=>show(active,!assembly)
+$('save').onclick=()=>{
+ const id=$('stage').dataset.loaded
+ if(!id)return
+ const file=new Blob([decode($('mesh-'+id).textContent)],{type:'model/gltf-binary'})
+ const a=document.createElement('a'),url=URL.createObjectURL(file)
+ a.href=url;a.download='MT_'+id+'.glb';document.body.append(a);a.click();a.remove()
+ setTimeout(()=>URL.revokeObjectURL(url),30000)
+}
+$('next').onclick=()=>shift(1)
+$('prev').onclick=()=>shift(-1)
+$('reset').onclick=()=>{orbit.autoRotate=false;press($('spin'),false);reset()}
+addEventListener('keydown',event=>{
+ if(['INPUT','SELECT','BUTTON'].includes(event.target.tagName))return
+ if(event.key==='ArrowRight')shift(1)
+ if(event.key==='ArrowLeft')shift(-1)
+})
+renderer.setAnimationLoop(now=>{
+ const dt=Math.min(.1,(now-time)*.001);time=now
+ if(action&&play){
+  mixer.update(dt);$('range').value=action.time/action.getClip().duration*1000
+ }
+ orbit.update(dt);renderer.render(scene,camera)
+})
+show(location.hash.slice(1))
+</script>
+</body>
+</html>

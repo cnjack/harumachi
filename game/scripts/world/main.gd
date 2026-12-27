@@ -116,6 +116,11 @@ func _ready() -> void:
 	add_child(story.morning)
 	story.morning.setup(story)
 	story.public_life.setup()
+	for id: String in CloudTrail.POINTS:
+		var stop: Array=CloudTrail.POINTS[id]
+		_add_point(id,CloudTrail.at(stop[0],stop[1],stop[2]),stop[3])
+	for i in CloudTrail.TAPS.size():
+		_add_point("trail_tap_"+str(i),CloudTrail.tap_at(i)+Vector3(.34,1,0),1.85)
 	_add_point("resident_morning",Vector3(15.1,.9,16.55),1.35)
 	story.neighbours.build()
 	_add_point("shared_meal_table",NeighbourMeals.TABLE_CENTER+Vector3(0,1.05,.1),1.9)

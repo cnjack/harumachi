@@ -1,0 +1,16 @@
+{
+  "id": "MT_skewer",
+  "src": "raw/rongwan_mountain/exports/MT_skewer.glb",
+  "provider": "Rongwan Blender workshop",
+  "tris": 726,
+  "sha256": "e37e1881c769287dd550901b6219d73f1cc5296026bda58f1bef9b91286ef5b4",
+  "bytes": 55036,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 256,
+  "godot_size_m_xyz": [
+    0.0931,
+    0.0931,
+    0.516
+  ]
+}

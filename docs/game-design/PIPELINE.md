@@ -1,5 +1,7 @@
 # 模型、工程与交付流程
 
+[云岭山路](CLOUD_TRAIL.md)说明六张参考图、Hyper3D 的 21 个单体与四次绑定、自制部件和游戏内装配。源文件在 `art/tools/mountain/`，运行 `python3 tools/check_mountain.py` 核验任务、骨架、面数与摘要。
+
 ## 榕湾寨（2026-12-27）
 
 [新人物和竹街](RONGWAN_VILLAGE.md)列出完整命令。七人用独立的 Hyper3D Agentic 模型和 Humanoid 绑定，成品为 `RV_*.glb`。先跑 `python3 tools/check_village.py` 核对 20 处地块、绑定、预置动作、参考图和模型摘要，再用 `python3 art/tools/rongwan/check_motion.py` 离线测七人的源姿势和衣摆。用 `python3 art/tools/rongwan/inspect_cast.py /tmp/cast.html` 生成单文件动作册。
@@ -412,7 +414,7 @@ Godot 这边是 `Audio` 自动加载（`game/scripts/autoload/audio.gd`）：
 
 - **测试入口（2026-10-24）**：F5 用于普通试玩；F6 误开 `tests.tscn` 会回到标题。测试必须同时提供 `--run-tests` / `--only=…` / `--out=…` / `--test-db=…` 中的显式参数，以及真正独立的存档目录。例如 `HARUMACHI_SAVE_DIR="$(mktemp -d /tmp/harumachi-tests.XXXXXX)" timeout 240 ./tools/godot --headless --audio-driver Dummy --path game res://scenes/tests.tscn -- --only=dialogue-ui --out=/tmp/dialogue-ui.json`。对话专项现为 24 项，座位专项 27 项；完整回归未在本轮重跑。入口负例和复现见 [INTERACTION_ENTRY_20261024.md](INTERACTION_ENTRY_20261024.md)，独立检查为 `python3 tools/check_test_entry.py`。
 
-- 自动测试：`res://scenes/tests.tscn`，当前 2979 项独占完整功能回归通过、退出 0，见[竹街与节日](RONGWAN_VILLAGE.md)。独立 `HARUMACHI_SAVE_DIR`、超时和 SCRIPT/SHADER ERROR 检查必须同时使用，全量不与其他 Godot 并发。原 5mm 衣面、12cm 模板及 8ms 求解门槛不变。dummy renderer 与主动制造的保存失败日志已分类，不能称为严格零 ERROR；最终数量以 JSON 报告为准。
+- 自动测试：`res://scenes/tests.tscn`，当前 3039 项独占完整功能回归通过、退出 0，见[云岭山路](CLOUD_TRAIL.md)。独立 `HARUMACHI_SAVE_DIR`、超时和 SCRIPT/SHADER ERROR 检查必须同时使用，全量不与其他 Godot 并发。原 5mm 衣面、12cm 模板及 8ms 求解门槛不变。dummy renderer 与主动制造的保存失败日志已分类，不能称为严格零 ERROR；最终数量以 JSON 报告为准。
 - 卡顿检查要让时钟实际推进，记录逐帧耗时，不能只看平均FPS。工具`evidence/desktop_stutter_20261007/perf_probe.gd`的`--fixed`模式在真实起床卧室和商店街记录480帧，截图回读放在计时之后；使用固定引擎、置顶原生窗口和独立存档。运动清晰度检查在固定镜头距离下核对人物与镜头的渲染插值位置，镜头避障另跑`--only=camera-body`。桌面缓存用晚会专项检查移动、旋转后的实际食物支撑；方法与结果见[卡顿修复](DESKTOP_STUTTER_20261008.md)。
 - 自动演示：普通标题入口`--autoplay`沿实际碰撞路径、Story交互、摆放控制器、料理面板、灯笼输入、日历赴约和拍照完成新夏季至Q15，检查控制与保存恢复。本轮解压包205项通过，最终报告及关键截图在本轮证据目录。自动对白与阶段暂停明确记录，不作为自然四小时；`--showcase`是节日展示夹具。打印的AP mark/frame用于录像剪辑。
 - 录制时游戏窗口不能被别的窗口完全挡住：macOS 会停止给被挡住的窗口画帧，演示就停在原地。本会话按用户要求只使用现有显示器，不创建或启动虚拟屏幕；实测屏幕编号与 Godot 像素坐标后设置 `--screen`、`-t --position`，并在测试进程使用 `--audio-driver Dummy`。以下历史命令中的机位须按当前可见屏幕调整。

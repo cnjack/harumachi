@@ -134,7 +134,7 @@ func spawn(id: String, pos: Vector3, yaw_deg: float, collide: int = 1, parent: N
 		TruckGlazing.apply(n)
 	if id == "T05_old_shade_tree":
 		preload("res://scripts/world/old_tree_lower_foliage.gd").attach(n)
-	if id.begins_with("RV_") or id in ["P_farm_gate", "P_signpost", "P_bridge", "P_yagura", "Y06_market_stage", "Y03_stilt_home", "Y04_postbox", "Y05_shelter", "H01", "H02", "H03", "S06", "S01", "S02", "S03", "S05", "S08", "M01_timber_machiya", "M03_gable_house", "M05_residential"]:
+	if id.begins_with("RV_") or id.begins_with("MT_") or id in ["P_farm_gate", "P_signpost", "P_bridge", "P_yagura", "Y06_market_stage", "Y03_stilt_home", "Y04_postbox", "Y05_shelter", "H01", "H02", "H03", "S06", "S01", "S02", "S03", "S05", "S08", "M01_timber_machiya", "M03_gable_house", "M05_residential"]:
 		HouseBuilder.toonify(n)
 	if id.begins_with("T0"):
 		n.set_meta("tree_geometry_version",2)
@@ -340,8 +340,18 @@ func build_steps() -> Array[Callable]:
 	for t in Layout.PLANTS:
 		steps.append(_spawn_plant.bind(t))
 	steps.append(_build_residential)
-	steps.append_array([_build_planter, _build_mg_stations, _build_stall_extras, _build_board_poster, _build_lamps, _build_build_sign, _build_backdrop, _build_house, _build_farm, _build_town_v05, _build_festivals, _build_detail_signs, _build_model_diversity, _build_scene_lifecycle, set_region.bind("town")])
+	steps.append_array([_build_planter, _build_mg_stations, _build_stall_extras, _build_board_poster, _build_lamps, _build_build_sign, _build_backdrop, _build_house, _build_farm, _build_town_v05, _build_festivals, _build_detail_signs, _build_model_diversity, _build_mountain, _build_scene_lifecycle, set_region.bind("town")])
 	return steps
+
+
+var mountain: Mountain
+
+
+func _build_mountain() -> void:
+	mountain=Mountain.new()
+	mountain.name="CloudMountain"
+	add_child(mountain)
+	mountain.build()
 
 
 func _build_scene_lifecycle() -> void:
@@ -922,7 +932,7 @@ func _build_backdrop() -> void:
 			var p := a.lerp(b, t)
 			var tree_scale := rng.randf_range(.95, 1.38)
 			var yaw := rng.randf_range(-180.0, 180.0)
-			if (p.x < -53 and p.z > -17 and p.z < -5) or EXIT_CUT.grow(1.0).has_point(Vector2(p.x, p.z)):
+			if (p.z > 85.2 and absf(p.x-19.7)<17) or (p.x < -53 and p.z > -17 and p.z < -5) or EXIT_CUT.grow(1.0).has_point(Vector2(p.x, p.z)):
 				continue
 			var tree_id: String = NEAR_TREES[(i + int(seg[2] / 90.0) + NEAR_TREES.size()) % NEAR_TREES.size()]
 			var tree := spawn(tree_id, p, yaw, 0, self, tree_scale)
@@ -1493,6 +1503,7 @@ func set_indoor_look(on: bool,public_kind: String="") -> void:
 
 
 func _sync_indoor_visibility() -> void:
+	if mountain:mountain.visible=not indoor and region=="town"
 	var outer_landscape: Node3D=get_node_or_null("LandscapeCoverage")
 	if outer_landscape:outer_landscape.visible=not indoor and region!="farm"
 	# Separate cutaway rooms share a distant staging strip. Any interior

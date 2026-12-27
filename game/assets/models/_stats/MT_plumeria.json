@@ -1,0 +1,16 @@
+{
+  "id": "MT_plumeria",
+  "src": "raw/rongwan_mountain/exports/MT_plumeria.glb",
+  "provider": "Hyper3D Rodin + Rongwan Blender workshop",
+  "tris": 14100,
+  "sha256": "d6e1bd6dc291d279f279ce1c9ad573d4347dfa7c60b0c5ecbd921e9e12ce5151",
+  "bytes": 885416,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    4.3,
+    3.65,
+    1.5072
+  ]
+}

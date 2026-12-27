@@ -1,0 +1,16 @@
+{
+  "id": "MT_echeveria",
+  "src": "raw/rongwan_mountain/exports/MT_echeveria.glb",
+  "provider": "Hyper3D Rodin + Rongwan Blender workshop",
+  "tris": 4100,
+  "sha256": "a71eb53ce63bfaa792b686859ab6f5c7af16ad6723b60f794aa540f7b9b7456d",
+  "bytes": 245936,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 512,
+  "godot_size_m_xyz": [
+    0.5165,
+    0.26,
+    0.5341
+  ]
+}

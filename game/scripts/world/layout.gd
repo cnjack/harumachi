@@ -137,7 +137,8 @@ const WALLS := [
 	[42.7, -7.6, 42.7, 85.2, 1.6],
 	[-52.2, 1.5, -13.2, 1.5, 1.6],           # behind the south row (tight, so the models' roofs stay out of sight)
 	[-52.2, -25.2, 42.7, -25.2, 1.6],        # behind the north row
-	[-4.0, 85.2, 42.7, 85.2, 1.6],
+	[-4.0, 85.2, 16.9, 85.2, 1.6],
+	[22.5, 85.2, 42.7, 85.2, 1.6],
 	[-52.2, -7.3, -52.2, 1.5, 1.6],
 ]
 
@@ -309,6 +310,7 @@ const LAWNS := [
 	[[22.3, -5.4, 42.6, 32.1], [[23.0, 1.5, 30.9, 9.5], [21.9, 12.3, 28.3, 19.8], [21.5, 23.5, 27.3, 29.6], [29.5, -6.0, 34.5, -1.8], [Vector2(24.0, 10.8), 0.8], [Vector2(24.2, 20.4), 0.8], [Vector2(40.6, -3.6), 0.9]]],
 ]
 const AREAS := [
+	["云岭山路", -6, 85.2, 46, 204],
 	["公交站", -52.2, -15.5, -38.0, 8.0],
 	["榕湾老街", -52.2, -25.2, 42.7, -5.5],
 	["榕树院", -13.2, -5.5, 17.2, 24.2],
@@ -324,6 +326,8 @@ static func surface_at(p: Vector3, in_room: bool) -> String:
 		return "gravel" if LakesideLayout.path_distance(local)<1.6 else "grass"
 	if in_room:
 		return HouseBuilder.surface_at(p)
+	if CloudTrail.on_hill(p):
+		return "gravel" if absf(p.x-CloudTrail.lane(p.z))<2.1 else "grass"
 	for i in range(GROUND.size() - 1, -1, -1):
 		var g: Array = GROUND[i]
 		if p.x >= g[1] and p.x <= g[3] and p.z >= g[2] and p.z <= g[4]:

@@ -1,0 +1,16 @@
+{
+  "id": "MT_grill",
+  "src": "raw/rongwan_mountain/exports/MT_grill.glb",
+  "provider": "Rongwan Blender workshop",
+  "tris": 1916,
+  "sha256": "ccb042b9724b26ec023a0b3e27f57076ba6fac2579dbc6e25d75f0bf39a3c95c",
+  "bytes": 137180,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 256,
+  "godot_size_m_xyz": [
+    1.084,
+    0.1528,
+    0.43
+  ]
+}

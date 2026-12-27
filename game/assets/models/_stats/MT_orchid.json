@@ -1,0 +1,16 @@
+{
+  "id": "MT_orchid",
+  "src": "raw/rongwan_mountain/exports/MT_orchid.glb",
+  "provider": "Hyper3D Rodin + Rongwan Blender workshop",
+  "tris": 7500,
+  "sha256": "ce73a215959e7be342c4da116ea674bec94fcd8b02e3bd5a7fd2fd6318be9aa4",
+  "bytes": 412012,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 768,
+  "godot_size_m_xyz": [
+    0.6716,
+    0.62,
+    0.4943
+  ]
+}

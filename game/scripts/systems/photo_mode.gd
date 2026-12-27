@@ -84,6 +84,7 @@ func _camera_bounds() -> Rect2:
 			bounds = piece if index == 0 else bounds.merge(piece)
 		bounds.position += Vector2(HouseBuilder.ORIGIN.x, HouseBuilder.ORIGIN.z)
 		return bounds.grow(7.0)
+	if MapPlaces.region_for(main)=="mountain":return CloudTrail.BOUNDS.grow(12)
 	if main.world.region == "town": return Rect2(-58, -35, 106, 125)
 	return Rect2(FarmBuilder.ORIGIN.x - 35, -40, 185, 110)
 
@@ -98,7 +99,13 @@ func _process(delta: float) -> void:
 	var bounds: Rect2 = _camera_bounds()
 	next.x = clampf(next.x, bounds.position.x, bounds.end.x)
 	next.z = clampf(next.z, bounds.position.y, bounds.end.y)
-	next.y=clampf(next.y,.55,24);camera.global_position=next
+	# Village and trail cameras overlap at the pass. Keep the town's ceiling
+	# when looking into the pass, but never let either lens tunnel into it.
+	var slope: bool=not main.in_room and main.world.region=="town" and next.z>=CloudTrail.BOUNDS.position.y
+	var base:=CloudTrail.height_at(next.x,next.z) if slope else 0.
+	var ceiling:=base+24. if MapPlaces.region_for(main)=="mountain" else 24.
+	next.y=clampf(next.y,base+.55,ceiling)
+	camera.global_position=next
 
 func save_picture() -> void:
 	if not active or _saving:return

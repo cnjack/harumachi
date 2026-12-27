@@ -1,0 +1,16 @@
+{
+  "id": "MT_bamboo",
+  "src": "raw/rongwan_mountain/exports/MT_bamboo.glb",
+  "provider": "Hyper3D Rodin + Rongwan Blender workshop",
+  "tris": 13000,
+  "sha256": "d98060579706497f7014cc3213eca944915963c9802e8c84c4e2071039b22040",
+  "bytes": 854332,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    5.0892,
+    7.9,
+    3.8767
+  ]
+}

@@ -5304,6 +5304,102 @@
         1024
       ],
       "sha256": "7604b2b23abc23b6a0f04783bebb40d03d6d6c851166fb2a328a779e2842c705"
+    },
+    {
+      "file": "art/references/rongwan_mountain/wildlife.png",
+      "exists": true,
+      "series": "rongwan_mountain",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/rongwan_mountain/wildlife.txt",
+      "prompt_key": "wildlife",
+      "references": [],
+      "status": "Hyper3D modelling reference",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "91515604e34674cc04ede41e6ae11a9a4852feac5c9a529db8f6c450b3a678b5"
+    },
+    {
+      "file": "art/references/rongwan_mountain/canopy.png",
+      "exists": true,
+      "series": "rongwan_mountain",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/rongwan_mountain/canopy.txt",
+      "prompt_key": "canopy",
+      "references": [],
+      "status": "Hyper3D modelling reference",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "5ce3b375a0763b9d937e8de8a6c67ccf827f4a6be9ad76e742880689779ba55f"
+    },
+    {
+      "file": "art/references/rongwan_mountain/orchard.png",
+      "exists": true,
+      "series": "rongwan_mountain",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/rongwan_mountain/orchard.txt",
+      "prompt_key": "orchard",
+      "references": [],
+      "status": "Hyper3D modelling reference",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "b3f2dbf58d8aeab034f44d767eb1c7bdeada58e930e897af9342e875f1933551"
+    },
+    {
+      "file": "art/references/rongwan_mountain/buildings.png",
+      "exists": true,
+      "series": "rongwan_mountain",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/rongwan_mountain/buildings.txt",
+      "prompt_key": "buildings",
+      "references": [],
+      "status": "Hyper3D modelling reference",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "227a302a637abff39914880c23a4c32796a9712b5e47eeb89f1ba282e38defc2"
+    },
+    {
+      "file": "art/references/rongwan_mountain/desert.png",
+      "exists": true,
+      "series": "rongwan_mountain",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/rongwan_mountain/desert.txt",
+      "prompt_key": "desert",
+      "references": [],
+      "status": "Hyper3D modelling reference",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "af73ff5742337c12fa39ada741a3c3be599562b197dcf2edf59b2000a5799dd7"
+    },
+    {
+      "file": "art/references/rongwan_mountain/ayan.png",
+      "exists": true,
+      "series": "rongwan_mountain",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/rongwan_mountain/ayan.txt",
+      "prompt_key": "ayan",
+      "references": [],
+      "status": "Hyper3D modelling reference",
+      "size": [
+        1024,
+        1536
+      ],
+      "sha256": "6ca0e6a84c87591dcf2023b4d3f289b4fc844dab071779cdfa561516ef8eeb1d"
     }
   ]
 }

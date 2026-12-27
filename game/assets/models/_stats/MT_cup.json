@@ -1,0 +1,16 @@
+{
+  "id": "MT_cup",
+  "src": "raw/rongwan_mountain/exports/MT_cup.glb",
+  "provider": "Hyper3D Rodin + Rongwan Blender workshop",
+  "tris": 3100,
+  "sha256": "5ce5cf0fe3fb11d3a2785bb85f231036f98eaa1839e6980fb8b8187d50c100f3",
+  "bytes": 260832,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 768,
+  "godot_size_m_xyz": [
+    0.296,
+    0.166,
+    0.296
+  ]
+}

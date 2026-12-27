@@ -1,0 +1,16 @@
+{
+  "id": "MT_temple",
+  "src": "raw/rongwan_mountain/exports/MT_temple.glb",
+  "provider": "Hyper3D Rodin + Rongwan Blender workshop",
+  "tris": 120448,
+  "sha256": "259313c1efde28b737d2587c52031d3734d7c6a7ac70e096c671de10acc47df3",
+  "bytes": 4974176,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 256,
+  "godot_size_m_xyz": [
+    10.203,
+    9.74,
+    10.3005
+  ]
+}

@@ -1226,6 +1226,14 @@
     "dish": "oven",
     "model": "B04_shokupan"
   },
+  "raw_latex": {
+    "name": "天然乳胶",
+    "key": false,
+    "icon": "raw_latex",
+    "desc": "在云岭橡胶林收到的树液。仅供制胶，可在林边收胶点交售。",
+    "sell": 0,
+    "model": "MT_cup"
+  },
   "anpan": {
     "name": "红豆包",
     "key": false,

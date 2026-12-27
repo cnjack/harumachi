@@ -1,0 +1,16 @@
+{
+  "id": "MT_zebra",
+  "src": "raw/rongwan_mountain/exports/MT_zebra.glb",
+  "provider": "Rongwan Blender workshop",
+  "tris": 4992,
+  "sha256": "11ad3d828f1823e9ffd095dea8942a39c907707b7cb3d503ae342b5015093442",
+  "bytes": 140848,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 256,
+  "godot_size_m_xyz": [
+    0.3521,
+    0.3371,
+    0.3287
+  ]
+}

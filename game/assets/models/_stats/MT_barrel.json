@@ -1,0 +1,16 @@
+{
+  "id": "MT_barrel",
+  "src": "raw/rongwan_mountain/exports/MT_barrel.glb",
+  "provider": "Hyper3D Rodin + Rongwan Blender workshop",
+  "tris": 4900,
+  "sha256": "7f54c90187ed2c6c819e50d4e49c3d1e50458b8ebfb400e9efbb477e57d561b1",
+  "bytes": 437264,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 512,
+  "godot_size_m_xyz": [
+    0.5688,
+    0.51,
+    0.5526
+  ]
+}

@@ -18,7 +18,7 @@ uniform sampler2D street_paint : source_color, filter_linear_mipmap_anisotropic,
 uniform int entrance_count=0;
 uniform vec4 entrances[8]; // actual interaction positions, ellipse x/z radii
 uniform int wall_edge_count=0;
-uniform vec4 wall_edges[17]; // actual wall centreline endpoints
+uniform vec4 wall_edges[18]; // actual wall centreline endpoints
 uniform float wet = 0.0; // only used by the planter soil, never by streets
 // v0.5 meadows: two more grass paintings mixed in by large-scale noise, plus bare dirt patches
 uniform bool use_variety = false;
@@ -118,7 +118,7 @@ void fragment() {
 		float centre=max(1.-smoothstep(.6,1.65,abs(wpos.z+11.)),(1.-smoothstep(.5,1.25,abs(wpos.x-19.7)))*step(-5.5,wpos.z));
 		c=mix(c,c*1.055,max(traffic,centre*.32)); // matte foot polishing, no rain gloss
 		float edge=100.;
-		for(int wall=0;wall<17;wall++){
+		for(int wall=0;wall<18;wall++){
 			if(wall>=wall_edge_count)break;
 			vec2 a=wall_edges[wall].xy,b=wall_edges[wall].zw,ab=b-a;
 			edge=min(edge,length(wpos.xz-(a+ab*clamp(dot(wpos.xz-a,ab)/max(dot(ab,ab),.001),0.,1.))));

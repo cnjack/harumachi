@@ -145,6 +145,7 @@ static func _outer_chunk(root: Node3D,material: Material,region: Rect2i,starts: 
 	var shape:=CollisionShape3D.new();shape.shape=mesh.mesh.create_trimesh_shape();body.add_child(shape);mesh.add_child(body)
 
 static func keep_open(point: Vector2) -> bool:
+	if CloudTrail.BOUNDS.grow(4).has_point(point):return false
 	for rect: Rect2 in PLAY_RECTS:
 		if rect.grow(3.0).has_point(point):return false
 	if WorldBuilder.EXIT_CUT.grow(2.0).has_point(point): return false

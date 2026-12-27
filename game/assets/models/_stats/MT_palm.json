@@ -1,0 +1,16 @@
+{
+  "id": "MT_palm",
+  "src": "raw/rongwan_mountain/exports/MT_palm.glb",
+  "provider": "Hyper3D Rodin + Rongwan Blender workshop",
+  "tris": 9900,
+  "sha256": "dc7e4c6495ca6ccc3db95e9cdb4e1fcea3426114b157f376701759340c6549c3",
+  "bytes": 799508,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    3.9441,
+    4.35,
+    3.4436
+  ]
+}

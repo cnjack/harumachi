@@ -1,0 +1,16 @@
+{
+  "id": "MT_sedum",
+  "src": "raw/rongwan_mountain/exports/MT_sedum.glb",
+  "provider": "Hyper3D Rodin + Rongwan Blender workshop",
+  "tris": 5199,
+  "sha256": "130c05898ed78ae8ec57b0a4229a234f6ca702dc7ec4184f7b408d5f9a1af898",
+  "bytes": 260544,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 512,
+  "godot_size_m_xyz": [
+    0.4168,
+    0.41,
+    0.2582
+  ]
+}

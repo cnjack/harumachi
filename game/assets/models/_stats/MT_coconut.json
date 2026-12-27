@@ -1,0 +1,16 @@
+{
+  "id": "MT_coconut",
+  "src": "raw/rongwan_mountain/exports/MT_coconut.glb",
+  "provider": "Hyper3D Rodin + Rongwan Blender workshop",
+  "tris": 12900,
+  "sha256": "29103c486a1fd7fb6f45a93eccec377991c383c7ed2ad53eda24bc1db75f547c",
+  "bytes": 1221348,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    5.4423,
+    7.6918,
+    5.1217
+  ]
+}

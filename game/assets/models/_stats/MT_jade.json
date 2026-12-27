@@ -1,0 +1,16 @@
+{
+  "id": "MT_jade",
+  "src": "raw/rongwan_mountain/exports/MT_jade.glb",
+  "provider": "Rongwan Blender workshop",
+  "tris": 5900,
+  "sha256": "6bfe8022db34bc3ed1f026621c9f61d1cbd934f896d6f752e97c307ef5905440",
+  "bytes": 155360,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 256,
+  "godot_size_m_xyz": [
+    0.548,
+    0.6302,
+    0.4899
+  ]
+}

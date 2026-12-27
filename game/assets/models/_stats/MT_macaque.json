@@ -1,0 +1,18 @@
+{
+  "id": "MT_macaque",
+  "src": "raw/rongwan_mountain/exports/MT_macaque.glb",
+  "provider": "Hyper3D Rodin + Rongwan Blender workshop",
+  "tris": 22000,
+  "sha256": "fe8d28493e8a8e0791ec384fd292a68be030f1fc02f92735f3b0ded3c9d2b820",
+  "bytes": 5906092,
+  "preserve_rigged_character": true,
+  "character_pipeline": "rongwan_mountain",
+  "bones": 33,
+  "animations": [
+    "idle",
+    "walk",
+    "forage",
+    "trot",
+    "rest"
+  ]
+}

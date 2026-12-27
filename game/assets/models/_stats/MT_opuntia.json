@@ -1,0 +1,16 @@
+{
+  "id": "MT_opuntia",
+  "src": "raw/rongwan_mountain/exports/MT_opuntia.glb",
+  "provider": "Hyper3D Rodin + Rongwan Blender workshop",
+  "tris": 5800,
+  "sha256": "1034eeba8e7bbe2458e4c7cfccef600f9a76b83955ecaef547fba29ec6426426",
+  "bytes": 420068,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 768,
+  "godot_size_m_xyz": [
+    1.0486,
+    1.14,
+    0.5442
+  ]
+}

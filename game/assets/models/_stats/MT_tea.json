@@ -1,0 +1,16 @@
+{
+  "id": "MT_tea",
+  "src": "raw/rongwan_mountain/exports/MT_tea.glb",
+  "provider": "Hyper3D Rodin + Rongwan Blender workshop",
+  "tris": 8500,
+  "sha256": "cb8f4a7c13fee6fa082ad1c7252794547ca7a9ce5305fe2a568498648865adc5",
+  "bytes": 693456,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    3.2673,
+    2.2523,
+    3.02
+  ]
+}

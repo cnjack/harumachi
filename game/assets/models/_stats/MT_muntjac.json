@@ -1,0 +1,19 @@
+{
+  "id": "MT_muntjac",
+  "src": "raw/rongwan_mountain/exports/MT_muntjac.glb",
+  "provider": "Hyper3D Rodin + Rongwan Blender workshop",
+  "tris": 24000,
+  "sha256": "979325c0dda100a14751e8a21f2c50a8dd2a9fdd4e2c32bcf7e5ee608891c7cb",
+  "bytes": 5061244,
+  "preserve_rigged_character": true,
+  "character_pipeline": "rongwan_mountain",
+  "bones": 33,
+  "animations": [
+    "idle",
+    "gallop",
+    "listen",
+    "trot",
+    "walk",
+    "look"
+  ]
+}

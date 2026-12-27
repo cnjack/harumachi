@@ -31,8 +31,8 @@ def mesh_only(path, out):
     return names, hashlib.sha256(buf).hexdigest()
 
 
-def reduce(who):
-    folder = RAW / (who + '-rig')
+def reduce(who, raw=RAW, budget=87000):
+    folder = raw / (who + '-rig')
     src = folder / 'base_basic_pbr.glb'
     bpy.ops.wm.read_factory_settings(use_empty=True)
     with tempfile.TemporaryDirectory() as td:
@@ -49,7 +49,7 @@ def reduce(who):
     bm.free()
     source = len(obj.data.polygons)
     mod = obj.modifiers.new('Game topology', 'DECIMATE')
-    mod.ratio = min(1., 87000. / source)
+    mod.ratio = min(1., float(budget) / source)
     mod.use_collapse_triangulate = True
     bpy.context.view_layer.objects.active = obj
     bpy.ops.object.modifier_apply(modifier=mod.name)
@@ -88,5 +88,6 @@ def reduce(who):
     print('REDUCED', who, source, '->', len(m.polygons), 'triangles', up(xyz).min(0), up(xyz).max(0))
 
 
-for key in sys.argv[sys.argv.index('--')+1:]:
-    reduce(key)
+if __name__ == '__main__':
+    for key in sys.argv[sys.argv.index('--')+1:]:
+        reduce(key)

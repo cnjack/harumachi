@@ -1,0 +1,1169 @@
+{
+  "date": "2026-12-27",
+  "basis": "46eac464",
+  "units": "metres, Y-up, front +Z",
+  "sources": {
+    "elephant": {
+      "method": "generate",
+      "status": "completed",
+      "generation_id": "ed8d3226-06df-42f7-baa6-938f1480cb2d",
+      "display_url": "https://hyper3d.ai/workspace/rodin/ed8d3226-06df-42f7-baa6-938f1480cb2d",
+      "params": {
+        "prompt": "A young adult ASIAN ELEPHANT in standing neutral quadruped pose facing to the left in almost side view with a slight 3/4 turn to us, 4 independent legs and feet each clearly separated, trunk hanging away from front legs, tip curled slightly upward, small ears, domed head, a strong friendly character, dark soft lavender slate gray skin with subtle blushing cheek and ear speckles. No saddle, no ornaments. Single fully textured three dimensional model with clean stylized anime forms. No ground, no backdrop, no base plate.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "quality_override": 52000,
+        "tier": "Gen-2.5-Medium"
+      },
+      "board": "art/references/rongwan_mountain/wildlife.png",
+      "panel": 1,
+      "reference": "art/references/rongwan_mountain/parts/elephant.png",
+      "reference_sha256": "0b0df002309a5e5e94d2e76313c3f2321f811a905bfc13356009a3b17df36414",
+      "downloaded": [
+        {
+          "size": 5293240,
+          "sha256": "7c867af8bea03431de864f23443be567bff94b65a0eefb77ee5c12f7b4bbb7b2",
+          "name": "base_basic_shaded.glb"
+        },
+        {
+          "size": 9888688,
+          "sha256": "452130cc944abd268343f13a7d90eaea965c770a1d8c4196fb43ae653a4e8834",
+          "name": "base_basic_pbr.glb"
+        }
+      ]
+    },
+    "macaque": {
+      "method": "generate",
+      "status": "completed",
+      "generation_id": "5e90be85-bc68-4827-8512-0956caaa0a39",
+      "display_url": "https://hyper3d.ai/workspace/rodin/5e90be85-bc68-4827-8512-0956caaa0a39",
+      "params": {
+        "prompt": "A Yunnan rhesus macaque standing on all fours facing left, warm golden brown fur with a soft ivory bib, small rounded ears, rose muzzle and eye mask, bright black friendly eyes, long arms, four separate paws on ground and short sinuous tail arcing backwards lifted away from legs. side view turned a little towards us. No clothes. Single fully textured three dimensional model with clean stylized anime forms. No ground, no backdrop, no base plate.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "quality_override": 54000,
+        "tier": "Gen-2.5-Medium"
+      },
+      "board": "art/references/rongwan_mountain/wildlife.png",
+      "panel": 2,
+      "reference": "art/references/rongwan_mountain/parts/macaque.png",
+      "reference_sha256": "a6a65bb250209a6a10f880b85b68ffaf894fc5e0eebaf4605780bf0514ba4ffe",
+      "downloaded": [
+        {
+          "size": 7696916,
+          "sha256": "f4dd0c660843ea1c741611ba6f7197ba853dee4449e2b8e458bc7ab48afdaf72",
+          "name": "base_basic_shaded.glb"
+        },
+        {
+          "size": 13636468,
+          "sha256": "4a1a3375d1e3f1ccaf7f2f98e055009729d8012b2d684da14474b316c4cde502",
+          "name": "base_basic_pbr.glb"
+        }
+      ]
+    },
+    "muntjac": {
+      "method": "generate",
+      "status": "completed",
+      "generation_id": "23a3fcd2-45c1-4ccf-a269-a441468fecb0",
+      "display_url": "https://hyper3d.ai/workspace/rodin/23a3fcd2-45c1-4ccf-a269-a441468fecb0",
+      "params": {
+        "prompt": "An elegant young female muntjac deer facing left, four feet on the ground in square stance, each leg clearly separated, cloven hooves, no antlers. Russet reddish brown back, dark forehead markings, delicate ears, dark eye with white highlight, pale underbelly, hooves smoky blue. side view turned slightly to camera. Single fully textured three dimensional model with clean stylized anime forms. No ground, no backdrop, no base plate.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "quality_override": 50000,
+        "tier": "Gen-2.5-Medium"
+      },
+      "board": "art/references/rongwan_mountain/wildlife.png",
+      "panel": 3,
+      "reference": "art/references/rongwan_mountain/parts/muntjac.png",
+      "reference_sha256": "ccff30d6c2ad25a9a998d66a2a49d92158774b6a4f73e15794cc745c29d4e782",
+      "downloaded": [
+        {
+          "size": 5041924,
+          "sha256": "c9b0ccbf37543f75cf6e2081012b0804fd96fa6471fffdb029d4650e6d968e6b",
+          "name": "base_basic_shaded.glb"
+        },
+        {
+          "size": 11392972,
+          "sha256": "79c7d355f438a00b2637173eeb6f0955e73fff4322b9e8a5a0bec325a9890039",
+          "name": "base_basic_pbr.glb"
+        }
+      ]
+    },
+    "baobab": {
+      "method": "generate",
+      "status": "completed",
+      "generation_id": "e0020793-20de-443b-92ff-3d3ad74d30f4",
+      "display_url": "https://hyper3d.ai/workspace/rodin/e0020793-20de-443b-92ff-3d3ad74d30f4",
+      "params": {
+        "prompt": "Very characteristic single magnificent planted BAOBAB tree with chunky knotted bulbous massive smooth ochre-gray bottle trunk five times as wide as one branch, abruptly splits high up into distinct gnarled boughs with open spaces and rounded clusters of small olive and emerald leaves, slightly asymmetric, base cut flat for planting directly in terrain. No ground. Single fully textured three dimensional model with clean stylized anime forms. No ground, no backdrop, no base plate.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "quality_override": 45000,
+        "tier": "Gen-2.5-Medium"
+      },
+      "board": "art/references/rongwan_mountain/wildlife.png",
+      "panel": 4,
+      "reference": "art/references/rongwan_mountain/parts/baobab.png",
+      "reference_sha256": "25a3551b90b8db621b44434e26834d73e185b3bcdbd8b29c24e193b3ece61aa0",
+      "downloaded": [
+        {
+          "size": 7062436,
+          "sha256": "2cd1b9080efe47c0a73a64d5f8d3a91f11d9917cbc95a0c7403e98d20bb00206",
+          "name": "base_basic_shaded.glb"
+        },
+        {
+          "size": 13755720,
+          "sha256": "fb56cb62532ed749cd6bd38269dfa7a7559ff032a0c235d5206f723b69171abd",
+          "name": "base_basic_pbr.glb"
+        }
+      ]
+    },
+    "coconut": {
+      "method": "generate",
+      "status": "completed",
+      "generation_id": "70c965c0-0a72-4d93-997b-4aeae11b7d5a",
+      "display_url": "https://hyper3d.ai/workspace/rodin/70c965c0-0a72-4d93-997b-4aeae11b7d5a",
+      "params": {
+        "prompt": "One slender curved coconut palm with a ringed light tan trunk that ends in a bright bushy umbrella crown of 10 distinct arching feather palm fronds, a cluster of four GREEN coconuts under the fronds. Whole trunk visible down to its flat cut foot. Single fully textured three dimensional model with clean stylized anime forms. No ground, no backdrop, no base plate.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "quality_override": 45000,
+        "tier": "Gen-2.5-Medium"
+      },
+      "board": "art/references/rongwan_mountain/canopy.png",
+      "panel": 1,
+      "reference": "art/references/rongwan_mountain/parts/coconut.png",
+      "reference_sha256": "3daf4826de15206939b60a478c9f264ddd7e64d85ea2c50d1d3b5250d3eafb1a",
+      "downloaded": [
+        {
+          "size": 8609008,
+          "sha256": "cb19c1c465747f9c9fbf3b7ed8ef4f3fd48298036a8412374921c8b7eefc5856",
+          "name": "base_basic_shaded.glb"
+        },
+        {
+          "size": 14724004,
+          "sha256": "52bc79a77670ac96f13e4f6e7bcf00936e6c8878409d34e718e6c805826e7d93",
+          "name": "base_basic_pbr.glb"
+        }
+      ]
+    },
+    "palm": {
+      "method": "generate",
+      "status": "completed",
+      "generation_id": "9db44ba6-a23f-4fb3-9762-9a107929b451",
+      "display_url": "https://hyper3d.ai/workspace/rodin/9db44ba6-a23f-4fb3-9762-9a107929b451",
+      "params": {
+        "prompt": "A single Chinese windmill FAN PALM tree, very distinctive broad pleated circular palmate fans above a stout short dark trunk with crisscross old leaf scars, a full crown with turquoise and deep green shading. Leaves divided at the ends, all connected. Single fully textured three dimensional model with clean stylized anime forms. No ground, no backdrop, no base plate.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "quality_override": 45000,
+        "tier": "Gen-2.5-Medium"
+      },
+      "board": "art/references/rongwan_mountain/canopy.png",
+      "panel": 2,
+      "reference": "art/references/rongwan_mountain/parts/palm.png",
+      "reference_sha256": "9f83a2167611502376cdb2fde156de23ea98bbcfa4bae6dc75cfee8995e6f3f7",
+      "downloaded": [
+        {
+          "size": 7219732,
+          "sha256": "1683a939b37d9435f4cc193af9186ccc70c81f4fb2b3dfe815044450701b6036",
+          "name": "base_basic_shaded.glb"
+        },
+        {
+          "size": 12657604,
+          "sha256": "e1280ba01fb3db6809e5b909fa1435b73ae608ba6ed08d037446104a5f919f7f",
+          "name": "base_basic_pbr.glb"
+        }
+      ]
+    },
+    "parashorea": {
+      "method": "generate",
+      "status": "completed",
+      "generation_id": "26b8e527-f7de-446f-831e-f9d55d779fa3",
+      "display_url": "https://hyper3d.ai/workspace/rodin/26b8e527-f7de-446f-831e-f9d55d779fa3",
+      "params": {
+        "prompt": "Single entire tall Yunnan rainforest emergent Parashorea chinensis tree, an exceptionally straight slender light silver trunk with large angular fin-like buttress roots at the foot, entirely bare for lower 2/3, lofty fork near top, wide irregular open crown with deep clustered celadon and malachite foliage. Single fully textured three dimensional model with clean stylized anime forms. No ground, no backdrop, no base plate.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "quality_override": 45000,
+        "tier": "Gen-2.5-Medium"
+      },
+      "board": "art/references/rongwan_mountain/canopy.png",
+      "panel": 3,
+      "reference": "art/references/rongwan_mountain/parts/parashorea.png",
+      "reference_sha256": "4e724bd329305962a205d1060da4ef5f81f3222eb9d7ba9f06db7997979dd688",
+      "downloaded": [
+        {
+          "size": 8091628,
+          "sha256": "a1f04efcc5b8cfd9f9522639ea196a24473aacff1f45596746f4375a5575a0eb",
+          "name": "base_basic_shaded.glb"
+        },
+        {
+          "size": 14864456,
+          "sha256": "f063c3957a7bedac4d84ce47134ccab36b3a94823c1a1dfa15c294fd5e2c13d4",
+          "name": "base_basic_pbr.glb"
+        }
+      ]
+    },
+    "ironwood": {
+      "method": "generate",
+      "status": "completed",
+      "generation_id": "a335a825-30b1-4a5a-b73e-a69cfc9e1d56",
+      "display_url": "https://hyper3d.ai/workspace/rodin/a335a825-30b1-4a5a-b73e-a69cfc9e1d56",
+      "params": {
+        "prompt": "A tropical ironwood tree Mesua ferrea. Upright dense cone-like layered evergreen dark blue green foliage with drooping russet and rose copper new leaves especially on tips, a stout fluted dark warm red-brown trunk and visible roots. Show bottom one-third open trunk, entire crown and cut foot. Single fully textured three dimensional model with clean stylized anime forms. No ground, no backdrop, no base plate.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "quality_override": 45000,
+        "tier": "Gen-2.5-Medium"
+      },
+      "board": "art/references/rongwan_mountain/canopy.png",
+      "panel": 4,
+      "reference": "art/references/rongwan_mountain/parts/ironwood.png",
+      "reference_sha256": "973a32a693dfa92eb17eff12ce2a294668fcc005e04267c8e8a0403ef35c3361",
+      "downloaded": [
+        {
+          "size": 9224284,
+          "sha256": "e133337f56b4a4f7a0681b5140a0659c5f3838ff88c05a0293d2657fca388d1a",
+          "name": "base_basic_shaded.glb"
+        },
+        {
+          "size": 14542456,
+          "sha256": "4f152d397d9c98bd8482025ec72184d2708f2c25d4ac19100c9e11190f5a643c",
+          "name": "base_basic_pbr.glb"
+        }
+      ]
+    },
+    "rubber": {
+      "method": "generate",
+      "status": "completed",
+      "generation_id": "234c5538-fea4-4036-bb9e-8336082e391e",
+      "display_url": "https://hyper3d.ai/workspace/rodin/234c5538-fea4-4036-bb9e-8336082e391e",
+      "params": {
+        "prompt": "Mature Hevea brasiliensis rubber tree, bare slender upright warm pale grey brown mottled trunk, gently spreading, somewhat open asymmetrical oval crown of bright yellow-green trifoliate leaf clusters, tall trunk exposed on the lower 55 percent, clear space to install a tapping bowl, no bowl yet, flat cut base. Single fully textured three dimensional model with clean stylized anime forms. No ground, no backdrop, no base plate.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "quality_override": 45000,
+        "tier": "Gen-2.5-Medium"
+      },
+      "board": "art/references/rongwan_mountain/orchard.png",
+      "panel": 1,
+      "reference": "art/references/rongwan_mountain/parts/rubber.png",
+      "reference_sha256": "a7fb56574903d6c3236d6165f260889b4d3c6e63658224a5d0acd115179775a5",
+      "downloaded": [
+        {
+          "size": 8299932,
+          "sha256": "217efa15bf0c70b464a0febfde6b9520aab9a6f578ff893e1afb6a70d9bc071e",
+          "name": "base_basic_shaded.glb"
+        },
+        {
+          "size": 13638680,
+          "sha256": "7ec7386add715d603953191ffcc9dc4ff6ac69e00227c6da60d9803c6950f75a",
+          "name": "base_basic_pbr.glb"
+        }
+      ]
+    },
+    "plumeria": {
+      "method": "generate",
+      "status": "completed",
+      "generation_id": "4f06f71b-d5ce-43c9-bb29-d9efdbd471d2",
+      "display_url": "https://hyper3d.ai/workspace/rodin/4f06f71b-d5ce-43c9-bb29-d9efdbd471d2",
+      "params": {
+        "prompt": "A single frangipani tree with a beautiful branching light gray smooth, spreading, forked, sculptural trunk; sparse clusters of thick dark green long glossy leaves at branch ends with noticeable bouquets of white five-petal flowers with butter-yellow centers, cut flat at base. Single fully textured three dimensional model with clean stylized anime forms. No ground, no backdrop, no base plate.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "quality_override": 45000,
+        "tier": "Gen-2.5-Medium"
+      },
+      "board": "art/references/rongwan_mountain/orchard.png",
+      "panel": 2,
+      "reference": "art/references/rongwan_mountain/parts/plumeria.png",
+      "reference_sha256": "b9471877f946f27bb0d37d144a31b84dfdbfd8913ac06834c9b0e16dbefa31a2",
+      "downloaded": [
+        {
+          "size": 6490252,
+          "sha256": "7c5508e25a5c1a4512339b51d45395669bc460c6258f22e862c88237bb8d82ac",
+          "name": "base_basic_shaded.glb"
+        },
+        {
+          "size": 12893776,
+          "sha256": "e3385e807cb7648c47fd219bf112a8389aaaeb86e20dc6d235cd7da03db7ff33",
+          "name": "base_basic_pbr.glb"
+        }
+      ]
+    },
+    "bamboo": {
+      "method": "generate",
+      "status": "completed",
+      "generation_id": "587e1971-9e62-4832-bcda-83b77312363b",
+      "display_url": "https://hyper3d.ai/workspace/rodin/587e1971-9e62-4832-bcda-83b77312363b",
+      "params": {
+        "prompt": "One graceful tropical Yunnan giant bamboo clump. 6 erect clearly visible jointed jade bamboo culms, sparse strongly graphic tufts of thin lance-like leaves hanging at the sides, delicate lively branches up high. Lower half almost bare showing the bamboo segmented nodes, foliage attached in clumps. Cut base, not a pot. Single fully textured three dimensional model with clean stylized anime forms. No ground, no backdrop, no base plate.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "quality_override": 45000,
+        "tier": "Gen-2.5-Medium"
+      },
+      "board": "art/references/rongwan_mountain/orchard.png",
+      "panel": 3,
+      "reference": "art/references/rongwan_mountain/parts/bamboo.png",
+      "reference_sha256": "1c01e3a785b0380f81a9d7b2ddaa7bd9ca17c3d52e44a9c4ae7daf0dfc3200da",
+      "downloaded": [
+        {
+          "size": 6977200,
+          "sha256": "352a6630e12f67f9e9fbbe65753cd16a6cbbcd235e8392ab42a31ac247915a20",
+          "name": "base_basic_shaded.glb"
+        },
+        {
+          "size": 12425200,
+          "sha256": "35ab1b04793e1775893e0b3065b2a5699a21525c4743c3f4230b483144d7892b",
+          "name": "base_basic_pbr.glb"
+        }
+      ]
+    },
+    "tea": {
+      "method": "generate",
+      "status": "completed",
+      "generation_id": "2cee5f45-8bb1-4e42-9791-aad1d5a084b5",
+      "display_url": "https://hyper3d.ai/workspace/rodin/2cee5f45-8bb1-4e42-9791-aad1d5a084b5",
+      "params": {
+        "prompt": "A single low mature tea tree, Camellia sinensis var. assamica. Very short crooked dark trunk, well-defined spreading branches and separate clusters of tiered sunlit jade evergreen leaf tufts pruned into a wide low parasol. Small tea buds on leaf tips. No flowers. Flat cut foot. Single fully textured three dimensional model with clean stylized anime forms. No ground, no backdrop, no base plate.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "quality_override": 45000,
+        "tier": "Gen-2.5-Medium"
+      },
+      "board": "art/references/rongwan_mountain/orchard.png",
+      "panel": 4,
+      "reference": "art/references/rongwan_mountain/parts/tea.png",
+      "reference_sha256": "88e61eaedb915238f719cd852068d9df6b4b4462f7471860d73c8a17de9bd2f2",
+      "downloaded": [
+        {
+          "size": 7422488,
+          "sha256": "952d5fc4bc3dae8cb4e5f44b0f58fc11bac3b769a5601b74052a07844f3204d9",
+          "name": "base_basic_shaded.glb"
+        },
+        {
+          "size": 14560552,
+          "sha256": "63fc7f66ebde12d4107622e882dd422bf9cc89154e6c6bd5110ae24fbeade35a",
+          "name": "base_basic_pbr.glb"
+        }
+      ]
+    },
+    "temple": {
+      "method": "generate_agentic",
+      "status": "completed",
+      "generation_id": "925ce0d1-cd9f-466c-86da-11dd5349be82",
+      "display_url": "https://hyper3d.ai/workspace/rodin/925ce0d1-cd9f-466c-86da-11dd5349be82",
+      "producer": "n-gons",
+      "params": {
+        "prompt": "A gorgeous small standalone Theravada Buddhist mountain vihara hall inspired by wooden Dai monastery halls in Dehong Yunnan, front three-quarter view, two-tiered stacked dark earthen orange-red tiled roofs with high pitch, wide upswept tips and tiny elegant gold finials, carved gold leaf motifs in triangular gable, red lacquer timber pillars, open wooden veranda railings, turquoise green double doors, modest pale stone base and five broad central stone steps. Complete handcrafted building with a clear silhouette and detail on all visible sides. No text or statues. Single fully textured three dimensional model with clean stylized anime forms. No ground, no backdrop, no base plate.",
+        "export_type": "glb",
+        "tier": "standard"
+      },
+      "board": "art/references/rongwan_mountain/buildings.png",
+      "panel": 1,
+      "reference": "art/references/rongwan_mountain/parts/temple.png",
+      "reference_sha256": "ecae2cdc278fa67276d384e03e5826bfe25fefbc9bbef7fad8e435f59552dc00",
+      "downloaded": [
+        {
+          "size": 5870884,
+          "sha256": "45bb9889f5046847b0c00f0491cfe65ce99758ae4d031214d2af0f7aa9192c5c",
+          "name": "model.glb"
+        }
+      ]
+    },
+    "barbecue": {
+      "method": "generate_agentic",
+      "status": "completed",
+      "generation_id": "a45f1b84-5ec7-42e2-b822-7063f7d9fdf6",
+      "display_url": "https://hyper3d.ai/workspace/rodin/a45f1b84-5ec7-42e2-b822-7063f7d9fdf6",
+      "producer": "n-gons",
+      "params": {
+        "prompt": "A single rustic Dai village barbecue stall cart from Yunnan, close three quarter showing front counter and side, dark chestnut wood plank kiosk with two wheels, bamboo posts hold a pitched thatched palm-leaf roof with a jade and ochre diamond textile trim, warm orange woven lantern on one side, mostly bare wooden serving counter with a low charcoal brazier on right, neat shelves for food. No signs, no people, no lettering. Single fully textured three dimensional model with clean stylized anime forms. No ground, no backdrop, no base plate.",
+        "export_type": "glb",
+        "tier": "standard"
+      },
+      "board": "art/references/rongwan_mountain/buildings.png",
+      "panel": 2,
+      "reference": "art/references/rongwan_mountain/parts/barbecue.png",
+      "reference_sha256": "758b968b010c5def2ab459e834174004885c08f9806ad8ce0cb0a75c7a52bab4",
+      "downloaded": [
+        {
+          "size": 3117296,
+          "sha256": "691e0d68fb6993b8bba4a414d39755ac68c5d30051e7c2c1188345fe0bbac9db",
+          "name": "model.glb"
+        }
+      ]
+    },
+    "cup": {
+      "method": "generate",
+      "status": "completed",
+      "generation_id": "c9e503cd-a1a1-4238-9c9c-98dd6b32f55d",
+      "display_url": "https://hyper3d.ai/workspace/rodin/c9e503cd-a1a1-4238-9c9c-98dd6b32f55d",
+      "params": {
+        "prompt": "An empty ceramic rubber latex collection bowl shown in slightly elevated three-quarter view. Simple wide deep round cup, wide flared mouth, thick rounded lip, shiny dark umber glazed exterior, pale ivory glazed inside, single embossed teal band around the rim. No handles, no other objects, no supports. Single fully textured three dimensional model with clean stylized anime forms. No ground, no backdrop, no base plate.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "quality_override": 8500,
+        "tier": "Gen-2.5-Medium"
+      },
+      "board": "art/references/rongwan_mountain/buildings.png",
+      "panel": 3,
+      "reference": "art/references/rongwan_mountain/parts/cup.png",
+      "reference_sha256": "42221b9704d1c91a551f11676a2b9e46d52a2fc770fe99659f22964e2da78705",
+      "downloaded": [
+        {
+          "size": 906768,
+          "sha256": "1077029843fab83232210b44f13177668bc737f88b3adf1505d5e9cdb9a7523d",
+          "name": "base_basic_shaded.glb"
+        },
+        {
+          "size": 1790252,
+          "sha256": "810264481e33c71629189129842c52d2a094766e4c1ddd7422f1a1063473e2dd",
+          "name": "base_basic_pbr.glb"
+        }
+      ]
+    },
+    "orchid": {
+      "method": "generate",
+      "status": "completed",
+      "generation_id": "056fd312-f234-4d99-9b77-07f322f02e43",
+      "display_url": "https://hyper3d.ai/workspace/rodin/056fd312-f234-4d99-9b77-07f322f02e43",
+      "params": {
+        "prompt": "A flamboyant golden yellow and deep crimson tropical orchid blossom cluster. One full clump of fresh fleshy arched green lance leaves from central base, curling roots and two short arching stems with 7 orchid blooms with golden sepals and crimson lipstick centers, plant WITHOUT pot and without soil. Single fully textured three dimensional model with clean stylized anime forms. No ground, no backdrop, no base plate.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "quality_override": 26000,
+        "tier": "Gen-2.5-Medium"
+      },
+      "board": "art/references/rongwan_mountain/buildings.png",
+      "panel": 4,
+      "reference": "art/references/rongwan_mountain/parts/orchid.png",
+      "reference_sha256": "21991d7ffe06b60a634d6d705df0a5ebf9d489239956ce0755260215571f2bb7",
+      "downloaded": [
+        {
+          "size": 4591304,
+          "sha256": "b84ff72da37a925f68afdef6b3cdb41aa2494a0968353baca42bf5038c57905c",
+          "name": "base_basic_shaded.glb"
+        },
+        {
+          "size": 9848472,
+          "sha256": "5d9aefa0d436494b480a1cd28090a715d23f953194d58cc81eb4df8bb9987cb1",
+          "name": "base_basic_pbr.glb"
+        }
+      ]
+    },
+    "echeveria": {
+      "method": "generate",
+      "status": "completed",
+      "generation_id": "92ab5d38-c816-457e-917a-9afc775df549",
+      "display_url": "https://hyper3d.ai/workspace/rodin/92ab5d38-c816-457e-917a-9afc775df549",
+      "params": {
+        "prompt": "Rosette succulent, large Echeveria with many fleshy blue-green pastel jade pink-tipped curved triangular leaves in a spiral, three small offsets at its foot. No pot, no soil, elevated 3/4 front angle",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "quality_override": 19000,
+        "tier": "Gen-2.5-Medium"
+      },
+      "board": "art/references/rongwan_mountain/desert.png",
+      "panel": 1,
+      "reference": "art/references/rongwan_mountain/parts/echeveria.png",
+      "reference_sha256": "965e44297ab75f2b3c77930740e9c4d6d7b05be30a2626f15bb26443e47ac80c",
+      "downloaded": [
+        {
+          "size": 1275152,
+          "sha256": "df6484860b32fbb7d39d00c5a4ca0cf7553f422dfb51895ff2fcea2c1534bde0",
+          "name": "base_basic_shaded.glb"
+        },
+        {
+          "size": 1721484,
+          "sha256": "ceae417b324eb38ef7cff65f5959605cdc1ececf53a4b2e7979144e733fd7c92",
+          "name": "base_basic_pbr.glb"
+        }
+      ]
+    },
+    "sedum": {
+      "method": "generate",
+      "status": "completed",
+      "generation_id": "4c98e64d-f1aa-4876-9e7e-2dccd8bd7add",
+      "display_url": "https://hyper3d.ai/workspace/rodin/4c98e64d-f1aa-4876-9e7e-2dccd8bd7add",
+      "params": {
+        "prompt": "A clump of fat Sedum rubrotinctum jelly bean succulent. Three stout upright stems with multiple chubby cylindrical finger-like bean leaves, glossy bright emerald fading to vivid coral and warm orange red. No pot no soil",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "quality_override": 19000,
+        "tier": "Gen-2.5-Medium"
+      },
+      "board": "art/references/rongwan_mountain/desert.png",
+      "panel": 2,
+      "reference": "art/references/rongwan_mountain/parts/sedum.png",
+      "reference_sha256": "748a36de0a1d89d1f7676891475d5793f842be982bf40f0c1fc95b40fba7b3cf",
+      "downloaded": [
+        {
+          "size": 1066628,
+          "sha256": "f81f3258e5239b25714cb229ae7c5b335d1a74dad27a1933f7f68bbc4d797dc5",
+          "name": "base_basic_shaded.glb"
+        },
+        {
+          "size": 1633128,
+          "sha256": "8fdb29f670d0ba9aa378a2929ba4c4930cfa2661cfeaf435f1af7a3fe0d1d23e",
+          "name": "base_basic_pbr.glb"
+        }
+      ]
+    },
+    "barrel": {
+      "method": "generate",
+      "status": "completed",
+      "generation_id": "17ba266c-ac10-405d-94f4-456d097a099c",
+      "display_url": "https://hyper3d.ai/workspace/rodin/17ba266c-ac10-405d-94f4-456d097a099c",
+      "params": {
+        "prompt": "A globe shaped golden barrel cactus with ribbed green surface, pale yellow soft spines, three saturated fuchsia and orange flowers in bloom on top. No pot no soil",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "quality_override": 19000,
+        "tier": "Gen-2.5-Medium"
+      },
+      "board": "art/references/rongwan_mountain/desert.png",
+      "panel": 3,
+      "reference": "art/references/rongwan_mountain/parts/barrel.png",
+      "reference_sha256": "cac4543b5904f1107e7f06f02a28ea55b0a6ca2af38ab8e225e9ecf868b95317",
+      "downloaded": [
+        {
+          "size": 2452224,
+          "sha256": "6eeadea56dcedd741a939d5195a302b5d2e8265cc33bce3b00bc67128db01926",
+          "name": "base_basic_shaded.glb"
+        },
+        {
+          "size": 3244084,
+          "sha256": "f5d07453654daa33a4cfb832bbb913e167f8842e0456b08d5cec45d56856f526",
+          "name": "base_basic_pbr.glb"
+        }
+      ]
+    },
+    "opuntia": {
+      "method": "generate",
+      "status": "completed",
+      "generation_id": "aeece81c-8aa3-499d-9968-ffe1aced6da2",
+      "display_url": "https://hyper3d.ai/workspace/rodin/aeece81c-8aa3-499d-9968-ffe1aced6da2",
+      "params": {
+        "prompt": "A compact prickly pear Opuntia succulent with a family of broad thick sage and jade flat paddle shapes branching into a cactus, tiny dark yellow groups of spines and yellow flowers on top. No pot no soil",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "quality_override": 19000,
+        "tier": "Gen-2.5-Medium"
+      },
+      "board": "art/references/rongwan_mountain/desert.png",
+      "panel": 4,
+      "reference": "art/references/rongwan_mountain/parts/opuntia.png",
+      "reference_sha256": "a21221b7f5775a90665ac97548d7c4300d03c9d909b04a7e2fddc041017a76af",
+      "downloaded": [
+        {
+          "size": 1511628,
+          "sha256": "7b9413207f596f36f04476601948915e3f22ff49eadcffd7607da5f7544f0fda",
+          "name": "base_basic_shaded.glb"
+        },
+        {
+          "size": 2172132,
+          "sha256": "f26fc53db7135168f72ad2ce725615ae92663019644c565571f5c8ec8a2ec3c4",
+          "name": "base_basic_pbr.glb"
+        }
+      ]
+    },
+    "ayan": {
+      "method": "generate_agentic",
+      "status": "completed",
+      "generation_id": "ddb70ad1-516e-481f-be8c-a5cc03d91c05",
+      "display_url": "https://hyper3d.ai/workspace/rodin/ddb70ad1-516e-481f-be8c-a5cc03d91c05",
+      "producer": "high-poly",
+      "params": {
+        "prompt": "An original, kind 27 year old Hani woman tea grower and dance leader, Yunnan, China, wearing an embroidered indigo jacket, dark cropped trousers, cloth shoes and embroidered head scarf with silver disks. Match this stylized full-body anime model sheet very closely. Symmetric A-pose for humanoid rigging, arms and fingers apart, distinct legs, shoes flat. No base. No props.",
+        "export_type": "glb",
+        "tier": "standard"
+      },
+      "board": "art/references/rongwan_mountain/ayan.png",
+      "panel": 1,
+      "reference": "art/references/rongwan_mountain/ayan.png",
+      "reference_sha256": "6ca0e6a84c87591dcf2023b4d3f289b4fc844dab071779cdfa561516ef8eeb1d",
+      "downloaded": [
+        {
+          "size": 30049408,
+          "sha256": "4d270e2d4793b44dd69502caff98954a69c0326429f99d1f912740fba89c1ae2",
+          "name": "base_high_shaded.glb"
+        },
+        {
+          "size": 45772376,
+          "sha256": "c615283047f6124cd03b70fc85ee721f9c0d011a40a7dc7b1f3fb1a6534773eb",
+          "name": "base_high_pbr.glb"
+        }
+      ]
+    },
+    "ayan-rig": {
+      "method": "generate_rigging",
+      "status": "completed",
+      "generation_id": "24f31f0a-0ae0-4710-baef-c90222884af6",
+      "display_url": "https://hyper3d.ai/workspace/rodin/24f31f0a-0ae0-4710-baef-c90222884af6",
+      "params": {
+        "asset_id": "ddb70ad1-516e-481f-be8c-a5cc03d91c05",
+        "bone_template": "human",
+        "animation_preset": [
+          "human_000009",
+          "human_000016",
+          "human_000025",
+          "human_000030",
+          "human_000041",
+          "human_000065",
+          "human_000085",
+          "human_000089",
+          "human_000093",
+          "human_000200"
+        ],
+        "geometry_file_format": "glb",
+        "in_place": true
+      },
+      "downloaded": [
+        {
+          "size": 39516228,
+          "sha256": "37ee4a5ff8a3960721b59a19ca21fde6f7d1f2e04797b844e20f523bb44964a5",
+          "name": "base_basic_shaded.glb"
+        },
+        {
+          "size": 44393472,
+          "sha256": "b6d3dd4c5a20ccf36d668e07060cd100de26b796b4d47050caf4b829bf9f1052",
+          "name": "base_basic_pbr.glb"
+        }
+      ]
+    },
+    "elephant-rig": {
+      "method": "generate_rigging",
+      "status": "completed",
+      "generation_id": "509a144b-6a23-4dcb-bb76-ffcac858955a",
+      "display_url": "https://hyper3d.ai/workspace/rodin/509a144b-6a23-4dcb-bb76-ffcac858955a",
+      "params": {
+        "asset_id": "ed8d3226-06df-42f7-baa6-938f1480cb2d",
+        "bone_template": "quadruped",
+        "animation_preset": [
+          "heavyhooved_000003",
+          "heavyhooved_000013",
+          "heavyhooved_000027",
+          "heavyhooved_000014",
+          "heavyhooved_000023"
+        ],
+        "geometry_file_format": "glb",
+        "in_place": true
+      },
+      "downloaded": [
+        {
+          "size": 7279348,
+          "sha256": "f0570438c5d37c49926bb828875ae3876df680071152847ec36b90f31fd48bf6",
+          "name": "base_basic_shaded.glb"
+        },
+        {
+          "size": 11875136,
+          "sha256": "92b32122d47f8ad35f83c94799e5f5b65009aa5147007967873f5fbcd1707059",
+          "name": "base_basic_pbr.glb"
+        }
+      ]
+    },
+    "macaque-rig": {
+      "method": "generate_rigging",
+      "status": "completed",
+      "generation_id": "9c9beed6-3e29-4729-b8a3-67d065c461cd",
+      "display_url": "https://hyper3d.ai/workspace/rodin/9c9beed6-3e29-4729-b8a3-67d065c461cd",
+      "params": {
+        "asset_id": "5e90be85-bc68-4827-8512-0956caaa0a39",
+        "bone_template": "quadruped",
+        "animation_preset": [
+          "canine_000001",
+          "canine_000007",
+          "canine_000017",
+          "canine_000032",
+          "canine_000023"
+        ],
+        "geometry_file_format": "glb",
+        "in_place": true
+      },
+      "downloaded": [
+        {
+          "size": 12690684,
+          "sha256": "f69574d3c73e9caa954214603a94da35493742e01ba6dc5900ff2c81ac5c2e01",
+          "name": "base_basic_shaded.glb"
+        },
+        {
+          "size": 18630244,
+          "sha256": "3ea6eba8170c6e14433459c85306f4d94b03359d7682f1c838a887bae3f348b5",
+          "name": "base_basic_pbr.glb"
+        }
+      ]
+    },
+    "muntjac-rig": {
+      "method": "generate_rigging",
+      "status": "completed",
+      "generation_id": "6e4a3b6a-eada-4894-85c0-5f3b2be4e7c5",
+      "display_url": "https://hyper3d.ai/workspace/rodin/6e4a3b6a-eada-4894-85c0-5f3b2be4e7c5",
+      "params": {
+        "asset_id": "23a3fcd2-45c1-4ccf-a269-a441468fecb0",
+        "bone_template": "quadruped",
+        "animation_preset": [
+          "leanhooved_000003",
+          "leanhooved_000013",
+          "leanhooved_000005",
+          "leanhooved_000014",
+          "leanhooved_000007",
+          "leanhooved_000010"
+        ],
+        "geometry_file_format": "glb",
+        "in_place": true
+      },
+      "downloaded": [
+        {
+          "size": 7348196,
+          "sha256": "ef98c0e9c6ea0307c0a84c41e74d18c427017bf0408ea07e55495a35706b2f4d",
+          "name": "base_basic_shaded.glb"
+        },
+        {
+          "size": 13699648,
+          "sha256": "9824e27edf0ed26507d9fd53c26a98bae2f3e389ab80afed163d2adba689f405",
+          "name": "base_basic_pbr.glb"
+        }
+      ]
+    }
+  },
+  "assets": {
+    "MT_ayan": {
+      "file": "game/assets/models/MT_ayan.glb",
+      "sha256": "1229d7a76580ce1fd45eafd4046e8cdea68ebb851b13c0dcb52573853d20077b",
+      "triangles": 78000,
+      "dimensions_m": [
+        0.9435,
+        1.61,
+        0.2905
+      ],
+      "sources": [
+        "ayan",
+        "ayan-rig"
+      ],
+      "tool": "actors.py",
+      "reduction": "reduce.py",
+      "bones": 52,
+      "animations": [
+        "dance",
+        "cast",
+        "happy",
+        "jump",
+        "point",
+        "throw",
+        "sit",
+        "walk",
+        "idle",
+        "run",
+        "wave",
+        "bow",
+        "talk",
+        "look",
+        "stretch",
+        "cheer",
+        "tend",
+        "scoop",
+        "splash",
+        "sprinkle",
+        "beat",
+        "circle"
+      ],
+      "presets": {
+        "dance": "human_000009",
+        "cast": "human_000016",
+        "happy": "human_000025",
+        "jump": "human_000030",
+        "point": "human_000041",
+        "throw": "human_000065",
+        "sit": "human_000085",
+        "walk": "human_000089",
+        "idle": "human_000093",
+        "run": "human_000200"
+      }
+    },
+    "MT_bamboo": {
+      "file": "game/assets/models/MT_bamboo.glb",
+      "sha256": "d98060579706497f7014cc3213eca944915963c9802e8c84c4e2071039b22040",
+      "triangles": 13000,
+      "dimensions_m": [
+        5.0892,
+        7.9,
+        3.8767
+      ],
+      "sources": [
+        "bamboo"
+      ],
+      "tool": "flora.py"
+    },
+    "MT_baobab": {
+      "file": "game/assets/models/MT_baobab.glb",
+      "sha256": "053ec3e1535f49b82a93d0d4fcedfcec05eebb0c7d47679786ac4e7823f2d635",
+      "triangles": 16700,
+      "dimensions_m": [
+        6.9644,
+        8.4,
+        6.7348
+      ],
+      "sources": [
+        "baobab"
+      ],
+      "tool": "flora.py"
+    },
+    "MT_barbecue": {
+      "file": "game/assets/models/MT_barbecue.glb",
+      "sha256": "3c9eb4021cb316943fa3fc7dcac7fce9e418244df4305c006c937413b206a63f",
+      "triangles": 72240,
+      "dimensions_m": [
+        2.94,
+        2.8398,
+        2.1003
+      ],
+      "sources": [
+        "barbecue"
+      ],
+      "tool": "workshop_trail.py"
+    },
+    "MT_barrel": {
+      "file": "game/assets/models/MT_barrel.glb",
+      "sha256": "7f54c90187ed2c6c819e50d4e49c3d1e50458b8ebfb400e9efbb477e57d561b1",
+      "triangles": 4900,
+      "dimensions_m": [
+        0.5688,
+        0.51,
+        0.5526
+      ],
+      "sources": [
+        "barrel"
+      ],
+      "tool": "flora.py"
+    },
+    "MT_coconut": {
+      "file": "game/assets/models/MT_coconut.glb",
+      "sha256": "29103c486a1fd7fb6f45a93eccec377991c383c7ed2ad53eda24bc1db75f547c",
+      "triangles": 12900,
+      "dimensions_m": [
+        5.4423,
+        7.6918,
+        5.1217
+      ],
+      "sources": [
+        "coconut"
+      ],
+      "tool": "flora.py"
+    },
+    "MT_cup": {
+      "file": "game/assets/models/MT_cup.glb",
+      "sha256": "5ce5cf0fe3fb11d3a2785bb85f231036f98eaa1839e6980fb8b8187d50c100f3",
+      "triangles": 3100,
+      "dimensions_m": [
+        0.296,
+        0.166,
+        0.296
+      ],
+      "sources": [
+        "cup"
+      ],
+      "tool": "flora.py"
+    },
+    "MT_echeveria": {
+      "file": "game/assets/models/MT_echeveria.glb",
+      "sha256": "a71eb53ce63bfaa792b686859ab6f5c7af16ad6723b60f794aa540f7b9b7456d",
+      "triangles": 4100,
+      "dimensions_m": [
+        0.5165,
+        0.26,
+        0.5341
+      ],
+      "sources": [
+        "echeveria"
+      ],
+      "tool": "flora.py"
+    },
+    "MT_elephant": {
+      "file": "game/assets/models/MT_elephant.glb",
+      "sha256": "02c51efc81ae0fd026b6b4230b76695ee668d00ac37e8a67f19b6fe37acc53e1",
+      "triangles": 27000,
+      "dimensions_m": [
+        1.651,
+        2.78,
+        3.6942
+      ],
+      "sources": [
+        "elephant",
+        "elephant-rig"
+      ],
+      "tool": "actors.py",
+      "reduction": "reduce.py",
+      "bones": 33,
+      "animations": [
+        "idle",
+        "walk",
+        "look",
+        "listen",
+        "amble"
+      ],
+      "presets": {
+        "idle": "heavyhooved_000003",
+        "walk": "heavyhooved_000013",
+        "look": "heavyhooved_000014",
+        "listen": "heavyhooved_000023",
+        "amble": "heavyhooved_000027"
+      }
+    },
+    "MT_grill": {
+      "file": "game/assets/models/MT_grill.glb",
+      "sha256": "ccb042b9724b26ec023a0b3e27f57076ba6fac2579dbc6e25d75f0bf39a3c95c",
+      "triangles": 1916,
+      "dimensions_m": [
+        1.084,
+        0.1528,
+        0.43
+      ],
+      "sources": [],
+      "tool": "workshop_trail.py"
+    },
+    "MT_ironwood": {
+      "file": "game/assets/models/MT_ironwood.glb",
+      "sha256": "acfe72f37d077bf12fc4e8b731d89dc9539e5f2c40db58bccae464a4c07fdf64",
+      "triangles": 12900,
+      "dimensions_m": [
+        8.7802,
+        10.5,
+        7.7144
+      ],
+      "sources": [
+        "ironwood"
+      ],
+      "tool": "flora.py"
+    },
+    "MT_jade": {
+      "file": "game/assets/models/MT_jade.glb",
+      "sha256": "6bfe8022db34bc3ed1f026621c9f61d1cbd934f896d6f752e97c307ef5905440",
+      "triangles": 5900,
+      "dimensions_m": [
+        0.548,
+        0.6302,
+        0.4899
+      ],
+      "sources": [],
+      "tool": "workshop_trail.py"
+    },
+    "MT_macaque": {
+      "file": "game/assets/models/MT_macaque.glb",
+      "sha256": "fe8d28493e8a8e0791ec384fd292a68be030f1fc02f92735f3b0ded3c9d2b820",
+      "triangles": 22000,
+      "dimensions_m": [
+        0.3852,
+        0.68,
+        0.8822
+      ],
+      "sources": [
+        "macaque",
+        "macaque-rig"
+      ],
+      "tool": "actors.py",
+      "reduction": "reduce.py",
+      "bones": 33,
+      "animations": [
+        "idle",
+        "walk",
+        "forage",
+        "trot",
+        "rest"
+      ],
+      "presets": {
+        "idle": "canine_000001",
+        "walk": "canine_000007",
+        "forage": "canine_000017",
+        "trot": "canine_000023",
+        "rest": "canine_000032"
+      }
+    },
+    "MT_muntjac": {
+      "file": "game/assets/models/MT_muntjac.glb",
+      "sha256": "979325c0dda100a14751e8a21f2c50a8dd2a9fdd4e2c32bcf7e5ee608891c7cb",
+      "triangles": 24000,
+      "dimensions_m": [
+        0.483,
+        0.94,
+        0.863
+      ],
+      "sources": [
+        "muntjac",
+        "muntjac-rig"
+      ],
+      "tool": "actors.py",
+      "reduction": "reduce.py",
+      "bones": 33,
+      "animations": [
+        "idle",
+        "gallop",
+        "listen",
+        "trot",
+        "walk",
+        "look"
+      ],
+      "presets": {
+        "idle": "leanhooved_000003",
+        "gallop": "leanhooved_000005",
+        "listen": "leanhooved_000007",
+        "trot": "leanhooved_000010",
+        "walk": "leanhooved_000013",
+        "look": "leanhooved_000014"
+      }
+    },
+    "MT_opuntia": {
+      "file": "game/assets/models/MT_opuntia.glb",
+      "sha256": "1034eeba8e7bbe2458e4c7cfccef600f9a76b83955ecaef547fba29ec6426426",
+      "triangles": 5800,
+      "dimensions_m": [
+        1.0486,
+        1.14,
+        0.5442
+      ],
+      "sources": [
+        "opuntia"
+      ],
+      "tool": "flora.py"
+    },
+    "MT_orchid": {
+      "file": "game/assets/models/MT_orchid.glb",
+      "sha256": "ce73a215959e7be342c4da116ea674bec94fcd8b02e3bd5a7fd2fd6318be9aa4",
+      "triangles": 7500,
+      "dimensions_m": [
+        0.6716,
+        0.62,
+        0.4943
+      ],
+      "sources": [
+        "orchid"
+      ],
+      "tool": "flora.py"
+    },
+    "MT_palm": {
+      "file": "game/assets/models/MT_palm.glb",
+      "sha256": "dc7e4c6495ca6ccc3db95e9cdb4e1fcea3426114b157f376701759340c6549c3",
+      "triangles": 9900,
+      "dimensions_m": [
+        3.9441,
+        4.35,
+        3.4436
+      ],
+      "sources": [
+        "palm"
+      ],
+      "tool": "flora.py"
+    },
+    "MT_parashorea": {
+      "file": "game/assets/models/MT_parashorea.glb",
+      "sha256": "206f411995f5e3623a23fdc83616e4bdd0e8c6a16f1f32e49abd6c81c8811aeb",
+      "triangles": 15500,
+      "dimensions_m": [
+        9.783,
+        18.6,
+        8.6285
+      ],
+      "sources": [
+        "parashorea"
+      ],
+      "tool": "flora.py"
+    },
+    "MT_plumeria": {
+      "file": "game/assets/models/MT_plumeria.glb",
+      "sha256": "d6e1bd6dc291d279f279ce1c9ad573d4347dfa7c60b0c5ecbd921e9e12ce5151",
+      "triangles": 14100,
+      "dimensions_m": [
+        4.3,
+        3.65,
+        1.5072
+      ],
+      "sources": [
+        "plumeria"
+      ],
+      "tool": "flora.py"
+    },
+    "MT_rubber": {
+      "file": "game/assets/models/MT_rubber.glb",
+      "sha256": "a011f02483bbd5dd72421854e544976fce26f640252d1b237e48d430997f9e71",
+      "triangles": 13699,
+      "dimensions_m": [
+        6.367,
+        8.6,
+        3.8685
+      ],
+      "sources": [
+        "rubber"
+      ],
+      "tool": "flora.py"
+    },
+    "MT_sedum": {
+      "file": "game/assets/models/MT_sedum.glb",
+      "sha256": "130c05898ed78ae8ec57b0a4229a234f6ca702dc7ec4184f7b408d5f9a1af898",
+      "triangles": 5199,
+      "dimensions_m": [
+        0.4168,
+        0.41,
+        0.2582
+      ],
+      "sources": [
+        "sedum"
+      ],
+      "tool": "flora.py"
+    },
+    "MT_skewer": {
+      "file": "game/assets/models/MT_skewer.glb",
+      "sha256": "e37e1881c769287dd550901b6219d73f1cc5296026bda58f1bef9b91286ef5b4",
+      "triangles": 726,
+      "dimensions_m": [
+        0.0931,
+        0.0931,
+        0.516
+      ],
+      "sources": [],
+      "tool": "workshop_trail.py"
+    },
+    "MT_tea": {
+      "file": "game/assets/models/MT_tea.glb",
+      "sha256": "cb8f4a7c13fee6fa082ad1c7252794547ca7a9ce5305fe2a568498648865adc5",
+      "triangles": 8500,
+      "dimensions_m": [
+        3.2673,
+        2.2523,
+        3.02
+      ],
+      "sources": [
+        "tea"
+      ],
+      "tool": "flora.py"
+    },
+    "MT_temple": {
+      "file": "game/assets/models/MT_temple.glb",
+      "sha256": "259313c1efde28b737d2587c52031d3734d7c6a7ac70e096c671de10acc47df3",
+      "triangles": 120448,
+      "dimensions_m": [
+        10.203,
+        9.74,
+        10.3005
+      ],
+      "sources": [
+        "temple"
+      ],
+      "tool": "workshop_trail.py"
+    },
+    "MT_zebra": {
+      "file": "game/assets/models/MT_zebra.glb",
+      "sha256": "11ad3d828f1823e9ffd095dea8942a39c907707b7cb3d503ae342b5015093442",
+      "triangles": 4992,
+      "dimensions_m": [
+        0.3521,
+        0.3371,
+        0.3287
+      ],
+      "sources": [],
+      "tool": "workshop_trail.py"
+    }
+  }
+}

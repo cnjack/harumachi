@@ -50,7 +50,9 @@ func _ready() -> void:
 	main.ui.instant = true
 	main.ui.auto_work_priority = true # this suite follows its declared work route; the topic-choice suite overrides it
 	await frames(10)
-	if OS.get_cmdline_user_args().has("--only=village"):
+	if OS.get_cmdline_user_args().has("--only=mountain"):
+		await load("res://scripts/tests/mountain_checks.gd").new(self).run()
+	elif OS.get_cmdline_user_args().has("--only=village"):
 		await load("res://scripts/tests/festival_album_checks.gd").new(self).run()
 	elif OS.get_cmdline_user_args().has("--only=rongwan"):
 		await load("res://scripts/tests/rongwan_checks.gd").new(self).run()
@@ -319,6 +321,7 @@ func _ready() -> void:
 		await load("res://scripts/tests/scene_polish_checks.gd").new(self).run()
 		await load("res://scripts/tests/save_slot_checks.gd").new(self).run()
 		await load("res://scripts/tests/foliage_library_checks.gd").new(self).run()
+		await load("res://scripts/tests/mountain_checks.gd").new(self).run()
 		await load("res://scripts/tests/festival_album_checks.gd").new(self).run()
 		await load("res://scripts/tests/rongwan_checks.gd").new(self).run()
 		await load("res://scripts/tests/hero_tree_checks.gd").new(self).run()
@@ -404,9 +407,19 @@ func _ready() -> void:
 		var f := FileAccess.open(out, FileAccess.WRITE)
 		f.store_string(JSON.stringify({"engine": Engine.get_version_info().string, "checks": results.size(), "failed": fails, "results": results}, "  "))
 		f.close()
+	# EnvironmentLife owns the outdoor loops outside the autoload pool.
+	# Release the scene before shutdown, then let the mixer retire playbacks.
+	# With --fixed-fps three physics ticks can fall inside a single frame.
 	Audio.game_on = false
 	Audio.silence()
-	await frames(3)
+	main.queue_free()
+	await get_tree().process_frame
+	# The audio driver uses wall time even during an accelerated simulation.
+	# Pump idle frames and give it a chance to mix between them.
+	var stop_time := Time.get_ticks_msec() + 180
+	while Time.get_ticks_msec() < stop_time:
+		OS.delay_msec(10)
+		await get_tree().process_frame
 	get_tree().quit(1 if fails > 0 else 0)
 
 

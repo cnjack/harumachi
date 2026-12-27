@@ -1,0 +1,16 @@
+{
+  "id": "MT_ironwood",
+  "src": "raw/rongwan_mountain/exports/MT_ironwood.glb",
+  "provider": "Hyper3D Rodin + Rongwan Blender workshop",
+  "tris": 12900,
+  "sha256": "acfe72f37d077bf12fc4e8b731d89dc9539e5f2c40db58bccae464a4c07fdf64",
+  "bytes": 1308760,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    8.7802,
+    10.5,
+    7.7144
+  ]
+}

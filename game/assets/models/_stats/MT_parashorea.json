@@ -1,0 +1,16 @@
+{
+  "id": "MT_parashorea",
+  "src": "raw/rongwan_mountain/exports/MT_parashorea.glb",
+  "provider": "Hyper3D Rodin + Rongwan Blender workshop",
+  "tris": 15500,
+  "sha256": "206f411995f5e3623a23fdc83616e4bdd0e8c6a16f1f32e49abd6c81c8811aeb",
+  "bytes": 1181456,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    9.783,
+    18.6,
+    8.6285
+  ]
+}

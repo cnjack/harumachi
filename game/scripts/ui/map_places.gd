@@ -2,6 +2,7 @@ class_name MapPlaces
 extends RefCounted
 ## Symbolic landmarks; positions are the same metres as the world interactions.
 const TOWN := [
+	{"id":"mountain_exit","name":"云岭山口","icon":"tree","at":Vector2(19.7,84),"info":"穿过寨南民居上山，沿途有烧烤摊、橡胶林和竹竿舞"},
 	{"id":"residential","name":"寨南民居","icon":"home","at":Vector2(19.7,57),"info":"岩伯家须先接受邀请；其他未具名民居没有来访约定，门前有明确门牌"},
 	{"id":"bus","name":"榕湾公交站","icon":"exit","at":Vector2(-43,-6.2),"info":"榕湾的乡间公交"},
 	{"id":"home","name":"奶奶的家","icon":"home","at":Vector2(21.8,5.9),"info":"厨房、休息与小院"},
@@ -14,9 +15,17 @@ const TOWN := [
 	{"id":"courtyard","name":"榕树庭院","icon":"tree","at":Vector2(-3.0,1.0),"info":"街坊休息与周末集市"},
 	{"id":"farm_exit","name":"河边农园","icon":"exit","at":Vector2(44.3,-11),"info":"东侧小路，通向榕湾河与镜波湖"},
 ]
+static func region_for(main: Node) -> String:
+	if main.world.region=="town" and not main.in_room and CloudTrail.on_hill(main.player.global_position):
+		return "mountain"
+	return str(main.world.region)
+
+
 static func places(region: String) -> Array[Dictionary]:
 	var out: Array[Dictionary]=[]
-	if region=="town":
+	if region=="mountain":
+		for stop: Dictionary in CloudTrail.STOPS:out.append(stop.duplicate())
+	elif region=="town":
 		for place: Dictionary in TOWN:out.append(place.duplicate())
 		for id: String in ["home_haru","home_mio","home_tanaka","library"]:
 			var spec: Dictionary=ResidentPlaces.SPECS[id]
@@ -35,6 +44,7 @@ static func places(region: String) -> Array[Dictionary]:
 
 static func world_position(place: Dictionary) -> Vector3:
 	var at: Vector2=place.at
+	if place.region=="mountain":return CloudTrail.at(at.x,at.y)
 	return Vector3(at.x,0,at.y)+(FarmBuilder.ORIGIN if place.region=="farm" else Vector3.ZERO)
 
 static func navigation_target(main: Node) -> Dictionary:
@@ -50,10 +60,13 @@ static func navigation_target(main: Node) -> Dictionary:
 
 static func next_target(main: Node) -> Dictionary:
 	var target: Dictionary=navigation_target(main)
-	var region: String=str(main.world.region)
+	var region:=region_for(main)
 	if not target.is_empty() and target.region!=region:
+		var exit_id: String="town_exit" if region=="farm" else "farm_exit"
+		if region=="mountain":exit_id="trail_back"
+		elif region=="town" and target.region=="mountain":exit_id="mountain_exit"
 		for place: Dictionary in places(region):
-			if place.id==("town_exit" if region=="farm" else "farm_exit"):
+			if place.id==exit_id:
 				place["info"]="先去这里，再前往"+str(target.name)
 				return place
 	return target

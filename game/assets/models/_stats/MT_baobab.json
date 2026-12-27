@@ -1,0 +1,16 @@
+{
+  "id": "MT_baobab",
+  "src": "raw/rongwan_mountain/exports/MT_baobab.glb",
+  "provider": "Hyper3D Rodin + Rongwan Blender workshop",
+  "tris": 16700,
+  "sha256": "053ec3e1535f49b82a93d0d4fcedfcec05eebb0c7d47679786ac4e7823f2d635",
+  "bytes": 1099664,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    6.9644,
+    8.4,
+    6.7348
+  ]
+}

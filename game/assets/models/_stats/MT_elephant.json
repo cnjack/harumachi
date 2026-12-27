@@ -1,0 +1,18 @@
+{
+  "id": "MT_elephant",
+  "src": "raw/rongwan_mountain/exports/MT_elephant.glb",
+  "provider": "Hyper3D Rodin + Rongwan Blender workshop",
+  "tris": 27000,
+  "sha256": "02c51efc81ae0fd026b6b4230b76695ee668d00ac37e8a67f19b6fe37acc53e1",
+  "bytes": 4617200,
+  "preserve_rigged_character": true,
+  "character_pipeline": "rongwan_mountain",
+  "bones": 33,
+  "animations": [
+    "idle",
+    "walk",
+    "look",
+    "listen",
+    "amble"
+  ]
+}

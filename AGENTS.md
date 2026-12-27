@@ -4,13 +4,13 @@
 
 ## 这是什么
 
-《榕下等你》是中文单机乡村生活游戏，使用 Godot 4.8-dev7 开发快照，macOS 桌面键鼠操作。林川从昆明回到云南德宏虚构的榕湾寨，和邻居一起把停办十五年的榕下夜市办回来。取材和代号见[榕湾寨](docs/game-design/YUNNAN.md)，最新角色、建筑与节日见[竹街与节日](docs/game-design/RONGWAN_VILLAGE.md)。原存档目录仍为「晴町日常」。仓库名、包路径、旧版网页和独立桌面伴侣沿用原名。
+《榕下等你》是中文单机乡村生活游戏，使用 Godot 4.8-dev7 开发快照，macOS 桌面键鼠操作。林川从昆明回到云南德宏虚构的榕湾寨，和邻居一起把停办十五年的榕下夜市办回来。取材和代号见[榕湾寨](docs/game-design/YUNNAN.md)，南巷登山路线见[云岭山路](docs/game-design/CLOUD_TRAIL.md)，角色、建筑与节日见[竹街与节日](docs/game-design/RONGWAN_VILLAGE.md)。原存档目录仍为「晴町日常」。仓库名、包路径、旧版网页和独立桌面伴侣沿用原名。
 
 - 游戏工程：`game/`
 - 设计文档：`docs/game-design/`，入口 [README.md](docs/game-design/README.md)，当前事实集中在 [CURRENT_STATUS.md](docs/game-design/CURRENT_STATUS.md)
 - 素材源文件和工具：`art/`
 - 录像、截图、测试结果：`evidence/`
-- 桌面包 `builds/HareMachi.zip` 使用 Godot 4.8-dev7，榕湾寨交付见 `evidence/rongwan_village_20261227/delivery.json`。
+- 桌面包 `builds/HareMachi.zip` 使用 Godot 4.8-dev7，云岭山路交付见 `evidence/rongwan_mountain_20261227/delivery.json`。
 - 官方网站与网页试玩：`site/`，说明在 `site/README.md`
 
 ## builds 只保留最新交付（2026-10-05）
@@ -45,7 +45,9 @@ PY=/Users/jack/.copilot/session-state/ca10e179-b441-4d77-b938-250cea2ee4c6/files
 BLENDER=/Applications/Blender.app/Contents/MacOS/Blender
 
 $GODOT --headless --path game --import                               # 加了素材或 class_name 之后必须先跑
-$GODOT --headless --path game res://scenes/tests.tscn -- --out=/tmp/t.json   # 全部测试（当前2979项，单独运行，套timeout）
+$GODOT --headless --path game res://scenes/tests.tscn -- --out=/tmp/t.json   # 全部测试（当前3039项，单独运行，套timeout）
+python3 tools/check_mountain.py   # 25 个模型、绑定、材质与导出来源
+HARUMACHI_SAVE_DIR="$(mktemp -d)" timeout 1200 "$GODOT" --headless --audio-driver Dummy --path game res://scenes/tests.tscn -- --only=mountain --climb  # 实走山路并检查活动
 python3 tools/check_village.py   # 20处地块、七副独立骨架、70段预置、来源与成品摘要
 $GODOT --headless --audio-driver Dummy --path game res://scenes/tests.tscn -- --only=village # 56项，实按键、两场节日、存档、街屋和织饰
 $GODOT --headless --path game res://scenes/tests.tscn -- --only=rongwan # 38项，覆盖回信、榕树、布置视野、住宅、衣装和舞步

@@ -1,0 +1,16 @@
+{
+  "id": "MT_rubber",
+  "src": "raw/rongwan_mountain/exports/MT_rubber.glb",
+  "provider": "Hyper3D Rodin + Rongwan Blender workshop",
+  "tris": 13699,
+  "sha256": "a011f02483bbd5dd72421854e544976fce26f640252d1b237e48d430997f9e71",
+  "bytes": 1126404,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    6.367,
+    8.6,
+    3.8685
+  ]
+}
