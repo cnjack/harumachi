@@ -1,0 +1,16 @@
+{
+  "id": "CC_skewer",
+  "src": "raw/cloud_craft/exports/CC_skewer.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 17199,
+  "sha256": "75b0aaa5cbff63424b3643fa707eb5bfc6ba55beed861081d0a61527293055fd",
+  "bytes": 1551100,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    0.076,
+    0.073,
+    0.51
+  ]
+}

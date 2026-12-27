@@ -56,7 +56,7 @@ func move_to(p: Vector3) -> void:
 
 
 func visit(id: String,x: float,z: float) -> TrailVisit:
-	await move_to(CloudTrail.at(x,z))
+	await move_to(CloudTrail.at(x,z,1.314 if id=="hall" else 0.))
 	var marker: Interactable=t.point("trail_"+id)
 	main.player.face_towards(marker.global_position)
 	main.player._update_target()
@@ -89,7 +89,7 @@ func track() -> void:
 			"tea","orchid","barrel","opuntia","sedum","echeveria","jade","zebra"]:
 		if hill.forest.counts.get(kind,0)<1:missing.append(kind)
 	check("sixteen distinct planted meshes across four terraces",missing.is_empty(),hill.forest.counts)
-	check("three collector assemblies and an eight-skewer charcoal tray",hill.taps.size()==3 and hill.skewers.size()==8 and hill.counts.cup>=6)
+	check("three collector assemblies and an eight-skewer charcoal tray",hill.taps.size()==3 and hill.skewers.size()==8 and hill.counts.crock==8 and hill.taps.all(func(tap: Dictionary):return tap.cup!=null and tap.cup.get_meta("model_id")=="CC_crock"))
 	for i in hill.wildlife.size():
 		var animal: Dictionary=hill.wildlife[i]
 		var sk:=animal.body.find_child("Skeleton3D",true,false) as Skeleton3D
@@ -202,15 +202,16 @@ func walk() -> void:
 func climb_steps() -> void:
 	main.rig.yaw=180.
 	input(KEY_W,true)
-	for i in 200:
+	for i in 440:
 		await t.frames(1)
-		if main.player.global_position.z>193.96:break
+		if main.player.global_position.z>198.13:break
 	input(KEY_W,false)
 	await t.frames(6)
 	check("five stone risers lead to a supported landing",main.player.global_position.y>27.79 and main.player.global_position.z>193.91,main.player.global_position)
+	check("walk through the open portal and reach the altar",main.player.global_position.z>198.1 and absf(main.player.global_position.y-27.864)<.05,main.player.global_position)
 	main.rig.yaw=0.
 	input(KEY_W,true)
-	for i in 200:
+	for i in 420:
 		await t.frames(1)
 		if main.player.global_position.z<189.54:break
 	input(KEY_W,false)
@@ -354,15 +355,21 @@ func visit_top() -> void:
 		await leave("dance")
 	page=await visit("temple",15.,191.24)
 	if page:
-		for i in 3:
+		for i in 6:
 			await frame("13-temple-%d"%i)
 			await key(KEY_RIGHT)
 		await leave("mountaintop")
+	page=await visit("hall",15.,197.92)
+	if page:
+		check("the interior interaction opens at the statue",page.page==2 and page.camera.global_position.z>195.)
+		await key(KEY_D)
+		check("an altar close-up remains in front of the censer",page.page==3 and page.camera.global_position.z>197.5 and page.camera.global_position.z<199.)
+		await leave("inner hall")
 	var written:=GameState.save_game()
 	GameState.new_game()
 	var loaded:=GameState.load_game()
 	var book:=TrailLedger.book()
-	check("all mountain records survive a fresh load",written and loaded and book.get("dance_best")==8 and book.get("fire_best")==4 and book.get("delivered")==2 and book.get("seen",{}).size()==16,book)
+	check("all mountain records survive a fresh load",written and loaded and book.get("dance_best")==8 and book.get("fire_best")==4 and book.get("delivered")==2 and book.get("seen",{}).size()==19,book)
 
 
 func run() -> void:
@@ -381,6 +388,7 @@ func run() -> void:
 	main.player.frozen=false
 	main.ui.show()
 	await t.frames(4)
+	preload("res://scripts/tests/cloud_craft_checks.gd").verify(t)
 	await track()
 	await foods()
 	await collect()

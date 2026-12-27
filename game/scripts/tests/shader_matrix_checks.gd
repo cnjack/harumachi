@@ -110,13 +110,43 @@ func run() -> void:
 			var round_trip: float=(mesh.global_basis*(Vector3(returned.x,returned.y,returned.z)-point)).length()
 			if maximum_error>.00001 or point_error>.0002 or round_trip>.0002 or absf(mapped.w-1.0)>.00001:
 				geometry_bad.append("%s matrix%.8f point%.8f roundtrip%.8f"%[label,maximum_error,point_error,round_trip])
-	var required: Array[String]=["notice_kind4","engraved_timber_space","chalk_face.gdshader","public_facade_finish.gdshader","original_surface_finish_apply","timber_measurement_space"]
+	var required: Array[String]=["notice_kind4","engraved_timber_space","public_facade_finish.gdshader","original_surface_finish_apply","timber_measurement_space"]
 	for role: String in required:
 		if int(categories.get(role,0))==0:geometry_bad.append("missing actual material family "+role)
 	check("every active part_transform mat4 stores a Projection including original SurfaceFinish",bindings>0 and type_bad.is_empty(),str({"bindings":bindings,"unique_materials":unique.size(),"bad":type_bad}))
 	check("all16matrix elements and point round trips match real model space with nonidentity coverage",bindings>0 and non_identity>0 and pure_timber>0 and geometry_bad.is_empty(),str({"categories":categories,"non_identity":non_identity,"intentional_identity_timber":pure_timber,"bad":geometry_bad}))
+	check_bakery_menu()
 	check_rotated_cafe_grain()
 	imported_fixture.free()
+
+func check_bakery_menu() -> void:
+	# The imported menu has its own painted face, with no legacy chalk overlay.
+	# Probe the price and item text against the real tilted board in mesh space.
+	var board: Node3D=main.world.get_node("A13_chalkboard")
+	var menu:=board.get_node_or_null("ClearCafeMenu") as Node3D
+	var meshes:=WorldBuilder.find_meshes(board)
+	var bad: Array=[]
+	var probes:=0
+	if menu and meshes.size()==1 and meshes[0].mesh is ArrayMesh:
+		var mesh: MeshInstance3D=meshes[0]
+		var faces:=mesh.mesh.get_faces()
+		var inv:=mesh.global_transform.affine_inverse()
+		if mesh.mesh.get_surface_count()<2 or faces.size()<90000:
+			bad.append("missing frame or menu face")
+		for glyph: Label3D in menu.find_children("*","Label3D",true,false):
+			var width:=glyph.font.get_string_size(glyph.text,HORIZONTAL_ALIGNMENT_LEFT,-1,glyph.font_size).x*glyph.pixel_size
+			var axis:=glyph.global_basis.z.normalized()
+			for fraction: float in [-.47,0.,.47]:
+				var point:=glyph.to_global(Vector3(fraction*width,0,0))
+				var a:=inv*(point+axis*.035)
+				var b:=inv*(point-axis*.016)
+				var gap:=INF
+				for i: int in range(0,faces.size(),3):
+					var hit: Variant=Geometry3D.segment_intersects_triangle(a,b,faces[i],faces[i+1],faces[i+2])
+					if hit is Vector3:gap=minf(gap,(point-mesh.to_global(hit)).dot(axis))
+				if gap<.0005 or gap>.016:bad.append([glyph.text,fraction,gap])
+				probes+=1
+	check("all seven menu labels clear the generated board and have solid wood behind them",probes==21 and bad.is_empty(),str([probes,bad]))
 
 func check_rotated_cafe_grain() -> void:
 	# These two original Cedar backs are .48m wide along meshX and yawed+/-90deg.

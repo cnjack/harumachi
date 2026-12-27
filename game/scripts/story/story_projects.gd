@@ -213,6 +213,27 @@ func _site() -> void:
 		return
 	await s.say("narrator", "", "这回的菜单记好了。等夜市还想做，拿这张纸签去找阿松。")
 
+func trial_path(start: Vector3, finish: Vector3, excluded: Array[RID]) -> Dictionary:
+	# On Friday the wish bamboos are hidden. They become solid on Saturday,
+	# between the neighbours' rehearsal and their first market appointment.
+	var reserved: Array = []
+	var wishes: Dictionary = GameState.festivals_db["tanabata"]
+	var market_day := GameState.next_market_day()
+	if market_day >= int(wishes.get("prep_day", wishes.day)) and market_day <= int(wishes.day):
+		# Random yaw can change on reload. Bound each box around its pivot,
+		# including the local offset. ProjectRoute adds the walker's radius.
+		var decor: Node3D = s.world.fest_nodes["tanabata"]
+		for node: Node in decor.find_children("*", "CollisionShape3D", true, false):
+			var collider := node as CollisionShape3D
+			var shape := collider.shape as BoxShape3D
+			if shape == null: continue
+			var pivot := (collider.get_parent() as Node3D).global_position
+			var offset := collider.global_position - pivot
+			var size := shape.size * collider.global_basis.get_scale().abs()
+			var radius := Vector2(offset.x, offset.z).length() + Vector2(size.x, size.z).length() * .5
+			reserved.append([Vector2(pivot.x, pivot.z), radius])
+	return ProjectRoute.query(s.world, start, finish, excluded, "", reserved)
+
 func _trial_route(apply_after: bool = true) -> void:
 	if not GameState.seating_ready():
 		await s.say("narrator", "", "先把桌和长椅摆下，再请人走走，看看路够不够宽。")
@@ -233,7 +254,7 @@ func _trial_route(apply_after: bool = true) -> void:
 	var excluded: Array[RID] = [s.player.get_rid()]
 	for npc: NPC in s.npcs.values(): excluded.append(npc.body.get_rid())
 	var finish := Vector3(2.0, 0, 13.0)
-	var result: Dictionary = ProjectRoute.query(s.world, actor.global_position, finish, excluded)
+	var result: Dictionary = trial_path(actor.global_position, finish, excluded)
 	if result.ok:
 		actor.set_talking(true)
 		if s.ui.instant: actor.place(finish, 180)

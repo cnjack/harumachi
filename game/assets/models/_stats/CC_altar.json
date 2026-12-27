@@ -1,0 +1,16 @@
+{
+  "id": "CC_altar",
+  "src": "raw/cloud_craft/exports/CC_altar.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 46000,
+  "sha256": "c2a105759c1d5f5ff66745d0b94f904b8259c307a4a3ef62d91f8be212d04878",
+  "bytes": 2209776,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    3.79,
+    1.04,
+    0.97
+  ]
+}

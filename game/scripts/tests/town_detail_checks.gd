@@ -35,9 +35,16 @@ func run() -> void:
 		check("hour hand follows game time",absf((clock.get("hour_hand") as Node3D).rotation.z-before_hour)>.10)
 		clock.call("set_minute",saved_time)
 	else:check("hour hand follows game time",false)
-	var decorated:=true
-	for wall: Node in world.find_children("BoundaryWall_*","MeshInstance3D",false,false):decorated=decorated and wall.get_node_or_null("TileCoping")!=null and wall.get_node_or_null("CopingTileEndRosettes")!=null
-	check("every boundary wall has roof tiles and end rosettes",decorated)
+	var decorated:=0
+	var piers:=0
+	for wall: Node3D in world.find_children("BoundaryWall_*","Node3D",false,false):
+		var run:=wall.get_node_or_null("TiledBays") as MultiMeshInstance3D
+		var posts:=wall.get_node_or_null("LotusPiers") as MultiMeshInstance3D
+		if run and run.multimesh.instance_count>0 and run.multimesh.mesh is ArrayMesh and run.multimesh.mesh.get_faces().size()>24000:
+			decorated+=1
+		if posts and posts.multimesh.mesh is ArrayMesh and posts.multimesh.mesh.get_faces().size()>16000:
+			piers+=posts.multimesh.instance_count
+	check("every boundary uses the carved tile module with shared masonry piers",decorated==Layout.WALLS.size() and piers>=decorated)
 	var painted:=true
 	for kind: String in ["grass","stone","sand"]:painted=painted and ResourceLoader.exists("res://assets/textures/town_detail/"+kind+".png")
 	check("grass stone and sand use authored anime textures",painted)

@@ -1,0 +1,16 @@
+{
+  "id": "CC_roof",
+  "src": "raw/cloud_craft/exports/CC_roof.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 105000,
+  "sha256": "061a2fd60a5c6a2020a197d94aae0e5fd3f142a72a371df2ff4520e3fe8d2bea",
+  "bytes": 11601348,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 2048,
+  "godot_size_m_xyz": [
+    11.65,
+    5.25,
+    10.72
+  ]
+}

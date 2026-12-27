@@ -62,6 +62,9 @@ static func apply(world: WorldBuilder) -> Dictionary:
                 material.set_shader_parameter("surface_kind",4)
                 material.set_shader_parameter("base_color",Color(.37,.55,.23))
                 material.set_shader_parameter("tile",2.6)
+                # Preserve the village painting when applying the selected grass colours.
+                material.set_shader_parameter("albedo_tex",preload("res://assets/textures/town_detail/grass.png"))
+                material.set_shader_parameter("painted_meadow",true)
                 if node.get_meta("plaza_lawn_transition",false):
                     material.set_shader_parameter("plaza_lawn",true)
                     material.set_shader_parameter("feather",original.get_shader_parameter("feather"))

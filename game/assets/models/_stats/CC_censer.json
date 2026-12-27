@@ -1,0 +1,16 @@
+{
+  "id": "CC_censer",
+  "src": "raw/cloud_craft/exports/CC_censer.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 44500,
+  "sha256": "da072b8853fa801acf23349d4b0cd99a2e60ec9bdae2aaa42f278385c63d4631",
+  "bytes": 4515368,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1536,
+  "godot_size_m_xyz": [
+    0.88,
+    0.694,
+    0.67
+  ]
+}

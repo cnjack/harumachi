@@ -3,8 +3,8 @@
   "src": "raw/rongwan_village/exports/RV_sora.glb",
   "provider": "Hyper3D Agentic / Rodin Humanoid + village animation",
   "tris": 87000,
-  "bytes": 9476668,
-  "sha256": "5887fec31e9f9a943ca40115bdc695dd48851be921b304391580608bcb2ba902",
+  "bytes": 9476660,
+  "sha256": "f91dacb5eff97b3ef9026fc48097b24c8912acdae95c81e0dd629945469674e5",
   "preserve_rigged_character": true,
   "bones": 52,
   "animations": [

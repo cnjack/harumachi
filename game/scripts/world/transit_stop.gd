@@ -176,26 +176,19 @@ static func _replace_small_signs(world: WorldBuilder) -> void:
 		ModularProps.directions(directions,["老街","住宅支巷","河边农园"])
 	var chalk:=world.get_node_or_null("A13_chalkboard") as Node3D
 	if chalk:
-		for mesh: MeshInstance3D in WorldBuilder.find_meshes(chalk):
-			var old: StandardMaterial3D=mesh.get_active_material(0) as StandardMaterial3D
-			var finish:=ShaderMaterial.new();finish.shader=load("res://shaders/chalk_face.gdshader")
-			finish.set_shader_parameter("albedo_tex",old.albedo_texture)
-			finish.set_shader_parameter("part_transform",Projection(chalk.global_transform.affine_inverse()*mesh.global_transform))
-			mesh.material_override=finish
 		var menu:=Node3D.new();menu.name="ClearCafeMenu";chalk.add_child(menu)
-		menu.position=Vector3(0,.568,.124);menu.rotation.x=-.215
+		menu.position=Vector3(0,.602,.143);menu.rotation.x=-.207
 		var heading:=ClearSignage.label("本日烘焙",Vector3(0,.23,.005),0,.078,Color(.97,.94,.83));menu.add_child(heading)
 		for row: int in 3:
 			var item_id: String=["melon_pan","cream_bun","donut"][row]
 			var item: Dictionary=GameState.item(item_id)
 			var title:=ClearSignage.label(str(item.name),Vector3(-.052,.09-row*.125,.005),0,.051,Color(.96,.94,.82))
 			menu.add_child(title)
-			menu.add_child(ClearSignage.label(str(int(item.get("price",0))),Vector3(.205,.09-row*.125,.005),0,.057,Color(.96,.94,.82)))
+			menu.add_child(ClearSignage.label(str(int(item.get("price",0))),Vector3(.181,.09-row*.125,.005),0,.057,Color(.96,.94,.82)))
 	var board:=world.get_node_or_null("P02") as Node3D
 	if board:
 		SurfaceFinish.notice_frame(board)
-		var notice:=ClearSignage.plate(board,"ClearNoticeHeader",Vector2(1.95,.24),Vector3(0,1.94,.24),0,Color(.35,.24,.16))
-		var header_board:=notice.get_node("Board") as MeshInstance3D
-		header_board.material_override=SurfaceFinish.timber(header_board.mesh.get_aabb(),Color(.35,.27,.18),0,true)
-		ClearSignage.pins(notice,Vector2(1.95,.24))
-		notice.add_child(ClearSignage.label("榕湾村  公告",Vector3(0,0,.025),0,.18,Color(.98,.95,.84)))
+		var notice:=world.spawn("CC_plaque",Vector3(0,1.94,.258),0,0,board)
+		notice.name="ClearNoticeHeader"
+		notice.scale=Vector3(1.34,.76,.74)
+		notice.add_child(ClearSignage.label("榕湾村  公告",Vector3(0,0,.006),0,.155,Color(.98,.95,.84)))

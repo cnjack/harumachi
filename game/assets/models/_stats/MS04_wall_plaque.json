@@ -1,18 +1,16 @@
 {
- "id": "MS04_wall_plaque",
- "src": "raw/modular_props_20261015/ready/MS04_wall_plaque.glb",
- "provider": "Hyper3D CLI Gen-2.5-High, reviewed unlettered modular prop, 2026-10-15",
- "preserve_parts": true,
- "origin_preserved": true,
- "tris": 6500,
- "tex": 2048,
- "bytes": 396724,
- "godot_size_m_xyz": [
-  1.2001,
-  0.2401,
-  0.0399
- ],
- "mesh_nodes": [
-  "MS04_wall_plaque_Hyper3D"
- ]
+  "id": "MS04_wall_plaque",
+  "src": "raw/cloud_craft/exports/MS04_wall_plaque.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 27000,
+  "sha256": "74234e9444945b8225d2cf58fec34a1668e9e17683692a95c1051eb5a9ce75b3",
+  "bytes": 3547740,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1536,
+  "godot_size_m_xyz": [
+    1.2,
+    0.24,
+    0.04
+  ]
 }

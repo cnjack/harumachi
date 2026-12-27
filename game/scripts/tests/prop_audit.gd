@@ -37,7 +37,7 @@ static func loose(id: String) -> bool:
 
 static func geometry_key(n: Node3D) -> String:
 	var key: String=str(n.get_meta("model_id"))
-	if n.has_meta("hyper3d_reuse"):
+	if n.has_meta("hyper3d_reuse") or n.has_meta("assembly_geometry"):
 		# Fitted variants share a provider ID but have different real ArrayMeshes.
 		# Material changes do not affect this key; actual geometry resources do.
 		for mesh: MeshInstance3D in WorldBuilder.find_meshes(n):
@@ -226,7 +226,9 @@ static func run(root: Node3D, walls: Array = []) -> Array:
 			var ov := overlap(a.low, b.low)
 			if ov > 0.004:
 				found.append({"kind": "overlap", "a": a.id, "b": b.id, "at": _xz(a.n), "amount": ov})
-	# building walls through props
+	# Building walls through props. A walkable building can also contain
+	# paving joints. Identify their top from the actual ground shape.
+	var space := root.get_world_3d().direct_space_state
 	for g: Dictionary in big:
 		var pts := wall_points(g.n)
 		for a: Dictionary in small:
@@ -235,8 +237,16 @@ static func run(root: Node3D, walls: Array = []) -> Array:
 			var inner := Geometry2D.offset_polygon(a.body, -TOUCH)
 			if inner.is_empty():
 				continue
+			var deck_top: float=-INF
+			if g.n.has_meta("walkable_surface"):
+				var centre:=_centroid(a.body)
+				var origin:=Vector3(centre.x,a.base,centre.y)
+				var deck:=space.intersect_ray(PhysicsRayQueryParameters3D.create(origin+Vector3.UP*.05,origin-Vector3.UP*.05,WorldBuilder.L_GROUND))
+				if not deck.is_empty() and deck.collider==g.n.get_node_or_null(g.n.get_meta("walkable_surface")):
+					deck_top=deck.position.y
 			var cnt := 0
 			for p in pts:
+				if p.y<=deck_top+.018:continue
 				if p.y < a.base - 0.05 or p.y > a.top:
 					continue
 				var q := Vector2(p.x, p.z)
@@ -258,7 +268,6 @@ static func run(root: Node3D, walls: Array = []) -> Array:
 				if not Geometry2D.intersect_polyline_with_polygon(seg, poly).is_empty():
 					found.append({"kind": "in_wall", "a": a.id, "b": "wall %s" % str(w), "at": _xz(a.n), "amount": 1})
 					break
-	var space := root.get_world_3d().direct_space_state
 	# built walls, counters and fences (procedural colliders that are not part of any model)
 	for a: Dictionary in small:
 		if loose(a.id):
@@ -298,6 +307,11 @@ static func run(root: Node3D, walls: Array = []) -> Array:
 		if a.id in ["P_bridge","P_fishing_pier"]:continue
 		var c := _centroid(a.low if a.low.size() >= 3 else a.body)
 		var q := PhysicsRayQueryParameters3D.create(Vector3(c.x, a.base + 1.5, c.y), Vector3(c.x, a.base - 1.5, c.y), WorldBuilder.L_GROUND)
+		# Verify the foundation against terrain underneath, excluding only
+		# its own deck, never other buildings, terrain or neighbouring props.
+		if a.n.has_meta("walkable_surface"):
+			var surface:=a.n.get_node_or_null(a.n.get_meta("walkable_surface")) as StaticBody3D
+			if surface and a.n.is_ancestor_of(surface):q.exclude=[surface.get_rid()]
 		var hit := space.intersect_ray(q)
 		if hit.is_empty():
 			continue

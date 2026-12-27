@@ -9,6 +9,7 @@ uniform sampler2D albedo_tex : source_color, filter_linear_mipmap_anisotropic, r
 uniform bool use_paint = false;
 uniform float tile = 2.6;
 uniform bool plaza_lawn = false;
+uniform bool painted_meadow = false;
 uniform float feather = 0.0;
 instance uniform vec2 plane_size = vec2(0.0);
 varying vec3 wp;
@@ -29,7 +30,7 @@ void fragment(){
     if(plaza_lawn && feather>0.0 && plane_size.x>0.0){
         vec2 edges=min(UV,1.0-UV)*plane_size;
         float distance_value=min(edges.x,edges.y);
-        float ragged=noise(p*2.3)*.65+noise(p*6.8+3.0)*.35;
+        float ragged=noise(p*1.6)*.43+noise(p*5.4+3.0)*.36+noise(p*15.5+7.)*.21;
         if(distance_value<feather*ragged){discard;}
     }
     float macro=floor(noise(p*.65)*3.)/3.;col*=.94+macro*.10;
@@ -47,6 +48,20 @@ void fragment(){
         col*=.91+stone.y*.16;col=mix(col,vec3(.31,.30,.27),seam*.43);
     } else {
         col*=.91+macro*.20;
+        if(painted_meadow){
+            vec2 diagonal=mat2(vec2(.8,.6),vec2(-.6,.8))*p;
+            float shade=noise(p*.16+7.);
+            float nest=noise(diagonal*.82+42.);
+            float roots=noise(p*3.2+12.);
+            float sand=noise(diagonal*11.);
+            vec3 leaf=mix(texture(albedo_tex,uv).rgb,texture(albedo_tex,diagonal/4.9).rgb,.18+.39*nest);
+            vec3 blades=leaf*mix(vec3(.43,.65,.51),vec3(1.07,1.02,.68),
+                smoothstep(.17,.79,.46*shade+.32*nest+.22*roots));
+            float dry=smoothstep(.66,.94,.32*roots+.47*nest+.21*sand);
+            col=mix(col,blades,plaza_lawn?.52:.67);
+            col=mix(col,vec3(.236,.183,.074),.44*dry);
+            col*=.9+.13*roots+.07*sand;
+        }
         if(plaza_lawn){
             float growth=noise(p*.75+19.0);
             col=mix(col,col*vec3(1.10,1.025,.80),smoothstep(.56,.83,growth)*.55);

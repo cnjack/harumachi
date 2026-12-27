@@ -14,11 +14,9 @@ static func build(world: WorldBuilder) -> void:
 		world.spawn("M12b_shrub",Vector3(shrub_x,0,z-4.1),index*61,0,null,.9)
 		world.spawn("M12d_flower_bush",Vector3(shrub_x,0,z+3.9),index*45,0,null,.85)
 		if index in [1,4]:world.spawn("A11_bicycle",Vector3(24.2 if east else 13.2,0,z+2),-90 if east else 90,0)
-		var garden:=ShaderMaterial.new();garden.shader=load("res://shaders/blockwall.gdshader");garden.set_shader_parameter("plaster",true)
 		for sign_z in [-5.8,5.8]:
-			var wall:=WorldBuilder.add_wall(Vector3(24.2 if east else -.2,0,z+sign_z),Vector3(38.4 if east else 14.3,0,z+sign_z),.5,garden.duplicate(),world)
+			var wall:=WorldBuilder.YARD.wall(world,Vector3(24.2 if east else -.2,0,z+sign_z),Vector3(38.4 if east else 14.3,0,z+sign_z),.5)
 			wall.name="GardenWall_%d_%d"%[index,int(sign_z*10)]
-			JapaneseArchitecture.courtyard_coping(wall,14.2 if east else 14.5,.5)
 		var mail: Node3D=world.spawn("Y04_postbox",Vector3(x,0,z-1.9),-90 if east else 90,2,null,.8)
 		if mail:
 			mail.name="NeighbourMailbox_%d"%index

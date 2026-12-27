@@ -1,0 +1,16 @@
+{
+  "id": "CC_jade",
+  "src": "raw/cloud_craft/exports/CC_jade.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 23500,
+  "sha256": "55a47a99f9ceb21b2ac067acfb0d758a16a4f1fd058335f0e6f1fa5d4d0bd96b",
+  "bytes": 1912764,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    0.548,
+    0.63,
+    0.49
+  ]
+}

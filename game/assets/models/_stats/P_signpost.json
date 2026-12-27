@@ -1,23 +1,16 @@
 {
- "id": "P_signpost",
- "src": "../library/signage/P_signpost.glb",
- "provider": "MS01 Hyper3D upright and locally modelled bevelled signs, 2026-12-13",
- "preserve_parts": true,
- "preserve_source_materials": false,
- "origin_preserved": true,
- "tris": 7160,
- "tex": 2048,
- "bytes": 753920,
- "godot_size_m_xyz": [
-  1.598,
-  2.2005,
-  0.5111
- ],
- "mesh_nodes": [
-  "Arrow_0",
-  "Arrow_1",
-  "Arrow_2",
-  "Fasteners",
-  "Post"
- ]
+  "id": "P_signpost",
+  "src": "raw/cloud_craft/exports/P_signpost.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 109799,
+  "sha256": "696ed4fac34e5590d3095175807de964f2b40fce2bc1931e46a3656b44d3179b",
+  "bytes": 2677052,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    1.676,
+    2.46,
+    0.5561
+  ]
 }

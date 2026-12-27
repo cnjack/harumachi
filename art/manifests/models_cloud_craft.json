@@ -1,0 +1,1274 @@
+{
+  "date": "2026-12-27",
+  "units": "metres, Y-up, front +Z",
+  "tool": "art/tools/cloud_craft/fit.py",
+  "sheets": {
+    "altar": {
+      "image": "art/references/cloud_craft/altar.png",
+      "sha256": "3bcb1bc1b285982e5dca2c6402da53fe73c6cdd336e26451104bfd08001b06e6",
+      "prompt": "art/manifests/prompts/cloud_craft/altar.txt",
+      "prompt_sha256": "0473f251a639b6d2cf36aba481c4a812d19b9944b349b6020698f0cafa7ae852"
+    },
+    "detail": {
+      "image": "art/references/cloud_craft/detail.png",
+      "sha256": "3dd9a4033681512393b4bae872afe855b9fa32e4fcd6677ddae3afbe96b96260",
+      "prompt": "art/manifests/prompts/cloud_craft/detail.txt",
+      "prompt_sha256": "0d759794bd16e0bc14010c96a19108fb31fe223ba73849ba580a78fe649621cc"
+    },
+    "lane": {
+      "image": "art/references/cloud_craft/lane.png",
+      "sha256": "3c3716726e71a02d16dc79eb55502db1b4acdf592e699585ad2ff99ea128977b",
+      "prompt": "art/manifests/prompts/cloud_craft/lane.txt",
+      "prompt_sha256": "17cd4865032baba91f2fe9710052fef42022d1071139f4242b0dc941b69cefae"
+    },
+    "market": {
+      "image": "art/references/cloud_craft/market.png",
+      "sha256": "a65cbd1bd8de4fbae3c4f9f69511f1d0327cfb59cfbb1f5ecad9a547cce78477",
+      "prompt": "art/manifests/prompts/cloud_craft/market.txt",
+      "prompt_sha256": "afee325bb40c5108392c320ec9dd5051b74b294b5da835b3d1de35224209d8ab"
+    },
+    "sanctuary": {
+      "image": "art/references/cloud_craft/sanctuary.png",
+      "sha256": "d1f9efacfa40f7eb4de4d7f2271ad3839ea01e85e358c59eff68a0943f6f453e",
+      "prompt": "art/manifests/prompts/cloud_craft/sanctuary.txt",
+      "prompt_sha256": "cb437bdd7937466b55df29abca54d4cc2aed2bc352c09fab92bc85271d40f092"
+    },
+    "shrine": {
+      "image": "art/references/cloud_craft/shrine.png",
+      "sha256": "53b81eb508678c86a7d9aeb71444a5ff210144db15b758dbee16b8244a15a141",
+      "prompt": "art/manifests/prompts/cloud_craft/shrine.txt",
+      "prompt_sha256": "318e80fe007dd3484722a192cc36c6375d43b9f846414b461ab6ca864d0b3443"
+    },
+    "waymarks": {
+      "image": "art/references/cloud_craft/waymarks.png",
+      "sha256": "9ca13b30b4aea9694dadea75b4a997e707d19ad542c23cc2001fcd18be607b52",
+      "prompt": "art/manifests/prompts/cloud_craft/waymarks.txt",
+      "prompt_sha256": "47f49697b8d629a35e9574816c2b4c3720601d102cdccb152bfdb77c051c8b78"
+    },
+    "wild": {
+      "image": "art/references/cloud_craft/wild.png",
+      "sha256": "1dc7ab35725a3872a30461cc2e07e0b44a3288be7b1a2ff784143cf0fbce6d0a",
+      "prompt": "art/manifests/prompts/cloud_craft/wild.txt",
+      "prompt_sha256": "03ae4aa13c689b9b027555ccd835cbf57e82ffff097371fd170a10880a6daca2"
+    }
+  },
+  "sources": {
+    "altar": {
+      "generation_id": "a3c31be6-8c23-4c23-a66e-8fa453a9e310",
+      "display_url": "https://hyper3d.ai/workspace/rodin/a3c31be6-8c23-4c23-a66e-8fa453a9e310",
+      "producer": "n-gons",
+      "method": "generate_agentic",
+      "status": "completed",
+      "sheet": "altar",
+      "params": {
+        "prompt": "A single large wide vermilion lacquered altar table with hefty square legs, thick broad flat empty top, golden relief carving of lotus and scrolling vines on a finely scalloped apron, delicate gold-painted bevels, visible grain, solid joinery. Width 3.6m height 1m. EMPTY surface. Faithfully match the reference carving, colors and proportions. Textured game-ready single object, finely detailed, readable natural edges, no visible text or additional ground or background.",
+        "export_type": "glb",
+        "tier": "standard"
+      },
+      "original": "art/models/raw/cloud_craft/altar/model.glb",
+      "bytes": 2626632,
+      "sha256": "b41c3202b187984371cbf1c70a6daa987c13d9db1841cd3d1cbb64d72681cefe",
+      "reference": "art/references/cloud_craft/parts/altar.png",
+      "reference_sha256": "bfd46ec5c6fc660c8f46da5832b3b0b4dbce0df77aa911fff948a6af1331f9c0"
+    },
+    "arrow": {
+      "generation_id": "837f2051-329a-49bf-9888-7ea9e94a48c9",
+      "display_url": "https://hyper3d.ai/workspace/rodin/837f2051-329a-49bf-9888-7ea9e94a48c9",
+      "producer": "n-gons",
+      "method": "generate_agentic",
+      "status": "completed",
+      "sheet": "waymarks",
+      "params": {
+        "prompt": "One unattached wooden arrow sign PLANK pointing RIGHT, long wide aspect 3.7:1. Broad smooth blank honey-colored teak face, hand gouged grain brushwork, inset double incised outlining and slim teal inlay, rounded worn arrow tip, bronze pin near the short end. No post, no supports. Front almost facing camera. Faithfully match the reference carving, colors and proportions. Textured game-ready single object, finely detailed, readable natural edges, no visible text or additional ground or background.",
+        "export_type": "glb",
+        "tier": "standard"
+      },
+      "original": "art/models/raw/cloud_craft/arrow/model.glb",
+      "bytes": 1369104,
+      "sha256": "616c6e6b5c373a799dff72b8b967898d14e693329ae300c07043ad6440d9f0cf",
+      "reference": "art/references/cloud_craft/parts/arrow.png",
+      "reference_sha256": "d25db52a5de839d6649cf19da409d03c60c136663a5b53851a03a06b34e31c2d"
+    },
+    "bench": {
+      "generation_id": "34d8487c-7ae0-4c37-977c-881286d0481a",
+      "display_url": "https://hyper3d.ai/workspace/rodin/34d8487c-7ae0-4c37-977c-881286d0481a",
+      "producer": "n-gons",
+      "method": "generate_agentic",
+      "status": "completed",
+      "sheet": "lane",
+      "params": {
+        "prompt": "A single low rustic Chinese village outdoor long teak dining bench 1.55m wide, 43cm tall, 40cm deep. Rich broad cinnamon planks with tonal wood grain, rounded weathered contours, two traditional splayed slab trestle legs, one carved stretcher, visible mortise tenons and pegs. No backrest, no table. Faithfully match the reference carving, colors and proportions. Textured game-ready single object, finely detailed, readable natural edges, no visible text or additional ground or background.",
+        "export_type": "glb",
+        "tier": "standard"
+      },
+      "original": "art/models/raw/cloud_craft/bench/model.glb",
+      "bytes": 1977724,
+      "sha256": "de06b08965e085ce403a7aa149715bed3112be90853ef1831bf7c68befff71d4",
+      "reference": "art/references/cloud_craft/parts/bench.png",
+      "reference_sha256": "53deae5061773b1706eef0ed5d7c0b91b12ae2397ca58277ed8b51337d71a775"
+    },
+    "buddha": {
+      "generation_id": "ec69248e-2e83-47bc-9844-49496c2012a7",
+      "display_url": "https://hyper3d.ai/workspace/rodin/ec69248e-2e83-47bc-9844-49496c2012a7",
+      "method": "generate",
+      "status": "completed",
+      "sheet": "altar",
+      "params": {
+        "prompt": "A beautiful serene dignified gilded bronze Sakyamuni Buddha statue seated in meditation on a low red and gold double lotus throne, Theravada Buddhist art of south-west Yunnan, closed eyes, softly modelled anatomical face, curled hair, flame finial, carved robe with refined folds over left shoulder, right hand lowering to touch earth, left hand relaxed in lap. No halo or background. Complete body, solid statue. Faithfully match the reference carving, colors and proportions. Textured game-ready single object, finely detailed, readable natural edges, no visible text or additional ground or background.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 110000
+      },
+      "original": "art/models/raw/cloud_craft/buddha/model.glb",
+      "bytes": 9885776,
+      "sha256": "d4d855eed154a779bec223e1e06d5eedee5225073c3a3bc68e736c098f88300c",
+      "reference": "art/references/cloud_craft/parts/buddha.png",
+      "reference_sha256": "989938ed62860428f01d3f1aa8fc7531763e0a203d3d4569e58ad2a84f1e6cc3"
+    },
+    "censer": {
+      "generation_id": "9aed8d4b-f343-4fe9-89a6-5e24660bf5e0",
+      "display_url": "https://hyper3d.ai/workspace/rodin/9aed8d4b-f343-4fe9-89a6-5e24660bf5e0",
+      "method": "generate",
+      "status": "completed",
+      "sheet": "altar",
+      "params": {
+        "prompt": "A monumental exquisite ceremonial dark bronze temple incense burner, squat wide circular bowl with visible open ash-filled mouth and a little cluster of unlit slender incense sticks, two raised curved handles, relief lotus bands, embossed small golden flowers, subtle verdigris and three thick ornamental feet. No lid, no smoke. Faithfully match the reference carving, colors and proportions. Textured game-ready single object, finely detailed, readable natural edges, no visible text or additional ground or background.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 56000
+      },
+      "original": "art/models/raw/cloud_craft/censer/model.glb",
+      "bytes": 6871668,
+      "sha256": "02804da3ca18c425ddd153d907ff6bde2f5f612c33890664c22e26d2938906f7",
+      "reference": "art/references/cloud_craft/parts/censer.png",
+      "reference_sha256": "ba5dabaaab5b112f2830ddc4bd223dbf112d11111f947627160db91c18e99cb6"
+    },
+    "chalk": {
+      "generation_id": "f7674106-e92e-436f-a9f5-c8ecadbbc3cd",
+      "display_url": "https://hyper3d.ai/workspace/rodin/f7674106-e92e-436f-a9f5-c8ecadbbc3cd",
+      "producer": "n-gons",
+      "method": "generate_agentic",
+      "status": "completed",
+      "sheet": "waymarks",
+      "params": {
+        "prompt": "One little standing folding A-frame sidewalk menu board made of stained thick hand-carved warm teak joined with pegs, beautifully moulded angled feet and copper hinges, large EMPTY dark matte petrol-green chalkboard inset for later words. Front legible almost face-on. Faithfully match the reference carving, colors and proportions. Textured game-ready single object, finely detailed, readable natural edges, no visible text or additional ground or background.",
+        "export_type": "glb",
+        "tier": "standard"
+      },
+      "original": "art/models/raw/cloud_craft/chalk/model.glb",
+      "bytes": 2445740,
+      "sha256": "7d2139726377d71caa40e1c1ad8d224775c15202055b13070e94d88498f8cb34",
+      "reference": "art/references/cloud_craft/parts/chalk.png",
+      "reference_sha256": "64a089a51c5ed5611acd9cc450d113269fd24a0f9f5e2f3e9a0bed9395f1d9ec"
+    },
+    "fence": {
+      "generation_id": "1f9f0825-8061-4551-8dbf-84c75cfec95a",
+      "display_url": "https://hyper3d.ai/workspace/rodin/1f9f0825-8061-4551-8dbf-84c75cfec95a",
+      "producer": "n-gons",
+      "method": "generate_agentic",
+      "status": "completed",
+      "sheet": "lane",
+      "params": {
+        "prompt": "One straight waist high horizontal rustic bamboo rail fence PANEL 2.5m wide, two thick upright round timber posts with chamfered tops, two horizontal honey yellow hand-cut bamboo poles with visible bamboo nodes and fiber ties and overlapping detailed thick dark woven rattan lashings. Airy center, no planks, no ground. Ends flat cut to fit to next panel. Faithfully match the reference carving, colors and proportions. Textured game-ready single object, finely detailed, readable natural edges, no visible text or additional ground or background.",
+        "export_type": "glb",
+        "tier": "standard"
+      },
+      "original": "art/models/raw/cloud_craft/fence/model.glb",
+      "bytes": 1269656,
+      "sha256": "78b6ea4ff4433cc7b89c8dc0c40eae1c0216520789da243a6496a4c8976a787f",
+      "reference": "art/references/cloud_craft/parts/fence.png",
+      "reference_sha256": "8d1c30314de604a680ba2032fcadc723f7651d6cca169076cb0d3ba9738ef1c7"
+    },
+    "fern": {
+      "generation_id": "95fd4b57-29b7-469b-b099-e27eb725ae82",
+      "display_url": "https://hyper3d.ai/workspace/rodin/95fd4b57-29b7-469b-b099-e27eb725ae82",
+      "method": "generate",
+      "status": "completed",
+      "sheet": "wild",
+      "params": {
+        "prompt": "A soft spreading single tuft of native subtropical wild ferns with lanceolate scalloped fronds and young curled tips, graduated jade green to yellow green tips, open irregular footprint, stems converge at root. No pot or base. Faithfully match the reference carving, colors and proportions. Textured game-ready single object, finely detailed, readable natural edges, no visible text or additional ground or background.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 22000
+      },
+      "original": "art/models/raw/cloud_craft/fern/model.glb",
+      "bytes": 5631576,
+      "sha256": "da2e8b236facf814f4a50146fac0bf50ef8a8a507d58b9cef04438e6ea86c9a9",
+      "reference": "art/references/cloud_craft/parts/fern.png",
+      "reference_sha256": "84b7495e839ccff6c942581babb8eccdfbc30da68cb585a8b4d2052929db8dc3"
+    },
+    "floor": {
+      "generation_id": "5f2d7ec8-c69e-4563-8f4a-28882521311d",
+      "display_url": "https://hyper3d.ai/workspace/rodin/5f2d7ec8-c69e-4563-8f4a-28882521311d",
+      "producer": "n-gons",
+      "method": "generate_agentic",
+      "status": "completed",
+      "sheet": "sanctuary",
+      "params": {
+        "prompt": "One low rectangular stone terrace slab, WIDE, single level flat square floor slab of worn pale honey limestone paving blocks with neatly coursed offset seams, broad perfectly flat walkable stone top, low layered shallow moulded broad sandstone plinth on perimeter. 9m by 9m by 0.55m. No posts, no steps, no railings, no other items. View from 35 degrees above. Faithfully match the reference carving, colors and proportions. Textured game-ready single object, finely detailed, readable natural edges, no visible text or additional ground or background.",
+        "export_type": "glb",
+        "tier": "standard"
+      },
+      "original": "art/models/raw/cloud_craft/floor/model.glb",
+      "bytes": 5124724,
+      "sha256": "87ab21d1d2631f0370467229af19635a706321fa2bf3dba01e407eed69b3f581",
+      "reference": "art/references/cloud_craft/parts/floor.png",
+      "reference_sha256": "8e79fef6515cd0d37e31c54bb3a293a13aa381ae7501c80e57ec41199ea05a88"
+    },
+    "flowers": {
+      "generation_id": "5273cb33-3d52-4643-b520-f5ebbe5cdfe1",
+      "display_url": "https://hyper3d.ai/workspace/rodin/5273cb33-3d52-4643-b520-f5ebbe5cdfe1",
+      "method": "generate",
+      "status": "completed",
+      "sheet": "altar",
+      "params": {
+        "prompt": "One splendid finished temple offering arrangement of fresh lotus buds, cream frangipani flowers and glossy folded tropical dark green leaf spires in a burnished ornate little golden pedestal bowl with embossed lotus petals. Faithfully match the reference carving, colors and proportions. Textured game-ready single object, finely detailed, readable natural edges, no visible text or additional ground or background.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 45000
+      },
+      "original": "art/models/raw/cloud_craft/flowers/model.glb",
+      "bytes": 6017120,
+      "sha256": "f23c558f5253df276e5edd9d1330b14f13a24e367f65980eeadb54ca9be9b944",
+      "reference": "art/references/cloud_craft/parts/flowers.png",
+      "reference_sha256": "9581ef8a210291bc4067e645b2501377c11b1c2fcbd2c40374bd94b37eaf50b5"
+    },
+    "grass": {
+      "generation_id": "4b231a12-452b-4efd-a05f-a5b94b75cff7",
+      "display_url": "https://hyper3d.ai/workspace/rodin/4b231a12-452b-4efd-a05f-a5b94b75cff7",
+      "method": "generate",
+      "status": "completed",
+      "sheet": "wild",
+      "params": {
+        "prompt": "A small natural dense clump of wild fine meadow grasses, fine outward arcing tapered blades of mixed heights with many overlapping leaves, ochre seeds on three wiry stems, deep cool green roots with fresh pale sunlit lime tips. No trunk no dirt or base. Faithfully match the reference carving, colors and proportions. Textured game-ready single object, finely detailed, readable natural edges, no visible text or additional ground or background.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 13000
+      },
+      "original": "art/models/raw/cloud_craft/grass/model.glb",
+      "bytes": 1647792,
+      "sha256": "351a2d97db192e3cffbe998c4d927dc9f994b76f8bb80f80edff1c14d58f2ca6",
+      "reference": "art/references/cloud_craft/parts/grass.png",
+      "reference_sha256": "009e4d3ff5097a8e74eb1793cb4ac20ba076e9ab823da0231bbf82e554e21d20"
+    },
+    "herbs": {
+      "generation_id": "d4596802-581c-44eb-b1b6-220046d73cd0",
+      "display_url": "https://hyper3d.ai/workspace/rodin/d4596802-581c-44eb-b1b6-220046d73cd0",
+      "method": "generate",
+      "status": "completed",
+      "sheet": "wild",
+      "params": {
+        "prompt": "Small low dense spreading connected clump of roadside wild weeds with rounded leaves and tiny off-white daisy-like wildflowers with golden centers interspersed, creeping sprays of varied heights and hues. No base ground or pot. Faithfully match the reference carving, colors and proportions. Textured game-ready single object, finely detailed, readable natural edges, no visible text or additional ground or background.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 18000
+      },
+      "original": "art/models/raw/cloud_craft/herbs/model.glb",
+      "bytes": 1950684,
+      "sha256": "417e96a30c326bd92f704b27aa745b7367ba6b3f89f29fbe62e5a8d9d1e6da01",
+      "reference": "art/references/cloud_craft/parts/herbs.png",
+      "reference_sha256": "b86a54208ad438581388a517c56cb0e338859c80a058fdbc588c4f1ea8a4599b"
+    },
+    "lamp": {
+      "generation_id": "f3335f01-7438-495c-995a-a6c96b8651e3",
+      "display_url": "https://hyper3d.ai/workspace/rodin/f3335f01-7438-495c-995a-a6c96b8651e3",
+      "method": "generate",
+      "status": "completed",
+      "sheet": "sanctuary",
+      "params": {
+        "prompt": "One single beautiful ornate hanging Dai temple lantern, long vermilion hexagonal silk lantern, intricate golden brass ribs and decorative curled corners, small hanging loop, short golden tassels, red luminous fabric behind a gilded lotus pattern. No stand. Faithfully match the reference carving, colors and proportions. Textured game-ready single object, finely detailed, readable natural edges, no visible text or additional ground or background.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 43000
+      },
+      "original": "art/models/raw/cloud_craft/lamp/model.glb",
+      "bytes": 6628104,
+      "sha256": "ec2a33cd325452d25b960d02df1c4edaf7e27cbfde961cdc83fe433086030f03",
+      "reference": "art/references/cloud_craft/parts/lamp.png",
+      "reference_sha256": "5b878f71a76aa25278883e9faec1100bf502f69a25fd3cf43d754fd4a9d3224f"
+    },
+    "mat": {
+      "generation_id": "b8a93bd0-b720-4025-a76e-591dd8f0a565",
+      "display_url": "https://hyper3d.ai/workspace/rodin/b8a93bd0-b720-4025-a76e-591dd8f0a565",
+      "producer": "high-poly",
+      "method": "generate_agentic",
+      "status": "completed",
+      "sheet": "sanctuary",
+      "params": {
+        "prompt": "One wide rectangular woven rush prayer kneeling mat, rounded corners, cream straw woven herringbone surface, piping and ornate crimson ochre woven diamond-pattern borders. Seen from above about 55 degrees, flat mat with 4cm thickness. Faithfully match the reference carving, colors and proportions. Textured game-ready single object, finely detailed, readable natural edges, no visible text or additional ground or background.",
+        "export_type": "glb",
+        "tier": "standard"
+      },
+      "original": "art/models/raw/cloud_craft/mat/model.glb",
+      "bytes": 35808524,
+      "sha256": "9fbbda026aed4e2328982694ef62cf49c1808e0e8a2464c7550cc2ecfb14bfb6",
+      "reference": "art/references/cloud_craft/parts/mat.png",
+      "reference_sha256": "805bb1f10e091a030231819079278f18ad3d8848d0ac5d560fd34fc676b2e506"
+    },
+    "offering": {
+      "generation_id": "4a5c0c20-97ad-4c8a-9655-f8b73b806e6d",
+      "display_url": "https://hyper3d.ai/workspace/rodin/4a5c0c20-97ad-4c8a-9655-f8b73b806e6d",
+      "method": "generate",
+      "status": "completed",
+      "sheet": "detail",
+      "params": {
+        "prompt": "A shallow hand-hammered golden ceremonial fruit offering tray on a low ornate pedestal with a gorgeous arrangement of golden ripe small bananas, pink dragon fruit and green citrus leaves. One self contained still life prop, no table. Faithfully match the reference carving, colors and proportions. Textured game-ready single object, finely detailed, readable natural edges, no visible text or additional ground or background.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 41000
+      },
+      "original": "art/models/raw/cloud_craft/offering/model.glb",
+      "bytes": 5744632,
+      "sha256": "23ce7703dd71a422f89498f1b10829fc98a69dfd3236343af0db5ca6a1796d84",
+      "reference": "art/references/cloud_craft/parts/offering.png",
+      "reference_sha256": "2e6c594328bcadaaa2c03f9699d2f6ea2e19132dea59041be472ebb92350c09d"
+    },
+    "pail": {
+      "generation_id": "d149f30e-6250-48e5-8f3a-9ee2f6b6cc55",
+      "display_url": "https://hyper3d.ai/workspace/rodin/d149f30e-6250-48e5-8f3a-9ee2f6b6cc55",
+      "method": "generate",
+      "status": "completed",
+      "sheet": "market",
+      "params": {
+        "prompt": "One old greenish blue enamel canister for collecting latex. Large cylindrical body, domed lift off lid with a thick raised folding brass handle, hinged side handles, scuffed cream enamel bands, subtle rust around the reinforced steel rolled rim. Whole standalone bucket incl lid. Faithfully match the reference carving, colors and proportions. Textured game-ready single object, finely detailed, readable natural edges, no visible text or additional ground or background.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 30000
+      },
+      "original": "art/models/raw/cloud_craft/pail/model.glb",
+      "bytes": 5502932,
+      "sha256": "5315ca9433b03bda8e526a511a762193cdd68d8d75225c3971ceb6d25feb12d1",
+      "reference": "art/references/cloud_craft/parts/pail.png",
+      "reference_sha256": "a89dcd972e1f953690604b8966f930849089fb7ab459b8da915ae2a625352c98"
+    },
+    "panel": {
+      "generation_id": "a259f441-1859-4281-b4fe-f40498b2aee1",
+      "display_url": "https://hyper3d.ai/workspace/rodin/a259f441-1859-4281-b4fe-f40498b2aee1",
+      "method": "generate",
+      "status": "completed",
+      "sheet": "shrine",
+      "params": {
+        "prompt": "One rectangular flat upright closed timber temple wall module 3.4m wide 4m high and 0.2m deep. Rich dark red teak paneling, two intricate gold and red pierced carved lattice windows high in the wall with dark jade panes inside, slim carved red panels below with delicate gold leaf borders, flat cut flush sides, rectangular flat top and base. NO roof no floor. Matching Yunnan Dai temple craftsmanship. Faithfully match the reference carving, colors and proportions. Textured game-ready single object, finely detailed, readable natural edges, no visible text or additional ground or background.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 48000
+      },
+      "original": "art/models/raw/cloud_craft/panel/model.glb",
+      "bytes": 7883732,
+      "sha256": "19ab868c5488c380411767d450a9ecc3f6e8db45d9fd420ea59cb1c9286cfd56",
+      "reference": "art/references/cloud_craft/parts/panel.png",
+      "reference_sha256": "5f1bcd10029bd64d9dfaffb873b2ad002b5b4ae6ffa592f536e3a7d820de42c1"
+    },
+    "pier": {
+      "generation_id": "cf01ce59-4568-4f04-a9e6-affcdc1753be",
+      "display_url": "https://hyper3d.ai/workspace/rodin/cf01ce59-4568-4f04-a9e6-affcdc1753be",
+      "method": "generate",
+      "status": "completed",
+      "sheet": "lane",
+      "params": {
+        "prompt": "One matching square narrow courtyard wall end PIER 1.6m tall, 42cm square, ivory plaster with a recessed molded panel and a subtle carved brick diamond inset, dark stone masonry foot and a tiny pitched gray ceramic tile cap with beautiful circular lotus tile ends. No adjacent wall. Faithfully match the reference carving, colors and proportions. Textured game-ready single object, finely detailed, readable natural edges, no visible text or additional ground or background.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 32000
+      },
+      "original": "art/models/raw/cloud_craft/pier/model.glb",
+      "bytes": 5696984,
+      "sha256": "73dc80c08a88fb2eb1b5220ea3da1f3bf140c40c5dfd9cab4333ff3cfbb560c7",
+      "reference": "art/references/cloud_craft/parts/pier.png",
+      "reference_sha256": "d2dee9a899a671f219949de588c82a2528b2f5d79a9b565ac8f291e3b3862170"
+    },
+    "pillar": {
+      "generation_id": "41c0d95c-778a-485d-8a9a-7c11e2df3996",
+      "display_url": "https://hyper3d.ai/workspace/rodin/41c0d95c-778a-485d-8a9a-7c11e2df3996",
+      "method": "generate",
+      "status": "completed",
+      "sheet": "shrine",
+      "params": {
+        "prompt": "One single slender tall load bearing round vermilion lacquer timber column for a Dehong Dai Buddhist temple, approx 4 m high .4 m thick with finely painted gilt lotus and scrolling leaf stencils near top and bottom, gilded floral bracket head, narrow stepped stone lotus plinth. Level bottom and flat square capital for joining beams. Faithfully match the reference carving, colors and proportions. Textured game-ready single object, finely detailed, readable natural edges, no visible text or additional ground or background.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 46000
+      },
+      "original": "art/models/raw/cloud_craft/pillar/model.glb",
+      "bytes": 5746848,
+      "sha256": "3fe6e538b8ff335a02480ea8ab66437ea55e73d4c1a86ba45a8f96b78872710d",
+      "reference": "art/references/cloud_craft/parts/pillar.png",
+      "reference_sha256": "d98d3b5126f4469b6ff4f30018ecc5b4ea58d2003a7eaa13097aed1c399e571c"
+    },
+    "plaque": {
+      "generation_id": "fac5affd-7afa-4cb3-b10f-9e70d791f349",
+      "display_url": "https://hyper3d.ai/workspace/rodin/fac5affd-7afa-4cb3-b10f-9e70d791f349",
+      "method": "generate",
+      "status": "completed",
+      "sheet": "market",
+      "params": {
+        "prompt": "One single long wide horizontal wooden shop name plaque without any post. Elaborate softly scalloped moulded frame with carved raised leafy floral corners, two brass pins. Very LARGE flat absolutely blank DARK RED lacquer wood central surface with subtle grain and thin gold inner line. For a Chinese street stand. Aspect ratio 4:1. No ropes or mounting. Faithfully match the reference carving, colors and proportions. Textured game-ready single object, finely detailed, readable natural edges, no visible text or additional ground or background.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 40000
+      },
+      "original": "art/models/raw/cloud_craft/plaque/model.glb",
+      "bytes": 5588280,
+      "sha256": "68dda8684cd0ace0a38cdc8633de3a702cfdfd50bc436f824ea8e60ddc7141e6",
+      "reference": "art/references/cloud_craft/parts/plaque.png",
+      "reference_sha256": "57b8cbde7c5f0499e59661131e7ce8a416a95406c160eb39fa4f49dac4382169"
+    },
+    "portal": {
+      "generation_id": "c5888971-fff2-4c2c-91ba-c46de7521b19",
+      "display_url": "https://hyper3d.ai/workspace/rodin/c5888971-fff2-4c2c-91ba-c46de7521b19",
+      "producer": "high-poly",
+      "method": "generate_agentic",
+      "status": "completed",
+      "sheet": "shrine",
+      "params": {
+        "prompt": "U shaped OPEN gateway frame of a beautiful Yunnan Dai temple, just two red posts supporting a straight elaborately carved horizontal gilt leaf and red wooden lintel, slim open folded back door leaves flush at the posts. The big empty tall rectangular opening is 70% width 80% height through which white background is clearly visible. FLAT top, no roof, no steps, no threshold, no obstructions. Overall portal is 3.2m wide 4m tall. Faithfully match the reference carving, colors and proportions. Textured game-ready single object, finely detailed, readable natural edges, no visible text or additional ground or background.",
+        "export_type": "glb",
+        "tier": "standard"
+      },
+      "original": "art/models/raw/cloud_craft/portal/model.glb",
+      "bytes": 35127128,
+      "sha256": "962a94b94c34edb98512f3b0fe6a59f5c3be222cbad8d10e6f3d885feb5eedba",
+      "reference": "art/references/cloud_craft/parts/portal.png",
+      "reference_sha256": "9a6b9c59f630d0b7b57430bfc1d7be8769b3c863d87f98695aac5b4ce702ac0e"
+    },
+    "post": {
+      "generation_id": "de968849-0772-4036-9126-5e48e5cdda21",
+      "display_url": "https://hyper3d.ai/workspace/rodin/de968849-0772-4036-9126-5e48e5cdda21",
+      "method": "generate",
+      "status": "completed",
+      "sheet": "waymarks",
+      "params": {
+        "prompt": "One isolated tall narrow turned hardwood WAYFINDING POST for attaching arrows to later, smooth plain straight cinnamon teak shaft in the middle 70 percent, ornate little gilded carved lotus bud cap, metal band, low round stone foot, overall height eight times width, no signs or arrows. Faithfully match the reference carving, colors and proportions. Textured game-ready single object, finely detailed, readable natural edges, no visible text or additional ground or background.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 22000
+      },
+      "original": "art/models/raw/cloud_craft/post/model.glb",
+      "bytes": 5121748,
+      "sha256": "4444f87bc4588431b9c85de9c154c6ca773629cd6838f35975c6b5efe936189b",
+      "reference": "art/references/cloud_craft/parts/post.png",
+      "reference_sha256": "19e9dde9d1a592a9be338ce4e91991fbeefedc12532513c32271e3f979ea87d7"
+    },
+    "rail": {
+      "generation_id": "3e274667-33a0-4a17-a429-e03cb80282a8",
+      "display_url": "https://hyper3d.ai/workspace/rodin/3e274667-33a0-4a17-a429-e03cb80282a8",
+      "method": "generate",
+      "status": "completed",
+      "sheet": "detail",
+      "params": {
+        "prompt": "One isolated long thick yellow timber bamboo rail pole laid horizontally. Slightly weathered honey colored bamboo with raised nodes and dark cord lashings at either end of the pole. Single rod, straight, no posts. Width 12 times diameter. Faithfully match the reference carving, colors and proportions. Textured game-ready single object, finely detailed, readable natural edges, no visible text or additional ground or background.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 9200
+      },
+      "original": "art/models/raw/cloud_craft/rail/model.glb",
+      "bytes": 829912,
+      "sha256": "ea56f66f93bc6b946ebee3c2a80e0da0068c564e93c4488df2d265e1591c0521",
+      "reference": "art/references/cloud_craft/parts/rail.png",
+      "reference_sha256": "ce568f3d63fdb7b28fbe16d3c7a1608473d9a3929f1e729452768b0c07a2eb25"
+    },
+    "roof": {
+      "generation_id": "023438c1-5e5b-474a-98a6-1140c55de4b0",
+      "display_url": "https://hyper3d.ai/workspace/rodin/023438c1-5e5b-474a-98a6-1140c55de4b0",
+      "method": "generate",
+      "status": "completed",
+      "sheet": "shrine",
+      "params": {
+        "prompt": "Isolated ROOF ONLY of a rural Dai Theravada vihara, Dehong Yunnan. Two stacked sweeping multi-tiered red terracotta glazed tile roofs forming ONE detachable complete canopy with a deep triangular decorated FRONT gable. Layered vermilion rafters, projecting flared golden leaf finials, gilded scrolling leaf openwork bargeboards, embossed radiating golden peepal leaf in red front tympanum. Rectangular pitched roof plan width 10 depth 10 height 4.0. Underside a single level open horizontal plane. Absolutely NO pillars, walls, floor or building under it, only roof. Front gable facing viewer. Faithfully match the reference carving, colors and proportions. Textured game-ready single object, finely detailed, readable natural edges, no visible text or additional ground or background.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 115000
+      },
+      "original": "art/models/raw/cloud_craft/roof/model.glb",
+      "bytes": 12025092,
+      "sha256": "539b1f25fcaabf53a8f9e7352d87f71050031715b6475c59a34715bb88ba5f9c",
+      "reference": "art/references/cloud_craft/parts/roof.png",
+      "reference_sha256": "38494940cdec2ef7cdfcfbf07bc5b09129c90ab1f07e02a91ba93c7e7c93edbe"
+    },
+    "sign": {
+      "generation_id": "85773da3-0045-4542-8b02-e02be9169d96",
+      "display_url": "https://hyper3d.ai/workspace/rodin/85773da3-0045-4542-8b02-e02be9169d96",
+      "method": "generate",
+      "status": "completed",
+      "sheet": "waymarks",
+      "params": {
+        "prompt": "One wide horizontal rectangular roadside wooden plaque on ONE centered stout short weathered carved teak mounting post, overall silhouette almost square, head spans 95 percent of width and 42 percent of height. Wide absolutely BLANK FLAT dark peacock teal inset sign face with fine matte wood grain for later text, very slim gold trim, a tiny gold diamond pin per side, high quality moulded timber borders with shallow local floral corner carving. A small projecting dark brown carved wooden rain cap above. Carved ring on the post, flat-cut bottom, NO foot, no flowers. Faithfully match the reference carving, colors and proportions. Textured game-ready single object, finely detailed, readable natural edges, no visible text or additional ground or background.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 55000
+      },
+      "original": "art/models/raw/cloud_craft/sign/model.glb",
+      "bytes": 7408612,
+      "sha256": "8438fa9d156d25e48874af3b277d5055149e998f9ea654db74754e3c507a42de",
+      "reference": "art/references/cloud_craft/parts/sign.png",
+      "reference_sha256": "51ee408e7d958cf32416d31e96fe93705010b5d09f6a6b0de6a625ec9cdc3754"
+    },
+    "stairs": {
+      "generation_id": "bc55f4d9-67b6-4826-bfe7-586559fc4554",
+      "display_url": "https://hyper3d.ai/workspace/rodin/bc55f4d9-67b6-4826-bfe7-586559fc4554",
+      "producer": "n-gons",
+      "method": "generate_agentic",
+      "status": "completed",
+      "sheet": "sanctuary",
+      "params": {
+        "prompt": "One monumental freestanding flight of five wide and deep light honey sandstone steps rising away from the viewer. Uninterrupted full-width shallow treads, finely carved slim stepped cheek pieces to either side, quiet weathered carvings and worn beveled bullnoses, level top. 4m wide 2.8m long 1.25m high. No railing or posts. Near front view from above. Faithfully match the reference carving, colors and proportions. Textured game-ready single object, finely detailed, readable natural edges, no visible text or additional ground or background.",
+        "export_type": "glb",
+        "tier": "standard"
+      },
+      "original": "art/models/raw/cloud_craft/stairs/model.glb",
+      "bytes": 1224936,
+      "sha256": "10ab84b3679f6b030538e6e3b2895e0e0040b6e277a35933839f12c46f438e49",
+      "reference": "art/references/cloud_craft/parts/stairs.png",
+      "reference_sha256": "e751a30eccad405785cf893cc194497304c37f44d20f9463050fe730bdbe84ed"
+    },
+    "stake": {
+      "generation_id": "aaa01dbb-304e-430d-a433-8e8d5c226fef",
+      "display_url": "https://hyper3d.ai/workspace/rodin/aaa01dbb-304e-430d-a433-8e8d5c226fef",
+      "method": "generate",
+      "status": "completed",
+      "sheet": "detail",
+      "params": {
+        "prompt": "One upright thick wooden rail post 1.05m tall and 14cm thick, aged golden teak, carved rounded decorative top, two bands of woven bright rattan bindings neatly tied near the top and lower third. Post only, straight sawn base, no branches or rails. Faithfully match the reference carving, colors and proportions. Textured game-ready single object, finely detailed, readable natural edges, no visible text or additional ground or background.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 14500
+      },
+      "original": "art/models/raw/cloud_craft/stake/model.glb",
+      "bytes": 1440996,
+      "sha256": "0affb38a1ae3c417eee7a5aa11042fd8b681c5b31fc6b9fbe631fdca634b6870",
+      "reference": "art/references/cloud_craft/parts/stake.png",
+      "reference_sha256": "5d0d1d0e76ba4493a423506d7b14941bf0c71f36d63682b9490a4ec9722ba1d9"
+    },
+    "stone": {
+      "generation_id": "788ffc08-50af-46fd-b9b7-cda0942fcd1c",
+      "display_url": "https://hyper3d.ai/workspace/rodin/788ffc08-50af-46fd-b9b7-cda0942fcd1c",
+      "method": "generate",
+      "status": "completed",
+      "sheet": "wild",
+      "params": {
+        "prompt": "One organically grouped small outcrop of warm grey weathered granite at a path edge. Three adjoining distinct fractured rounded cobbles, patches of green lichen, a few tiny fern leaflets and grass at their feet. No ground or stand. Faithfully match the reference carving, colors and proportions. Textured game-ready single object, finely detailed, readable natural edges, no visible text or additional ground or background.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 14000
+      },
+      "original": "art/models/raw/cloud_craft/stone/model.glb",
+      "bytes": 1842400,
+      "sha256": "343e838a440c44ccea7d98ea70bddc447e6baf3e17e1bc4eea8bba02417ac88c",
+      "reference": "art/references/cloud_craft/parts/stone.png",
+      "reference_sha256": "9cc18a7812096803fccf0f0c14c874c82691f877f3564eeee4b308d81d19e8d9"
+    },
+    "table": {
+      "generation_id": "aa49b9ac-8bbf-4fcd-9032-336299872d32",
+      "display_url": "https://hyper3d.ai/workspace/rodin/aa49b9ac-8bbf-4fcd-9032-336299872d32",
+      "producer": "n-gons",
+      "method": "generate_agentic",
+      "status": "completed",
+      "sheet": "market",
+      "params": {
+        "prompt": "One wide rustic teak outdoor dining table with splayed wooden legs, mortise and tenon construction, pegs, gently bevelled edges, dark weathered wood grain and lighter smooth golden honey top. Flat empty level table top. Width 1.75m height .8m depth .8m. No chairs or items around. Faithfully match the reference carving, colors and proportions. Textured game-ready single object, finely detailed, readable natural edges, no visible text or additional ground or background.",
+        "export_type": "glb",
+        "tier": "standard"
+      },
+      "original": "art/models/raw/cloud_craft/table/model.glb",
+      "bytes": 3674104,
+      "sha256": "0951397a6f77ff18df74c7c6ce00f5a642be560bc4dc482cb116e42e263d9b45",
+      "reference": "art/references/cloud_craft/parts/table.png",
+      "reference_sha256": "fb44dee6f89a03bf968e22ef6b578c87e450f12926b58d2a04805978bf5b16f3"
+    },
+    "vessel": {
+      "generation_id": "22a4cf14-fce9-453b-b9aa-0ee3a5f1b020",
+      "display_url": "https://hyper3d.ai/workspace/rodin/22a4cf14-fce9-453b-b9aa-0ee3a5f1b020",
+      "producer": "n-gons",
+      "method": "generate_agentic",
+      "status": "completed",
+      "sheet": "detail",
+      "params": {
+        "prompt": "A beautiful single largish tapered burnt sienna terracotta garden planter pot with rounded embossed bands, stamped leaves, dark natural soil filling it to the rim, no plants. Ornamental lichen near the bottom. Faithfully match the reference carving, colors and proportions. Textured game-ready single object, finely detailed, readable natural edges, no visible text or additional ground or background.",
+        "export_type": "glb",
+        "tier": "standard"
+      },
+      "original": "art/models/raw/cloud_craft/vessel/model.glb",
+      "bytes": 5042044,
+      "sha256": "6095b14a774d2fbba7e8f260449175e1a64ea710378cade14bcb603999c234af",
+      "reference": "art/references/cloud_craft/parts/vessel.png",
+      "reference_sha256": "90405d6ea2d77a2f4a053bc12ec541d11592f6c2b92a684e67d779b3c3de40c4"
+    },
+    "wall": {
+      "generation_id": "f663f0b0-28d9-4008-bae0-0b9a0f68f2d2",
+      "display_url": "https://hyper3d.ai/workspace/rodin/f663f0b0-28d9-4008-bae0-0b9a0f68f2d2",
+      "method": "generate",
+      "status": "completed",
+      "sheet": "lane",
+      "params": {
+        "prompt": "ONE modular straight garden wall section 3.6 meters wide, 1.35m high, 28cm deep. Broad warm ivory lime plaster with restrained subtle fine cracks, gently aged, cool dark stone masonry skirting the bottom, continuous pitched cap of overlapping blue-gray ceramic semicylindrical tiles with attractive round lotus tile ends. Both ends absolutely flat flush vertical cut and straight, NO pillars posts door or vegetation, repeated seamlessly side to side. Faithfully match the reference carving, colors and proportions. Textured game-ready single object, finely detailed, readable natural edges, no visible text or additional ground or background.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 40000
+      },
+      "original": "art/models/raw/cloud_craft/wall/model.glb",
+      "bytes": 6770904,
+      "sha256": "b3c318597e03ff90f53ef7d201cca9a189d5d3e27b2b5c9ceb6fce02b9009fd3",
+      "reference": "art/references/cloud_craft/parts/wall.png",
+      "reference_sha256": "5a465bf90f2b513fd6034a32538bbf852c9ce2ac4ea6d117aea6d477419ce396"
+    },
+    "grill": {
+      "generation_id": "a7118cc9-9518-49eb-8604-4d47be00d72f",
+      "display_url": "https://hyper3d.ai/workspace/rodin/a7118cc9-9518-49eb-8604-4d47be00d72f",
+      "method": "generate",
+      "status": "completed",
+      "params": {
+        "prompt": "A single tabletop charcoal barbecue brazier from a small stall at a Yunnan Dai village night market. Wide low rectangular hammered charcoal-black iron box, width to depth ratio 2.5:1. A bed of rugged real irregular dark charcoal lumps, glowing red-orange embers and pale ash specks under evenly spaced narrow blackened steel rods on its flat top. Sculpted scorched rim, small vents, copper rivets and soot, weathered patina. No legs, no food, no skewers, no flames. Front long side facing viewer. High quality stylized textured game prop. Isolated, no ground.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 49000
+      },
+      "original": "art/models/raw/cloud_craft/grill/model.glb",
+      "bytes": 6449280,
+      "sha256": "67b271a3760395c5da584ec4bef6474b3b2780743d0854179ca1ac4250c996e0",
+      "input": "text"
+    },
+    "skewer": {
+      "generation_id": "b3f5b51e-9f31-404e-98ac-956ce57d6871",
+      "display_url": "https://hyper3d.ai/workspace/rodin/b3f5b51e-9f31-404e-98ac-956ce57d6871",
+      "method": "generate",
+      "status": "completed",
+      "params": {
+        "prompt": "One single long straight bamboo barbecue vegetable kebab skewer, horizontal, ONE skewer ONLY, appetizing roasted shiitake mushrooms, glossy roasted bell pepper chunks in red yellow and green, two golden cubes of seared tofu and a small corn cob slice alternating on the same bamboo stick. Beautiful toasted edges, caramelization, chili spice flecks. Short bare pointed tip on the left, long bare bamboo handle on right. Slender proportions, length to width ratio about 8:1. Warm vivid hand-painted textures like a high-end rural anime game food model. No plate, no other object, no base.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 28600
+      },
+      "original": "art/models/raw/cloud_craft/skewer/model.glb",
+      "bytes": 4177376,
+      "sha256": "620d5f5fdc5b7f314ff6795bd61677b043d0dcd6bc142fac4b4ffffce74f75d3",
+      "input": "text"
+    },
+    "jade": {
+      "generation_id": "f1582503-eb2b-4f1f-b570-56c6f8e9db60",
+      "display_url": "https://hyper3d.ai/workspace/rodin/f1582503-eb2b-4f1f-b570-56c6f8e9db60",
+      "method": "generate",
+      "status": "completed",
+      "params": {
+        "prompt": "One single lush compact miniature jade plant, Crassula ovata, small upright gnarled tan trunk with short delicate woody branches, densely covered with fleshy thick oval spoon-shaped paired leaves, gradients of jade green and glossy lime with rusty red rims. Narrow bare cut trunk emerging from the bottom centre. High end hand-painted stylized 3D rural anime game botanical asset with beautiful surface detail. Must stand upright on its own bare short stem. Plant only, no pot, no soil, no roots, no base, no ground, no background.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 33700
+      },
+      "original": "art/models/raw/cloud_craft/jade/model.glb",
+      "bytes": 5065164,
+      "sha256": "1bb0ea91e2b67e2fc733cec0125329a2ecf7636ebad8fabeb910c8950fa7d1ea",
+      "input": "text"
+    },
+    "zebra": {
+      "generation_id": "15fd3c8e-30a6-4073-a6df-5ddc76ec2d18",
+      "display_url": "https://hyper3d.ai/workspace/rodin/15fd3c8e-30a6-4073-a6df-5ddc76ec2d18",
+      "method": "generate",
+      "status": "completed",
+      "params": {
+        "prompt": "One small dense zebra haworthia succulent, Haworthiopsis attenuata. Many fleshy stiff spear shaped dark emerald leaves with detailed raised white transverse ridges in horizontal bands on the outside, curving upwards into a spiky striped rosette. Saturated hand-painted botanical 3D game asset with realistic silhouette, delicate natural variation to each tapered green leaf. Entire single isolated plant rosette from front, upright, tiny bare stem at the bottom. No flower, NO POT, no roots, no ground or base.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 26800
+      },
+      "original": "art/models/raw/cloud_craft/zebra/model.glb",
+      "bytes": 5316976,
+      "sha256": "9aa4b57794427d892e43c86e1055f4b1c7c575be0384d0d7a3e7ebbc7efb6802",
+      "input": "text"
+    },
+    "crock": {
+      "generation_id": "d57c50c4-0b8c-421b-8c05-8c8fc464ec57",
+      "display_url": "https://hyper3d.ai/workspace/rodin/d57c50c4-0b8c-421b-8c05-8c8fc464ec57",
+      "method": "generate",
+      "status": "completed",
+      "params": {
+        "prompt": "A single empty rustic open-topped cup-shaped bowl for a traditional village in Yunnan. Round wheel-thrown dark brown coarse stoneware with an uneven finely chipped thick lip. Tawny unglazed tapered base, wide round belly, mottled glossy midnight indigo green glaze dripping over the rim, speckled blue-black ceramic inside. Empty and hollow interior clearly visible from above, open face UPWARD. Width 30 cm, height 17 cm. High-end handpainted stylized game art, subtle artisan imperfections, no extra ornaments, no handles or lid. Standalone on its foot no background or plate.",
+        "geometry_file_format": "glb",
+        "mesh_mode": "Raw",
+        "tier": "Gen-2.5-Medium",
+        "quality_override": 25500
+      },
+      "original": "art/models/raw/cloud_craft/crock/model.glb",
+      "bytes": 4446668,
+      "sha256": "ca935f91182d2a5fca2ff30a062bce0f36f2fd95125466546d019c362a863fe5",
+      "input": "text"
+    }
+  },
+  "assets": {
+    "A13_chalkboard": {
+      "file": "game/assets/models/A13_chalkboard.glb",
+      "sha256": "401fd3970620a285668d7a8db4f8a1de8c839f7d7f76bf558dd5f995e448e67f",
+      "triangles": 45000,
+      "dimensions_m": [
+        0.78,
+        1.16,
+        0.574
+      ],
+      "sources": [
+        "chalk"
+      ]
+    },
+    "CC_altar": {
+      "file": "game/assets/models/CC_altar.glb",
+      "sha256": "c2a105759c1d5f5ff66745d0b94f904b8259c307a4a3ef62d91f8be212d04878",
+      "triangles": 46000,
+      "dimensions_m": [
+        3.79,
+        1.04,
+        0.97
+      ],
+      "sources": [
+        "altar"
+      ]
+    },
+    "CC_bench": {
+      "file": "game/assets/models/CC_bench.glb",
+      "sha256": "b67adf8a563983c27656c24f65630e5c39da07a6938df583ac42bd00c6699d2d",
+      "triangles": 16644,
+      "dimensions_m": [
+        1.55,
+        0.47,
+        0.39
+      ],
+      "sources": [
+        "bench"
+      ]
+    },
+    "CC_buddha": {
+      "file": "game/assets/models/CC_buddha.glb",
+      "sha256": "0491b08f0539d6b6a38f3f6f2e1b32221730c79cf8d67575776c97e43eb2c07d",
+      "triangles": 95999,
+      "dimensions_m": [
+        2.62,
+        3.52,
+        2.07
+      ],
+      "sources": [
+        "buddha"
+      ]
+    },
+    "CC_censer": {
+      "file": "game/assets/models/CC_censer.glb",
+      "sha256": "da072b8853fa801acf23349d4b0cd99a2e60ec9bdae2aaa42f278385c63d4631",
+      "triangles": 44500,
+      "dimensions_m": [
+        0.88,
+        0.694,
+        0.67
+      ],
+      "sources": [
+        "censer"
+      ]
+    },
+    "CC_crock": {
+      "file": "game/assets/models/CC_crock.glb",
+      "sha256": "064253fd00e4bc54be16567cf27fa2faf38d1c2807773e0bd42ba1e0cdc6c58d",
+      "triangles": 19299,
+      "dimensions_m": [
+        0.296,
+        0.166,
+        0.296
+      ],
+      "sources": [
+        "crock"
+      ]
+    },
+    "CC_fence": {
+      "file": "game/assets/models/CC_fence.glb",
+      "sha256": "7fc230364554a7a7696fcd6bd7a465299c44b56cd9432dc99e16d27006d464ae",
+      "triangles": 11799,
+      "dimensions_m": [
+        2.52,
+        1.02,
+        0.204
+      ],
+      "sources": [
+        "fence"
+      ]
+    },
+    "CC_fern": {
+      "file": "game/assets/models/CC_fern.glb",
+      "sha256": "52d2d276a52b94c16c69b8c8ce56afeddae529ee12c56e2251ae36138c35359a",
+      "triangles": 2800,
+      "dimensions_m": [
+        0.93,
+        0.69,
+        0.854
+      ],
+      "sources": [
+        "fern"
+      ]
+    },
+    "CC_floor": {
+      "file": "game/assets/models/CC_floor.glb",
+      "sha256": "622f4cfb6dbda93f8f8da948b39361b1fa02a52c7e7f8e2ec66482a2f4de0dc2",
+      "triangles": 31999,
+      "dimensions_m": [
+        10.16,
+        1.34,
+        9.08
+      ],
+      "sources": [
+        "floor"
+      ],
+      "albedo": "game/assets/textures/town_detail/stone.png"
+    },
+    "CC_flowers": {
+      "file": "game/assets/models/CC_flowers.glb",
+      "sha256": "6070b52828e92720ff0235770f18e580657bf0c1d5dee2d054247a58908cf0f7",
+      "triangles": 23600,
+      "dimensions_m": [
+        0.454,
+        0.592,
+        0.438
+      ],
+      "sources": [
+        "flowers"
+      ]
+    },
+    "CC_grass": {
+      "file": "game/assets/models/CC_grass.glb",
+      "sha256": "538e9a91cb59dce0c11aeb544be021199a7abd4451b962be6a91389f9b7ab8b7",
+      "triangles": 1160,
+      "dimensions_m": [
+        0.52,
+        0.44,
+        0.471
+      ],
+      "sources": [
+        "grass"
+      ]
+    },
+    "CC_grill": {
+      "file": "game/assets/models/CC_grill.glb",
+      "sha256": "2140dfb2ba200d7cb3987c1442c12ce8cc4e7d6408dc14e8b8f9b43495e6445f",
+      "triangles": 38900,
+      "dimensions_m": [
+        1.08,
+        0.2004,
+        0.4229
+      ],
+      "sources": [
+        "grill"
+      ]
+    },
+    "CC_herbs": {
+      "file": "game/assets/models/CC_herbs.glb",
+      "sha256": "c5cb620f8074299979c52377bf837ee2995d74a5f0e82b9b3ad6ad55ec0b5d8f",
+      "triangles": 1900,
+      "dimensions_m": [
+        0.58,
+        0.294,
+        0.47
+      ],
+      "sources": [
+        "herbs"
+      ]
+    },
+    "CC_jade": {
+      "file": "game/assets/models/CC_jade.glb",
+      "sha256": "55a47a99f9ceb21b2ac067acfb0d758a16a4f1fd058335f0e6f1fa5d4d0bd96b",
+      "triangles": 23500,
+      "dimensions_m": [
+        0.548,
+        0.63,
+        0.49
+      ],
+      "sources": [
+        "jade"
+      ]
+    },
+    "CC_lamp": {
+      "file": "game/assets/models/CC_lamp.glb",
+      "sha256": "918d5c25daaca02f07490ca2addbb1846d9c801a68991aa010f02a5bc54fad09",
+      "triangles": 21100,
+      "dimensions_m": [
+        0.534,
+        1.09,
+        0.534
+      ],
+      "sources": [
+        "lamp"
+      ]
+    },
+    "CC_mat": {
+      "file": "game/assets/models/CC_mat.glb",
+      "sha256": "9cc77dab7105b3f9fead20046109fd112230c5a33096c06b2e25db7641eebbbe",
+      "triangles": 29499,
+      "dimensions_m": [
+        1.08,
+        0.046,
+        0.746
+      ],
+      "sources": [
+        "mat"
+      ]
+    },
+    "CC_offering": {
+      "file": "game/assets/models/CC_offering.glb",
+      "sha256": "2ae3ca1b1f82c1f1e6bde490c30680164e4391a049a88a537fbb56dc028fe219",
+      "triangles": 24000,
+      "dimensions_m": [
+        0.65,
+        0.423,
+        0.527
+      ],
+      "sources": [
+        "offering"
+      ]
+    },
+    "CC_pail": {
+      "file": "game/assets/models/CC_pail.glb",
+      "sha256": "4506189f4f870f1247b3c6d1e8cff25d14b53efef076ed72615bffe6ceb2348e",
+      "triangles": 24999,
+      "dimensions_m": [
+        0.61,
+        0.795,
+        0.61
+      ],
+      "sources": [
+        "pail"
+      ]
+    },
+    "CC_panel": {
+      "file": "game/assets/models/CC_panel.glb",
+      "sha256": "a09f1e286825dc9895a5787e30be3627ac4cfa5edf57c067b3f102bb16bc0110",
+      "triangles": 19600,
+      "dimensions_m": [
+        3.23,
+        4.24,
+        0.208
+      ],
+      "sources": [
+        "panel"
+      ]
+    },
+    "CC_pier": {
+      "file": "game/assets/models/CC_pier.glb",
+      "sha256": "cddead163afa0f61a6c7a3acc13600447dbef8af5ff0f76744e2e2659996bd10",
+      "triangles": 8199,
+      "dimensions_m": [
+        0.455,
+        1.68,
+        0.455
+      ],
+      "sources": [
+        "pier"
+      ]
+    },
+    "CC_pillar": {
+      "file": "game/assets/models/CC_pillar.glb",
+      "sha256": "197a63005249ea4e5ee87a4f4273cb9c7594d5a715b1d90d032bb7ea472098d2",
+      "triangles": 23000,
+      "dimensions_m": [
+        0.56,
+        4.28,
+        0.56
+      ],
+      "sources": [
+        "pillar"
+      ]
+    },
+    "CC_plaque": {
+      "file": "game/assets/models/CC_plaque.glb",
+      "sha256": "a8400d0ab248a6fc795d401845f6b699a34d5ff7675c2b4320ae9ee745532f6e",
+      "triangles": 27000,
+      "dimensions_m": [
+        1.495,
+        0.435,
+        0.078
+      ],
+      "sources": [
+        "plaque"
+      ]
+    },
+    "CC_portal": {
+      "file": "game/assets/models/CC_portal.glb",
+      "sha256": "dae7a7ddf179437cc7c667f2de6d2a3866793f23a360dfa118fab221998c7593",
+      "triangles": 67000,
+      "dimensions_m": [
+        3.24,
+        4.24,
+        0.61
+      ],
+      "sources": [
+        "portal"
+      ]
+    },
+    "CC_rail": {
+      "file": "game/assets/models/CC_rail.glb",
+      "sha256": "5a68390e8bf0f47991b823c21142f778acd34c9ed02a282c521055cbd02e2edd",
+      "triangles": 2170,
+      "dimensions_m": [
+        2.2,
+        0.102,
+        0.105
+      ],
+      "sources": [
+        "rail"
+      ]
+    },
+    "CC_roof": {
+      "file": "game/assets/models/CC_roof.glb",
+      "sha256": "061a2fd60a5c6a2020a197d94aae0e5fd3f142a72a371df2ff4520e3fe8d2bea",
+      "triangles": 105000,
+      "dimensions_m": [
+        11.65,
+        5.25,
+        10.72
+      ],
+      "sources": [
+        "roof"
+      ]
+    },
+    "CC_sign": {
+      "file": "game/assets/models/CC_sign.glb",
+      "sha256": "fc2368aba2c6765301beeaee067f03ac3e8d779aa3021e337e00f0171f668ec3",
+      "triangles": 40799,
+      "dimensions_m": [
+        1.92,
+        1.94,
+        0.52
+      ],
+      "sources": [
+        "sign"
+      ]
+    },
+    "CC_skewer": {
+      "file": "game/assets/models/CC_skewer.glb",
+      "sha256": "75b0aaa5cbff63424b3643fa707eb5bfc6ba55beed861081d0a61527293055fd",
+      "triangles": 17199,
+      "dimensions_m": [
+        0.076,
+        0.073,
+        0.51
+      ],
+      "sources": [
+        "skewer"
+      ]
+    },
+    "CC_stairs": {
+      "file": "game/assets/models/CC_stairs.glb",
+      "sha256": "3b952ac1534caf8c05b9690f546b81990e02bde364c07a4eb227cf62e41355fb",
+      "triangles": 32999,
+      "dimensions_m": [
+        4.32,
+        1.329,
+        2.43
+      ],
+      "sources": [
+        "stairs"
+      ],
+      "albedo": "game/assets/textures/aged/stone.jpg"
+    },
+    "CC_stake": {
+      "file": "game/assets/models/CC_stake.glb",
+      "sha256": "10315de813ab8cdcb313f254e9b0aa72bfb1318abb688465812a1086ccd1003e",
+      "triangles": 3170,
+      "dimensions_m": [
+        0.15,
+        1.06,
+        0.15
+      ],
+      "sources": [
+        "stake"
+      ]
+    },
+    "CC_stone": {
+      "file": "game/assets/models/CC_stone.glb",
+      "sha256": "02b8013cf79857be9587fad77af5a919aeef416784ffaf7a7eca72ecf92cdc7b",
+      "triangles": 2450,
+      "dimensions_m": [
+        1.0,
+        0.58,
+        0.913
+      ],
+      "sources": [
+        "stone"
+      ]
+    },
+    "CC_table": {
+      "file": "game/assets/models/CC_table.glb",
+      "sha256": "aead22e52103a347119ec71aa8483bcc880917c6cb3cbb0967ae0f0598d34d16",
+      "triangles": 8276,
+      "dimensions_m": [
+        1.72,
+        0.808,
+        0.75
+      ],
+      "sources": [
+        "table"
+      ]
+    },
+    "CC_vessel": {
+      "file": "game/assets/models/CC_vessel.glb",
+      "sha256": "bee60c544b964516b6ed8970569c24318108c759ce2708119ea5f1a161d9a439",
+      "triangles": 18000,
+      "dimensions_m": [
+        0.87,
+        0.7,
+        0.87
+      ],
+      "sources": [
+        "vessel"
+      ]
+    },
+    "CC_wall": {
+      "file": "game/assets/models/CC_wall.glb",
+      "sha256": "7fc958e4a44f1fd87a26a6169ffa06abdb9f7573d651f6732a3c1e87bb92fa26",
+      "triangles": 10700,
+      "dimensions_m": [
+        3.35,
+        1.55,
+        0.413
+      ],
+      "sources": [
+        "wall"
+      ]
+    },
+    "CC_zebra": {
+      "file": "game/assets/models/CC_zebra.glb",
+      "sha256": "0e01990914877336b5ae2d37783ce89bd08f24f01d1c7cbd0c93c4f0776909aa",
+      "triangles": 21400,
+      "dimensions_m": [
+        0.352,
+        0.337,
+        0.329
+      ],
+      "sources": [
+        "zebra"
+      ]
+    },
+    "MS01_signpost": {
+      "file": "game/assets/models/MS01_signpost.glb",
+      "sha256": "69369b75873389af7f4b8f326b65296780b77e0dc7844bdd5f2311f76df26c28",
+      "triangles": 19799,
+      "dimensions_m": [
+        0.2,
+        2.2,
+        0.2
+      ],
+      "sources": [
+        "post"
+      ]
+    },
+    "MS02_arrow_board": {
+      "file": "game/assets/models/MS02_arrow_board.glb",
+      "sha256": "f021b5507a5b799b23707d9978ecc7d6d9682c907754a845c4af50137a671120",
+      "triangles": 30000,
+      "dimensions_m": [
+        1.1,
+        0.26,
+        0.05
+      ],
+      "sources": [
+        "arrow"
+      ]
+    },
+    "MS03_garden_board": {
+      "file": "game/assets/models/MS03_garden_board.glb",
+      "sha256": "2aee7f9e594a27a10ec017dcf1f9b74e728a29ec7419c91a2a3043b032c287bc",
+      "triangles": 40799,
+      "dimensions_m": [
+        1.43,
+        1.75,
+        0.343
+      ],
+      "sources": [
+        "sign"
+      ]
+    },
+    "MS04_wall_plaque": {
+      "file": "game/assets/models/MS04_wall_plaque.glb",
+      "sha256": "74234e9444945b8225d2cf58fec34a1668e9e17683692a95c1051eb5a9ce75b3",
+      "triangles": 27000,
+      "dimensions_m": [
+        1.2,
+        0.24,
+        0.04
+      ],
+      "sources": [
+        "plaque"
+      ]
+    },
+    "MS05_table_sign": {
+      "file": "game/assets/models/MS05_table_sign.glb",
+      "sha256": "9d332e6a771fc5e5484c339d5a67886951fd6b8c19fe8534db5d34e09077203e",
+      "triangles": 66598,
+      "dimensions_m": [
+        0.442,
+        0.298,
+        0.143
+      ],
+      "sources": [
+        "post",
+        "plaque"
+      ]
+    },
+    "MS14_event_board": {
+      "file": "game/assets/models/MS14_event_board.glb",
+      "sha256": "ae3bce7b5bb55f2704548e2758aa9576fec23599d4ed61fe5ecd4ad723715afe",
+      "triangles": 66598,
+      "dimensions_m": [
+        1.31,
+        1.45,
+        0.1857
+      ],
+      "sources": [
+        "post",
+        "plaque"
+      ]
+    },
+    "P_signpost": {
+      "file": "game/assets/models/P_signpost.glb",
+      "sha256": "696ed4fac34e5590d3095175807de964f2b40fce2bc1931e46a3656b44d3179b",
+      "triangles": 109799,
+      "dimensions_m": [
+        1.676,
+        2.46,
+        0.5561
+      ],
+      "sources": [
+        "post",
+        "arrow"
+      ]
+    },
+    "R09": {
+      "file": "game/assets/models/R09.glb",
+      "sha256": "14041fa78ebdefadcda478d757ee80f1916522c0c122f37b58a75509bce70acd",
+      "triangles": 109799,
+      "dimensions_m": [
+        1.676,
+        2.46,
+        0.334
+      ],
+      "sources": [
+        "post",
+        "arrow"
+      ]
+    }
+  }
+}

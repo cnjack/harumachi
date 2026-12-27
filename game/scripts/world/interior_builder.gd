@@ -237,7 +237,7 @@ func _build_bakery_sign() -> void:
 	bakery_sign.font=load("res://assets/fonts/LXGWWenKai-Medium.ttf");bakery_sign.font_size=40
 	bakery_sign.pixel_size=.00155;bakery_sign.outline_size=0;bakery_sign.modulate=Color(.3,.18,.11)
 	bakery_sign.position=Vector3(1.55,top+.29,.312);bakery_sign.visible=false;add_child(bakery_sign)
-	ModularProps.engrave(get_node("BakeryTrialStand"),"小份试作",Vector4(0,.17,.31,.12),false,.46)
+	ModularProps.engrave(get_node("BakeryTrialStand"),"小份试作",Vector4(0,.165,.297,.116),false,.46)
 	var point:=Interactable.new();point.name="BakeryOrderPoint";point.id="bakery_orders";point.radius=1.4
 	point.position=Vector3(1.20,1.1,1.35);add_child(point)
 	sync_bakery_sign()

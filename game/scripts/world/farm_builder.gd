@@ -206,7 +206,7 @@ func _field() -> void:
 	var sign: Node3D=ModularProps.part(wb,self,"MS03_garden_board","FarmNameSign",Vector3(-21.5,0,-2.4))
 	if sign:
 		sign.set_meta("decorated_sign",true)
-		ModularProps.engrave(sign,"榕湾 河边菜园",Vector4(.02,1.05,.80,.25),true,.65)
+		ModularProps.engrave(sign,"榕湾 河边菜园",Vector4(0,.96,.998,.225),true,.65)
 
 
 func _buildings() -> void:

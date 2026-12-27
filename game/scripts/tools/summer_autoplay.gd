@@ -117,6 +117,9 @@ func _opening() -> bool:
 func _opening_event() -> bool:
 	if not await leave(): return false
 	if not await use("mio",[0]): return false
+	# In preparation option 1 opens the furniture editor and waits for a human.
+	if G.phase != "market":
+		return record("first market did not start before serving: " + str(G.market_ready_reasons()), false)
 	if not await use("opening_site",[1]): return false
 	if not await use("opening_site",[0]): return false
 	# Pack real remaining food before the date changes, without reproducing an old basket later.

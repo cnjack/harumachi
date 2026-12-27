@@ -1,0 +1,16 @@
+{
+  "id": "CC_stairs",
+  "src": "raw/cloud_craft/exports/CC_stairs.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 32999,
+  "sha256": "3b952ac1534caf8c05b9690f546b81990e02bde364c07a4eb227cf62e41355fb",
+  "bytes": 1616736,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1254,
+  "godot_size_m_xyz": [
+    4.32,
+    1.329,
+    2.43
+  ]
+}

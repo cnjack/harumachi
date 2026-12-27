@@ -1,0 +1,16 @@
+{
+  "id": "CC_fern",
+  "src": "raw/cloud_craft/exports/CC_fern.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 2800,
+  "sha256": "52d2d276a52b94c16c69b8c8ce56afeddae529ee12c56e2251ae36138c35359a",
+  "bytes": 1038592,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 768,
+  "godot_size_m_xyz": [
+    0.93,
+    0.69,
+    0.854
+  ]
+}

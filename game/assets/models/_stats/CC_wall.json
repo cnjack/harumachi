@@ -1,0 +1,16 @@
+{
+  "id": "CC_wall",
+  "src": "raw/cloud_craft/exports/CC_wall.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 10700,
+  "sha256": "7fc958e4a44f1fd87a26a6169ffa06abdb9f7573d651f6732a3c1e87bb92fa26",
+  "bytes": 3355184,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1536,
+  "godot_size_m_xyz": [
+    3.35,
+    1.55,
+    0.413
+  ]
+}

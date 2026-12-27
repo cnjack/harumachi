@@ -1,0 +1,16 @@
+{
+  "id": "CC_vessel",
+  "src": "raw/cloud_craft/exports/CC_vessel.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 18000,
+  "sha256": "bee60c544b964516b6ed8970569c24318108c759ce2708119ea5f1a161d9a439",
+  "bytes": 792368,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 256,
+  "godot_size_m_xyz": [
+    0.87,
+    0.7,
+    0.87
+  ]
+}

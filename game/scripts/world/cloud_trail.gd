@@ -11,7 +11,7 @@ const STOPS := [
 	{"id":"trail_rubber","name":"橡胶林","icon":"tree","at":Vector2(14.08,126),"info":"从树身导流到陶碗，收好乳胶交给收胶点"},
 	{"id":"trail_watch","name":"林缘观兽台","icon":"book","at":Vector2(25,133),"info":"隔栏看亚洲象、猕猴和赤麂，请勿投食"},
 	{"id":"trail_dance","name":"茶坪竹竿舞","icon":"hall","at":Vector2(25,157),"info":"参加哈尼族领舞阿妍带来的竹竿舞"},
-	{"id":"trail_temple","name":"云岭山寺","icon":"hall","at":Vector2(15,190),"info":"上石阶听风，回望山路和榕湾寨"},
+	{"id":"trail_temple","name":"云岭山寺","icon":"hall","at":Vector2(15,190),"info":"上石阶，穿过花门，到殿中看香炉和供花"},
 ]
 const POINTS := {
 	"trail_fire":[25.7,95.5,1.16,2.05],
@@ -20,8 +20,9 @@ const POINTS := {
 	"trail_watch":[25.35,133,1.08,2.05],
 	"trail_dance":[25.5,157,1.12,2.6],
 	"trail_temple":[15,193.25,2.55,2.6],
+	"trail_hall":[15,199.18,2.55,2.32],
 }
-const LEVELS := [[85.2,.038],[94,2.35],[104,2.35],[120,9.35],[138,9.35],
+const LEVELS := [[85.2,.002],[94,2.35],[104,2.35],[120,9.35],[138,9.35],
 	[152,16.1],[166,16.1],[187,26.55],[204,26.55],[228,33.5],[260,27.0]]
 
 
@@ -42,6 +43,13 @@ static func height_at(x: float,z: float) -> float:
 		if z<=b[0]:
 			h=lerpf(a[1],b[1],clampf((z-a[0])/(b[0]-a[0]),0,1))
 			break
+	# A small landing at the collection point. Keep the lane at x >= 16
+	# unchanged. Interpolate over three rows on both sides of the level pad.
+	if x>9. and x<16. and z>112. and z<120.:
+		var across:=clampf((3.5-absf(x-12.5))*.5,0.,1.)
+		var along:=clampf((4.-absf(z-116.))/3.,0.,1.)
+		var rise:=(9.35-2.35)/(120.-104.)
+		h+=across*along*clampf(116.-z,-1.,1.)*rise
 	# Outside the terraces, broken green spurs continue beyond the last rail.
 	var side:=smoothstep(18,48,absf(x-20))
 	var sus:=smoothstep(85.2,112,z)*side+smoothstep(205,245,z)

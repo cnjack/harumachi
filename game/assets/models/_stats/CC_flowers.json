@@ -1,0 +1,16 @@
+{
+  "id": "CC_flowers",
+  "src": "raw/cloud_craft/exports/CC_flowers.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 23600,
+  "sha256": "6070b52828e92720ff0235770f18e580657bf0c1d5dee2d054247a58908cf0f7",
+  "bytes": 2414088,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    0.454,
+    0.592,
+    0.438
+  ]
+}

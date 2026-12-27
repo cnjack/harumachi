@@ -5400,6 +5400,134 @@
         1536
       ],
       "sha256": "6ca0e6a84c87591dcf2023b4d3f289b4fc844dab071779cdfa561516ef8eeb1d"
+    },
+    {
+      "file": "art/references/cloud_craft/altar.png",
+      "exists": true,
+      "series": "cloud_craft",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/cloud_craft/altar.txt",
+      "prompt_key": "altar",
+      "references": [],
+      "status": "Hyper3D modelling reference",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "3bcb1bc1b285982e5dca2c6402da53fe73c6cdd336e26451104bfd08001b06e6"
+    },
+    {
+      "file": "art/references/cloud_craft/detail.png",
+      "exists": true,
+      "series": "cloud_craft",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/cloud_craft/detail.txt",
+      "prompt_key": "detail",
+      "references": [],
+      "status": "Hyper3D modelling reference",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "3dd9a4033681512393b4bae872afe855b9fa32e4fcd6677ddae3afbe96b96260"
+    },
+    {
+      "file": "art/references/cloud_craft/lane.png",
+      "exists": true,
+      "series": "cloud_craft",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/cloud_craft/lane.txt",
+      "prompt_key": "lane",
+      "references": [],
+      "status": "Hyper3D modelling reference",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "3c3716726e71a02d16dc79eb55502db1b4acdf592e699585ad2ff99ea128977b"
+    },
+    {
+      "file": "art/references/cloud_craft/market.png",
+      "exists": true,
+      "series": "cloud_craft",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/cloud_craft/market.txt",
+      "prompt_key": "market",
+      "references": [],
+      "status": "Hyper3D modelling reference",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "a65cbd1bd8de4fbae3c4f9f69511f1d0327cfb59cfbb1f5ecad9a547cce78477"
+    },
+    {
+      "file": "art/references/cloud_craft/sanctuary.png",
+      "exists": true,
+      "series": "cloud_craft",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/cloud_craft/sanctuary.txt",
+      "prompt_key": "sanctuary",
+      "references": [],
+      "status": "Hyper3D modelling reference",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "d1f9efacfa40f7eb4de4d7f2271ad3839ea01e85e358c59eff68a0943f6f453e"
+    },
+    {
+      "file": "art/references/cloud_craft/shrine.png",
+      "exists": true,
+      "series": "cloud_craft",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/cloud_craft/shrine.txt",
+      "prompt_key": "shrine",
+      "references": [],
+      "status": "Hyper3D modelling reference",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "53b81eb508678c86a7d9aeb71444a5ff210144db15b758dbee16b8244a15a141"
+    },
+    {
+      "file": "art/references/cloud_craft/waymarks.png",
+      "exists": true,
+      "series": "cloud_craft",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/cloud_craft/waymarks.txt",
+      "prompt_key": "waymarks",
+      "references": [],
+      "status": "Hyper3D modelling reference",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "9ca13b30b4aea9694dadea75b4a997e707d19ad542c23cc2001fcd18be607b52"
+    },
+    {
+      "file": "art/references/cloud_craft/wild.png",
+      "exists": true,
+      "series": "cloud_craft",
+      "tool": "codex image_gen built-in",
+      "date": "2026-12-27",
+      "prompt": "art/manifests/prompts/cloud_craft/wild.txt",
+      "prompt_key": "wild",
+      "references": [],
+      "status": "Hyper3D modelling reference",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "1dc7ab35725a3872a30461cc2e07e0b44a3288be7b1a2ff784143cf0fbce6d0a"
     }
   ]
 }

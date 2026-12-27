@@ -1,0 +1,16 @@
+{
+  "id": "CC_lamp",
+  "src": "raw/cloud_craft/exports/CC_lamp.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 21100,
+  "sha256": "918d5c25daaca02f07490ca2addbb1846d9c801a68991aa010f02a5bc54fad09",
+  "bytes": 2584628,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    0.534,
+    1.09,
+    0.534
+  ]
+}

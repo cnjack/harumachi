@@ -60,8 +60,14 @@ func snap() -> void:
 
 func _apply() -> void:
 	yaw_node.rotation.y = deg_to_rad(yaw)
-	pitch_node.rotation.x = deg_to_rad(-pitch)
-	arm.spring_length = dist
+	# Ease under the mountain hall's lintel without overwriting the user's zoom.
+	var shelter:=0.
+	if target and not fixed:
+		var p:=target.global_position
+		if p.y>25. and p.z<203.:
+			shelter=smoothstep(187.9,193.8,p.z)*(1.-smoothstep(4.45,6.,absf(p.x-15.)))
+	pitch_node.rotation.x=deg_to_rad(-lerpf(pitch,minf(pitch,10.),shelter))
+	arm.spring_length=lerpf(dist,minf(dist,3.17),shelter)
 
 
 func _unhandled_input(event: InputEvent) -> void:

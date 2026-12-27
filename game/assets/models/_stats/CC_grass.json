@@ -1,0 +1,16 @@
+{
+  "id": "CC_grass",
+  "src": "raw/cloud_craft/exports/CC_grass.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 1160,
+  "sha256": "538e9a91cb59dce0c11aeb544be021199a7abd4451b962be6a91389f9b7ab8b7",
+  "bytes": 592736,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 512,
+  "godot_size_m_xyz": [
+    0.52,
+    0.44,
+    0.471
+  ]
+}

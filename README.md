@@ -4,11 +4,11 @@
 
 <img src="game/assets/ui/title_keyart.jpg" alt="榕湾寨的夏天" width="100%">
 
-从寨南民居一路走上云岭山寺。按 **M → 云岭山路** 找烧烤摊、引种园、胶林、观兽台和竹竿舞茶坪。沿路按 **E** 参加活动。
+从寨南民居一路走上云岭山寺。按 **M → 云岭山路** 找烧烤摊、引种园、胶林、观兽台和竹竿舞茶坪。沿路按 **E** 参加活动。上五级台阶就能走进山寺，在供桌前按 **E** 查看陈设。
 
-[山路玩法与素材](docs/game-design/CLOUD_TRAIL.md) · [本机实景](evidence/rongwan_mountain_20261227/index.html) · [实机短片](evidence/rongwan_mountain_20261227/trail.mp4) · [三维图鉴](evidence/rongwan_mountain_20261227/models.html)
+[山路玩法与素材](docs/game-design/CLOUD_TRAIL.md) · [沿路近景与模型来源](evidence/cloud_craft_20261227/index.html) · [连续步行录像](evidence/cloud_craft_20261227/cloud-trail.mp4) · [三维图鉴](evidence/cloud_craft_20261227/models.html) · [首版图鉴](evidence/rongwan_mountain_20261227/models.html)
 
-单独运行的 3039 项功能回归和解压应用的 211 项夏季演示通过。
+单独运行的 3060 项功能回归和解压应用的 211 项夏季演示通过。
 
 2026-12-27　主街和巷子里的 17 处街屋、谷仓和院门已换新。七位居民重新建模和绑定，玉香不再背挎包。村活动室门廊有一本节日相册，按 E 可以同街坊互泼祝福，也能敲象脚鼓、围着篝火跳舞。
 

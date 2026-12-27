@@ -15,6 +15,7 @@ func build() -> void:
 	_woods()
 	_garden()
 	_tea()
+	_verge()
 	flush()
 
 
@@ -83,17 +84,59 @@ func _land() -> void:
 		func(point: Vector2):return edge(point)>.28)
 
 
+func stake(foot: Vector3,height: float) -> void:
+	repeat_model("stake",Transform3D(Basis.from_scale(Vector3(1.,height/1.06,1.)),foot),77)
+
+
+func bamboo_rail(a: Vector3,b: Vector3) -> void:
+	var d:=b-a
+	var tilt:=Basis(Quaternion(Vector3.RIGHT,d.normalized()))
+	repeat_model("rail",Transform3D(tilt*Basis.from_scale(Vector3((d.length()-.066)/2.2,.93,.93)),(a+b)*.5),77)
+
+
+func _verge() -> void:
+	# Seed patches independently of trees so the animal and activity layout stays stable.
+	var mix_rng:=RandomNumberGenerator.new()
+	mix_rng.seed=10172
+	for i in 734:
+		var z:=mix_rng.randf_range(86.4,188.8)
+		var side:=1. if i%2 else -1.
+		var x:=CloudTrail.lane(z)+side*mix_rng.randf_range(1.92,6.85)
+		var distance:=edge(Vector2(x,z))
+		if distance<-.045 or SANCTUARY.has_point(Vector2(x,z)):continue
+		if z>94. and z<103. and x<16.3:continue
+		var moisture:=sin(z*.78+side)+.51*cos(x*2.1-z*.63)
+		var kind: String="grass"
+		if distance>1.31 and moisture<-.25:kind="fern"
+		elif moisture>.48:kind="herbs"
+		var cluster:=mix_rng.randi_range(2,4) if kind!="fern" else 1
+		for j in cluster:
+			var px:=x+mix_rng.randf_range(-.34,.34)
+			var pz:=z+mix_rng.randf_range(-.42,.42)
+			var gap:=edge(Vector2(px,pz))
+			if gap<-.07:continue
+			var f:=mix_rng.randf_range(.52,1.13)*lerpf(.36,1.,smoothstep(-.12,.92,gap))
+			var basis:=Basis(Vector3.UP,mix_rng.randf_range(-PI,PI))*Basis.from_scale(Vector3(f,f*mix_rng.randf_range(.67,1.19),f))
+			repeat_model(kind,Transform3D(basis,CloudTrail.at(px,pz,-.041*f)),42 if kind=="fern" else 28)
+
+
 func fence(a: Vector2,b: Vector2,height: float,spacing:=2.6,block:=true) -> void:
 	var steps:=ceili(a.distance_to(b)/spacing)
 	var prev:=Vector3.ZERO
 	for i in steps+1:
 		var q:=a.lerp(b,float(i)/steps)
 		var foot:=CloudTrail.at(q.x,q.y,-.085)
-		stick(foot,foot+Vector3.UP*(height+.17),.059,"885232")
-		stick(foot+Vector3.UP*height,foot+Vector3.UP*(height+.05),.065,"e2b570")
+		var flat:=a.y>=120. and b.y<=138. or height<.4
+		if not flat:stake(foot,height+.193)
 		if i>0:
-			for offset in [height-.055,height*.53]:
-				stick(prev+Vector3.UP*offset,foot+Vector3.UP*offset,.043,"c89454")
+			var v:=foot-prev
+			if flat:
+				var tilt:=Basis(Quaternion(Vector3.RIGHT,v.normalized()))
+				var scale:=Vector3((v.length()+.014)/2.52,(height+.175)/1.02,.76 if height<.4 else 1.)
+				repeat_model("fence",Transform3D(tilt*Basis.from_scale(scale),(foot+prev)*.5),62)
+			else:
+				for offset in [height-.055,height*.53]:
+					bamboo_rail(prev+Vector3.UP*offset,foot+Vector3.UP*offset)
 			if block:
 				var diff:=foot-prev
 				barrier((prev+foot)*.5+Vector3.UP*.94,
@@ -114,16 +157,16 @@ func _border() -> void:
 		var last:=Vector3.ZERO
 		for z in range(item[0],item[1]+1,2):
 			var foot:=CloudTrail.at(CloudTrail.lane(z)+item[2]*2.42,z)
-			stick(foot-Vector3.UP*.1,foot+Vector3.UP*.86,.056,"a17743")
+			stake(foot-Vector3.UP*.1,1.014)
 			if last!=Vector3.ZERO:
-				stick(last+Vector3.UP*.74,foot+Vector3.UP*.74,.048,"e5ba6e")
+				bamboo_rail(last+Vector3.UP*.74,foot+Vector3.UP*.74)
 				var hit:=barrier((last+foot)*.5+Vector3.UP*.48,Vector3(.1,2.,Vector2(foot.x-last.x,2).length()+.11),WorldBuilder.L_BLOCK)
 				hit.rotation.y=atan2(foot.x-last.x,2)
 			last=foot
 	for i in 400:
 		var z:=rng.randf_range(86,187)
 		var x:=CloudTrail.lane(z)+(1 if i%2==0 else -1)*rng.randf_range(1.75,2.9)
-		if edge(Vector2(x,z))<-.25:continue
+		if edge(Vector2(x,z))<-.19:continue
 		var r:=rng.randf_range(.055,.22)
 		rock(CloudTrail.at(x,z,-r*.20),Vector3(r,.58*r,r*.81),["caad82","8b8165","aca379"][i%3])
 
@@ -143,7 +186,7 @@ func _woods() -> void:
 		for col in range(-41,88,6):
 			var x:=col+rng.randf_range(-1.8,1.8)
 			var z:=row+rng.randf_range(-1.7,1.7)
-			if absf(x-20)<15.4 and z<202:continue
+			if absf(x-20)<15.4 and z<202 or (z<206 and absf(x-15)<7.):continue
 			if SANCTUARY.grow(1).has_point(Vector2(x,z)) and x<39:continue
 			if z<126 and rng.randf()<.24:continue
 			var index:=rng.randi_range(0,5 if z<121 else 3)
@@ -187,7 +230,11 @@ func _garden() -> void:
 			var base:=CloudTrail.at(x,z)
 			var kind: String=beds[i]
 			var size:=1.03 if row else .78
-			plant(kind,base-Vector3.UP*.022,rng.randf_range(-.81,.81),size,42)
+			var turn:=rng.randf_range(-.81,.81)
+			if kind in ["jade","zebra"]:
+				repeat_model(kind,Transform3D(Basis(Vector3.UP,turn).scaled(Vector3.ONE*size),base-Vector3.UP*.014),42)
+			else:
+				plant(kind,base-Vector3.UP*.022,turn,size,42)
 			for k in 7:
 				var a:=k*TAU/7.
 				rock(base+Vector3(sin(a)*.435,0,cos(a)*.35),Vector3(.103,.092,.104),"c2ad83")

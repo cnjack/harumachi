@@ -1,0 +1,16 @@
+{
+  "id": "CC_crock",
+  "src": "raw/cloud_craft/exports/CC_crock.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 19299,
+  "sha256": "064253fd00e4bc54be16567cf27fa2faf38d1c2807773e0bd42ba1e0cdc6c58d",
+  "bytes": 1575768,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    0.296,
+    0.166,
+    0.296
+  ]
+}

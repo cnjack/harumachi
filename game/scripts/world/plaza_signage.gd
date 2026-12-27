@@ -155,4 +155,4 @@ static func set_note_title(root: Node3D, context: String, index: int) -> void:
 	var title: String = NOTE_TITLES[context][index]
 	var face: Node3D = root.find_child("EventBoard", true, false) as Node3D
 	if face == null or str(face.get_meta("engraved_text", "")) == title: return
-	ModularProps.engrave(face, title, Vector4(0, .12, 1.03, .178), true, .80)
+	ModularProps.engrave(face, title, ModularProps.EVENT_CAPTION, true, .80)

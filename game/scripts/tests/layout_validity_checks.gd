@@ -3,8 +3,49 @@ var t: Node
 var main: Node
 func _init(runner: Node) -> void:t=runner;main=runner.main
 func check(label: String,ok: bool,detail: String="") -> void:t.check("LAYOUT_VALIDITY",label,ok,detail)
+func _wish_night_market() -> void:
+	GameState.new_game()
+	GameState.clock_paused = true
+	GameState.day = 2
+	GameState.add_item("picnic_table", 1, true)
+	GameState.add_item("bench", 1, true)
+	GameState.add_placement("picnic_table", 7.0, 4.0, 0)
+	GameState.add_placement("bench", 2.5, 10.5, 0)
+	main._restore()
+	main.placement.rebuild()
+	await t.frames(3)
+	var opening: Dictionary = SummerProjects.opening()
+	opening.phase = "site"
+	opening.final = {"menu":"sandwich", "portion":"bite", "presentation":"paper", "trial_batch":1}
+	var start := Vector3(-6.4, 0, -6.6)
+	var finish := Vector3(2, 0, 13)
+	var excluded: Array[RID] = [main.player.get_rid()]
+	for npc: NPC in main.npcs.values(): excluded.append(npc.body.get_rid())
+	var route: Dictionary = main.story.projects.trial_path(start, finish, excluded)
+	var old_path := [start, Vector3(-5.2, 0, -5.8), Vector3(-2, 0, 9), finish]
+	var result := SummerProjects.record_layout(route, "mio", true)
+	var decor: Node3D = main.world.fest_nodes["tanabata"]
+	check("Friday rehearsal leaves space for Saturday's two wish bamboos",
+		not decor.visible and GameState.next_market_day() == 3 and result.is_empty() and SummerProjects.ready(), result)
+	GameState.day = 3
+	GameState.minute = GameState.MARKET_OPEN
+	main.world.sync_festivals()
+	await t.frames(3)
+	check("the real festival collision blocks the old shortcut but the recorded approach still works",
+		decor.visible and not LayoutValidity.path_clear(old_path) and SummerProjects.ready())
+	var snapshot := GameState.to_dict().duplicate(true)
+	var restored := GameState.from_dict(snapshot)
+	main._restore()
+	main.placement.rebuild()
+	await t.frames(3)
+	check("a Saturday reload keeps the rehearsal and both real pieces of seating",
+		restored and GameState.is_market_time() and SummerProjects.ready() and GameState.seating_ready())
+	GameState.day = 1
+	main.world.sync_festivals()
+
 func run() -> void:
 	var saved: Dictionary=GameState.to_dict().duplicate(true)
+	await _wish_night_market()
 	GameState.new_game();GameState.clock_paused=true
 	GameState.add_item("picnic_table",1,true);GameState.add_item("bench",1,true)
 	GameState.add_placement("picnic_table",-3,10,0);GameState.add_placement("bench",-3,14,0)

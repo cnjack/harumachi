@@ -24,12 +24,12 @@ func build() -> void:
 	forest.name="Forest"
 	add_child(forest)
 	forest.build()
-	trail_sign("云岭山路  ↑",Vector3(17.86,.035,-3.55),180,1.32)
-	trail_sign("↑ 山口  ·  烧烤",Vector3(17.98,.035,72.7),169,1.72)
+	trail_sign("云岭山路  ↑",Vector3(18.65,.007,-3.26),180,1.32)
+	trail_sign("↑ 山口  ·  烧烤",Vector3(17.98,.002,72.7),169,1.72)
 	trail_sign("云岭  ·  进山",CloudTrail.at(17.35,87.25),149,1.82)
 	trail_sign("回榕湾寨",CloudTrail.at(22.43,86.5),-18,1.53)
-	trail_sign("茶坪  ·  寺院  ↑",CloudTrail.at(18.28,142),-148,2.18)
-	trail_sign("↑  山寺",CloudTrail.at(22.6,172.1),-147,1.34)
+	trail_sign("茶坪  ·  寺院  ↑",CloudTrail.at(18.28,142),-171,2.18)
+	trail_sign("↑  山寺",CloudTrail.at(22.6,172.1),-167,1.34)
 	_grill()
 	_rubber_grove()
 	_wildlife()
@@ -47,16 +47,23 @@ func build() -> void:
 func _grill() -> void:
 	stall=prop("barbecue",CloudTrail.at(26.52,95.5),-90)
 	barrier(stall.position+Vector3(0,1.23,0),Vector3(1.34,2.53,2.46),WorldBuilder.L_SOLID|WorldBuilder.L_CAMERA)
-	prop("grill",Vector3(-.19,.972,.42),0.,1.,stall)
+	craft("grill",Vector3(-.19,.972,.42),0.,1.,stall)
 	for i in 8:
-		var spear:=prop("skewer",Vector3(-.63+i*.124,1.165,.412),0.,1.,stall)
+		var spear:=craft("skewer",Vector3(-.63+i*.124,1.177,.455+.014*sin(i*1.8)),1.8*sin(i*2.46),1.,stall)
+		spear.rotation.x=deg_to_rad(-8.03)
+		var food:=WorldBuilder.find_meshes(spear)[0]
+		var glaze:=ShaderMaterial.new()
+		glaze.shader=preload("res://shaders/roasted_vegetables.gdshader")
+		glaze.set_shader_parameter("painting",(food.mesh.surface_get_material(0) as StandardMaterial3D).albedo_texture)
+		glaze.set_shader_parameter("seasoning",float(i%4))
+		food.set_surface_override_material(0,glaze)
 		skewers.append(spear)
 		var cone:=cylinder(Vector3(-.632+i*.124,1.098,.386+i%2*.081),.025,.105,paint("ff782b",1.54),stall,.16)
 		flames.append(cone)
 	for i in 3:
-		prop("cup",Vector3(.43+i*.21,.972,.553),i*33.,.62,stall)
-	box(Vector3(.045,2.026,.946),Vector3(1.44,.34,.057),"813322",stall)
-	letters(stall,"云 岭 烧 烤",Vector3(.045,2.025,.978),.0047)
+		craft("crock",Vector3(.456+i*.198,.972,.553),i*33.,.61,stall)
+	var plaque:=craft("plaque",Vector3(.045,2.026,.967),0.,1.,stall)
+	letters(plaque,"云 岭 烧 烤",Vector3(0,0,.043),.0046)
 	trail_sign("炭火烤串",CloudTrail.at(24.7,92.55),-126,1.33,"a8472c")
 	embers=OmniLight3D.new()
 	stall.add_child(embers)
@@ -65,38 +72,32 @@ func _grill() -> void:
 	embers.omni_range=1.86
 	embers.distance_fade_enabled=true
 	embers.distance_fade_begin=21
-	for i in 2:
-		var p:=CloudTrail.at(27.7,99.1)
-		var size:=Vector3(1.52,.09,.39)
-		var center:=p+Vector3(0,.43,(i-.5)*1.39)
-		box(center,size,"ae693c")
-		barrier(center-Vector3.UP*.17,Vector3(1.49,.53,.39),WorldBuilder.L_BLOCK)
-		for x in [-.55,.55]:box(center+Vector3(x,-.24,0),Vector3(.094,.4,.31),"754838")
 	var table:=CloudTrail.at(27.7,99.1)
-	var surface:=box(table+Vector3.UP*.74,Vector3(1.72,.12,.74),"d49a5c")
+	for i in 2:
+		var center:=table+Vector3(0,0,(i-.5)*1.39)
+		craft("bench",center,180*i)
+		barrier(center+Vector3.UP*.23,Vector3(1.53,.49,.39),WorldBuilder.L_BLOCK)
+	var surface:=craft("table",table)
 	barrier(table+Vector3.UP*.38,Vector3(1.71,.8,.75),WorldBuilder.L_BLOCK)
 	for x in [-.56,.56]:
-		box(table+Vector3(x,.36,0),Vector3(.14,.7,.58),"925434")
-		var dish:=prop("RV_bowl",table+Vector3(x,.80,0),0.,.62)
+		var dish:=craft("crock",table+Vector3(x,.808,.044),0.,.97)
 		dish.set_meta("support_surface",dish.get_path_to(surface))
-	var cooked:=prop("skewer",table+Vector3(.09,.847,-.05),68.)
+	var cooked:=craft("skewer",table+Vector3(.09,.844,-.05),68.)
 	cooked.set_meta("support_surface",cooked.get_path_to(surface))
 
 
 func _rubber_grove() -> void:
 	trail_sign("收胶点",CloudTrail.at(13.36,116),132,1.33)
-	var crate:=CloudTrail.at(12.57,116)
-	cylinder(crate+Vector3.UP*.32,.26,.71,paint("587a72"))
-	cylinder(crate+Vector3.UP*.67,.275,.034,paint("e5c597"))
-	cylinder(crate+Vector3.UP*.73,.16,.091,paint("566459"),null,.74)
+	var crate:=CloudTrail.at(12.06,115.9)
+	craft("pail",crate,155.)
 	barrier(crate+Vector3.UP*.43,Vector3(.48,.89,.48),WorldBuilder.L_BLOCK)
-	trail_sign("橡胶林  →",CloudTrail.at(13.63,119.5),141,1.53)
+	trail_sign("橡胶林  →",CloudTrail.at(13.63,120.32),141,1.53)
 	for i in CloudTrail.TAPS.size():
 		var root:=prop("rubber",CloudTrail.tap_at(i),90)
 		root.name="RubberTree%d"%i
 		barrier(root.position+Vector3(0,1.53,-.05),Vector3(.38,3.4,.38),WorldBuilder.L_SOLID|WorldBuilder.L_CAMERA)
 		var center:=Vector3(.054,.817,.355)
-		var cup:=prop("cup",center,0.,1.,root)
+		var cup:=craft("crock",center,0.,1.,root)
 		var liquid:=cylinder(center,.12,.005,paint("fff9df",.32),root)
 		liquid.name="LatexSurface"
 		var drip:=cylinder(center,.007,.03,paint("fff9ed",.52),root,.17)
@@ -133,7 +134,8 @@ func update_cups() -> void:
 		var drip: Node3D=tap.drop
 		milk.visible=f>0.
 		milk.position=tap.center+Vector3.UP*(.055+.085*f)
-		milk.scale=Vector3.ONE*(.858+.159*f)
+		# The lower bowl has a narrow foot and opens gradually toward the rim.
+		milk.scale=Vector3.ONE*(.54+.435*sqrt(f))
 		drip.visible=TrailLedger.stage(i)=="filling"
 		drip.position=Vector3(.055,lerpf(1.16,milk.position.y,pow(fmod(seconds*1.92,1.),2)),.35)
 
@@ -175,37 +177,127 @@ func _animals(delta: float) -> void:
 
 
 func _temple() -> void:
-	var p:=CloudTrail.at(15,196.65)
-	prop("temple",p,180)
-	barrier(p+Vector3(0,2.93,.94),Vector3(8.6,6,5.59),WorldBuilder.L_SOLID|WorldBuilder.L_CAMERA)
-	# Continuous support under the five step treads, then a flat landing at the closed doors.
-	# A shared edge at the crest keeps the capsule off the vertical face
-	# of a separate landing collider, in both directions.
-	var stairs:=SurfaceTool.new()
-	stairs.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var profile: Array[Vector3]=[Vector3(0,-.018,-5.26),Vector3(0,1.314,-2.91),Vector3(0,1.314,-1.78)]
-	for i in 2:
-		var a:=profile[i]
-		var b:=profile[i+1]
-		var w:=Vector3(2.12,0,0)
-		WorldBuilder._tri(stairs,a-w,a+w,b-w)
-		WorldBuilder._tri(stairs,a+w,b+w,b-w)
+	# Separate imported modules. Nothing spans the open arch at player height.
+	var base:=CloudTrail.at(15.,198.24)
+	var hall:=base+Vector3.UP*1.314
+	var solid:=WorldBuilder.L_SOLID|WorldBuilder.L_CAMERA
+	var building:=craft("floor",base-Vector3.UP*.011,180.)
+	building.set_meta("assembly_geometry",true)
+	var steps:=craft("stairs",base+Vector3(0,0,-5.68),180.)
+	steps.scale.y=1.033
+	var landing:=_walk_surface(base)
+	landing.reparent(building,true)
+	building.set_meta("walkable_surface",building.get_path_to(landing))
+	steps.reparent(building,true)
+	for side: float in [-1.,1.]:
+		barrier(base+Vector3(3.59*side,.65,-4.46),Vector3(2.94,1.31,.16))
+		barrier(base+Vector3(5.*side,.65,0),Vector3(.14,1.31,8.98))
+		var pot:=base+Vector3(side*4.19,0,-6.97)
+		var vase:=craft("vessel",pot,side*31.)
+		var orchid:=prop("orchid",pot+Vector3.UP*.62,side*116.,1.6)
+		orchid.set_meta("support_surface",orchid.get_path_to(vase))
+		barrier(pot+Vector3.UP*.45,Vector3(.85,1.,.85),WorldBuilder.L_BLOCK)
+	barrier(base+Vector3(0,.65,4.46),Vector3(10.,1.31,.14))
+	var entry:=hall+Vector3(0,0,-3.4)
+	craft("portal",entry,180.)
+	barrier(entry+Vector3.UP*3.73,Vector3(3.2,1.02,.59),solid)
+	for side: float in [-1.,1.]:
+		craft("panel",entry+Vector3(3.18*side,0,0),180.)
+		barrier(entry+Vector3(2.97*side,2.11,0),Vector3(3.78,4.22,.35),solid)
+		for i in 3:
+			var panel:=craft("panel",entry+Vector3(4.76*side,0,(i+.5)*7.6/3.),-side*90.)
+			panel.scale.x=.793
+		barrier(entry+Vector3(4.76*side,2.11,3.8),Vector3(.37,4.22,7.65),solid)
+		for offset: float in [0.,2.533,5.067,7.60]:
+			craft("pillar",entry+Vector3(4.76*side,0,offset),180.)
+		craft("pillar",entry+Vector3(1.59*side,0,7.60),180.)
+		for offset: float in [2.21,5.36]:
+			var post:=entry+Vector3(2.59*side,0,offset)
+			craft("pillar",post,180.)
+			barrier(post+Vector3.UP*2.11,Vector3(.49,4.22,.49),solid)
+		for offset: float in [.75,3.8,6.85]:
+			var lamp:=entry+Vector3(3.58*side,3.147,offset)
+			craft("lamp",lamp,side*17.)
+		craft("lamp",entry+Vector3(2.45*side,3.12,-.51),side*17.)
+		for offset: float in [1.94,3.31]:
+			craft("mat",entry+Vector3(1.18*side,.009,offset),180.)
+			craft("mat",entry+Vector3(3.63*side,.009,offset),180.)
+		_temple_light(entry+Vector3(2.07*side,2.8,4.7),1.73,5.15)
+		_temple_light(entry+Vector3(2.45*side,3.,-.55),.73,2.7)
+	for x: float in [-3.18,0.,3.18]:
+		craft("panel",entry+Vector3(x,0,7.6),180.)
+	barrier(entry+Vector3(0,2.11,7.6),Vector3(9.56,4.22,.36),solid)
+	craft("roof",entry+Vector3(0,4.12,3.8),180.)
+	barrier(entry+Vector3(0,4.33,3.8),Vector3(10.,.28,8.03),WorldBuilder.L_CAMERA)
+	# The structural members share a transform with the foundation. Furnishings
+	# remain independent so the normal prop audit can test the occupied room.
+	for piece_node in get_children():
+		if piece_node.get_meta("model_id","") in ["CC_pillar","CC_panel","CC_portal","CC_lamp","CC_roof"]:
+			piece_node.reparent(building,true)
+	_shrine(entry)
+	trail_sign("山寺  ·  请轻声",CloudTrail.at(18.62,189.2),-148,1.91,"875033")
+
+
+func _shrine(entry: Vector3) -> void:
+	var shrine:=entry+Vector3(0,0,6.32)
+	var plinth:=craft("floor",shrine,180.)
+	plinth.scale=Vector3(.35,.171,.243)
+	var statue:=craft("buddha",shrine+Vector3.UP*.225,180.)
+	statue.reparent(plinth,true)
+	plinth.set_meta("assembly_geometry",true)
+	var at:=entry+Vector3(0,0,4.68)
+	var altar:=craft("altar",at,180.)
+	var top:=at+Vector3.UP*1.04
+	for item: Array in [["censer",0.,-.044,180.],["offering",-.858,0.,158.],["offering",.858,0.,-147.],["flowers",-1.544,.06,157.],["flowers",1.544,.06,-158.]]:
+		var piece_on_altar:=craft(item[0],top+Vector3(item[1],0,item[2]),item[3])
+		piece_on_altar.set_meta("support_surface",piece_on_altar.get_path_to(altar))
+	barrier(entry+Vector3(0,1.7,5.75),Vector3(3.81,3.42,3.14),WorldBuilder.L_BLOCK|WorldBuilder.L_CAMERA)
+	for side: float in [-1.,1.]:
+		var spot:=entry+Vector3(side*3.63,0,6.43)
+		var table:=craft("table",spot,180.)
+		table.scale.x=.814
+		barrier(spot+Vector3.UP*.46,Vector3(1.4,.92,.75),WorldBuilder.L_BLOCK)
+		for hand: float in [-1.,1.]:
+			var pos:=spot+Vector3(hand*.365,.808,.056)
+			var gift:=craft("flowers" if hand==side else "offering",pos,hand*129.,.95)
+			gift.set_meta("support_surface",gift.get_path_to(table))
+		var vase:=craft("vessel",entry+Vector3(side*2.43,0,6.38),side*52.)
+		var spray:=prop("orchid",vase.position+Vector3.UP*.637,side*137.,1.85)
+		spray.set_meta("support_surface",spray.get_path_to(vase))
+		barrier(vase.position+Vector3.UP*.53,Vector3(.81,1.06,.81),WorldBuilder.L_BLOCK)
+	_temple_light(entry+Vector3(0,2.69,4.13),1.14,3.8)
+
+
+func _temple_light(at: Vector3,power: float,reach: float) -> void:
+	var light:=OmniLight3D.new()
+	add_child(light)
+	light.position=at
+	light.light_color=Color("ffdda8")
+	light.light_energy=power
+	light.omni_range=reach
+	light.distance_fade_enabled=true
+	light.distance_fade_begin=26.
+
+
+func _walk_surface(base: Vector3) -> StaticBody3D:
+	# Collision only. Shared endpoints let a capsule cross the crest in either direction.
+	var support:=CollisionShape3D.new()
+	var shape:=ConcavePolygonShape3D.new()
+	var triangles:=PackedVector3Array()
+	for section: Array in [[-6.85,-.018,-4.50,1.314,2.10],[-4.50,1.314,4.49,1.314,5.02]]:
+		var a:=Vector3(0,section[1],section[0])
+		var b:=Vector3(0,section[3],section[2])
+		var w:=Vector3(section[4],0,0)
+		triangles.append_array(PackedVector3Array([a-w,a+w,b-w,a+w,b+w,b-w]))
+	shape.set_faces(triangles)
+	support.shape=shape
 	var landing:=StaticBody3D.new()
 	landing.name="TerraceStairs"
 	landing.collision_layer=WorldBuilder.L_GROUND
-	landing.position=p
+	landing.position=base
 	add_child(landing)
-	var support:=CollisionShape3D.new()
-	support.shape=stairs.commit().create_trimesh_shape()
 	landing.add_child(support)
-	for side in [-1,1]:
-		barrier(p+Vector3(3.2*side,.65,-2.41),Vector3(2.14,1.36,1.64),WorldBuilder.L_SOLID)
-		var at:=p+Vector3(side*4.89,0,-5.6)
-		var planter:=cylinder(at+Vector3.UP*.29,.45,.59,paint("bc8158"),null,1.19)
-		var orchid:=prop("orchid",at+Vector3.UP*.565,side*116.,1.6)
-		orchid.set_meta("support_surface",orchid.get_path_to(planter))
-		barrier(at+Vector3.UP*.45,Vector3(.85,1.,.85),WorldBuilder.L_BLOCK)
-	trail_sign("山寺  ·  请轻声",CloudTrail.at(19.04,189.8),-148,1.91,"875033")
+	return landing
 
 
 func _process(delta: float) -> void:

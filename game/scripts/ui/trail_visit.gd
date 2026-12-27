@@ -62,6 +62,9 @@ func begin(owner_story: Story, place: String) -> void:
 	host=owner_story
 	hill=host.world.mountain
 	id=place.trim_prefix("trail_")
+	if id=="hall":
+		id="temple"
+		page=2
 	previous_pause=GameState.clock_paused
 	old_player=host.player.visible
 	old_ui=host.ui.visible
@@ -222,7 +225,7 @@ func _cup() -> void:
 
 func _read() -> void:
 	state="read"
-	var pages: int=GUIDE.size() if id=="garden" else 3
+	var pages: int=GUIDE.size() if id=="garden" else (6 if id=="temple" else 3)
 	page=posmod(page,pages)
 	var counter:="%02d  /  %02d"%[page+1,pages]
 	var name_key:=id+str(page)
@@ -238,7 +241,14 @@ func _read() -> void:
 		_watch()
 	else:
 		_header("云岭山寺",counter+"  ·  山顶小憩")
-		detail.text=["风把树影吹上了石阶，竹竿的声音渐渐远了。","门扉合着，檐下还留着一小片阴凉。","回头望去，榕湾寨的屋脊就在树梢之间。"][page]
+		detail.text=[
+			"风把树影吹上了石阶，竹竿的声音渐渐远了。",
+			"过了朱红的花门，脚步也跟着放轻了。",
+			"檐下挂着一排灯。再往里走，金色的佛像就在花窗前。",
+			"香炉两侧摆着鲜果和供花。近看，炉耳上还有一道细纹。",
+			"一张张拜垫沿着柱子排开，中间留着过道。",
+			"回头望去，榕湾寨的屋脊就在树梢之间。"
+		][page]
 		_vista()
 	_options({KEY_A:"上一处   A",KEY_D:"下一处   D"},"也可以用左右方向键切换")
 
@@ -255,9 +265,12 @@ func _watch() -> void:
 func _vista() -> void:
 	var sway:=sin(timer*.16)
 	match page:
-		0:_aim(Vector3(14.6+sway*2.1,29.68,181),Vector3(15,30.54,196),45.)
-		1:_aim(Vector3(14+sway,29.13,191.67),Vector3(14.55,29.48,195.3),48.)
-		2:_aim(Vector3(14.8+sway*1.7,31.4,191),Vector3(20,11.7,110),46.)
+		0:_aim(Vector3(14.6+sway*1.8,30.65,178.6),Vector3(15,31.38,197),43.)
+		1:_aim(Vector3(14.6+sway*.51,29.61,191.15),Vector3(15.,29.77,196.3),53.)
+		2:_aim(Vector3(15.+sway*.42,29.61,195.77),Vector3(15.,29.69,201.),46.)
+		3:_aim(Vector3(14.31+sway*.23,29.52,198.02),Vector3(15,29.23,199.59),36.)
+		4:_aim(Vector3(14.12+sway*.15,29.84,198.66),Vector3(12.95,28.21,196.6),52.)
+		5:_aim(Vector3(14.8+sway*1.7,31.4,191),Vector3(20,11.7,110),46.)
 
 
 func _intro() -> void:

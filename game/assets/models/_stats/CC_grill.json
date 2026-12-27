@@ -1,0 +1,16 @@
+{
+  "id": "CC_grill",
+  "src": "raw/cloud_craft/exports/CC_grill.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 38900,
+  "sha256": "2140dfb2ba200d7cb3987c1442c12ce8cc4e7d6408dc14e8b8f9b43495e6445f",
+  "bytes": 4120504,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1536,
+  "godot_size_m_xyz": [
+    1.08,
+    0.2004,
+    0.4229
+  ]
+}

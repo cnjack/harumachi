@@ -1,18 +1,16 @@
 {
- "id": "MS03_garden_board",
- "src": "raw/modular_props_20261015/ready/MS03_garden_board.glb",
- "provider": "Hyper3D CLI Gen-2.5-High, reviewed unlettered modular prop, 2026-10-15",
- "preserve_parts": true,
- "origin_preserved": true,
- "tris": 12000,
- "tex": 2048,
- "bytes": 831684,
- "godot_size_m_xyz": [
-  1.1503,
-  1.5011,
-  0.12
- ],
- "mesh_nodes": [
-  "MS03_garden_board_Hyper3D"
- ]
+  "id": "MS03_garden_board",
+  "src": "raw/cloud_craft/exports/MS03_garden_board.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 40799,
+  "sha256": "2aee7f9e594a27a10ec017dcf1f9b74e728a29ec7419c91a2a3043b032c287bc",
+  "bytes": 6623368,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 2048,
+  "godot_size_m_xyz": [
+    1.43,
+    1.75,
+    0.343
+  ]
 }

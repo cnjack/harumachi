@@ -48,14 +48,26 @@ func run() -> void:
 	check("goldfish tank uses an actual transparent water surface",transparent_water)
 	var fish_box: AABB=WorldBuilder.local_aabb(world.goldfish_tank)
 	check("fish parts retain their centimetre scale inside the existing tray footprint",fish_box.size.x<=1.55 and fish_box.size.z<=1.25 and fish_box.size.y<=.52,str(fish_box.size))
-	var footing_ok:=true
-	for wall: MeshInstance3D in world.find_children("BoundaryWall_*","MeshInstance3D",false,false):
-		var footing:=wall.get_node_or_null("StoneFooting") as MultiMeshInstance3D
-		if footing==null or footing.multimesh==null:
-			footing_ok=false;continue
-		var size: Vector3=footing.multimesh.mesh.get_aabb().size
-		footing_ok=footing_ok and size.z>wall.mesh.get_aabb().size.z+.04 and size.y>=.20
-	check("stone footing has real projecting thickness on every boundary wall",footing_ok)
+	var runs:=world.find_children("BoundaryWall_*","Node3D",false,false)
+	var footing_ok:=runs.size()==Layout.WALLS.size()
+	var sections: Dictionary={}
+	for wall: Node3D in runs:
+		var tiled:=wall.get_node_or_null("TiledBays") as MultiMeshInstance3D
+		if not tiled:
+			footing_ok=false
+			continue
+		var mesh:=tiled.multimesh.mesh
+		if not sections.has(mesh):
+			var stone:=0.
+			var plaster:=0.
+			var eaves:=0.
+			for v: Vector3 in mesh.get_faces():
+				if v.y<.23:stone=maxf(stone,absf(v.z))
+				elif v.y>.56 and v.y<.88:plaster=maxf(plaster,absf(v.z))
+				elif v.y>1.17:eaves=maxf(eaves,absf(v.z))
+			sections[mesh]=stone>plaster+.004 and eaves>stone+.03
+		footing_ok=footing_ok and sections[mesh] and tiled.multimesh.instance_count>=1
+	check("the stone course and the tile eaves both project beyond the plaster",footing_ok,str(sections))
 	var transitions:=0
 	for node: Node in world.get_children():
 		if not node is MeshInstance3D or not node.get_meta("plaza_lawn_transition",false): continue

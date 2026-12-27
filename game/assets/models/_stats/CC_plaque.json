@@ -1,0 +1,16 @@
+{
+  "id": "CC_plaque",
+  "src": "raw/cloud_craft/exports/CC_plaque.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 27000,
+  "sha256": "a8400d0ab248a6fc795d401845f6b699a34d5ff7675c2b4320ae9ee745532f6e",
+  "bytes": 3547740,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1536,
+  "godot_size_m_xyz": [
+    1.495,
+    0.435,
+    0.078
+  ]
+}

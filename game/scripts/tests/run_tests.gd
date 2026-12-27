@@ -2145,18 +2145,22 @@ func props_checks() -> void:
 func wall_material_checks() -> void:
 	var bad: Array[String] = []
 	var count := 0
-	for node in main.world.get_children():
-		if not (node is MeshInstance3D):
-			continue
-		var mesh := node as MeshInstance3D
-		var mat := mesh.material_override as ShaderMaterial
-		if mat == null or mat.shader.resource_path != "res://shaders/blockwall.gdshader":
-			continue
-		count += 1
-		var height: float = (mesh.mesh as BoxMesh).size.y
-		var cap: float = mat.get_shader_parameter("wall_top")
-		if absf(cap - height) > 0.01:
-			bad.append("wall %.2f / cap %.2f" % [height, cap])
+	var walls: Array[Node]=main.world.find_children("BoundaryWall_*","Node3D",false,false)
+	walls.append_array(main.world.find_children("GardenWall_*","Node3D",false,false))
+	for wall: Node3D in walls:
+		var panel:=wall.get_node_or_null("TiledBays") as MultiMeshInstance3D
+		if not panel or panel.multimesh.instance_count==0:continue
+		count+=1
+		var height:=.74
+		if wall.name.begins_with("BoundaryWall_"):
+			var spec: Array=Layout.WALLS[int(wall.name.get_slice("_",1))]
+			var surveyed:=float(spec[4])
+			height=surveyed+(.24 if surveyed<.8 else .155)
+		for i in panel.multimesh.instance_count:
+			var xf: Transform3D=panel.multimesh.get_meta("submitted_poses")[i] if DisplayServer.get_name()=="headless" else panel.multimesh.get_instance_transform(i)
+			var envelope:=xf*panel.multimesh.mesh.get_aabb()
+			if absf(envelope.end.y-(height-.018))>.01 or absf(envelope.position.y+.018)>.003:
+				bad.append("%s / bay %d, expected %.3f, actual %.3f"%[wall.name,i,height,envelope.size.y])
 	check("PROPS", "boundary cap height follows each wall, including low gate walls", count == Layout.WALLS.size()+ResidentialLife.GARDEN_WALL_COUNT and bad.is_empty(), str(bad))
 
 

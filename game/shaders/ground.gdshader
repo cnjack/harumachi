@@ -29,6 +29,7 @@ uniform float dirt_amount = 0.12;
 // v0.6 lawns: no photo texture; the same world-space palette as grass_blade.gdshader so the soil
 // between the blades and the lawn beyond the blades' draw distance match the grass
 uniform bool lawn_mode = false;
+uniform sampler2D verge_grass : source_color,filter_linear_mipmap_anisotropic,repeat_enable;
 uniform vec3 root_col : source_color = vec3(0.11, 0.26, 0.13);
 uniform vec3 fresh_col : source_color = vec3(0.64, 0.85, 0.28);
 uniform vec3 deep_col : source_color = vec3(0.22, 0.49, 0.31);
@@ -61,7 +62,7 @@ void fragment() {
 	if (feather > 0.0 && plane_size.x > 0.0) {
 		vec2 e = min(UV, 1.0 - UV) * plane_size;
 		float d = min(e.x, e.y);
-		float n = noise(wpos.xz * 2.3) * 0.6 + noise(wpos.xz * 7.0 + 3.0) * 0.4;
+		float n = noise(wpos.xz * 1.23) * 0.44 + noise(wpos.xz * 3.7 + 3.0) * 0.34 + noise(wpos.xz * 14.2) * 0.22;
 		if (d < feather * n) { discard; }
 	}
 	if (lawn_mode) {
@@ -69,9 +70,16 @@ void fragment() {
 		// soft painted strokes instead of a photographed texture
 		float s1 = noise(vec2(wpos.x * 1.6 + wpos.z * 0.4, wpos.z * 5.5));
 		float s2 = noise(wpos.xz * 0.6 + 11.0);
-		lc *= 0.9 + s1 * 0.12 + (s2 - 0.5) * 0.08;
-		vec3 painted = texture(albedo_tex, wpos.xz / tile).rgb;
-		ALBEDO = mix(lc, painted * vec3(0.74, 0.83, 0.70), painted_lawn_mix) * tint.rgb;
+		vec2 diagonal = mat2(vec2(.8,.6),vec2(-.6,.8)) * wpos.xz;
+		float roots = noise(diagonal * 3.6 + 8.9);
+		float shade = noise(diagonal * .17 + 3.2);
+		float loam = smoothstep(.62,.86,.46 * s2 + .32 * roots + .22 * s1);
+		lc *= .79 + s1 * .14 + s2 * .12 + (roots - .5) * .10;
+		vec3 painted = mix(texture(albedo_tex, wpos.xz / tile).rgb,
+			texture(albedo_tex, diagonal / (tile * .62) + vec2(.16,.45)).rgb, .3 + .24*s2);
+		vec3 field = mix(lc, painted * vec3(.73,.82,.66), painted_lawn_mix);
+		field *= mix(vec3(.86,.92,.94),vec3(1.09,1.05,.94),shade);
+		ALBEDO = mix(field,vec3(.22,.18,.081),loam*.33) * tint.rgb;
 	} else {
 	vec2 uv = wpos.xz / tile;
 	vec3 a = texture(albedo_tex, uv).rgb;
@@ -129,6 +137,14 @@ void fragment() {
 		vec2 local=fract(wpos.xz/vec2(.72,.48));
 		float crack=(1.-smoothstep(.001,.004,abs(local.x-(.26+.13*sin(local.y*8.)))))*step(.991,hash(slab+31.))*step(.15,local.y)*step(local.y,.85);
 		c*=1.-crack*.15;
+		// Weather the two outermost edges of the southern cobblestone lane.
+		if(wpos.z>32.1 && wpos.z<85.21){
+			float x=abs(wpos.x-19.7);
+			float ragged=.31*(noise(wpos.xz*1.7)-.5)+.18*(noise(wpos.xz*6.4)-.5);
+			float side=smoothstep(2.03,2.57,x+ragged);
+			vec3 grass=texture(verge_grass,wpos.xz/2.6).rgb*vec3(.57,.78,.52);
+			c=mix(c,grass,.78*side);
+		}
 	}
 	c = mix(c, c * 0.55, wet);
 	ALBEDO = c * tint.rgb;

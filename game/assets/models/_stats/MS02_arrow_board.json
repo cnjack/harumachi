@@ -1,18 +1,16 @@
 {
- "id": "MS02_arrow_board",
- "src": "raw/modular_props_20261015/ready/MS02_arrow_board.glb",
- "provider": "Hyper3D CLI Gen-2.5-High, reviewed unlettered modular prop, 2026-10-15",
- "preserve_parts": true,
- "origin_preserved": true,
- "tris": 6500,
- "tex": 2048,
- "bytes": 471612,
- "godot_size_m_xyz": [
-  1.1001,
-  0.262,
-  0.0497
- ],
- "mesh_nodes": [
-  "MS02_arrow_board_Hyper3D"
- ]
+  "id": "MS02_arrow_board",
+  "src": "raw/cloud_craft/exports/MS02_arrow_board.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 30000,
+  "sha256": "f021b5507a5b799b23707d9978ecc7d6d9682c907754a845c4af50137a671120",
+  "bytes": 953260,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 256,
+  "godot_size_m_xyz": [
+    1.1,
+    0.26,
+    0.05
+  ]
 }

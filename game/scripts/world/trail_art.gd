@@ -90,20 +90,46 @@ func letters(holder: Node3D, value: String, pos: Vector3, pixels:=.0055, ink:="f
 	return label
 
 
+func craft(key: String, pos: Vector3, yaw:=0., size:=1., holder: Node3D=null) -> Node3D:
+	var model:=builder.spawn("CC_"+key,pos,yaw,0,holder if holder else self,size)
+	counts[key]=int(counts.get(key,0))+1
+	model.name="CC_%s_%02d"%[key,counts[key]]
+	return model
+
+
 func trail_sign(value: String, pos: Vector3, yaw: float, width:=1.7, hue:="20605a") -> Node3D:
-	var root:=Node3D.new()
-	root.position=pos
-	root.rotation.y=deg_to_rad(yaw)
-	add_child(root)
-	box(Vector3(0,.67,0),Vector3(.107,1.46,.11),"88532e",root)
-	box(Vector3(0,1.26,0),Vector3(width+.07,.49,.112),"a5703f",root)
-	box(Vector3(0,1.26,.052),Vector3(width,.414,.042),hue,root)
-	box(Vector3(0,1.526,0),Vector3(width+.19,.065,.24),"713f29",root)
-	for side in [-1.,1.]:
-		box(Vector3(side*(width*.5-.1),1.26,.08),Vector3(.072,.072,.04),"f9b445",root).rotation.z=PI*.25
-	letters(root,value,Vector3(0,1.26,.08),minf(.0058,(width-.38)/maxi(value.length(),1)/48))
-	barrier(pos+Vector3.UP*.7,Vector3(.13,1.44,.13),WorldBuilder.L_BLOCK)
+	# On the bends the downhill lip of the carved post is lower than its centre.
+	var embed:=.008
+	if CloudTrail.on_hill(pos):
+		var low:=CloudTrail.height_at(pos.x,pos.z-.15)
+		var high:=CloudTrail.height_at(pos.x,pos.z+.15)
+		embed+=minf(.046,absf(high-low)*.47)
+	var root:=craft("sign",pos-Vector3.UP*embed,yaw)
+	var span:=clampf(width+.25,1.58,2.36)
+	root.scale=Vector3(span/1.92,1.04,.86)
+	var ink:=letters(root,value,Vector3(0,1.069,.131),.0059)
+	ink.name="RouteText"
+	ink.rotation.x=-.008
+	ink.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	ink.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	ClearSignage.fit(ink,Vector2(1.45,.423),.024)
+	# Preserve the location colour without staining the carved eaves.
+	if hue!="20605a":
+		var mesh:=WorldBuilder.find_meshes(root)[0]
+		var mat:=ShaderMaterial.new()
+		mat.shader=preload("res://shaders/cloud_enamel.gdshader")
+		var base:=mesh.mesh.surface_get_material(0) as StandardMaterial3D
+		mat.set_shader_parameter("paint",base.albedo_texture)
+		mat.set_shader_parameter("lacquer",Color(hue))
+		mesh.set_surface_override_material(0,mat)
+	barrier(pos+Vector3.UP*.87,Vector3(.33,1.74,.29),WorldBuilder.L_BLOCK,yaw)
 	return root
+
+
+func repeat_model(key: String, pose: Transform3D, reach:=60) -> void:
+	if not _meshes.has(key):_meshes[key]=WorldBuilder.YARD.mesh_for(builder,key)
+	_enqueue(key,pose,reach)
+	counts[key]=int(counts.get(key,0))+1
 
 
 func _enqueue(key: String, xf: Transform3D, distance: int) -> void:
@@ -128,17 +154,10 @@ func plant(key: String, pos: Vector3, yaw: float, size: float, distance:=108) ->
 	counts[key]=int(counts.get(key,0))+1
 
 
-func rock(p: Vector3, size: Vector3, tint: String) -> void:
-	var key:="stone_"+tint
-	if not _meshes.has(key):
-		var mesh:=SphereMesh.new()
-		mesh.radial_segments=7
-		mesh.rings=3
-		mesh.height=2.
-		mesh.radius=1.
-		mesh.material=paint(tint)
-		_meshes[key]=mesh
-	_enqueue(key,Transform3D(Basis(Vector3.UP,p.x*p.z)*Basis.from_scale(size),p),63)
+func rock(p: Vector3, size: Vector3, _tint: String) -> void:
+	var s:=Vector3(size.x*1.67,size.y*1.84,size.z*1.77)
+	var pose:=Basis(Vector3.UP,p.x*p.z)*Basis.from_scale(s)
+	repeat_model("stone",Transform3D(pose,p-Vector3.UP*size.y*.44),54 if size.x>.4 else 29)
 
 
 func stick(a: Vector3,b: Vector3,r: float,tint: String,taper:=1.) -> void:
@@ -167,6 +186,7 @@ func flush() -> void:
 		var stand:=MultiMeshInstance3D.new()
 		stand.multimesh=batch
 		stand.name=key.replace(".","_")
+		stand.set_meta("module",key.get_slice("_",0))
 		stand.visibility_range_end=group.end
 		stand.visibility_range_end_margin=6
 		if group.end<50:stand.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

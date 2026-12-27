@@ -1,0 +1,16 @@
+{
+  "id": "CC_buddha",
+  "src": "raw/cloud_craft/exports/CC_buddha.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 95999,
+  "sha256": "0491b08f0539d6b6a38f3f6f2e1b32221730c79cf8d67575776c97e43eb2c07d",
+  "bytes": 9421632,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 2048,
+  "godot_size_m_xyz": [
+    2.62,
+    3.52,
+    2.07
+  ]
+}

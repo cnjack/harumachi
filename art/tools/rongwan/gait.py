@@ -143,6 +143,55 @@ def skirt_step(c,times,t,q):
                            'Right':np.maximum(correction,0.)})
 
 
+def lin_stride(c,t,q,running):
+    # The rest mesh has asymmetric toe-out. Use each shoe's length axis
+    # even as the toes curl under and the ankle-to-toe vector turns vertical.
+    for side,s in SIDES:
+        m = c.joints(t,q)
+        i = c.index[side+'Foot']
+        bones = [i,c.index[side+'ToeBase']]
+        feet = (c.weights*np.isin(c.ids,bones)).sum(1)>.75
+        shoe = c.pos[feet & (c.pos[:,1]<.119)]
+        axis = np.linalg.svd(shoe-shoe.mean(0),full_matrices=False)[2][0]
+        axis *= np.sign(axis[2])
+        v = (m[:,i,:3,:3] @ c.inverse[i,:3,:3]) @ axis
+        pitch = np.arctan2(v[:,1],v[:,2])
+        angle = np.deg2rad(3.0*s)
+        aim = np.stack((np.cos(pitch)*np.sin(angle),np.sin(pitch),np.cos(pitch)*np.cos(angle)),axis=1)
+        put(c,q,m,side+'Foot',align(v,aim)@m[:,i,:3,:3])
+
+        # Roll the whole closed fist in the forearm's frame. The long axis
+        # follows the swing. Keep the thumb side up when the elbow flexes.
+        wrist = c.index[side+'Hand']
+        elbow = c.index[side+'ForeArm']
+        def point(name):
+            return m[:,c.index[side+name],:3,3]
+        hand = point('Hand')
+        lower = unit(hand-point('ForeArm'))
+        direction = unit(.5*(point('HandMiddle1')+point('HandRing1'))-hand)
+        if running:
+            # Preserve compact_arms' inward wrist angle around the full row of
+            # knuckles. Measuring only two would push the wrist back out.
+            knuckles = [point('Hand'+finger+'1') for finger in ('Index','Middle','Ring','Pinky')]
+            direction = unit(np.mean(knuckles,axis=0)-hand)
+        across = point('HandIndex1')-point('HandPinky1')
+        normal = s*unit(np.cross(direction,across))
+        target = np.array([-s,0.,0.])
+        straight = direction if running else unit(.42*direction+.58*lower)
+        inside = unit(target-straight*(target*straight).sum(1,keepdims=True))
+        if running:
+            # The forward arm crosses the chest, so the palm plane must
+            # follow that turn instead of reversing at the front of a step.
+            inside = unit(.55*inside+.45*normal)
+        basis = np.stack((straight,inside,np.cross(straight,inside)),axis=2)
+        before = np.stack((direction,normal,np.cross(direction,normal)),axis=2)
+        desired = basis @ before.transpose(0,2,1) @ m[:,wrist,:3,:3]
+        roll = np.arctan2((np.cross(normal,inside)*lower).sum(1),(normal*inside).sum(1))
+        twist = Rotation.from_rotvec(lower*(.66*roll[:,None])).as_matrix()
+        put(c,q,m,side+'ForeArm',twist@m[:,elbow,:3,:3])
+        put(c,q,c.joints(t,q),side+'Hand',desired)
+
+
 def refine(c,name,times,t,q):
     original = c.joints(t,q)
     leg_planes(c,t,q)
@@ -157,6 +206,8 @@ def refine(c,name,times,t,q):
             upper = original[:,c.index[side+'ForeArm'],:3,3]-original[:,c.index[side+'Arm'],:3,3]
             upper[:,0] = sign*np.maximum(.047,upper[:,0]*sign)
             c.align_chain(t,q,side+'Arm',side+'ForeArm',upper.T)
+    if c.who=='sora':
+        lin_stride(c,t,q,name=='run')
     return dense(times,t,q)
 
 

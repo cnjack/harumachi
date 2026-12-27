@@ -33,9 +33,10 @@ func _play(actor: Node3D,clip: String,offset:=0.) -> void:
 
 func build() -> void:
 	for x in [-1.,1.]:
-		box(Vector3(x*1.39,.039,0),Vector3(.127,.078,2.84),"925533")
-		prop("RV_pennant",Vector3(x*2.65,0,2.56),178.+x*33.,1.02)
-		prop("RV_pennant",Vector3(x*4.51,0,2.86),-x*33.,.94)
+		var base_rail:=craft("rail",Vector3(x*1.39,.039,0),90.)
+		base_rail.scale=Vector3(2.84/2.2,.77,1.12)
+		prop("RV_pennant",Vector3(x*2.29,0,3.20),178.+x*33.,1.02)
+		prop("RV_pennant",Vector3(x*4.51,0,3.95),-x*33.,.94)
 	var holder_index:=0
 	for pair in [-1.,1.]:
 		for side in [-1.,1.]:
@@ -43,25 +44,28 @@ func build() -> void:
 			pole.name="Bamboo%d"%rods.size()
 			add_child(pole)
 			rods.append(pole)
-			var culm:=cylinder(Vector3.ZERO,.042,4.02,paint("e3b555"),pole)
-			culm.rotation.z=PI/2.
-			for n in range(-5,6):
-				var node:=cylinder(Vector3(.346*n,0,0),.046,.029,paint("8f7737"),pole)
-				node.rotation.z=PI/2.
+			# One moving assembly per pole. Five instances of the same real cane,
+			# with separate grip sockets driving the helpers' wrists.
+			var parts: Array[Transform3D]=[Transform3D(Basis.from_scale(Vector3(4.02/2.2,.82,.82)),Vector3.ZERO)]
 			for end in [-1.,1.]:
 				var hand_y: float=GRIPS[holder_index+(1 if end>0 else 0)]-.12
 				var h: float=1.88*end
-				cylinder(Vector3(h,hand_y*.5,0),.021,hand_y,paint("795131"),pole)
-				var grip:=cylinder(Vector3(h,hand_y,0),.028,.132,paint("b44e2c"),pole)
-				grip.rotation.z=PI/2.
+				var lift:=Basis(Vector3.BACK,PI*.5)*Basis.from_scale(Vector3(hand_y/2.2,.43,.43))
+				parts.append(Transform3D(lift,Vector3(h,hand_y*.5,0)))
+				var grip:=Node3D.new()
+				pole.add_child(grip)
 				grip.name="NearGrip" if end<0 else "FarGrip"
+				grip.position=Vector3(h,hand_y,0)
+				parts.append(Transform3D(Basis.from_scale(Vector3(.132/2.2,.52,.52)),grip.position))
+			WorldBuilder.YARD.place(pole,WorldBuilder.YARD.mesh_for(builder,"rail"),parts,"BambooGrips",65.)
 		for end in [-1.,1.]:
 			var base:=Vector3(end*2.16,0,pair*GAP)
 			var h: float=SEATS[holder_index]
-			box(base+Vector3.UP*(h-.046),Vector3(.44,.092,.43),"af6f3a")
-			for dx in [-.163,.163]:
-				box(base+Vector3(dx,h*.5,0),Vector3(.066,h-.02,.316),"704830")
+			var seat:=craft("bench",base,90.)
+			seat.scale=Vector3(.46/1.55,h/.47,1.12)
 			var actor:=_actor(HELPERS[holder_index],base,-90.*end)
+			seat.reparent(actor,true)
+			actor.set_meta("assembly_geometry",true)
 			_play(actor,"sit",4.49)
 			var grip:=PoleGrip.new()
 			var a:=rods[-2] if end<0 else rods[-1]
@@ -73,7 +77,7 @@ func build() -> void:
 	leader=_actor("ayan",Vector3.ZERO,-135.)
 	partner=_actor("RV_sora",Vector3.ZERO,-135.)
 	barrier(Vector3(0,.7,0),Vector3(5.06,1.43,2.66),WorldBuilder.L_BLOCK)
-	trail_sign("茶坪  ·  竹竿舞",Vector3(-2.86,0,2.63),-106.,1.97,"374773")
+	trail_sign("茶坪  ·  竹竿舞",Vector3(-3.29,0,2.07),-106.,1.97,"374773")
 	rest()
 
 

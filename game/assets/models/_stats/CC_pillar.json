@@ -1,0 +1,16 @@
+{
+  "id": "CC_pillar",
+  "src": "raw/cloud_craft/exports/CC_pillar.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 23000,
+  "sha256": "197a63005249ea4e5ee87a4f4273cb9c7594d5a715b1d90d032bb7ea472098d2",
+  "bytes": 3378128,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1536,
+  "godot_size_m_xyz": [
+    0.56,
+    4.28,
+    0.56
+  ]
+}

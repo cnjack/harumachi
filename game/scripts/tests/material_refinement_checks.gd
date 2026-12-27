@@ -52,26 +52,39 @@ func directions(root: Node) -> Dictionary:
 		all_supported=all_supported and local_count==6
 	return {"count":count,"supported":all_supported,"failures":ink_failures.duplicate()}
 
+func placement(batch: MultiMesh,i: int) -> Transform3D:
+	if DisplayServer.get_name()=="headless":return batch.get_meta("submitted_poses")[i]
+	return batch.get_instance_transform(i)
+
+
 func run() -> void:
 	var world: WorldBuilder=main.world
-	var walls: Array[Node]=world.find_children("BoundaryWall_*","MeshInstance3D",false,false)
+	var walls: Array[Node]=world.find_children("BoundaryWall_*","Node3D",false,false)
 	var bases_ok: bool=walls.size()==Layout.WALLS.size()
 	var footing_ok:=true
 	var pier_count:=0
-	for wall: MeshInstance3D in walls:
-		var h: float=wall.mesh.get_aabb().size.y
-		var bottom: float=wall.global_position.y-h*.5
-		var material: Material=wall.material_override
-		bases_ok=bases_ok and bool(parameter(material,"local_weathering",false)) and absf(float(parameter(material,"wall_base",INF))-bottom)<.0001 and absf(float(parameter(material,"wall_top",INF))-(bottom+h))<.0001
-		var footing:=wall.get_node_or_null("StoneFooting") as MultiMeshInstance3D
-		if footing==null:footing_ok=false
-		else:
-			footing_ok=footing_ok and bool(parameter(footing.material_override,"footing_only",false)) and bool(parameter(footing.material_override,"local_weathering",false)) and footing.multimesh.mesh.get_aabb().size.y>=.20
-		for pier: MeshInstance3D in wall.find_children("PlasterPier_*","MeshInstance3D",false,false):
-			pier_count+=1
-			footing_ok=footing_ok and absf(float(parameter(pier.material_override,"wall_base",INF))-bottom)<.0001
-	check("all boundary finishes use their actual bottom and top rather than a global grey strip",bases_ok,str(walls.size()))
-	check("projecting stone bases and plaster piers share the same local weathering height",footing_ok and pier_count>0,str(pier_count))
+	for wall: Node3D in walls:
+		var tiled:=wall.get_node_or_null("TiledBays") as MultiMeshInstance3D
+		if tiled==null:
+			bases_ok=false
+			continue
+		var bays:=tiled.multimesh
+		var height:=float(wall.get_meta("bay_rise",0.))
+		var pitch:=float(wall.get_meta("span",0.))/maxi(bays.instance_count,1)
+		var mat:=bays.mesh.surface_get_material(0) as StandardMaterial3D
+		bases_ok=bases_ok and bays.instance_count>0 and mat!=null and mat.albedo_texture!=null
+		for i in bays.instance_count:
+			var box:=placement(bays,i)*bays.mesh.get_aabb()
+			bases_ok=bases_ok and absf(box.position.y+.018)<.003 and absf(box.end.y-height+.018)<.003 and absf(box.size.x-pitch)<.26
+		var caps:=wall.get_node_or_null("LotusPiers") as MultiMeshInstance3D
+		if not caps:continue
+		var posts:=caps.multimesh
+		pier_count+=posts.instance_count
+		for i in posts.instance_count:
+			var bounds:=placement(posts,i)*posts.mesh.get_aabb()
+			footing_ok=footing_ok and absf(bounds.position.y+.025)<.003 and bounds.end.y>=height+.09
+	check("painted tiled bays follow the surveyed wall line and sit in the ground",bases_ok,str(walls.size()))
+	check("carved junction piers stand on the same ground and cap each run",footing_ok and pier_count>=walls.size(),str(pier_count))
 	var street: ShaderMaterial=WorldBuilder.ground_material("stone")
 	var grass: ShaderMaterial=WorldBuilder.ground_material("grass")
 	var entry_value: Variant=parameter(street,"entrances",PackedVector4Array())
@@ -104,14 +117,13 @@ func run() -> void:
 				var nearest:=Vector2(clampf(at.x,box.position.x,box.end.x),clampf(at.z,box.position.z,box.end.z))
 				clear=clear and Vector2(at.x,at.z).distance_to(nearest)>.65
 	check("useful door brushes introduce no blockers and leave real capsule approaches clear",clear and brushes==2,str(brushes))
-	var moss: MeshInstance3D=details.get_node_or_null("SparseWallMossFibres") as MeshInstance3D if details else null
-	var moss_ok: bool=moss!=null and moss.mesh.get_faces().size()>=27 and moss.mesh.get_faces().size()<=240
-	var moss_min:=INF;var moss_max: float=-INF
-	if moss:
-		for vertex: Vector3 in moss.mesh.get_faces():
-			moss_min=minf(moss_min,vertex.y);moss_max=maxf(moss_max,vertex.y)
-			moss_ok=moss_ok and vertex.is_finite() and vertex.y>=.020 and vertex.y<=.045
-	check("wall moss has a few actual centimetre fibre silhouettes rather than a painted green band",moss_ok,str({"vertices":moss.mesh.get_faces().size() if moss else 0,"min_y":str(moss_min),"max_y":str(moss_max)}))
+	var herbs:=details.get_node_or_null("StoneWildflowers") as MultiMeshInstance3D if details else null
+	var planted:=herbs!=null and herbs.multimesh.instance_count>=10 and herbs.multimesh.mesh.get_faces().size()>=3000
+	if herbs:
+		for i in herbs.multimesh.instance_count:
+			var bounds:=placement(herbs.multimesh,i)*herbs.multimesh.mesh.get_aabb()
+			planted=planted and bounds.position.y<.002 and bounds.position.y>-.03 and bounds.end.y>.022 and bounds.end.y<.14
+	check("flower clusters have textured silhouettes and planted roots along the footings",planted,str(herbs.multimesh.instance_count if herbs else 0))
 	var farm: Node3D=world.farm
 	var sign:=farm.get_node_or_null("FarmNameSign") as Node3D
 	var sign_original: bool=false

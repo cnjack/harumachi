@@ -1,18 +1,16 @@
 {
- "id": "MS05_table_sign",
- "src": "raw/modular_props_20261015/ready/MS05_table_sign.glb",
- "provider": "Hyper3D CLI Gen-2.5-High, reviewed unlettered modular prop, 2026-10-15",
- "preserve_parts": true,
- "origin_preserved": true,
- "tris": 12000,
- "tex": 2048,
- "bytes": 762100,
- "godot_size_m_xyz": [
-  0.44,
-  0.3001,
-  0.18
- ],
- "mesh_nodes": [
-  "MS05_table_sign_Hyper3D"
- ]
+  "id": "MS05_table_sign",
+  "src": "raw/cloud_craft/exports/MS05_table_sign.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 66598,
+  "sha256": "9d332e6a771fc5e5484c339d5a67886951fd6b8c19fe8534db5d34e09077203e",
+  "bytes": 5696272,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1536,
+  "godot_size_m_xyz": [
+    0.442,
+    0.298,
+    0.143
+  ]
 }

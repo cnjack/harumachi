@@ -1,0 +1,16 @@
+{
+  "id": "CC_floor",
+  "src": "raw/cloud_craft/exports/CC_floor.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 31999,
+  "sha256": "622f4cfb6dbda93f8f8da948b39361b1fa02a52c7e7f8e2ec66482a2f4de0dc2",
+  "bytes": 4570660,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1254,
+  "godot_size_m_xyz": [
+    10.16,
+    1.34,
+    9.08
+  ]
+}

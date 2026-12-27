@@ -1,0 +1,16 @@
+{
+  "id": "CC_fence",
+  "src": "raw/cloud_craft/exports/CC_fence.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 11799,
+  "sha256": "7fc230364554a7a7696fcd6bd7a465299c44b56cd9432dc99e16d27006d464ae",
+  "bytes": 281284,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 256,
+  "godot_size_m_xyz": [
+    2.52,
+    1.02,
+    0.204
+  ]
+}

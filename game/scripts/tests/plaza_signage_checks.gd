@@ -18,10 +18,18 @@ func _remember_support(root: Node3D, excluded: Node = null) -> void:
 		_support_faces.append_array(mesh.global_transform * mesh.mesh.get_faces())
 
 func _first_hit(from: Vector3, to: Vector3) -> float:
+	# A 6 cm direction vector loses fine triangles on the carved front to
+	# the intersection epsilon. Cast a unit ray and enforce the original
+	# two endpoints in metres so the back of the sign cannot stand in for it.
+	var length_m := from.distance_to(to)
+	if length_m == 0.0: return INF
+	var direction := (to - from) / length_m
 	var distance: float = INF
 	for index: int in range(0, _support_faces.size(), 3):
-		var intersection: Variant = Geometry3D.segment_intersects_triangle(from, to, _support_faces[index], _support_faces[index + 1], _support_faces[index + 2])
-		if intersection is Vector3: distance = minf(distance, from.distance_to(intersection))
+		var intersection: Variant = Geometry3D.ray_intersects_triangle(from, direction, _support_faces[index], _support_faces[index + 1], _support_faces[index + 2])
+		if intersection is Vector3:
+			var along := from.distance_to(intersection)
+			if along <= length_m: distance = minf(distance, along)
 	return distance
 
 func _solid(root: Node) -> bool:
@@ -40,8 +48,8 @@ func _has_supported_caption(frame: Node3D) -> bool:
 	_remember_support(face)
 	for side: float in [-1.0, 1.0]:
 		var outward: Vector3 = face.global_basis.z.normalized() * side
-		for x: float in [-.45, .45]:
-			for y: float in [-.45, .45]:
+		for x: float in [-.45, 0., .45]:
+			for y: float in [-.45, 0., .45]:
 				var point: Vector3 = face.to_global(Vector3(rect.x + x * rect.z, rect.y + y * rect.w, side * .024))
 				if _first_hit(point + outward * .01, point - outward * .05) > .025: return false
 	return true

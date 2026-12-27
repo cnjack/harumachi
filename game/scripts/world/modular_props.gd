@@ -1,6 +1,8 @@
 class_name ModularProps
 extends RefCounted
 ## Reusable Hyper3D single parts. Text is projected into real wood, never a paper plate.
+# Keep both faces clear of the carved corners and the two uprights.
+const EVENT_CAPTION := Vector4(0., .12, .856, .153)
 const SIZES := {
  "MS01_signpost":Vector3(.16,2.2,.16), "MS02_arrow_board":Vector3(1.1,.26,.05),
  "MS03_garden_board":Vector3(1.15,1.5,.12), "MS04_wall_plaque":Vector3(1.2,.24,.04),
@@ -47,7 +49,7 @@ static func engrave(root: Node3D,text: String,rect: Vector4,two_sided: bool=fals
    ink.set_shader_parameter("engraving_transform",Projection(root.global_transform.affine_inverse()*mesh.global_transform))
    ink.set_shader_parameter("engraving_two_sided",two_sided)
    ink.set_shader_parameter("engraving_strength",strength)
-   ink.set_shader_parameter("paint_fill",root.name == &"EventBoard")
+   ink.set_shader_parameter("paint_fill",root.name in [&"EventBoard",&"BakeryTrialStand",&"FarmNameSign"])
    mesh.material_override=null;mesh.set_surface_override_material(surface,ink);changed+=1
  root.set_meta("engraved_text",text);root.set_meta("engraving_rect",rect)
  root.set_meta("engraving_two_sided",two_sided);root.set_meta("engraved_surfaces",changed)
@@ -72,7 +74,7 @@ static func directions(root: Node3D,captions: Array[String]) -> void:
   ink.set_shader_parameter("front_caption",Vector4(.070,0,.535,.157) if paired else Vector4(.070,0,.630,.171))
   ink.set_shader_parameter("back_caption",rear)
   arrow.material_override=null
-  arrow.set_surface_override_material(0,ink)
+  for surface in arrow.mesh.get_surface_count():arrow.set_surface_override_material(surface,ink)
   arrow.set_meta("engraved_text",text)
   # The back caption occupies the narrower area clear of the upright.
   arrow.set_meta("engraving_rect",rear)

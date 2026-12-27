@@ -120,14 +120,18 @@ static func letter(world: WorldBuilder, building: Node3D, address: String) -> vo
 			var lamp := world.spawn("RV_shade",Vector3(d*hook.x,hook.y-.671,hook.z),0,0,building)
 			if lamp: lamp.name = "BasketLamp_%s"%d
 	if address=="S06":
-		# A two-tone album on the veranda rail, accessible even on the
-		# day when the centre doorway is reserved for a quest pickup.
-		var easel := ClearSignage.plate(building,"AlbumOak",Vector2(1.56,.87),Vector3(4.28,1.21,5.186),0,Color("774435"))
-		for sign_x in [-.63,.63]:
-			ClearSignage.plate(easel,"Upright",Vector2(.106,1.68),Vector3(sign_x,-.37,-.05),0.,Color("754e39"))
-		var page := ClearSignage.plate(easel,"AlbumPage",Vector2(1.44,.76),Vector3(0,.0,.018),0,Color("ffdf97"))
-		page.add_child(ClearSignage.label("节 日 相 册",Vector3(0,.137,.018),0,.213,Color("653124")))
-		page.add_child(ClearSignage.label("泼水节  ·  篝火节",Vector3(0,-.164,.018),0,.136,Color("1a6155")))
+		var easel:=Node3D.new()
+		easel.name="AlbumOak"
+		building.add_child(easel)
+		easel.position=Vector3(4.28,1.21,5.186)
+		for sign_x in [-.59,.59]:
+			var upright:=world.spawn("MS01_signpost",Vector3(sign_x,-1.21,-.073),0,0,easel)
+			upright.scale=Vector3(.64,.77,.68)
+		var page:=world.spawn("CC_plaque",Vector3(0,0,.034),0,0,easel)
+		page.name="AlbumPage"
+		page.scale=Vector3(1.08,1.83,1.)
+		page.add_child(ClearSignage.label("节 日 相 册",Vector3(0,.056,.045),0,.095,Color("fff1b1")))
+		page.add_child(ClearSignage.label("泼水节  ·  篝火节",Vector3(0,-.066,.045),0,.073,Color("ffdd96")))
 		for side in [-1,1]:
 			var bird := world.spawn("RV_finial",Vector3(side*2.5,.703,4.2),side*-42.,0,building,.80)
 			if bird: bird.name="CarvedPeafowl_%s"%side

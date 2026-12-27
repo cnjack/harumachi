@@ -60,7 +60,7 @@ const PROPS := [
 	["A15_potted_plant", -4.0, -15.0, 0, 2], ["A15_potted_plant", 4.1, -15.0, 0, 2],
 	["A14_hydrangea_pot", 21.8, 8.6, -90, 2], ["A14_hydrangea_pot", 21.9, 3.4, -90, 2],
 	["Y04_postbox", 21.86, 1.4, -90, 2],     # mailbox at the player's gate (v0.7.3: off the wall end)
-	["R09", 22.6, -6.2, -90, 2],     # direction sign at the lane mouth
+	["R09", 22.6, -6.89, -90, 2],     # direction sign at the lane mouth
 	# The old end bollards are removed; the lane continues to South Town.       # chain bollards closing the lane end
 	["RV_cycle", -30.0, -21.9, 0, 0],     # bicycle shelter tucked between shops
 	# courtyard

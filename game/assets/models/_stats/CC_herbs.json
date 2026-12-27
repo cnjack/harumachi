@@ -1,0 +1,16 @@
+{
+  "id": "CC_herbs",
+  "src": "raw/cloud_craft/exports/CC_herbs.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 1900,
+  "sha256": "c5cb620f8074299979c52377bf837ee2995d74a5f0e82b9b3ad6ad55ec0b5d8f",
+  "bytes": 1231652,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 768,
+  "godot_size_m_xyz": [
+    0.58,
+    0.294,
+    0.47
+  ]
+}

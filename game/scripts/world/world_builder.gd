@@ -134,7 +134,7 @@ func spawn(id: String, pos: Vector3, yaw_deg: float, collide: int = 1, parent: N
 		TruckGlazing.apply(n)
 	if id == "T05_old_shade_tree":
 		preload("res://scripts/world/old_tree_lower_foliage.gd").attach(n)
-	if id.begins_with("RV_") or id.begins_with("MT_") or id in ["P_farm_gate", "P_signpost", "P_bridge", "P_yagura", "Y06_market_stage", "Y03_stilt_home", "Y04_postbox", "Y05_shelter", "H01", "H02", "H03", "S06", "S01", "S02", "S03", "S05", "S08", "M01_timber_machiya", "M03_gable_house", "M05_residential"]:
+	if id.begins_with("RV_") or id.begins_with("MT_") or id.begins_with("CC_") or id in ["P_farm_gate", "P_signpost", "P_bridge", "P_yagura", "Y06_market_stage", "Y03_stilt_home", "Y04_postbox", "Y05_shelter", "H01", "H02", "H03", "S06", "S01", "S02", "S03", "S05", "S08", "M01_timber_machiya", "M03_gable_house", "M05_residential"]:
 		HouseBuilder.toonify(n)
 	if id.begins_with("T0"):
 		n.set_meta("tree_geometry_version",2)
@@ -300,6 +300,7 @@ static func ground_material(kind: String) -> ShaderMaterial:
 			m.set_shader_parameter("tile", 4.0)
 			m.set_shader_parameter("tint", Color(1.0, 0.99, 0.97))
 			m.set_shader_parameter("surface_wear",.17)
+			m.set_shader_parameter("verge_grass",preload("res://assets/textures/town_detail/grass.png"))
 			m.set_shader_parameter("wear_tex",load("res://assets/textures/lakeside_polish/creek_stone.png"))
 		"gravel", "sand":
 			m.set_shader_parameter("tile", 2.4)
@@ -518,44 +519,16 @@ func _build_ground() -> void:
 	add_child(body)
 
 
+const YARD:=preload("res://scripts/world/courtyard_modules.gd")
+var wall_junctions: Dictionary={}
+var craft_meshes: Dictionary={}
+
+
 func _build_walls() -> void:
-	var mat := ShaderMaterial.new()
-	mat.shader = load("res://shaders/blockwall.gdshader")
 	for i in Layout.WALLS.size():
-		var w: Array = Layout.WALLS[i]
-		var a := Vector3(w[0], 0, w[1])
-		var b := Vector3(w[2], 0, w[3])
-		var h: float = w[4]
-		var wall_mat := mat.duplicate() as ShaderMaterial
-		wall_mat.set_shader_parameter("plaster", true)
-		var wall := add_wall(a, b, h, wall_mat, self)
-		wall.name = "BoundaryWall_%d" % i
-		MaterialRefinement.configure_wall(wall,h,i)
-		JapaneseArchitecture.courtyard_coping(wall, a.distance_to(b), h)
-
-
-static func add_wall(a: Vector3, b: Vector3, h: float, mat: Material, parent: Node, thick: float = 0.18) -> MeshInstance3D:
-	var len := a.distance_to(b)
-	var mi := MeshInstance3D.new()
-	var bm := BoxMesh.new()
-	bm.size = Vector3(len + thick, h, thick)
-	mi.mesh = bm
-	mi.material_override = mat
-	if mat is ShaderMaterial:
-		(mat as ShaderMaterial).set_shader_parameter("wall_top", h)
-	mi.position = (a + b) / 2.0 + Vector3(0, h / 2.0, 0)
-	mi.rotation.y = -atan2(b.z - a.z, b.x - a.x)
-	parent.add_child(mi)
-	var body := StaticBody3D.new()
-	body.collision_layer = L_SOLID
-	var cs := CollisionShape3D.new()
-	var sh := BoxShape3D.new()
-	sh.size = Vector3(len + thick, max(h, 1.2), thick + 0.1)
-	cs.shape = sh
-	cs.position.y = (max(h, 1.2) - h) / 2.0
-	body.add_child(cs)
-	mi.add_child(body)
-	return mi
+		var w: Array=Layout.WALLS[i]
+		var wall:=YARD.wall(self,Vector3(w[0],0,w[1]),Vector3(w[2],0,w[3]),w[4])
+		wall.name="BoundaryWall_%d"%i
 
 
 func _trunk_collider(tree: Node3D, r: float) -> void:
@@ -870,7 +843,7 @@ func _build_build_sign() -> void:
 		var face:=assembly.find_child("EventBoard",true,false) as Node3D
 		if face:face.set_meta("modular_source","MS04_wall_plaque")
 		for post: Node3D in assembly.find_children("Post_*","Node3D",true,false):post.set_meta("modular_source","MS01_signpost")
-		ModularProps.engrave(face,"榕湾 小集市",Vector4(0,.12,1.03,.178),true,.60)
+		ModularProps.engrave(face,"榕湾 小集市",ModularProps.EVENT_CAPTION,true,.60)
 	var body := StaticBody3D.new()
 	body.collision_layer = L_SOLID
 	var cs := CollisionShape3D.new()
@@ -1156,6 +1129,7 @@ func _build_town_v05() -> void:
 	for home: Array in Layout.BUILDINGS:
 		if float(home[2])>32:
 			avoid.append([float(home[1])-6.2,float(home[2])-5.2,float(home[1])+6.2,float(home[2])+5.2])
+	YARD.lane_verges(self)
 	var south_count:=g.lawn([[-3.0,33.0,42.0,84.0]],avoid,"lawn",6.0,610)
 	set_meta("south_grass_clumps",south_count)
 	n+=south_count

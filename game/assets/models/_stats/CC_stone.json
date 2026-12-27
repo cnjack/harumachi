@@ -1,0 +1,16 @@
+{
+  "id": "CC_stone",
+  "src": "raw/cloud_craft/exports/CC_stone.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 2450,
+  "sha256": "02b8013cf79857be9587fad77af5a919aeef416784ffaf7a7eca72ecf92cdc7b",
+  "bytes": 1233784,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 768,
+  "godot_size_m_xyz": [
+    1.0,
+    0.58,
+    0.913
+  ]
+}

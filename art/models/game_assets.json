@@ -283,17 +283,15 @@
       "tex": 1024
     },
     "R09": {
-      "src": "../library/signage/R09.glb",
+      "src": "raw/cloud_craft/exports/R09.glb",
+      "tex": 1024,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/837f2051-329a-49bf-9888-7ea9e94a48c9",
       "preserve_parts": true,
       "preserve_origin": true,
       "level": false,
-      "tex": 2048,
-      "provider": "MS01 Hyper3D upright and locally modelled bevelled signs, 2026-12-13",
-      "source_assets": [
-        "MS01_signpost",
-        "lakeside_polish/bridge_wood.png"
-      ],
-      "license": "Hyper3D account-generated assets; authorized game commercial use and public source repository"
+      "image_format": "AUTO",
+      "note": "Metric Rodin modules. Keep material boundaries and origin. See models_cloud_craft.json."
     },
     "R11": {
       "src": "raw/R11/model.glb",
@@ -352,14 +350,15 @@
       "note": "Source IDs and hashes: art/library/hyper3d_furniture_20261015/provenance.json; actual source face partitions, no invisible support proxies. Native package acceptance passed 2026-10-15; see scope delivery record."
     },
     "A13_chalkboard": {
-      "src": "raw/A13_texture_edit_20261001/model.glb",
+      "src": "raw/cloud_craft/exports/A13_chalkboard.glb",
+      "tex": 256,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/f7674106-e92e-436f-a9f5-c8ecadbbc3cd",
       "preserve_parts": true,
       "preserve_origin": true,
       "level": false,
-      "tex": 2048,
-      "provider": "Existing mesh + built-in imagegen text and atlas edit, 2026-10-02",
-      "original_source": "../../output/japanese-street-shinkai-dry/models/A13_chalkboard/model.glb",
-      "note": "Both faces read 晴町案内; upper UV island lettering rotated 180 degrees after measuring the actual UV-to-world mapping. Mesh and UV unchanged."
+      "image_format": "AUTO",
+      "note": "Metric Rodin modules. Keep material boundaries and origin. See models_cloud_craft.json."
     },
     "A14_hydrangea_pot": {
       "src": "raw/diversity_20261013/ready/A14_hydrangea_pot.glb",
@@ -1619,17 +1618,15 @@
       ]
     },
     "P_signpost": {
-      "src": "../library/signage/P_signpost.glb",
+      "src": "raw/cloud_craft/exports/P_signpost.glb",
+      "tex": 1024,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/837f2051-329a-49bf-9888-7ea9e94a48c9",
       "preserve_parts": true,
       "preserve_origin": true,
       "level": false,
-      "tex": 2048,
-      "provider": "MS01 Hyper3D upright and locally modelled bevelled signs, 2026-12-13",
-      "source_assets": [
-        "MS01_signpost",
-        "lakeside_polish/bridge_wood.png"
-      ],
-      "license": "Hyper3D account-generated assets; authorized game commercial use and public source repository"
+      "image_format": "AUTO",
+      "note": "Metric Rodin modules. Keep material boundaries and origin. See models_cloud_craft.json."
     },
     "P_bridge": {
       "src": "raw/landmarks_aged_20261001/P_bridge.glb",
@@ -3316,59 +3313,59 @@
       "note": "Source IDs and hashes: art/library/hyper3d_furniture_20261015/provenance.json; actual source face partitions, no invisible support proxies. Native package acceptance passed 2026-10-15; see scope delivery record."
     },
     "MS01_signpost": {
-      "src": "raw/modular_props_20261015/ready/MS01_signpost.glb",
+      "src": "raw/cloud_craft/exports/MS01_signpost.glb",
+      "tex": 1024,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/de968849-0772-4036-9126-5e48e5cdda21",
       "preserve_parts": true,
       "preserve_origin": true,
       "level": false,
-      "tex": 2048,
-      "provider": "Hyper3D CLI Gen-2.5-High, reviewed unlettered modular prop, 2026-10-15",
-      "generation_id": "95472a66-f79c-4c07-a0b8-3376687a71ae",
-      "license": "Hyper3D account-generated asset; authorized game commercial use and public source repository",
-      "source_page": "https://hyper3d.ai/workspace/rodin/95472a66-f79c-4c07-a0b8-3376687a71ae"
+      "image_format": "AUTO",
+      "note": "Metric Rodin modules. Keep material boundaries and origin. See models_cloud_craft.json."
     },
     "MS02_arrow_board": {
-      "src": "raw/modular_props_20261015/ready/MS02_arrow_board.glb",
+      "src": "raw/cloud_craft/exports/MS02_arrow_board.glb",
+      "tex": 256,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/837f2051-329a-49bf-9888-7ea9e94a48c9",
       "preserve_parts": true,
       "preserve_origin": true,
       "level": false,
-      "tex": 2048,
-      "provider": "Hyper3D CLI Gen-2.5-High, reviewed unlettered modular prop, 2026-10-15",
-      "generation_id": "fdc8387b-1db7-4aa5-9461-4474e7f4675b",
-      "license": "Hyper3D account-generated asset; authorized game commercial use and public source repository",
-      "source_page": "https://hyper3d.ai/workspace/rodin/fdc8387b-1db7-4aa5-9461-4474e7f4675b"
+      "image_format": "AUTO",
+      "note": "Metric Rodin modules. Keep material boundaries and origin. See models_cloud_craft.json."
     },
     "MS03_garden_board": {
-      "src": "raw/modular_props_20261015/ready/MS03_garden_board.glb",
+      "src": "raw/cloud_craft/exports/MS03_garden_board.glb",
+      "tex": 2048,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/85773da3-0045-4542-8b02-e02be9169d96",
       "preserve_parts": true,
       "preserve_origin": true,
       "level": false,
-      "tex": 2048,
-      "provider": "Hyper3D CLI Gen-2.5-High, reviewed unlettered modular prop, 2026-10-15",
-      "generation_id": "e977f2f8-9a1a-4b66-a821-f543ec9aea73",
-      "license": "Hyper3D account-generated asset; authorized game commercial use and public source repository",
-      "source_page": "https://hyper3d.ai/workspace/rodin/e977f2f8-9a1a-4b66-a821-f543ec9aea73"
+      "image_format": "AUTO",
+      "note": "Metric Rodin modules. Keep material boundaries and origin. See models_cloud_craft.json."
     },
     "MS04_wall_plaque": {
-      "src": "raw/modular_props_20261015/ready/MS04_wall_plaque.glb",
+      "src": "raw/cloud_craft/exports/MS04_wall_plaque.glb",
+      "tex": 1536,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/fac5affd-7afa-4cb3-b10f-9e70d791f349",
       "preserve_parts": true,
       "preserve_origin": true,
       "level": false,
-      "tex": 2048,
-      "provider": "Hyper3D CLI Gen-2.5-High, reviewed unlettered modular prop, 2026-10-15",
-      "generation_id": "ac8e4729-f4d6-449f-b1aa-69fb780f9524",
-      "license": "Hyper3D account-generated asset; authorized game commercial use and public source repository",
-      "source_page": "https://hyper3d.ai/workspace/rodin/ac8e4729-f4d6-449f-b1aa-69fb780f9524"
+      "image_format": "AUTO",
+      "note": "Metric Rodin modules. Keep material boundaries and origin. See models_cloud_craft.json."
     },
     "MS05_table_sign": {
-      "src": "raw/modular_props_20261015/ready/MS05_table_sign.glb",
+      "src": "raw/cloud_craft/exports/MS05_table_sign.glb",
+      "tex": 1536,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/fac5affd-7afa-4cb3-b10f-9e70d791f349",
       "preserve_parts": true,
       "preserve_origin": true,
       "level": false,
-      "tex": 2048,
-      "provider": "Hyper3D CLI Gen-2.5-High, reviewed unlettered modular prop, 2026-10-15",
-      "generation_id": "92a9142d-aa54-4782-9aa7-15c0e85af05b",
-      "license": "Hyper3D account-generated asset; authorized game commercial use and public source repository",
-      "source_page": "https://hyper3d.ai/workspace/rodin/92a9142d-aa54-4782-9aa7-15c0e85af05b"
+      "image_format": "AUTO",
+      "note": "Metric Rodin modules. Keep material boundaries and origin. See models_cloud_craft.json."
     },
     "MS06_bus_pole": {
       "src": "raw/modular_props_20261015/ready/MS06_bus_pole.glb",
@@ -3459,17 +3456,15 @@
       "source_page": "https://hyper3d.ai/workspace/rodin/5d456d8b-cfe7-47f2-884c-a287c035e47f"
     },
     "MS14_event_board": {
-      "src": "raw/modular_props_20261015/ready/MS14_event_board.glb",
+      "src": "raw/cloud_craft/exports/MS14_event_board.glb",
+      "tex": 1536,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/fac5affd-7afa-4cb3-b10f-9e70d791f349",
       "preserve_parts": true,
       "preserve_origin": true,
       "level": false,
-      "tex": 2048,
-      "provider": "Local assembly of original Hyper3D modular sources, 2026-10-15",
-      "source_assets": [
-        "MS01_signpost",
-        "MS04_wall_plaque"
-      ],
-      "license": "Hyper3D account-generated assets; authorized game commercial use and public source repository"
+      "image_format": "AUTO",
+      "note": "Metric Rodin modules. Keep material boundaries and origin. See models_cloud_craft.json."
     },
     "T12_street_zelkova": {
       "src": "../library/street_trees/source/T12_street_zelkova.glb",
@@ -4209,13 +4204,375 @@
       "level": false,
       "image_format": "AUTO",
       "note": "Retain the measured origin and scale. See docs/game-design/CLOUD_TRAIL.md."
+    },
+    "CC_altar": {
+      "src": "raw/cloud_craft/exports/CC_altar.glb",
+      "tex": 1024,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/a3c31be6-8c23-4c23-a66e-8fa453a9e310",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Metric Rodin modules. Keep material boundaries and origin. See models_cloud_craft.json."
+    },
+    "CC_bench": {
+      "src": "raw/cloud_craft/exports/CC_bench.glb",
+      "tex": 1024,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/34d8487c-7ae0-4c37-977c-881286d0481a",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Metric Rodin modules. Keep material boundaries and origin. See models_cloud_craft.json."
+    },
+    "CC_buddha": {
+      "src": "raw/cloud_craft/exports/CC_buddha.glb",
+      "tex": 2048,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/ec69248e-2e83-47bc-9844-49496c2012a7",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Metric Rodin modules. Keep material boundaries and origin. See models_cloud_craft.json."
+    },
+    "CC_censer": {
+      "src": "raw/cloud_craft/exports/CC_censer.glb",
+      "tex": 1536,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/9aed8d4b-f343-4fe9-89a6-5e24660bf5e0",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Metric Rodin modules. Keep material boundaries and origin. See models_cloud_craft.json."
+    },
+    "CC_crock": {
+      "src": "raw/cloud_craft/exports/CC_crock.glb",
+      "tex": 1024,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/d57c50c4-0b8c-421b-8c05-8c8fc464ec57",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Metric Rodin modules. Keep material boundaries and origin. See models_cloud_craft.json."
+    },
+    "CC_fence": {
+      "src": "raw/cloud_craft/exports/CC_fence.glb",
+      "tex": 256,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/1f9f0825-8061-4551-8dbf-84c75cfec95a",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Metric Rodin modules. Keep material boundaries and origin. See models_cloud_craft.json."
+    },
+    "CC_fern": {
+      "src": "raw/cloud_craft/exports/CC_fern.glb",
+      "tex": 768,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/95fd4b57-29b7-469b-b099-e27eb725ae82",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Metric Rodin modules. Keep material boundaries and origin. See models_cloud_craft.json."
+    },
+    "CC_floor": {
+      "src": "raw/cloud_craft/exports/CC_floor.glb",
+      "tex": 1254,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/5f2d7ec8-c69e-4563-8f4a-28882521311d",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Metric Rodin modules. Keep material boundaries and origin. See models_cloud_craft.json."
+    },
+    "CC_flowers": {
+      "src": "raw/cloud_craft/exports/CC_flowers.glb",
+      "tex": 1024,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/5273cb33-3d52-4643-b520-f5ebbe5cdfe1",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Metric Rodin modules. Keep material boundaries and origin. See models_cloud_craft.json."
+    },
+    "CC_grass": {
+      "src": "raw/cloud_craft/exports/CC_grass.glb",
+      "tex": 512,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/4b231a12-452b-4efd-a05f-a5b94b75cff7",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Metric Rodin modules. Keep material boundaries and origin. See models_cloud_craft.json."
+    },
+    "CC_grill": {
+      "src": "raw/cloud_craft/exports/CC_grill.glb",
+      "tex": 1536,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/a7118cc9-9518-49eb-8604-4d47be00d72f",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Metric Rodin modules. Keep material boundaries and origin. See models_cloud_craft.json."
+    },
+    "CC_herbs": {
+      "src": "raw/cloud_craft/exports/CC_herbs.glb",
+      "tex": 768,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/d4596802-581c-44eb-b1b6-220046d73cd0",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Metric Rodin modules. Keep material boundaries and origin. See models_cloud_craft.json."
+    },
+    "CC_jade": {
+      "src": "raw/cloud_craft/exports/CC_jade.glb",
+      "tex": 1024,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/f1582503-eb2b-4f1f-b570-56c6f8e9db60",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Metric Rodin modules. Keep material boundaries and origin. See models_cloud_craft.json."
+    },
+    "CC_lamp": {
+      "src": "raw/cloud_craft/exports/CC_lamp.glb",
+      "tex": 1024,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/f3335f01-7438-495c-995a-a6c96b8651e3",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Metric Rodin modules. Keep material boundaries and origin. See models_cloud_craft.json."
+    },
+    "CC_mat": {
+      "src": "raw/cloud_craft/exports/CC_mat.glb",
+      "tex": 1024,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/b8a93bd0-b720-4025-a76e-591dd8f0a565",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Metric Rodin modules. Keep material boundaries and origin. See models_cloud_craft.json."
+    },
+    "CC_offering": {
+      "src": "raw/cloud_craft/exports/CC_offering.glb",
+      "tex": 1024,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/4a5c0c20-97ad-4c8a-9655-f8b73b806e6d",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Metric Rodin modules. Keep material boundaries and origin. See models_cloud_craft.json."
+    },
+    "CC_pail": {
+      "src": "raw/cloud_craft/exports/CC_pail.glb",
+      "tex": 1024,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/d149f30e-6250-48e5-8f3a-9ee2f6b6cc55",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Metric Rodin modules. Keep material boundaries and origin. See models_cloud_craft.json."
+    },
+    "CC_panel": {
+      "src": "raw/cloud_craft/exports/CC_panel.glb",
+      "tex": 1536,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/a259f441-1859-4281-b4fe-f40498b2aee1",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Metric Rodin modules. Keep material boundaries and origin. See models_cloud_craft.json."
+    },
+    "CC_pier": {
+      "src": "raw/cloud_craft/exports/CC_pier.glb",
+      "tex": 1024,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/cf01ce59-4568-4f04-a9e6-affcdc1753be",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Metric Rodin modules. Keep material boundaries and origin. See models_cloud_craft.json."
+    },
+    "CC_pillar": {
+      "src": "raw/cloud_craft/exports/CC_pillar.glb",
+      "tex": 1536,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/41c0d95c-778a-485d-8a9a-7c11e2df3996",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Metric Rodin modules. Keep material boundaries and origin. See models_cloud_craft.json."
+    },
+    "CC_plaque": {
+      "src": "raw/cloud_craft/exports/CC_plaque.glb",
+      "tex": 1536,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/fac5affd-7afa-4cb3-b10f-9e70d791f349",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Metric Rodin modules. Keep material boundaries and origin. See models_cloud_craft.json."
+    },
+    "CC_portal": {
+      "src": "raw/cloud_craft/exports/CC_portal.glb",
+      "tex": 2048,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/c5888971-fff2-4c2c-91ba-c46de7521b19",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Metric Rodin modules. Keep material boundaries and origin. See models_cloud_craft.json."
+    },
+    "CC_rail": {
+      "src": "raw/cloud_craft/exports/CC_rail.glb",
+      "tex": 768,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/3e274667-33a0-4a17-a429-e03cb80282a8",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Metric Rodin modules. Keep material boundaries and origin. See models_cloud_craft.json."
+    },
+    "CC_roof": {
+      "src": "raw/cloud_craft/exports/CC_roof.glb",
+      "tex": 2048,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/023438c1-5e5b-474a-98a6-1140c55de4b0",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Metric Rodin modules. Keep material boundaries and origin. See models_cloud_craft.json."
+    },
+    "CC_sign": {
+      "src": "raw/cloud_craft/exports/CC_sign.glb",
+      "tex": 2048,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/85773da3-0045-4542-8b02-e02be9169d96",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Metric Rodin modules. Keep material boundaries and origin. See models_cloud_craft.json."
+    },
+    "CC_skewer": {
+      "src": "raw/cloud_craft/exports/CC_skewer.glb",
+      "tex": 1024,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/b3f5b51e-9f31-404e-98ac-956ce57d6871",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Metric Rodin modules. Keep material boundaries and origin. See models_cloud_craft.json."
+    },
+    "CC_stairs": {
+      "src": "raw/cloud_craft/exports/CC_stairs.glb",
+      "tex": 1254,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/bc55f4d9-67b6-4826-bfe7-586559fc4554",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Metric Rodin modules. Keep material boundaries and origin. See models_cloud_craft.json."
+    },
+    "CC_stake": {
+      "src": "raw/cloud_craft/exports/CC_stake.glb",
+      "tex": 768,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/aaa01dbb-304e-430d-a433-8e8d5c226fef",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Metric Rodin modules. Keep material boundaries and origin. See models_cloud_craft.json."
+    },
+    "CC_stone": {
+      "src": "raw/cloud_craft/exports/CC_stone.glb",
+      "tex": 768,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/788ffc08-50af-46fd-b9b7-cda0942fcd1c",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Metric Rodin modules. Keep material boundaries and origin. See models_cloud_craft.json."
+    },
+    "CC_table": {
+      "src": "raw/cloud_craft/exports/CC_table.glb",
+      "tex": 1024,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/aa49b9ac-8bbf-4fcd-9032-336299872d32",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Metric Rodin modules. Keep material boundaries and origin. See models_cloud_craft.json."
+    },
+    "CC_vessel": {
+      "src": "raw/cloud_craft/exports/CC_vessel.glb",
+      "tex": 256,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/22a4cf14-fce9-453b-b9aa-0ee3a5f1b020",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Metric Rodin modules. Keep material boundaries and origin. See models_cloud_craft.json."
+    },
+    "CC_wall": {
+      "src": "raw/cloud_craft/exports/CC_wall.glb",
+      "tex": 1536,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/f663f0b0-28d9-4008-bae0-0b9a0f68f2d2",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Metric Rodin modules. Keep material boundaries and origin. See models_cloud_craft.json."
+    },
+    "CC_zebra": {
+      "src": "raw/cloud_craft/exports/CC_zebra.glb",
+      "tex": 1024,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/15fd3c8e-30a6-4073-a6df-5ddc76ec2d18",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Metric Rodin modules. Keep material boundaries and origin. See models_cloud_craft.json."
     }
   },
   "procedural_overrides": {
     "I03_drink_fridge": "v0.6 review: Pixal3D (raw/I03_drink_fridge_pix) turned glass and steel into a grey blob; now built by art/tools/proc_models.py I03_drink_fridge with a codex texture",
     "I07_ice_freezer": "2026-10-24: rebuild_ice_freezer.py authors a real cavity, four stock baskets and two transparent sliding lids; source: art/library/appliances.",
     "P_gondola": "2026-10-01 wooden joinery model from japanese_joinery.py; same footprint and stocked shelf heights as original",
-    "P_signpost": "2026-10-01 material and UV upgrade of original procedural GLB; texture_landmarks.py; physical parts retained",
     "P_bridge": "2026-10-01 material and UV upgrade of original procedural GLB; texture_landmarks.py; physical parts retained"
   }
 }
