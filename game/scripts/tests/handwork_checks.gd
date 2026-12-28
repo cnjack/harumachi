@@ -15,6 +15,7 @@ func check(label: String,ok: bool,why: Variant="") -> void:
 
 func _watch(action: FieldAction,expected: String) -> void:
 	if not action:return
+	var wrists:=preload("res://scripts/tests/wrist_checks.gd").new()
 	var motion: FieldMotion
 	var main_cam: Camera3D=action.previous
 	var planted: Vector3=Vector3.INF
@@ -43,6 +44,7 @@ func _watch(action: FieldAction,expected: String) -> void:
 	for frame in 660:
 		if not is_instance_valid(action) or action.done:break
 		motion=action.worker
+		if motion:wrists.watch(motion,t)
 		if expected=="collect" and (not motion or motion.phase<.38):
 			if not motion or motion.updates==0:approach_frames+=1
 			var held:=action.tool
@@ -88,10 +90,10 @@ func _watch(action: FieldAction,expected: String) -> void:
 			complete=complete or action.applied
 		await t.frames(1)
 	await t.frames(3)
-	var report: Array=[photos,low,shifted,reach,contact if contact!=INF else 0.,count,phase]
+	var report: Array=[photos,low,shifted,reach,contact if contact!=INF else 0.,count,phase,wrists.report()]
 	var screen:=Rect2(Vector2.ZERO,main.ui.root.size).grow(.5)
 	check(expected+" restores a centred panel",screen.encloses(book.pane.get_global_rect()),book.pane.get_global_rect())
-	check(expected+" holds the imported handle with planted feet",stable and on_ground and shifted<.013 and photos>1,report)
+	check(expected+" holds the imported handle with aligned wrists and planted feet",wrists.aligned() and stable and on_ground and shifted<.013 and photos>1,report)
 	check(expected+" returns to the same journal camera",phase>.85 and complete and book.pane.visible and main_cam.current and GameState.input_locked() and main.player.auto_move.is_zero_approx(),report)
 	if expected in ["drink","water"]:check(expected+" left hand braces below the base and the stream starts at the moving rose",nozzle<.004 and tilt>.24 and rim>.84,[nozzle,rim,tilt])
 	if expected in ["sow","pick"]:check(expected+" keeps both knees clear of the planted row",spare>.079,spare)

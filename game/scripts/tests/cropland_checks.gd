@@ -230,6 +230,7 @@ func _contacts() -> void:
 		if not action:
 			check(crop+" E starts harvest",false)
 			continue
+		var wrists:=preload("res://scripts/tests/wrist_checks.gd").new()
 		var fruit:=action.picked
 		var fingers:=0.
 		var feet:=0.
@@ -243,6 +244,7 @@ func _contacts() -> void:
 		for i in 540:
 			if not is_instance_valid(action) or action.done:break
 			var move:=action.worker as HarvestMotion
+			if move:wrists.watch(move,t)
 			if move and move.phase>=.367 and move.phase<.822:
 				if move.carried:lift+=1
 				else:grasp+=1
@@ -256,9 +258,9 @@ func _contacts() -> void:
 				if move.tool==fruit and move.kind==crop and move.palm_world.size()==2:seen[crop]=true
 			await t.frames(1)
 		await t.frames(6)
-		var report:=[grasp,lift,fingers,assist,pin,feet,path,cutting if is_finite(cutting) else 0.]
-		check(crop+" reaches the original crop before detaching and keeps both feet planted",
-			seen.has(crop) and grasp>1 and lift>1 and fingers<.008 and assist<.012 and feet<.005 and pin<.003 and path>.085,report)
+		var report:=[grasp,lift,fingers,assist,pin,feet,path,cutting if is_finite(cutting) else 0.,wrists.report()]
+		check(crop+" reaches the original crop before detaching with aligned wrists and planted feet",
+			wrists.aligned() and (crop!="cucumber" or wrists.touches_rind()) and seen.has(crop) and grasp>1 and lift>1 and fingers<.008 and assist<.012 and feet<.005 and pin<.003 and path>.085,report)
 		if crop in CropPlant.CUT or crop=="potato":
 			check(crop+" blade passes through the cut",cutting<.026,cutting)
 		check(crop+" returns control with one real harvest",sound and not view.awaiting_contact and g.count(crop)>held and g.plot_state(pid)!="ripe" and not g.input_locked())

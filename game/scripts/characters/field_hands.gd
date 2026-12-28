@@ -7,8 +7,10 @@ const RIGHT:=Vector3.LEFT
 var palm_world: Dictionary={}
 var _ids: Dictionary={}
 var _rest: Dictionary={}
-var _handles: Dictionary={}
+var _hand_lengths: Dictionary={}
 var _digits: Dictionary={}
+
+enum Hold { HANDLE, CUP, PINCH, WRAP }
 
 func bind_hands() -> void:
 	var sk:=get_skeleton()
@@ -28,11 +30,9 @@ func bind_hands() -> void:
 		var wrist:=sk.get_bone_global_rest(hand)
 		var along:=sk.get_bone_global_rest(finger_list[1][0]).origin-wrist.origin
 		var across:=sk.get_bone_global_rest(finger_list[0][0]).origin-sk.get_bone_global_rest(finger_list[3][0]).origin
-		var base:=_frame(along,across)
+		var base:=_frame(along,across.slide(along.normalized()))
 		_rest[side]=base.inverse()*wrist.basis
-		# The cylinder sits behind the knuckles, towards the palm surface.
-		var middle:=Vector3(along.length()*.83,0,-.033 if side=="R" else .033)
-		_handles[side]=(_rest[side] as Basis).inverse()*middle
+		_hand_lengths[side]=along.length()
 
 func joint(key: String) -> int:
 	if not _ids.has(key):_ids[key]=LivingPose.bone(get_skeleton(),key)
@@ -74,36 +74,100 @@ func limb(start: String,bend: String,end: String,target: Vector3,pole: Vector3) 
 	_aim(joint(start),joint(bend),direction*offset+toward*radius)
 	_aim(joint(bend),joint(end),a+direction*reach-pose_of(bend).origin)
 
-func grip(side: String,point: Vector3,axis: Vector3,along: Vector3,weight:=1.,curl:=1.) -> Vector3:
+func _elbow(side: String) -> Vector3:
+	return Vector3(-.62 if side=="R" else .62,-1.,-.68)
+
+# The elbow-to-grasp span includes the palm. Solving to the wrist and then
+# setting its world rotation independently can fold the hand onto the arm.
+func _reach(side: String,point: Vector3,wanted: Basis,offset: Vector3,weight: float) -> Basis:
+	var sk:=get_skeleton()
+	var arm:=joint("upper."+side)
+	var fore:=joint("fore."+side)
+	var hand:=joint("hand."+side)
+	var origin:=sk.get_bone_global_pose(arm).origin
+	var elbow:=sk.get_bone_global_pose(fore).origin
+	var upper:=origin.distance_to(elbow)
+	var lower:=elbow.distance_to(sk.get_bone_global_pose(hand).origin)
+	var line:=(point-origin).normalized()
+	if line.is_zero_approx():line=FRONT
+	var outside:=_elbow(side)
+	var pole:=outside.slide(line).normalized()
+	if pole.is_zero_approx():pole=FRONT.slide(line).normalized()
+	# Work in palm coordinates. The first pass estimates the wrist flex
+	# needed to meet the stem. The second keeps the revised span exact.
+	var shaft:=Vector3.RIGHT
+	var reach:=shaft*lower+offset
+	var direction:=line
+	for step in 2:
+		var span:=reach.length()
+		var dist:=clampf(point.distance_to(origin),absf(upper-span)+.001,upper+span-.0004)
+		var along:=(upper*upper-span*span+dist*dist)/(2.*dist)
+		var radial:=sqrt(maxf(upper*upper-along*along,0.))
+		elbow=origin+line*along+pole*radial
+		direction=(origin+line*dist-elbow).normalized()
+		if step==0:
+			var hint:=wanted.transposed()*direction*span-offset
+			var flex:=Vector3(0,hint.y,hint.z).limit_length(lower*.24)
+			shaft=(Vector3.RIGHT*lower+flex).normalized()
+			reach=shaft*lower+offset
+	var frame:=Basis(Quaternion((wanted*reach).normalized(),direction))*wanted
+	var aim: Basis=frame*_rest[side]
+	# Put pronation in the forearm. Leave the wrist near its bind rotation.
+	var bind:=sk.get_bone_rest(hand)
+	var roll:=aim*bind.basis.inverse()
+	roll=Basis(Quaternion((roll*bind.origin).normalized(),frame*shaft))*roll
+	# Blend local rotations so the entry and release cannot deflect the
+	# wrist while the elbow is still travelling to its working position.
+	var old_arm:=sk.get_bone_pose_rotation(arm)
+	var old_fore:=sk.get_bone_pose_rotation(fore)
+	var old_hand:=sk.get_bone_pose_rotation(hand)
+	_aim(arm,fore,elbow-origin)
+	var upper_basis:=sk.get_bone_global_pose(arm).basis
+	sk.set_bone_pose_rotation(fore,old_fore.slerp((upper_basis.inverse()*roll).get_rotation_quaternion(),weight))
+	sk.set_bone_pose_rotation(hand,old_hand.slerp((roll.inverse()*aim).get_rotation_quaternion(),weight))
+	sk.set_bone_pose_rotation(arm,old_arm.slerp(sk.get_bone_pose_rotation(arm),weight))
+	return sk.get_bone_global_pose(hand).basis*(_rest[side] as Basis).inverse()
+
+func _finger_flex(_side: String,_finger: int,curl: float) -> float:
+	return curl
+
+func grip(side: String,point: Vector3,axis: Vector3,along: Vector3,weight:=1.,curl:=1.,depth:=.034,hold:=Hold.HANDLE) -> Vector3:
 	if not _rest.has(side):return point
 	var sk:=get_skeleton()
 	var sign_x: float=-1. if side=="R" else 1.
-	var frame:=_frame(along,axis)
-	var aim: Basis=frame*_rest[side]
-	var hand:="hand."+side
-	var saved:=pose_of(hand)
-	var wrist:=point-aim*(_handles[side] as Vector3)
-	var outside:=Vector3(.77*sign_x,-1.,-.64)
-	limb("upper."+side,"fore."+side,hand,saved.origin.lerp(wrist,weight),outside)
-	var result:=pose_of(hand)
-	result.basis=saved.basis.slerp(aim,weight)
-	sk.set_bone_global_pose(joint(hand),result)
+	var offset:=Vector3(float(_hand_lengths[side])*.93,-.012,sign_x*depth)
+	if hold==Hold.PINCH:offset=Vector3(.143,.026,sign_x*.062)
+	var frame:=_reach(side,point,_frame(along,axis),offset,weight)
 	var fingers: Array=_digits[side]
 	var inside:=frame.z*sign_x
 	# Roll each finger around the handle separately. Thumb opposes the index
 	# instead of following it through the same side of the grip.
 	for n in 4:
 		var chain: PackedInt32Array=fingers[n]
+		var fold:=_finger_flex(side,n,curl)
+		if hold==Hold.PINCH and n>0:fold*=1.38
 		for segment in 2:
-			var angle: float=(.97+segment*1.01+.052*n)*curl
+			var angle: float=(.97+segment*1.01+.052*n)*fold
 			var direction:=frame.x*cos(angle)+inside*sin(angle)
 			_aim(chain[segment],chain[segment+1],direction,weight)
 		var tip:=sk.get_bone_global_pose(chain[2])
-		tip.basis=tip.basis.rotated(frame.y,-sign_x*.77*curl*weight)
+		tip.basis=tip.basis.rotated(frame.y,-sign_x*.77*fold*weight)
 		sk.set_bone_global_pose(chain[2],tip)
 	var thumb: PackedInt32Array=fingers[4]
-	_aim(thumb[0],thumb[1],frame.x*.60+inside*.82-frame.y*.18,curl*weight)
-	_aim(thumb[1],thumb[2],frame.x*.82+inside*.18-frame.y*.65,curl*weight)
-	var centre: Vector3=result*_handles[side]
+	if hold==Hold.PINCH:
+		_aim(thumb[0],thumb[1],frame.x*.78+inside*.71+frame.y*.07,weight)
+		_aim(thumb[1],thumb[2],frame.x*.91+inside*.23+frame.y*.05,weight)
+	elif hold==Hold.WRAP:
+		_aim(thumb[0],thumb[1],frame.x*.493+frame.y*.82+inside*.004,weight)
+		_aim(thumb[1],thumb[2],frame.x*.91+frame.y*.12+inside*.112,weight)
+	elif hold==Hold.CUP:
+		# The thumb rests along the far side of the fruit. Keep the web
+		# open for a full palm instead of closing it like a tool handle.
+		_aim(thumb[0],thumb[1],frame.x*.53+frame.y*.81-inside*.07,weight)
+		_aim(thumb[1],thumb[2],frame.x*.92+frame.y*.13+inside*(curl*.52-.078),weight)
+	else:
+		_aim(thumb[0],thumb[1],frame.x*.60+inside*.82-frame.y*.18,curl*weight)
+		_aim(thumb[1],thumb[2],frame.x*.82+inside*.18-frame.y*.65,curl*weight)
+	var centre:=pose_of("hand."+side).origin+frame*offset
 	palm_world[side]=sk.to_global(centre)
 	return centre

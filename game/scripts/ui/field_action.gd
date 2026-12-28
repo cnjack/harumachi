@@ -283,10 +283,10 @@ func _eye() -> void:
 			point=origin+side*(1.003-.108*push)+facing*.424+Vector3.UP*(mid+.265-.058*push)
 			zoom=53.-10.*push
 	elif task=="pick" and not row_aim.is_zero_approx():
-		# Keep the rising leaves on the near side of the body.
-		point=origin-side*(1.873-.403*low)+facing*(1.98-.39*low)+Vector3.UP*(1.54-.194*low)
-		focus=origin+facing*.493+Vector3.UP*(.866-.306*low)
-		zoom=41.
+		# Look past the end of the row, clear of the crop sign on the left.
+		point=origin+side*(1.67-.435*low)+facing*1.11+Vector3.UP*(1.33-.38*low)
+		focus=origin+facing*.463+Vector3.UP*(.866-.445*low)
+		zoom=40.
 	elif task in ["feed","drink","collect"]:
 		if task=="drink":
 			point=origin+Vector3(1.46,1.99,2.42)

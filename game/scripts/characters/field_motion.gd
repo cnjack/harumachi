@@ -2,6 +2,7 @@ class_name FieldMotion
 extends FieldHands
 ## Adapt the worker's scoop and sprinkle clips to a particular soil height,
 ## handle and fence. Feet already fitted to the ground must stay there.
+const ShoeSupport=preload("res://scripts/characters/character_foot_support.gd")
 var task: String
 var tool: MeshInstance3D
 var phase:=0.
@@ -21,30 +22,66 @@ func prepare(action: String,prop: MeshInstance3D,goal: Vector3) -> void:
 	surface=get_skeleton().to_local(goal)
 	bind_hands()
 
-func _lower(depth: float,lean: float,back:=0.) -> void:
+func _lower(depth: float,lean: float,back:=0.,spread:=1.) -> void:
 	var sk:=get_skeleton()
 	var feet:=[pose_of("foot.R"),pose_of("foot.L")]
+	# The walk-to-scoop blend still contains the last stride. The walking
+	# modifier has already released both shoes. Sample its cached landmarks
+	# before lowering the pelvis, while the feet are still in that blend.
+	if phase<.16:
+		var support:=sk.get_node_or_null("CharacterFootSupport") as ShoeSupport
+		if support:
+			for i in 2:
+				var foot: Transform3D=feet[i]
+				var floor_hit:=support.floor_below(sk.to_global(foot.origin))
+				if floor_hit.is_empty():continue
+				var rise:=support.rise_required(sk,"R" if i==0 else "L",floor_hit)
+				# Keep the scoop clip's own 2 mm clearance at rest.
+				foot.origin.y+=maxf(0.,rise-ShoeSupport.FLOOR_MARGIN+.002)/sk.global_basis.y.length()
+				feet[i]=foot
 	var hips:=pose_of("hips")
 	hips.origin+=Vector3(0,-depth,(.306 if task in ["sow","till","pick","fert"] else -.25)*depth)
 	if stem!=Vector3.INF:hips.origin.z+=.009*contact
 	hips.origin.z-=back
+	if task in ["sow","till","pick","fert"]:
+		# Complete the last step before fully straightening the legs.
+		var settling:=smoothstep(.03,.112,phase)*(1.-smoothstep(.802,.878,phase))
+		hips.origin.y-=maxf(0.,.043*settling-depth)
 	sk.set_bone_global_pose(joint("hips"),hips)
 	rotate_joint("Spine",Vector3.RIGHT,lean*.62)
 	rotate_joint("Spine1",Vector3.RIGHT,lean*.38)
 	rotate_joint("head",Vector3.RIGHT,contact*.32-lean*.50)
 	for i in 2:
 		var side: String=".R" if i==0 else ".L"
-		# As the hips descend the knees move out beside the forearms.
-		# A straight-ahead pole drives the trouser legs into the planter.
-		var open:=smoothstep(.057,.196,depth)
-		var angle:=lerpf(.264,1.213 if stem!=Vector3.INF else .946,open)
-		var axis:=Vector3(sin(angle)*(-1. if i==0 else 1.),0,cos(angle))
-		limb("thigh"+side,"shin"+side,"foot"+side,feet[i].origin,axis)
-		var knee:=pose_of("shin"+side).origin
-		if knee.y<.354:knee_front=maxf(knee_front,knee.z)
+		var out: float=-1. if i==0 else 1.
+		var shoe: Transform3D=feet[i]
+		var axis:=Vector3(.24*out,0,1)
+		if task in ["sow","till","pick","fert"]:
+			# Step out as the body settles, then keep the soles fixed through
+			# the pull. The feet come together in reverse order on the rise.
+			var t:=.098*i
+			var step:=smoothstep(.008+t,.104+t,phase)*(1.-smoothstep(.801-t,.897-t,phase))
+			var across:=lerpf(.078,.161,spread)
+			var forward:=lerpf(.076,.117,spread)+out*.006
+			shoe.origin+=Vector3(out*across*step,.033*sin(step*PI),forward*step)
+			shoe.basis=shoe.basis.rotated(Vector3.UP,out*.099*step)
+			# Project a preferred shin direction on the knee circle. The knee
+			# now tracks over the shoe rather than falling outside its edge.
+			var set_down:=smoothstep(.022,.152,depth)
+			axis=axis.lerp(Vector3(out*.146,1.,.38),set_down)
+		limb("thigh"+side,"shin"+side,"foot"+side,shoe.origin,axis)
+		var knee:=pose_of("shin"+side)
+		if knee.origin.y<.354:knee_front=maxf(knee_front,knee.origin.z)
 		var ankle:=pose_of("foot"+side)
-		foot_error=maxf(foot_error,ankle.origin.distance_to(feet[i].origin))
-		ankle.basis=feet[i].basis
+		foot_error=maxf(foot_error,ankle.origin.distance_to(shoe.origin))
+		# Rotate the lower leg with the shoe and leave only the bend at
+		# the ankle. A separate foot rotation otherwise winds up the cuff.
+		var neutral:=sk.get_bone_rest(joint("foot"+side))
+		var aligned:=shoe.basis*neutral.basis.inverse()
+		var rotation:=Quaternion((aligned*neutral.origin).normalized(),(ankle.origin-knee.origin).normalized())
+		knee.basis=Basis(rotation)*aligned
+		sk.set_bone_global_pose(joint("shin"+side),knee)
+		ankle.basis=shoe.basis
 		sk.set_bone_global_pose(joint("foot"+side),ankle)
 
 func _fit(at: Vector3,basis: Basis,anchor: Vector3,tip: Vector3) -> void:
@@ -53,6 +90,13 @@ func _fit(at: Vector3,basis: Basis,anchor: Vector3,tip: Vector3) -> void:
 	FieldProps.mount(tool,sk.to_global(at),oriented,anchor)
 	outlet=tool.to_global(tip)
 	hand_error=tool.to_global(anchor).distance_to(palm_world.R)
+
+func _elbow(side: String) -> Vector3:
+	var base:=super._elbow(side)
+	# Keep the trowel arm ahead of the bent thigh as the blade descends.
+	if side=="R" and task=="pick" and tool.get_meta("model_id","")=="HW_trowel":
+		return base.lerp(Vector3(.48,-.86,.4),contact*.62)
+	return base
 
 func _dig(blend: float) -> void:
 	# Set, cut, then lever the blade backwards before withdrawing.
@@ -70,10 +114,11 @@ func _dig(blend: float) -> void:
 	_fit(hand,basis,FieldProps.SPADE_GRIP,FieldProps.SPADE_EDGE)
 	if stem!=Vector3.INF:
 		# The blade loosens the root before the left fingers take its weight.
-		var reach:=smoothstep(.16,.424,phase)
-		var carry:=smoothstep(.49,.838,phase)
+		var reach:=smoothstep(.084,.41,phase)
+		var carry:=smoothstep(.565,.89,phase)
 		var shoot:=stem.lerp(Vector3(.169,.936,.354),carry)
-		var palm:=Vector3(.225,.94,.175).lerp(shoot,reach)
+		var shoulder:=pose_of("upper.L").origin
+		var palm:=Vector3(.245,shoulder.y-.292,shoulder.z+.212).lerp(shoot,reach)
 		var roll:=Basis(Vector3.RIGHT,.968*(1.-carry))
 		grip("L",palm,roll.y,roll.z,blend,.37+.55*reach)
 		return

@@ -2,7 +2,7 @@
 
 从老街向北，沿邮局旁的小路走到荷塘。菜园在东南岸。第一次来，可以在六块公用地里挑一块，按 **E** 打开田园手记，领种、播种、浇水。青菜两天成熟。收菜后，先别把新米和香竹筒都拿去做饭，回菜园南面的「村队办事处」看看岩伯留下的工单。
 
-[连续实录，村队到新田和牧场](../../evidence/cropland_20261228/north.mp4) · [逐帧看采收动作](../../evidence/cropland_20261228/看片.html) · [十五种作物实录](../../evidence/cropland_20261228/harvest.mp4) · [开田、改农具和养鸡鸭](../../evidence/cropland_20261228/village.mp4)
+[前版实录，村队到新田和牧场](../../evidence/cropland_20261228/north.mp4) · [新旧截图对照与慢放](../../evidence/harvest_wrist_20261228/index.html) · [十五种作物实录](../../evidence/harvest_wrist_20261228/harvest.mp4) · [开田、改农具和养鸡鸭](../../evidence/cropland_20261228/village.mp4)
 
 ## 跟着工单开路
 
@@ -68,9 +68,22 @@
 - 土垄和植株用到[裸土田垄](https://hyper3d.ai/workspace/rodin/019d66fe-9d2a-4b7b-bc9b-a39aabf6a08a)、[瓜藤](https://hyper3d.ai/workspace/rodin/60eae0a4-0417-4aae-8aca-a0075a70ca88)、[果枝](https://hyper3d.ai/workspace/rodin/ff022099-dc5b-447d-898e-69db0251e3bd)、[玉米秆](https://hyper3d.ai/workspace/rodin/3689ada0-dbfe-48f7-93bb-19824876a56b)、[匍匐瓜蔓](https://hyper3d.ai/workspace/rodin/042cbd36-ecd4-4ad4-946b-3f9b7cb75752)、[豆茎](https://hyper3d.ai/workspace/rodin/f42b96e2-161e-49b1-a476-8bb2d3fe7740)。
 - 新增的工具和经营场景物件有[手镰](https://hyper3d.ai/workspace/rodin/d80c0da3-3768-40c1-a8fd-cb8084c5d397)、[村队柜台](https://hyper3d.ai/workspace/rodin/b6fd9da4-b3ec-4ba9-9720-10d83d82cbf8)、[高脚鸡舍](https://hyper3d.ai/workspace/rodin/23385bcf-ac91-4e0a-98e4-3beef7da611a)、[饮水器](https://hyper3d.ai/workspace/rodin/caeded8f-c510-4414-a2c9-47e8099e185d)。
 
+## 手腕和手指
+
+[拔萝卜与摘黄瓜的旧版、新版截图](../../evidence/harvest_wrist_20261228/wrists.jpg)取自相同的动作时刻。萝卜这组看刚伸手时前臂和手掌的方向。黄瓜这组看拇指怎样沿着瓜皮移动。捏草莓梗时食指和拇指相对，抱南瓜时两手摊开。手掌转向时，前臂会跟着转。
+
+[对照页](../../evidence/harvest_wrist_20261228/index.html)每种作物有十二组截图。左右方向键依次看图，上下方向键切换作物。点图可打开原图。切到实机慢放后，左右方向键逐帧前进或后退。青菜一组换了机位，避开田边的小木牌。
+
+## 看脚踝和落脚
+
+[后侧对照](../../evidence/harvest_wrist_20261228/ankle/ankle-back.jpg)和[侧面全身对照](../../evidence/harvest_wrist_20261228/ankle/ankle-side.jpg)左边是校正脚踝前的动作，右边是新版。原来鞋贴在原地，深蹲时膝盖却向外打开。新版先迈开脚，下蹲时膝盖顺着鞋尖弯曲。双脚站稳后再拔根或摘果，起身时依次收步。
+
+[脚踝实机录像](../../evidence/harvest_wrist_20261228/ankles.mp4)单独用侧面和后侧的观察机位录制。可对照[骨骼记录](../../evidence/harvest_wrist_20261228/crops1080/ankles.json)复查各作物的屈踝角度和前脚掌位移。
+
 ## 复查方法
 
-- 采收近景和村队经营来自同一次 Godot 原生录制，1920 × 1080，每秒 30 帧，只留游戏音效。隔离存档预置成熟地块、材料和生活币，由脚本发送键鼠输入。剪辑时跳过赶路和等待，牧场经过三次游戏日结算。可按章节切到对应动作，放慢或逐帧往回看。
+- 修正手腕和脚踝后重新录了十五种采收。村队经营和北上路线保留前版录像。采收和村队经营均为 Godot 原生录制，1920 × 1080，每秒 30 帧，只留游戏音效。隔离存档预置成熟地块、材料和生活币，由脚本发送键鼠输入。剪辑时跳过赶路和等待，牧场经过三次游戏日结算。可按章节切到对应动作，放慢或逐帧往回看。
 - [北上实录](../../evidence/cropland_20261228/north.mp4)另开一个已解锁道路的测试档，预置成熟作物和六只鸡鸭。沿途走到北坡第一行最东边的地块，掰玉米，走到水泵右边按 **E** 取水，再到食槽边打开牧场页。剪掉开头和结束等待，途中连续录制。[路线数据](../../evidence/cropland_20261228/north.json)保留实际位移、最大单帧步长和录像范围。
-- [采收与经营测试](../../game/scripts/tests/cropland_checks.gd)从角色按键和村队按钮进入，检查先接触再离株、作物只结算一次、脚底位置、镰刃或铲尖、过路条件、扣料、存读档和喂养。另看[实录握点采样](../../evidence/cropland_20261228/contacts.json)。握点距离只衡量指定位置的对齐，指尖和叶片还要看画面。
-- [原始采收帧](../../evidence/cropland_20261228/crops1080/)和[逐帧转码核对](../../evidence/cropland_20261228/checked-videos.json)保存在录制机器。本机的录像、报告和桌面包不随源码入库。
+- [采收与经营测试](../../game/scripts/tests/cropland_checks.gd)从角色按键和村队按钮进入，检查先接触再离株、作物只结算一次、脚底位置、镰刃或铲尖、过路条件、扣料、存读档和喂养。[手腕与脚踝测试](../../game/scripts/tests/wrist_checks.gd)检查动作全过程中的弯折程度、双手与头部的距离，另在五个时刻检查手指与黄瓜外皮的接触。
+- [实录骨骼与表面采样](../../evidence/harvest_wrist_20261228/contacts.json)记录十五种采收时的手腕角度。其中十四种还估算了持物手到作物表面的距离，负数表示可能重叠。叶片与指尖仍需对照画面确认。
+- [原始采收帧](../../evidence/harvest_wrist_20261228/crops1080/)和[逐帧转码核对](../../evidence/harvest_wrist_20261228/checked-videos.json)保存在录制机器。本机的录像、报告和桌面包不随源码入库。

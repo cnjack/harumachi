@@ -10,7 +10,7 @@
 - 设计文档：`docs/game-design/`，入口 [README.md](docs/game-design/README.md)，当前事实集中在 [CURRENT_STATUS.md](docs/game-design/CURRENT_STATUS.md)
 - 素材源文件和工具：`art/`
 - 录像、截图、测试结果：`evidence/`
-- 桌面包 `builds/HareMachi.zip` 使用 Godot 4.8-dev7，采收动作、北坡新田和溪谷牧场的验收记录见 `evidence/cropland_20261228/delivery.json`。
+- 桌面包 `builds/HareMachi.zip` 使用 Godot 4.8-dev7，采收时的手腕、手指接触与落脚、北坡新田和溪谷牧场的验收记录见 `evidence/harvest_wrist_20261228/delivery.json`。
 - 官方网站与网页试玩：`site/`，说明在 `site/README.md`
 
 ## builds 只保留最新交付（2026-10-05）

@@ -50,10 +50,53 @@ func setup(harvest: MeshInstance3D,implement: MeshInstance3D) -> void:
 	tool.physics_interpolation_mode=Node.PHYSICS_INTERPOLATION_MODE_OFF
 
 func _hand(side: String,where: Vector3,axis: Vector3,direction: Vector3,curl: float,reach: float,blend: float) -> Vector3:
-	var rest:=Vector3(-.226 if side=="R" else .226,.952,.222)
+	var rest:=Vector3(-.237 if side=="R" else .237,.887-.196*contact,.188)
 	var through:=rest.lerp(where,reach)
-	through.z+=sin(reach*PI)*.094
-	return grip(side,through,axis,direction,blend,lerpf(.18,curl,squeeze))
+	through.z+=sin(reach*PI)*(.069+.064*low)
+	if side=="L" and kind=="potato":through.x+=.067*sin(reach*PI)
+	if side=="R" and kind=="edamame":through.x-=.047*reach*(1.-squeeze)
+	var depth:=.034
+	var holds_crop:=braced or side==("L" if left_load else "R")
+	if holds_crop:
+		match kind:
+			"cucumber":depth=.057
+			"radish","onion":depth=.045
+			"tomato","eggplant","corn","watermelon","pumpkin","potato":depth=.043
+			"carrot","edamame":depth=.038
+	var hold:=Hold.HANDLE
+	if holds_crop and kind!="wheat":
+		hold=Hold.CUP
+		if kind in ["edamame","strawberry"]:
+			axis=axis.rotated(direction,-1.16)
+			hold=Hold.PINCH
+		elif kind in ["cucumber","eggplant"]:
+			hold=Hold.WRAP
+	# The spade or sickle is already in the right hand on approach.
+	var fold:=curl if side=="R" and left_load else lerpf(.12,curl,squeeze)
+	return grip(side,through,axis,direction,blend,fold,depth,hold)
+
+func _elbow(side: String) -> Vector3:
+	var base:=super._elbow(side)
+	if side=="L" or braced:return base
+	match kind:
+		"wheat","sunflower","potato":return base.lerp(Vector3(.82,-.47,1.),contact)
+		"tomato":return base.lerp(Vector3(.43,-1.,.08),contact*.53)
+		"edamame":return base.lerp(Vector3(.43,-1.,.08),contact)
+		"strawberry","radish","onion","carrot":return base.lerp(Vector3(.3,-1.,.4),contact)
+	return base
+
+func _finger_flex(side: String,finger: int,curl: float) -> float:
+	# The long fruit rolls past the index. Keep the other fingertips
+	# hooked underneath it while the index opens near the stem.
+	if side=="R":
+		match kind:
+			"cucumber":
+				var settle:=smoothstep(release_at,.79,phase)
+				var profile:=Vector4(curl*1.25-.032,curl*.77+.187,.578+.037*sin(settle*PI),.457-.136*settle)
+				return lerpf(curl,profile[finger],squeeze)
+			"corn":return curl+Vector4(0,.012,.132,.169)[finger]*squeeze
+			"eggplant":return curl+Vector4(.31,.165,.37,.232)[finger]*squeeze
+	return curl
 
 func _cut(blend: float,reach: float,lift: float) -> void:
 	# Blade edge is measured on the inside arc. Sweep the cutting edge
@@ -67,8 +110,9 @@ func _cut(blend: float,reach: float,lift: float) -> void:
 	var blade_basis:=Basis(normal,aim,normal.cross(aim)).scaled(Vector3.ONE*.236)
 	var line:=socket+Vector3(0,.052 if kind=="wheat" else .071,0)
 	var point:=line+Vector3(-.198+.231*swing,0,.132-.153*swing)
-	point=point.lerp(Vector3(-.298,.926,.583),back)
-	var hand:=_hand("R",point-blade_basis*(edge-handle),aim,Vector3.DOWN,.93,reach,blend)
+	var hold:=point-blade_basis*(edge-handle)
+	hold=hold.lerp(Vector3(-.252,shoulder_height-.305,.42),back)
+	var hand:=_hand("R",hold,aim,Vector3.DOWN,.93,reach,blend)
 	_fit_blade(hand,blade_basis,handle,edge)
 	blade_gap=minf(blade_gap,line.distance_to(get_skeleton().to_local(outlet)))
 	if lift>.5:blade.transparency=smoothstep(.748,.865,phase)
@@ -76,11 +120,13 @@ func _cut(blend: float,reach: float,lift: float) -> void:
 func _loosen(blend: float,reach: float) -> void:
 	var dig:=smoothstep(.292,.414,phase)
 	var back:=smoothstep(.424,.726,phase)
-	var axis:=Basis(Vector3.RIGHT,-.53-.34*back)
+	# Tip the trowel in toward the tuber while the handle clears the face.
+	var axis:=Basis(FRONT,.63-.43*back)*Basis(Vector3.RIGHT,-.075-.527*back)
 	var basis:=axis.scaled(Vector3.ONE*.215)
-	var point:=socket+Vector3(-.137,.148-.189*dig,-.02)
-	point=point.lerp(Vector3(-.214,.504,.53),back)
-	var hand:=_hand("R",point-basis*(FieldProps.SPADE_EDGE-FieldProps.SPADE_GRIP),axis.y.rotated(RIGHT,-.66),axis.z.rotated(RIGHT,-.66),.95,reach,blend)
+	var point:=socket+Vector3(-.113,.055-.078*dig,-.011)
+	var hold:=point-basis*(FieldProps.SPADE_EDGE-FieldProps.SPADE_GRIP)
+	hold=hold.lerp(Vector3(-.261,shoulder_height-.258,.403),back)
+	var hand:=_hand("R",hold,axis.y,axis.z,.95,reach,blend)
 	_fit_blade(hand,basis,FieldProps.SPADE_GRIP,FieldProps.SPADE_EDGE)
 	blade_gap=minf(blade_gap,absf(outlet.y-get_skeleton().to_global(socket).y))
 
@@ -93,20 +139,20 @@ func _fit_blade(hand: Vector3,basis: Basis,handle: Vector3,edge: Vector3) -> voi
 func _turn(pre: float,lift: float) -> Basis:
 	var rock:=sin(pre*TAU)
 	match kind:
-		"corn":return Basis(Vector3.RIGHT,-1.485*pre+.929*lift)*Basis(FRONT,.18*pre)
+		"corn":return Basis(Vector3.UP,-.164*pre+.10*lift)*Basis(Vector3.RIGHT,-1.461*pre+1.32*lift)*Basis(FRONT,.18*pre)
 		"radish":return Basis(FRONT,.131*rock-.37*lift)*Basis(Vector3.RIGHT,-.22*lift)
 		"carrot":return Basis(Vector3.RIGHT,.127*rock-.42*lift)*Basis(FRONT,-.24*lift)
 		"onion":return Basis(Vector3.UP,1.05*pre)*Basis(FRONT,-.41*lift)
 		"potato":return Basis(Vector3.RIGHT,.58*lift)
 		"tomato":return Basis(Vector3.UP,-.824*pre)*Basis(Vector3.RIGHT,-.57*pre+.77*lift)
-		"cucumber":return Basis(Vector3.RIGHT,.829*pre-.975*lift)*Basis(FRONT,.31*pre)
-		"eggplant":return Basis(FRONT,-.674*pre)*Basis(Vector3.UP,.61*pre)
+		"cucumber":return Basis(Vector3.UP,-.224*pre+.174*lift)*Basis(Vector3.RIGHT,.358*pre-.621*lift)
+		"eggplant":return Basis(FRONT,.286*pre)*Basis(Vector3.UP,.18*pre-.338*lift)
 		"edamame":return Basis(Vector3.RIGHT,-.56*pre)*Basis(FRONT,.36*lift)
 		"strawberry":return Basis(Vector3.RIGHT,.302*pre)*Basis(Vector3.UP,.516*pre)
 		"pumpkin":return Basis(Vector3.UP,.382*pre-.202*lift)
 		"watermelon":return Basis(RIGHT,.204*pre-.331*lift)
-		"sunflower":return Basis(FRONT,-.482*lift)*Basis(Vector3.RIGHT,-.392*lift)
-	return Basis(FRONT,-.59*lift)
+		"sunflower":return Basis(FRONT,-.185*lift)*Basis(Vector3.RIGHT,.23*lift)
+	return Basis(FRONT,-.44*lift)*Basis(Vector3.RIGHT,.387*lift)
 
 func _process_modification_with_delta(_delta: float) -> void:
 	if not is_instance_valid(tool) or not is_inside_tree():return
@@ -123,27 +169,42 @@ func _process_modification_with_delta(_delta: float) -> void:
 	var bend:=clampf(1.05-target.y,.0,1.)
 	var depth:=.051+minf(.436,bend*.514)
 	var lean:=.26+minf(.982,bend*1.31)
-	if kind=="corn":
-		depth=.072+.206*pre
-		lean=.206+.116*pre
-	elif kind=="potato":
-		depth=.542
-		lean=1.243
+	var roots:=kind in ["radish","carrot","onion"]
 	var back:=.052 if low>.65 else .113
-	if kind=="potato":back=.071
-	if kind in CropPlant.CUT:back=.128
-	if braced:back=.068
-	if kind in ["radish","carrot","onion","pumpkin","watermelon"]:depth+=.034
 	if kind=="corn":
-		back=.069
-		depth+=.046
+		depth=.118+.206*pre
+		lean=.206+.081*pre
+		back=.111+.045*pre
+	elif kind=="potato":
+		depth=.572
+		lean=1.065
+		back=.135
+	elif roots:
+		back=.173
+		lean-=.275
+		depth+=.078
 	elif kind in CropPlant.STEMS:
 		lean-=.372
 		depth+=.054
-	elif braced or kind in CropPlant.CUT:
-		lean-=.271
-		depth+=.033
-	_lower((depth+.019)*contact,lean*contact,back*contact)
+		# Keep the face behind the supporting hand, even when the branch
+		# is low enough to require a deeper squat.
+		if kind=="edamame":
+			back=.17
+			lean-=.085
+			depth+=.025
+		elif kind=="eggplant":back=.171
+	elif braced:
+		back=.142
+		lean-=.476
+		depth+=.103
+	elif kind in CropPlant.CUT:
+		back=.167
+		lean-=.373
+		depth+=.094
+	# Draw the shoulders back before lifting the leaves or ear past the face.
+	var clear:=sin(lift*PI) if roots or kind in CropPlant.CUT else 0.
+	_lower((depth+.019)*contact,lean*contact-.165*clear,back*contact+.056*clear,low)
+	if kind in CropPlant.CUT:rotate_joint("Spine",Vector3.UP,-.447*contact)
 	rotate_joint("head",Vector3.RIGHT,-.21*contact)
 	head_point=pose_of("head").origin
 	shoulder_height=pose_of("upper.R").origin.y
@@ -152,37 +213,54 @@ func _process_modification_with_delta(_delta: float) -> void:
 	var where:=socket+rotated*(load_point-joint_pin)
 	var side:="L" if left_load else "R"
 	var carry:=Vector3(.151 if left_load else -.139,1.02,.393)
-	var radius:=.0
+	# Each offset is from the measured mesh anchor to the point gripped
+	# by this hand. Keep both ends of the palm clear as the crop turns.
+	var offset:=Vector3.ZERO
 	var curl:=.935
 	var pitch:=1.011*low*(1.-lift)+.255
-	var axis:=Vector3.UP.rotated(Vector3.RIGHT,pitch)
-	var along:=FRONT.rotated(Vector3.RIGHT,pitch)
-	if kind in ["radish","carrot","onion"]:
-		carry.y=1.121
+	var tilt:=pitch
+	if roots:
+		carry.y=1.057
+		curl=.56
+		match kind:
+			"radish":offset=Vector3(-.029,.037,-.005)
+			"carrot":offset=Vector3(-.016,.037,-.005)
+			"onion":offset=Vector3(-.024-.007*lift,.052,-.005)
 	elif kind=="strawberry":
 		# The little stem runs between thumb and forefinger, above the calyx.
-		axis=Vector3.UP.rotated(Vector3.RIGHT,.124+.2*lift)
-		along=FRONT.rotated(Vector3.RIGHT,.124+.2*lift)
-		curl=.87
+		tilt=.124+.2*lift
+		curl=.754
+		offset.y=.004+.004*lift
+	elif kind=="edamame":offset.y=.007
 	elif kind in ["tomato","potato","eggplant"]:
-		radius={"tomato":.047,"potato":.057,"eggplant":.018}[kind]
-		curl=.47
+		match kind:
+			"tomato":offset=Vector3(-.053,-.012,0)
+			"potato":offset=Vector3(.078,-.012,0)
+			"eggplant":offset=Vector3(-.044+.014*pre+.01*lift,-.012,0)
+		curl=.202
 	elif kind=="corn":
-		axis=Vector3.UP.rotated(Vector3.RIGHT,-.25-.774*pre+.76*lift)
-		along=Vector3.RIGHT.cross(axis).rotated(Vector3.UP,.65*pre)
-		radius=.027
-		curl=.56
+		tilt=-.25-.664*pre+.70*lift
+		offset=Vector3(-.056-.015*pre+.011*lift,-.012,0)
+		curl=.193
 	elif kind=="cucumber":
-		axis=Vector3.UP.rotated(Vector3.RIGHT,-.312+.81*pre-.90*lift)
-		along=Vector3.RIGHT.cross(axis)
-		curl=.722
+		tilt=.54+.32*pre-.58*lift
+		curl=.338-.206*pre+.188*lift
+		# Hold the middle of the cucumber, 46 mm below the stem-side
+		# anchor. Roll across the rind while raising and snapping the stem.
+		var roll:=.006*sin(lift*PI)+.004*sin(pre*PI)
+		offset=Vector3(-.016+.006*pre-.005*lift+roll,-.012,0)-rotated.y.normalized()*.046
 	elif braced:
 		carry=Vector3(0,.903,.364)
-		radius=.175 if kind=="pumpkin" else .208
-		curl=.27
+		offset=Vector3(-.200-.005*lift if kind=="pumpkin" else -.223,-.012,0)
+		curl=.146
+	elif kind=="sunflower":
+		curl=.467
+		offset=Vector3(.043-.008*sin(lift*PI)-.006*lift*lift,0,-.013)
 	elif kind=="wheat":
-		radius=.045
+		offset=Vector3(.045,-.012,0)
 		curl=.56
+	var axis:=Vector3.UP.rotated(Vector3.RIGHT,tilt)
+	var along:=FRONT.rotated(Vector3.RIGHT,tilt)
 	# Root crops first travel vertically out of the furrow. Hanging crops
 	# move away from the stalk before they cross the chest.
 	var draw:=smoothstep(.22,.99,lift) if low>.8 else lift
@@ -190,16 +268,17 @@ func _process_modification_with_delta(_delta: float) -> void:
 	where.x=lerpf(where.x,carry.x,draw)
 	where.z=lerpf(where.z,carry.z,draw)-.068*sin(lift*PI)*(1.-low)
 	if kind in ["corn","cucumber","edamame"]:where.y-=.081*sin(lift*PI)
-	var offset:=Vector3(radius if left_load else -radius,-.012 if radius>0. else 0.,0)
-	if kind=="strawberry":offset=Vector3(-.003,.019,-.004)
 	var palm:=_hand(side,where+offset,axis,along,curl,reach,blend)
 	carried=phase>=release_at
 	var centre:=where
 	if carried and not braced:centre=palm-offset
 	if braced:
-		var other:=_hand("L",where-offset,axis,along,curl,reach,blend)
-		support_error=other.distance_to(where-offset)
-		if carried:centre=(palm+other)*.5
+		var far_offset:=-offset
+		if kind=="watermelon":far_offset.x=.207
+		else:far_offset.x=.193+.005*pre-.004*lift
+		var other:=_hand("L",where+far_offset,axis,along,curl,reach,blend)
+		support_error=other.distance_to(where+far_offset)
+		if carried:centre=(palm-offset+other-far_offset)*.5
 	elif kind in CropPlant.CUT:
 		_cut(blend,reach,lift)
 	elif kind=="potato":
@@ -207,12 +286,13 @@ func _process_modification_with_delta(_delta: float) -> void:
 	else:
 		var brace:=socket+Vector3(.012,.104,0.)
 		var after:=Vector3(.224,.943,.211)
-		if kind in ["radish","carrot","onion"]:
-			brace=centre+Vector3(.041,.073,.008)
-			after=centre+Vector3(.076,-.145,0)
-		elif kind=="corn":brace+=Vector3(.007,.236,-.013)
+		if roots:
+			brace=centre+Vector3(.034,.075,.008)
+			after=centre+Vector3(.14 if kind=="onion" else .089,-.122,-.015)
+			brace.x+=.088*sin(rise*PI)
+		elif kind=="corn":brace+=Vector3(.007,.19,-.001)
 		elif kind=="edamame":brace.y+=.036
-		var assist:=_hand("L",brace.lerp(after,rise),Vector3.UP.rotated(Vector3.RIGHT,pitch),FRONT.rotated(Vector3.RIGHT,pitch),.597,reach,blend)
+		var assist:=_hand("L",brace.lerp(after,rise),Vector3.UP.rotated(Vector3.RIGHT,pitch),FRONT.rotated(Vector3.RIGHT,pitch),.597-.31*rise,reach,blend)
 		support_error=assist.distance_to(brace) if not carried else 0.
 	var basis:=sk.global_basis*rotated
 	var centre_world:=sk.to_global(centre)
