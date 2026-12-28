@@ -74,9 +74,15 @@
 
 [对照页](../../evidence/harvest_wrist_20261228/index.html)每种作物有十二组截图。左右方向键依次看图，上下方向键切换作物。点图可打开原图。切到实机慢放后，左右方向键逐帧前进或后退。青菜一组换了机位，避开田边的小木牌。
 
+## 割麦起手时看左肘
+
+[四分之一倍速对照](../../evidence/elbow_entry_20261228/slow.mp4) · [两次完整收镰](../../evidence/elbow_entry_20261228/cut.mp4) · [十四种采收正面近景](../../evidence/elbow_entry_20261228/closeup.mp4) · [原机位和逐帧回放](../../evidence/elbow_entry_20261228/index.html)
+
+正面看，画面右侧是林川的左臂。镰刀出现前，左手先朝麦穗伸出去，手肘留在肩膀外侧。等他屈膝，前臂才从膝盖内侧伸向麦秆。两个机位都从同一个动作开头录起，慢放保留原帧，不插帧。
+
 ## 挖土时看哪里
 
-[游戏原机位](../../evidence/tool_grips_20261228/gameplay.mp4) · [正面看脚和膝盖](../../evidence/tool_grips_20261228/stance.mp4) · [割麦和向日葵收镰对照](../../evidence/tool_grips_20261228/cut.mp4) · [工具握法近景](../../evidence/tool_grips_20261228/hands.mp4) · [对照与逐帧回放](../../evidence/tool_grips_20261228/index.html)
+[前版游戏原机位](../../evidence/tool_grips_20261228/gameplay.mp4) · [正面看脚和膝盖](../../evidence/tool_grips_20261228/stance.mp4) · [前版割麦和向日葵收镰对照](../../evidence/tool_grips_20261228/cut.mp4) · [工具握法近景](../../evidence/tool_grips_20261228/hands.mp4) · [对照与逐帧回放](../../evidence/tool_grips_20261228/index.html)
 
 挖土豆和起青菜时，主角把左脚放在稍靠前的位置。两脚横向相距约 35 厘米。右手从右膝外侧把铲尖送入土里，左手扶住茎叶或托起土豆。站起来时先收铲，再收脚。割麦和割向日葵时，左手握住茎秆，右手在下方挥镰。提起麦束越过膝盖后，左肘自然下落，右手朝外收镰。
 

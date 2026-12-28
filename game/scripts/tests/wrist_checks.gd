@@ -24,11 +24,16 @@ var brace_gap:=0.
 var support_gap:=0.
 var support_clear:=true
 var cut_pose_ok:=true
+var harvest:=false
+var entry_outside:=INF
+var entry_drop:=INF
+var exit_outside:=INF
 const GRIP_PHASES:=[.356,.44,.501,.61,.774]
 
 func watch(move: FieldMotion,runner: Node) -> void:
 	if tracked:return
 	tracked=true
+	harvest=move is HarvestMotion
 	move.modification_processed.connect(_measure.bind(move,runner))
 
 func _measure(move: FieldMotion,runner: Node) -> void:
@@ -80,6 +85,14 @@ func _measure(move: FieldMotion,runner: Node) -> void:
 			bend=degrees
 			worst_at=u
 		if move is HarvestMotion:
+			# Measure in the worker's frame, including the standing approach
+			# before the tool appears. The two arms have opposite outward axes.
+			var upper:=fore-move.pose_of("upper."+side).origin
+			var outside:=upper.x if side=="L" else -upper.x
+			if u>=.024 and u<=.10:
+				entry_outside=minf(entry_outside,outside)
+				entry_drop=minf(entry_drop,-upper.y)
+			if u>=.94:exit_outside=minf(exit_outside,outside)
 			# Approximate the centre of Sora's head from the bind mesh. Include
 			# the supporting hand, especially on tall stems and the trowel.
 			var head:=sk.get_bone_global_pose(LivingPose.bone(sk,"head"))*Vector3(0,.108,.04)
@@ -197,9 +210,11 @@ func touches_rind() -> bool:
 	return radii.size()==GRIP_PHASES.size() and radii.min()>.028 and radii.max()<.050
 
 func aligned() -> bool:
+	if harvest and (not is_finite(entry_outside) or not is_finite(exit_outside)):return false
 	return (samples.min()>0 and bend<29. and rotation<50. and face_clearance>.132 and handle_flex>35.
 		and ankle_angle<48. and sideways<sin(deg_to_rad(23.)) and slide<.005
 		and stance_width<.37 and knee_width<.56 and tool_error<24. and grip_ok and brace_gap<.105
+		and entry_outside>.01 and entry_drop>.115 and exit_outside>-.005
 		and cut_pose_ok and support_clear and support_gap<.032 and sole_gap>-.004 and spade_clearance>.119)
 
 func report() -> Dictionary:
@@ -207,6 +222,9 @@ func report() -> Dictionary:
 		"at":snappedf(worst_at,.01),"rind":radii,
 		"head_distance":face_clearance if is_finite(face_clearance) else null,
 		"handle_flex":handle_flex if is_finite(handle_flex) else null,
+		"entry_outside":entry_outside if is_finite(entry_outside) else null,
+		"entry_drop":entry_drop if is_finite(entry_drop) else null,
+		"exit_outside":exit_outside if is_finite(exit_outside) else null,
 		"cut_pose_ok":cut_pose_ok,"support_clear":support_clear,"support_gap":support_gap if is_finite(support_gap) else null,
 		"brace":brace_gap,"stance":stance_width,"knees":knee_width,"shaft_angle":tool_error,"handle_radii":barrel,
 		"ankle":snappedf(ankle_angle,.1),"lateral":snappedf(rad_to_deg(asin(sideways)),.1),"slide":slide,

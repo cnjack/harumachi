@@ -54,6 +54,13 @@ func _lower(depth: float,lean: float,back:=0.,spread:=1.) -> void:
 	for i in 2:
 		var side: String=".R" if i==0 else ".L"
 		var out: float=-1. if i==0 else 1.
+		# The incoming stride can still swing the fingertips through the
+		# thigh before the scoop clip takes over. Open the forearm only
+		# beside the hip and release it as the hand travels forward.
+		if phase<.08 and task in ["sow","till","pick","fert"]:
+			var beside:=absf(pose_of("hand"+side).origin.z-hips.origin.z)
+			var clearance:=(1.-smoothstep(.05,.14,beside))*(1.-smoothstep(.0,.08,phase))
+			rotate_joint("fore"+side,FRONT,out*.115*clearance)
 		var shoe: Transform3D=feet[i]
 		var width:=0.
 		if task in ["sow","till","pick","fert"]:

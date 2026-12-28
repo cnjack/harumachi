@@ -95,6 +95,13 @@ def bake(c, name, seconds):
             flick = .23*np.sin(phase*3.) if name=='wave' else .14*np.sin(phase*2.)
             aim(side+'Hand',side+'HandMiddle1',
                 (lower[0]+s*flick,lower[1]+flick,lower[2]),amount*.86)
+        if c.who=='sora' and name=='scoop':
+            # Curled fingertips must clear the trousers when the arms hang.
+            # Aim the forearms on both ends of the clip. Preserve the wrist
+            # keys and let the original scooping motion take over at depth.
+            hanging = 1.-smooth((np.minimum(u,1.-u)-.064)/.125)
+            spread = .33 if side=='Left' else .285
+            aim(side+'ForeArm',side+'Hand',(s*spread,-1.,.32+.68*rise),hanging)
     c.add(name,times,t,q,c.presets['idle'])
 
 

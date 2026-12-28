@@ -50,12 +50,15 @@ func setup(harvest: MeshInstance3D,implement: MeshInstance3D) -> void:
 	tool.physics_interpolation_mode=Node.PHYSICS_INTERPOLATION_MODE_OFF
 
 func _hand(side: String,where: Vector3,axis: Vector3,direction: Vector3,curl: float,reach: float,blend: float) -> Vector3:
-	var rest:=Vector3(-.237 if side=="R" else .237,.887-.196*contact,.188)
+	# Lead with the palm, leaving room to straighten the arm before
+	# bringing the forearm inside the bent knee.
+	var rest:=Vector3(-.269 if side=="R" else .269,.821-.13*contact,.223)
 	var through:=rest.lerp(where,reach)
-	through.z+=sin(reach*PI)*(.069+.064*low)
+	through.z+=sin(reach*PI)*(.087+.106*low)
 	if side=="L" and kind=="potato":through.x-=.085*sin(reach*PI)
 	if braced:through.x*=1.-.32*sin(reach*PI)
 	if side=="R" and kind=="edamame":through.x-=.047*reach*(1.-squeeze)
+	if not left_load:through=through.lerp(rest,smoothstep(.855,.994,phase))
 	var depth:=.034
 	var holds_crop:=braced or side==("L" if left_load else "R")
 	if holds_crop:
@@ -76,6 +79,21 @@ func _hand(side: String,where: Vector3,axis: Vector3,direction: Vector3,curl: fl
 
 func _blade_outside() -> bool:
 	return left_load
+
+# Turn the elbow in the plane perpendicular to the reach. Interpolating
+# the two 3D hints before projection can flip the bend when the projected
+# hint passes through zero. Start below the shoulder and ease back there.
+func _bend_pole(side: String,line: Vector3) -> Vector3:
+	var work:=super._bend_pole(side,line)
+	var t:=smoothstep(.080,.207,phase)*(1.-smoothstep(.789,.928,phase))
+	if t>=1.:return work
+	var out:=1. if side=="L" else -1.
+	var across:=(Vector3.RIGHT*out).slide(line).normalized()
+	if across.is_zero_approx():return work
+	var down:=-out*line.cross(across)
+	var relaxed:=.94 if side=="R" and left_load else .36 # Allow room for the tool.
+	var angle:=lerpf(relaxed,atan2(work.dot(across),work.dot(down)),t)
+	return down*cos(angle)+across*sin(angle)
 
 func _elbow(side: String) -> Vector3:
 	if kind in CropPlant.CUT:
@@ -140,7 +158,7 @@ func _loosen(blend: float,reach: float) -> void:
 	var point:=socket+Vector3(-.113,.055-.078*dig,-.011)
 	var hold:=point-basis*(FieldProps.SPADE_EDGE-FieldProps.SPADE_GRIP)
 	hold=hold.lerp(Vector3(-.34,shoulder_height-.10,.32),back)
-	var start:=Vector3(-.237,.887,.188)
+	var start:=Vector3(-.307,.92,.158)
 	var spot:=start.lerp(hold,reach)+basis*(FieldProps.SPADE_EDGE-FieldProps.SPADE_GRIP)
 	var hand:=_spade(spot,basis,blend)
 	_fit_blade(hand.origin,hand.basis,FieldProps.SPADE_GRIP,FieldProps.SPADE_EDGE)

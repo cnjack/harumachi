@@ -657,7 +657,7 @@
   "assets": {
     "RV_sora": {
       "file": "game/assets/models/RV_sora.glb",
-      "sha256": "f91dacb5eff97b3ef9026fc48097b24c8912acdae95c81e0dd629945469674e5",
+      "sha256": "99562366dbf63d398cae501fca07d2b1ae4b84dfc636e9665f99814e1b544983",
       "triangles": 87000,
       "dimensions_m": [
         0.8718,

@@ -99,6 +99,20 @@ def character(key):
             width = matrices[:,reader.idx['LeftFoot'],0,3]-matrices[:,reader.idx['RightFoot'],0,3]
             record['stance_width_m'] = [round(float(v),6) for v in (width.min(),width.max())]
             assert width.min()>=.13 and width.max()<=.18,record
+        if key=='sora' and name=='scoop':
+            # At either end of the clip the hands hang beside the thighs.
+            # Include the curled pinky, which can clip while the wrist clears.
+            dominant = ids[np.arange(len(ids)),weights.argmax(1)]
+            gaps = []
+            for side,sign in [('Left',1.),('Right',-1.)]:
+                hand = np.isin(dominant,[i for i,b in enumerate(reader.names) if b.startswith(side+'Hand')])
+                thigh = (dominant==reader.idx[side+'UpLeg']) & (mesh[:,1]<.475*hi)
+                for frame in (0,1,2,-3,-2,-1):
+                    fingers = skin_points(mesh[hand],ids[hand],weights[hand],m[frame])
+                    leg = skin_points(mesh[thigh],ids[thigh],weights[thigh],m[frame])
+                    gaps.append((sign*fingers[:,0]).min()-(sign*leg[:,0]).max())
+            record['resting_hand_gap_m'] = round(float(min(gaps)),5)
+            assert min(gaps)>.004,(key,name,record)
         if name in FESTIVAL:
             assert bottom.min()>=-.003 and bottom.max()<.018,(key,name,record)
             if name=='circle':

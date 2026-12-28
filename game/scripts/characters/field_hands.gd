@@ -63,6 +63,9 @@ func _aim(start: int,end: int,direction: Vector3,weight:=1.) -> void:
 func _elbow(side: String) -> Vector3:
 	return Vector3(-.62 if side=="R" else .62,-1.,-.68)
 
+func _bend_pole(side: String,line: Vector3) -> Vector3:
+	return _elbow(side).slide(line).normalized()
+
 # The elbow-to-grasp span includes the palm. Solving to the wrist and then
 # setting its world rotation independently can fold the hand onto the arm.
 func _reach(side: String,point: Vector3,wanted: Basis,offset: Vector3,weight: float,bar:=Vector3.ZERO,from_edge:=false) -> Basis:
@@ -76,8 +79,7 @@ func _reach(side: String,point: Vector3,wanted: Basis,offset: Vector3,weight: fl
 	var lower:=elbow.distance_to(sk.get_bone_global_pose(hand).origin)
 	var line:=(point-origin).normalized()
 	if line.is_zero_approx():line=FRONT
-	var outside:=_elbow(side)
-	var pole:=outside.slide(line).normalized()
+	var pole:=_bend_pole(side,line)
 	if pole.is_zero_approx():pole=FRONT.slide(line).normalized()
 	# Work in palm coordinates. The first pass estimates the wrist flex
 	# needed to meet the stem. The second keeps the revised span exact.
