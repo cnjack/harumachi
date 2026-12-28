@@ -8,6 +8,7 @@ var palm_world: Dictionary={}
 var _ids: Dictionary={}
 var _rest: Dictionary={}
 var _hand_lengths: Dictionary={}
+var _palm_axis: Dictionary={}
 var _digits: Dictionary={}
 
 enum Hold { HANDLE, CUP, PINCH, WRAP }
@@ -33,6 +34,12 @@ func bind_hands() -> void:
 		var base:=_frame(along,across.slide(along.normalized()))
 		_rest[side]=base.inverse()*wrist.basis
 		_hand_lengths[side]=along.length()
+		# Middle1 is not centred on this hand. Keep the existing frame for
+		# prop sockets, but measure the natural line of an open palm separately.
+		var centre:=Vector3.ZERO
+		for finger in 4:
+			centre+=sk.get_bone_global_rest(finger_list[finger][0]).origin
+		_palm_axis[side]=base.transposed()*(centre*.25-wrist.origin).normalized()
 
 func joint(key: String) -> int:
 	if not _ids.has(key):_ids[key]=LivingPose.bone(get_skeleton(),key)
@@ -65,6 +72,9 @@ func _elbow(side: String) -> Vector3:
 
 func _bend_pole(side: String,line: Vector3) -> Vector3:
 	return _elbow(side).slide(line).normalized()
+
+func _free_palm() -> float:
+	return 0.
 
 # The elbow-to-grasp span includes the palm. Solving to the wrist and then
 # setting its world rotation independently can fold the hand onto the arm.
@@ -104,6 +114,10 @@ func _reach(side: String,point: Vector3,wanted: Basis,offset: Vector3,weight: fl
 				var hint:=wanted.transposed()*direction*span-offset
 				var flex:=Vector3(0,hint.y,hint.z).limit_length(lower*.24)
 				shaft=(Vector3.RIGHT*lower+flex).normalized()
+			# Before making contact, let the open hand travel with the forearm.
+			# Include that rotation in the span, so the palm still meets the target.
+			if not grasping:
+				shaft=shaft.slerp(_palm_axis[side],_free_palm())
 			reach=shaft*lower+offset
 	var frame:=Basis(Quaternion((wanted*reach).normalized(),direction))*wanted
 	if grasping and not from_edge:

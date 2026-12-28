@@ -1,8 +1,12 @@
 extends RefCounted
 ## Skeleton3D resets the pose after the modifier stack. Read the rendered
-## elbow, wrist and middle knuckle inside modification_processed, not later.
+## elbow, wrist and knuckles inside modification_processed, not later.
 var samples:=[0,0,0]
 var bend:=0.
+var open_bend:=0.
+var can_clearance:=INF
+var trunk_clearance:=INF
+var carry_tilt:=0.
 var rotation:=0.
 var worst_at:=0.
 var tracked:=false
@@ -46,6 +50,10 @@ func _measure(move: FieldMotion,runner: Node) -> void:
 	if move.task in ["sow","till","fert"] and u>=.4 and u<=.56:
 		var knuckle:=sk.get_bone_global_pose(LivingPose.bone(sk,"LeftHandMiddle1")).origin
 		brace_gap=maxf(brace_gap,knuckle.distance_to(move.pose_of("shin.L").origin))
+	if move is HarvestMotion and move.braced and u>=.625 and u<=.80:
+		# Check the lift itself. The elbows can match at both ends while
+		# taking opposite arcs around the sides of the fruit.
+		carry_tilt=maxf(carry_tilt,absf(move.pose_of("fore.L").origin.y-move.pose_of("fore.R").origin.y))
 	if move is HarvestMotion and move.kind in CropPlant.CUT and u>.704 and u<.86:
 		# After the cut, the free elbow used to fold across the chest
 		# while the elbow on the blade side rose above the shoulder.
@@ -80,6 +88,25 @@ func _measure(move: FieldMotion,runner: Node) -> void:
 			var closest:=Geometry3D.get_closest_points_between_segments(thigh,knee,fore,wrist)
 			spade_clearance=minf(spade_clearance,closest[0].distance_to(closest[1]))
 		var knuckle:=sk.get_bone_global_pose(LivingPose.bone(sk,prefix+"HandMiddle1")).origin
+		# The middle knuckle sits off the palm axis. Include both edges of
+		# the hand before it closes on a crop, even while blending from walk.
+		if u>=.025 and u<=.145 and (side=="L" or (move is HarvestMotion and not move.left_load)):
+			var row:=knuckle
+			for digit: String in ["Index","Ring","Pinky"]:
+				row+=sk.get_bone_global_pose(LivingPose.bone(sk,prefix+"Hand"+digit+"1")).origin
+			open_bend=maxf(open_bend,rad_to_deg((wrist-fore).angle_to(row*.25-wrist)))
+		if side=="L" and move.task in ["water","drink"] and (u<.25 or u>.68):
+			var thigh:=move.pose_of("thigh.L").origin
+			var knee:=move.pose_of("shin.L").origin
+			var nearest:=Geometry3D.get_closest_points_between_segments(thigh,knee,fore,knuckle)
+			can_clearance=minf(can_clearance,nearest[0].distance_to(nearest[1]))
+		# An aligned wrist can still travel straight through the shirt on
+		# release. Check the forearm segment against the rising torso.
+		if u>=.67 and u<=.945:
+			var hip:=move.pose_of("hips").origin
+			var chest:=move.pose_of("chest").origin
+			var points:=Geometry3D.get_closest_points_between_segments(hip,chest,fore,wrist)
+			trunk_clearance=minf(trunk_clearance,points[0].distance_to(points[1]))
 		var degrees:=rad_to_deg((wrist-fore).angle_to(knuckle-wrist))
 		if degrees>bend:
 			bend=degrees
@@ -211,7 +238,9 @@ func touches_rind() -> bool:
 
 func aligned() -> bool:
 	if harvest and (not is_finite(entry_outside) or not is_finite(exit_outside)):return false
-	return (samples.min()>0 and bend<29. and rotation<50. and face_clearance>.132 and handle_flex>35.
+	return (samples.min()>0 and bend<29. and open_bend<11. and can_clearance>.103
+		and is_finite(trunk_clearance) and trunk_clearance>.136 and carry_tilt<.055
+		and rotation<50. and face_clearance>.132 and handle_flex>35.
 		and ankle_angle<48. and sideways<sin(deg_to_rad(23.)) and slide<.005
 		and stance_width<.37 and knee_width<.56 and tool_error<24. and grip_ok and brace_gap<.105
 		and entry_outside>.01 and entry_drop>.115 and exit_outside>-.005
@@ -219,7 +248,10 @@ func aligned() -> bool:
 
 func report() -> Dictionary:
 	return {"phases":samples,"bend":snappedf(bend,.1),"wrist_rotation":snappedf(rotation,.1),
-		"at":snappedf(worst_at,.01),"rind":radii,
+		"at":snappedf(worst_at,.01),"rind":radii,"open_bend":snappedf(open_bend,.1),
+		"elbow_height_gap":carry_tilt,
+		"trunk_clearance":trunk_clearance if is_finite(trunk_clearance) else null,
+		"can_clearance":can_clearance if is_finite(can_clearance) else null,
 		"head_distance":face_clearance if is_finite(face_clearance) else null,
 		"handle_flex":handle_flex if is_finite(handle_flex) else null,
 		"entry_outside":entry_outside if is_finite(entry_outside) else null,

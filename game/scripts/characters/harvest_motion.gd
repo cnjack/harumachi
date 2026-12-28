@@ -58,7 +58,7 @@ func _hand(side: String,where: Vector3,axis: Vector3,direction: Vector3,curl: fl
 	if side=="L" and kind=="potato":through.x-=.085*sin(reach*PI)
 	if braced:through.x*=1.-.32*sin(reach*PI)
 	if side=="R" and kind=="edamame":through.x-=.047*reach*(1.-squeeze)
-	if not left_load:through=through.lerp(rest,smoothstep(.855,.994,phase))
+	if not left_load:through=through.lerp(rest,smoothstep(.849,.952,phase))
 	var depth:=.034
 	var holds_crop:=braced or side==("L" if left_load else "R")
 	if holds_crop:
@@ -85,14 +85,22 @@ func _blade_outside() -> bool:
 # hint passes through zero. Start below the shoulder and ease back there.
 func _bend_pole(side: String,line: Vector3) -> Vector3:
 	var work:=super._bend_pole(side,line)
-	var t:=smoothstep(.080,.207,phase)*(1.-smoothstep(.789,.928,phase))
+	var release:=smoothstep(.789,.928,phase) if left_load else smoothstep(.617,.765,phase)
+	var t:=smoothstep(.080,.207,phase)*(1.-release)
 	if t>=1.:return work
 	var out:=1. if side=="L" else -1.
 	var across:=(Vector3.RIGHT*out).slide(line).normalized()
 	if across.is_zero_approx():return work
 	var down:=-out*line.cross(across)
 	var relaxed:=.94 if side=="R" and left_load else .36 # Allow room for the tool.
-	var angle:=lerpf(relaxed,atan2(work.dot(across),work.dot(down)),t)
+	var working:=atan2(work.dot(across),work.dot(down))
+	# The supporting arm and the low pinching hand cross the ±PI seam
+	# as the torso rises. Unwrap outwards before easing back to rest.
+	# When carrying a melon the elbows lower together on the near arc.
+	if not left_load and not braced and release>0. and working<0. and (
+			side=="L" or kind in ["tomato","edamame","strawberry"]):
+		working+=TAU
+	var angle:=lerpf(relaxed,working,t)
 	return down*cos(angle)+across*sin(angle)
 
 func _elbow(side: String) -> Vector3:
@@ -324,7 +332,7 @@ func _process_modification_with_delta(_delta: float) -> void:
 		var after:=Vector3(.224,.943,.211)
 		if roots:
 			brace=centre+Vector3(.034,.075,.008)
-			after=centre+Vector3(.14 if kind=="onion" else .089,-.122,-.015)
+			after=centre+Vector3(.182,-.122,.012)
 			brace.x+=.088*sin(rise*PI)
 		elif kind=="corn":brace+=Vector3(.007,.19,-.001)
 		elif kind=="edamame":brace.y+=.036

@@ -68,13 +68,23 @@
 - 土垄和植株用到[裸土田垄](https://hyper3d.ai/workspace/rodin/019d66fe-9d2a-4b7b-bc9b-a39aabf6a08a)、[瓜藤](https://hyper3d.ai/workspace/rodin/60eae0a4-0417-4aae-8aca-a0075a70ca88)、[果枝](https://hyper3d.ai/workspace/rodin/ff022099-dc5b-447d-898e-69db0251e3bd)、[玉米秆](https://hyper3d.ai/workspace/rodin/3689ada0-dbfe-48f7-93bb-19824876a56b)、[匍匐瓜蔓](https://hyper3d.ai/workspace/rodin/042cbd36-ecd4-4ad4-946b-3f9b7cb75752)、[豆茎](https://hyper3d.ai/workspace/rodin/f42b96e2-161e-49b1-a476-8bb2d3fe7740)。
 - 新增的工具和经营场景物件有[手镰](https://hyper3d.ai/workspace/rodin/d80c0da3-3768-40c1-a8fd-cb8084c5d397)、[村队柜台](https://hyper3d.ai/workspace/rodin/b6fd9da4-b3ec-4ba9-9720-10d83d82cbf8)、[高脚鸡舍](https://hyper3d.ai/workspace/rodin/23385bcf-ac91-4e0a-98e4-3beef7da611a)、[饮水器](https://hyper3d.ai/workspace/rodin/caeded8f-c510-4414-a2c9-47e8099e185d)。
 
-## 手腕和手指
+## 从不同方向看林川的手
+
+打开[动作对照页](../../evidence/wrist_views_20261228/index.html)，从割麦起手的左腕看起。左右键换时刻，上下键换机位，点图放大。实机有 29 个动作和交互阶段。切到源动画，可以单独看站立、走跑、掬取和跳舞等 22 段身体动作。
+
+- 割麦时看左腕。第 342 帧还没有碰到麦秆，前臂与掌心中线的夹角由 16.3° 降到 1.3°。握柄和托瓜时会保留发力需要的角度。
+- 看手指有没有贴住果实，摘黄瓜、掰玉米时先换到侧面。看抱瓜时两肘是否同时下落，切到正面，拖到起身中段。
+- 浇水和给鸡添水时，左掌应先到壶底，水壶回正后再撤手。捧鱼时换到左前方，看手肘是否陷进衣襟。
+
+[割麦慢放](../../evidence/wrist_views_20261228/slow.mp4) · [八段同步对照](../../evidence/wrist_views_20261228/cut.mp4) · [动作近景](../../evidence/wrist_views_20261228/closeup.mp4) · [游戏原机位](../../evidence/wrist_views_20261228/gameplay.mp4)
+
+## 前版手腕和手指
 
 [拔萝卜与摘黄瓜的旧版、新版截图](../../evidence/harvest_wrist_20261228/wrists.jpg)取自相同的动作时刻。萝卜这组看刚伸手时前臂和手掌的方向。黄瓜这组看拇指怎样沿着瓜皮移动。捏草莓梗时食指和拇指相对，抱南瓜时两手摊开。手掌转向时，前臂会跟着转。
 
 [对照页](../../evidence/harvest_wrist_20261228/index.html)每种作物有十二组截图。左右方向键依次看图，上下方向键切换作物。点图可打开原图。切到实机慢放后，左右方向键逐帧前进或后退。青菜一组换了机位，避开田边的小木牌。
 
-## 割麦起手时看左肘
+## 前版割麦起手时看左肘
 
 [四分之一倍速对照](../../evidence/elbow_entry_20261228/slow.mp4) · [两次完整收镰](../../evidence/elbow_entry_20261228/cut.mp4) · [十四种采收正面近景](../../evidence/elbow_entry_20261228/closeup.mp4) · [原机位和逐帧回放](../../evidence/elbow_entry_20261228/index.html)
 

@@ -19,6 +19,7 @@ func prepare(who: Player,water: Vector3) -> void:
 	bind_hands()
 
 func _elbow(side: String) -> Vector3:
+	if side=="L" and length_m>0.:return Vector3(1.16,-.62,.16)
 	return Vector3(-1.,-.08,.4) if side=="R" else super._elbow(side)
 
 func _process_modification_with_delta(_delta: float) -> void:
@@ -76,7 +77,7 @@ func _process_modification_with_delta(_delta: float) -> void:
 func _present() -> void:
 	var rise:=smoothstep(0.,.57,session.timer)
 	var half:=clampf(length_m*.209,.046,.114)
-	var center:=FRONT*lerpf(.365,.298,rise)+Vector3.UP*(.867+.254*rise+.006*sin(phase*5.))
+	var center:=FRONT*lerpf(.415,.355,rise)+Vector3.UP*(.867+.254*rise+.006*sin(phase*5.))
 	rotate_joint("Spine",Vector3.RIGHT,.36-.29*rise)
 	rotate_joint("head",Vector3.RIGHT,.42)
 	var a:=grip("R",center+RIGHT*half,RIGHT,FRONT,1.,.398)

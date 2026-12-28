@@ -228,6 +228,9 @@ class Cast:
 
     def add(self, name, times, t, q, source):
         w, r = self.w, self.r
+        if self.who == 'sora':
+            from arm_clearance import fit
+            fit(self, name, times, t, q)
         # Keep the jump's flight. Sitting is already at chair height. Use
         # the actual skinned lower envelope for all contact poses.
         ids, coeff = self.sole

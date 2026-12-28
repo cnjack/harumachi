@@ -78,6 +78,11 @@ def compact_arms(c,t,q,original):
     right = unit(across-up*(across*up).sum(-1,keepdims=True))
     forward = np.cross(right,up)
     chest = p('Spine2')
+    if c.who=='sora':
+        # Roll both shoulders forward as the runner leans over the next step.
+        for side,s in SIDES:
+            collar = p(side+'Arm')-p(side+'Shoulder')
+            c.align_chain(t,q,side+'Shoulder',side+'Arm',(collar+.065*forward).T)
     for side,s in SIDES:
         a,b,d = [ids[side+k] for k in ('Arm','ForeArm','Hand')]
         old = original[:,b,:3,3]-original[:,a,:3,3]
@@ -91,24 +96,34 @@ def compact_arms(c,t,q,original):
             # of the forward swing. Ease the shoulder into that reversal.
             phase = phase+.7*phase**3*(1-phase)
         # Forward elbow near the waist, forearm turned across the chest.
-        target = 94.5
-        high = np.deg2rad(16)
-        yaw = np.deg2rad(49)
         flat = unit(forward*np.array([1,0,1]))
         outward = np.cross([0,1,0],flat)
-        raised = np.cos(high)*(np.cos(yaw)*flat-s*np.sin(yaw)*outward)+np.array([0,np.sin(high),0])
-        front = []
-        for j in range(len(t)):
-            def bearing(lift):
-                return unit(-up[j]-s*.144*right[j]+lift*forward[j])
-            pitch = brentq(lambda f: bearing(f)@raised[j]-np.cos(np.deg2rad(target)),-3,3)
-            front.append(bearing(pitch))
-        back = unit(-up+s*.255*right-.61*forward)
         rear = unit(s*.31*right-.64*up+.60*forward)
-        upper = unit(back*(1.-phase)+np.asarray(front)*phase)
-        preferred = unit(rear*(1.-phase)+raised*phase)
+        if c.who == 'sora':
+            # Let the elbow round the seam before the fist crosses in front.
+            # Preserve the inward pose of the fist at the top of the stride.
+            inward = np.clip((phase-.33)/.49,0,1)
+            inward = inward*inward*(3.-2.*inward)
+            upper = unit(-up+s*(.43-.547*inward)*right+(-.48+1.1*phase)*forward)
+            raised = unit(flat*0.80-s*outward*0.6+np.array([0,0.361,0]))
+            preferred = unit(rear*(1.-phase)+raised*phase)
+            flex = np.deg2rad(91.-8.*phase)
+        else:
+            target = 94.5
+            high = np.deg2rad(16)
+            yaw = np.deg2rad(49)
+            raised = np.cos(high)*(np.cos(yaw)*flat-s*np.sin(yaw)*outward)+np.array([0,np.sin(high),0])
+            front = []
+            for j in range(len(t)):
+                def bearing(lift):
+                    return unit(-up[j]-s*.144*right[j]+lift*forward[j])
+                pitch = brentq(lambda f: bearing(f)@raised[j]-np.cos(np.deg2rad(target)),-3,3)
+                front.append(bearing(pitch))
+            back = unit(-up+s*.255*right-.61*forward)
+            upper = unit(back*(1.-phase)+np.asarray(front)*phase)
+            preferred = unit(rear*(1.-phase)+raised*phase)
+            flex = np.deg2rad(87.5+(target-87.5)*phase)
         perp = unit(preferred-upper*(upper*preferred).sum(-1,keepdims=True))
-        flex = np.deg2rad(87.5+(target-87.5)*phase)
         lower = upper*np.cos(flex)+perp*np.sin(flex)
         c.align_chain(t,q,side+'Arm',side+'ForeArm',upper.T)
         c.align_chain(t,q,side+'ForeArm',side+'Hand',lower.T)

@@ -21931,8 +21931,8 @@
     },
     "RV_sora": {
       "id": "RV_sora",
-      "sha256": "99562366dbf63d398cae501fca07d2b1ae4b84dfc636e9665f99814e1b544983",
-      "source_mtime": 1798453794.9881241,
+      "sha256": "4478d4061255fbbbe407deb33bdadb4663f4a12554a2e422c39620bfd113c3d5",
+      "source_mtime": 1798460740.3135455,
       "triangles": 87000,
       "bounds_godot": {
         "min": [

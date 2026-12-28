@@ -99,7 +99,21 @@ def character(key):
             width = matrices[:,reader.idx['LeftFoot'],0,3]-matrices[:,reader.idx['RightFoot'],0,3]
             record['stance_width_m'] = [round(float(v),6) for v in (width.min(),width.max())]
             assert width.min()>=.13 and width.max()<=.18,record
-        if key=='sora' and name=='scoop':
+        if key=='sora':
+            # Test the whole palm, including the outside edge of the little finger.
+            bends = []
+            for side in SIDES:
+                wrist = matrices[:,reader.idx[side+'Hand'],:3,3]
+                forearm = wrist-matrices[:,reader.idx[side+'ForeArm'],:3,3]
+                row = [reader.idx[side+'Hand'+finger+'1'] for finger in ('Index','Middle','Ring','Pinky')]
+                palm = matrices[:,row][:,:,:3,3].mean(axis=1)-wrist
+                dot = np.sum(forearm*palm,axis=1)
+                bends.append(np.rad2deg(np.arctan2(np.linalg.norm(np.cross(forearm,palm),axis=1),dot)))
+            record['palm_bend_deg'] = round(float(np.max(bends)),3)
+            assert np.max(bends)<49.,(key,name,record)
+            if name in ('idle','scoop','sprinkle','walk'):
+                assert np.max(bends)<11.,(key,name,record)
+        if key=='sora' and name in ('idle','scoop','sprinkle'):
             # At either end of the clip the hands hang beside the thighs.
             # Include the curled pinky, which can clip while the wrist clears.
             dominant = ids[np.arange(len(ids)),weights.argmax(1)]

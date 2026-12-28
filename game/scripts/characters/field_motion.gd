@@ -22,6 +22,9 @@ func prepare(action: String,prop: MeshInstance3D,goal: Vector3) -> void:
 	surface=get_skeleton().to_local(goal)
 	bind_hands()
 
+func _free_palm() -> float:
+	return 1.-smoothstep(.15,.318,phase)*(1.-smoothstep(.852,.946,phase))
+
 func _lower(depth: float,lean: float,back:=0.,spread:=1.) -> void:
 	var sk:=get_skeleton()
 	var feet:=[pose_of("foot.R"),pose_of("foot.L")]
@@ -57,7 +60,7 @@ func _lower(depth: float,lean: float,back:=0.,spread:=1.) -> void:
 		# The incoming stride can still swing the fingertips through the
 		# thigh before the scoop clip takes over. Open the forearm only
 		# beside the hip and release it as the hand travels forward.
-		if phase<.08 and task in ["sow","till","pick","fert"]:
+		if phase<.08:
 			var beside:=absf(pose_of("hand"+side).origin.z-hips.origin.z)
 			var clearance:=(1.-smoothstep(.05,.14,beside))*(1.-smoothstep(.0,.08,phase))
 			rotate_joint("fore"+side,FRONT,out*.115*clearance)
@@ -124,9 +127,11 @@ func _blade_outside() -> bool:
 	return task in ["sow","till","fert","pick"]
 
 func _elbow(side: String) -> Vector3:
+	if side=="L" and task in ["water","drink","collect"]:
+		return Vector3(1.38,-.62,-.21)
 	if _blade_outside():
 		if side=="R":return Vector3(-1.4,.23,.41)
-		if stem!=Vector3.INF:return Vector3(-1.,-.27,1.26)
+		if stem!=Vector3.INF:return Vector3(1.12,-.62,.08).lerp(Vector3(-1.,-.27,1.26),smoothstep(.088,.256,phase))
 		return Vector3(1.45,.17,.28)
 	return super._elbow(side)
 
@@ -172,14 +177,19 @@ func _pour(blend: float) -> void:
 	var sweep:=sin((phase-.5)*PI*4.)*tilt
 	var basis:=Basis(Vector3.RIGHT,.78*tilt)*Basis(Vector3.UP,.41)
 	basis=Basis(Vector3.UP,sweep*.15)*basis
-	var point:=Vector3(-.164+.084*tilt,.981+.123*contact+.041*tilt,.218+.183*contact)
+	# Leave room for the supporting forearm underneath the can.
+	var point:=Vector3(-.164+.084*tilt,.981+.123*contact+.041*tilt,.291+.183*contact)
 	var hand:=grasp("R",point,basis.x,FRONT+Vector3.DOWN*.36,blend,.018,.25)
 	basis=Basis(Quaternion(basis.x,hand.basis.y))*basis
 	_fit(hand.origin,basis.scaled(Vector3.ONE*.169),FieldProps.CAN_GRIP,FieldProps.ROSE)
 	# Slide an open hand under the base as the can tips. Follow the
 	# sideways sweep, then withdraw before the can comes upright.
 	var brace:=tool.to_global(Vector3(.312+.77*(1.-tilt),-.986+.012*sweep,-.336))
-	grip("L",get_skeleton().to_local(brace),basis.z,-basis.x,blend,.16,.032,Hold.CUP)
+	var cradle:=get_skeleton().to_local(brace)
+	var approach:=smoothstep(.108,.319,phase)*(1.-smoothstep(.73,.915,phase))
+	var support:=Vector3(.288,.886,.245).lerp(cradle,approach)
+	support.z+=.053*sin(PI*approach)
+	grip("L",support,basis.z,-basis.x,blend,.16,.032,Hold.CUP)
 
 func _cast_grain(blend: float) -> void:
 	var toss:=smoothstep(.23,.50,phase)*(1.-smoothstep(.62,.87,phase))
@@ -211,6 +221,7 @@ func _receive(blend: float) -> void:
 	var brace:=hand+Vector3(.167,-.206,-.028)
 	var support:=Vector3(.225,.955,.178).lerp(brace,lift)
 	support.x+=.045*sin(lift*PI)
+	support=support.lerp(Vector3(.275,.864,.215),smoothstep(.835,.94,phase))
 	grip("L",support,Vector3.UP,FRONT,blend,.18,.027,Hold.CUP)
 
 func _process_modification_with_delta(_delta: float) -> void:

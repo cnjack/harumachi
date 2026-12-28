@@ -657,7 +657,7 @@
   "assets": {
     "RV_sora": {
       "file": "game/assets/models/RV_sora.glb",
-      "sha256": "99562366dbf63d398cae501fca07d2b1ae4b84dfc636e9665f99814e1b544983",
+      "sha256": "4478d4061255fbbbe407deb33bdadb4663f4a12554a2e422c39620bfd113c3d5",
       "triangles": 87000,
       "dimensions_m": [
         0.8718,
@@ -671,6 +671,7 @@
       ],
       "reduction": "reduce_cast.py",
       "animation_tools": [
+        "arm_clearance.py",
         "gait.py",
         "gestures.py"
       ],
