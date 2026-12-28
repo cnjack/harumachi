@@ -18,6 +18,9 @@ func prepare(who: Player,water: Vector3) -> void:
 	hook=water
 	bind_hands()
 
+func _elbow(side: String) -> Vector3:
+	return Vector3(-1.,-.08,.4) if side=="R" else super._elbow(side)
+
 func _process_modification_with_delta(_delta: float) -> void:
 	var sk:=get_skeleton()
 	if not sk or session==null or not is_instance_valid(player):return
@@ -49,20 +52,26 @@ func _process_modification_with_delta(_delta: float) -> void:
 	rotate_joint("chest",Vector3.UP,-.055*windup+.12*push+yaw*.33)
 	rotate_joint("head",Vector3.RIGHT,.14+load*.12-push*.09)
 	var high:=1.062+windup*.157+hook_set*.078+.061*lift-.026*load
-	var reach:=.35+push*.074-windup*.088+drag*(.026-lift*.044)
+	# Draw the pole in under load. Pushing it away at the bottom of the
+	# stroke puts the reel knob beyond the supporting arm's reach.
+	var reach:=.35+push*.074-windup*.088-drag*(.016+lift*.031)
 	var target:=forward*reach+right*.079+Vector3.UP*high
-	var cant:=.48*(1.-windup)
-	var point:=grip("R",target,axis.rotated(right,cant),under.rotated(right,cant))
-	var pole:=Basis(-along.cross(Vector3.UP),axis,under)*Basis.from_scale(Vector3(.72,1.,.72))
+	var hand:=grasp("R",target,axis,under,1.,.022,.355)
+	var point:=hand.origin
+	var turn:=Basis(Quaternion(axis,hand.basis.y))
+	under=turn*under
+	axis=hand.basis.y
+	right=turn*along.cross(Vector3.UP)
+	var pole:=Basis(-right,axis,under)*Basis.from_scale(Vector3(.72,1.,.72))
 	pole_transform=sk.global_transform*Transform3D(pole,point-pole*FieldProps.CORK)
 	# This is a direct-drive spool with an axial handle. Roll the wrist
 	# around that axis. The real knob stays inside the left hand.
-	var spin:=Basis(axis,under,-along.cross(Vector3.UP)).rotated(-right,spool)
+	var spin:=Basis(axis,under,-right).rotated(-right,spool)
 	var wheel:=spin.scaled(Vector3.ONE*.085)
 	var hub:=point+under*.084-axis*.032-right*.085
 	wheel_transform=sk.global_transform*Transform3D(wheel,hub)
 	var twist: float=.19+drag*.64*sin(phase*5.1)
-	grip("L",hub+wheel*FieldProps.KNOB,right,forward.rotated(right,twist))
+	grasp("L",hub+wheel*FieldProps.KNOB-right*.028,right,forward.rotated(right,twist),1.,.013,.215)
 
 func _present() -> void:
 	var rise:=smoothstep(0.,.57,session.timer)

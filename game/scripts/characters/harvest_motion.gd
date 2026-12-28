@@ -53,7 +53,8 @@ func _hand(side: String,where: Vector3,axis: Vector3,direction: Vector3,curl: fl
 	var rest:=Vector3(-.237 if side=="R" else .237,.887-.196*contact,.188)
 	var through:=rest.lerp(where,reach)
 	through.z+=sin(reach*PI)*(.069+.064*low)
-	if side=="L" and kind=="potato":through.x+=.067*sin(reach*PI)
+	if side=="L" and kind=="potato":through.x-=.085*sin(reach*PI)
+	if braced:through.x*=1.-.32*sin(reach*PI)
 	if side=="R" and kind=="edamame":through.x-=.047*reach*(1.-squeeze)
 	var depth:=.034
 	var holds_crop:=braced or side==("L" if left_load else "R")
@@ -71,19 +72,27 @@ func _hand(side: String,where: Vector3,axis: Vector3,direction: Vector3,curl: fl
 			hold=Hold.PINCH
 		elif kind in ["cucumber","eggplant"]:
 			hold=Hold.WRAP
-	# The spade or sickle is already in the right hand on approach.
-	var fold:=curl if side=="R" and left_load else lerpf(.12,curl,squeeze)
-	return grip(side,through,axis,direction,blend,fold,depth,hold)
+	return grip(side,through,axis,direction,blend,lerpf(.12,curl,squeeze),depth,hold)
+
+func _blade_outside() -> bool:
+	return left_load
 
 func _elbow(side: String) -> Vector3:
-	var base:=super._elbow(side)
-	if side=="L" or braced:return base
-	match kind:
-		"wheat","sunflower","potato":return base.lerp(Vector3(.82,-.47,1.),contact)
-		"tomato":return base.lerp(Vector3(.43,-1.,.08),contact*.53)
-		"edamame":return base.lerp(Vector3(.43,-1.,.08),contact)
-		"strawberry","radish","onion","carrot":return base.lerp(Vector3(.3,-1.,.4),contact)
-	return base
+	if kind in CropPlant.CUT:
+		# Keep the forearm inside the bent knee until the stalks lift,
+		# then let the elbow settle under the shoulder as the chest rises.
+		if side=="L":
+			var open:=smoothstep(release_at+.012,.696,phase)
+			return Vector3(-.69,-.34,1.22).lerp(Vector3(.39,-1.,-.21),open)
+		var lower:=smoothstep(release_at-.02,.69,phase)
+		return Vector3(-1.3,.03,.46).lerp(Vector3(-1.1,-.89,-.35),lower)
+	if left_load and side=="R":return Vector3(-1.3,.32,.53)
+	if side=="L" and kind in ["edamame","tomato"]:return super._elbow(side)
+	if low>.40 or kind=="tomato":
+		var center:=1. if side=="R" else -1.
+		if braced or left_load:return Vector3(center*.91,-.44,1.3)
+		return Vector3(center*.33,-.48,1.25)
+	return super._elbow(side)
 
 func _finger_flex(side: String,finger: int,curl: float) -> float:
 	# The long fruit rolls past the index. Keep the other fingertips
@@ -101,33 +110,40 @@ func _finger_flex(side: String,finger: int,curl: float) -> float:
 func _cut(blend: float,reach: float,lift: float) -> void:
 	# Blade edge is measured on the inside arc. Sweep the cutting edge
 	# across the stem, below the supporting hand, then clear the bundle.
-	var swing:=smoothstep(release_at-.162,release_at+.05,phase)
-	var back:=smoothstep(release_at+.05,.766,phase)
+	var swing:=smoothstep(release_at-.191,release_at+.005,phase)
+	var back:=smoothstep(release_at-.027,.694,phase)
 	var aim:=FRONT.rotated(Vector3.UP,.58-.23*swing).rotated(Vector3.RIGHT,.44)
 	var edge:=Vector3(.0,.663,-.154)
-	var handle:=Vector3(.0,-.514,-.039)
+	var handle:=Vector3(.0,-.633,-.039)
 	var normal:=Vector3.UP.slide(aim).normalized()
 	var blade_basis:=Basis(normal,aim,normal.cross(aim)).scaled(Vector3.ONE*.236)
-	var line:=socket+Vector3(0,.052 if kind=="wheat" else .071,0)
-	var point:=line+Vector3(-.198+.231*swing,0,.132-.153*swing)
+	var line:=socket+Vector3(0,.081 if kind=="wheat" else .099,0)
+	var point:=line+Vector3(-.142+.144*swing,0,.016-.024*swing)
 	var hold:=point-blade_basis*(edge-handle)
-	hold=hold.lerp(Vector3(-.252,shoulder_height-.305,.42),back)
-	var hand:=_hand("R",hold,aim,Vector3.DOWN,.93,reach,blend)
-	_fit_blade(hand,blade_basis,handle,edge)
+	var settle:=smoothstep(.693,.87,phase)
+	hold=hold.lerp(Vector3(-.552+.071*settle,shoulder_height-.324-.106*settle,.289-.076*settle),back)
+	var local:=Basis(FRONT,Vector3.UP,Vector3.LEFT)*.236
+	var start:=Vector3(-.237,.887,.188)
+	var to_edge:=local*(edge-handle)
+	var spot:=start.lerp(hold,reach)+blade_basis*(edge-handle)
+	var hand:=grasp("R",spot,aim,-blade_basis.z,blend,.018,.385,to_edge)
+	_fit_blade(hand.origin,hand.basis*local,handle,edge)
 	blade_gap=minf(blade_gap,line.distance_to(get_skeleton().to_local(outlet)))
 	if lift>.5:blade.transparency=smoothstep(.748,.865,phase)
 
 func _loosen(blend: float,reach: float) -> void:
 	var dig:=smoothstep(.292,.414,phase)
-	var back:=smoothstep(.424,.726,phase)
+	var back:=smoothstep(.424,.68,phase)
 	# Tip the trowel in toward the tuber while the handle clears the face.
 	var axis:=Basis(FRONT,.63-.43*back)*Basis(Vector3.RIGHT,-.075-.527*back)
 	var basis:=axis.scaled(Vector3.ONE*.215)
 	var point:=socket+Vector3(-.113,.055-.078*dig,-.011)
 	var hold:=point-basis*(FieldProps.SPADE_EDGE-FieldProps.SPADE_GRIP)
-	hold=hold.lerp(Vector3(-.261,shoulder_height-.258,.403),back)
-	var hand:=_hand("R",hold,axis.y,axis.z,.95,reach,blend)
-	_fit_blade(hand,basis,FieldProps.SPADE_GRIP,FieldProps.SPADE_EDGE)
+	hold=hold.lerp(Vector3(-.34,shoulder_height-.10,.32),back)
+	var start:=Vector3(-.237,.887,.188)
+	var spot:=start.lerp(hold,reach)+basis*(FieldProps.SPADE_EDGE-FieldProps.SPADE_GRIP)
+	var hand:=_spade(spot,basis,blend)
+	_fit_blade(hand.origin,hand.basis,FieldProps.SPADE_GRIP,FieldProps.SPADE_EDGE)
 	blade_gap=minf(blade_gap,absf(outlet.y-get_skeleton().to_global(socket).y))
 
 func _fit_blade(hand: Vector3,basis: Basis,handle: Vector3,edge: Vector3) -> void:
@@ -159,6 +175,7 @@ func _process_modification_with_delta(_delta: float) -> void:
 	updates+=1
 	var sk:=get_skeleton()
 	var blend:=smoothstep(.0,.134,phase)*(1.-smoothstep(.884,1.,phase))
+	if left_load:blend=smoothstep(.0,.066,phase)*(1.-smoothstep(.901,1.,phase))
 	var reach:=smoothstep(.052,.321,phase)
 	squeeze=smoothstep(.248,.353,phase)
 	var pre:=smoothstep(.354,release_at,phase)
@@ -170,7 +187,7 @@ func _process_modification_with_delta(_delta: float) -> void:
 	var depth:=.051+minf(.436,bend*.514)
 	var lean:=.26+minf(.982,bend*1.31)
 	var roots:=kind in ["radish","carrot","onion"]
-	var back:=.052 if low>.65 else .113
+	var back:=.151 if low>.65 else .113
 	if kind=="corn":
 		depth=.118+.206*pre
 		lean=.206+.081*pre
@@ -204,7 +221,7 @@ func _process_modification_with_delta(_delta: float) -> void:
 	# Draw the shoulders back before lifting the leaves or ear past the face.
 	var clear:=sin(lift*PI) if roots or kind in CropPlant.CUT else 0.
 	_lower((depth+.019)*contact,lean*contact-.165*clear,back*contact+.056*clear,low)
-	if kind in CropPlant.CUT:rotate_joint("Spine",Vector3.UP,-.447*contact)
+	if kind in CropPlant.CUT:rotate_joint("Spine",Vector3.UP,-.066*contact)
 	rotate_joint("head",Vector3.RIGHT,-.21*contact)
 	head_point=pose_of("head").origin
 	shoulder_height=pose_of("upper.R").origin.y
@@ -213,6 +230,7 @@ func _process_modification_with_delta(_delta: float) -> void:
 	var where:=socket+rotated*(load_point-joint_pin)
 	var side:="L" if left_load else "R"
 	var carry:=Vector3(.151 if left_load else -.139,1.02,.393)
+	if kind in CropPlant.CUT:carry=Vector3(.213,1.072,.456)
 	# Each offset is from the measured mesh anchor to the point gripped
 	# by this hand. Keep both ends of the palm clear as the crop turns.
 	var offset:=Vector3.ZERO

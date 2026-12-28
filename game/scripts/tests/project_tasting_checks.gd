@@ -119,8 +119,14 @@ func interruption_checks() -> void:
 		var deadline: int=Time.get_ticks_msec()+6000
 		while view.active and view.stage!=phase and Time.get_ticks_msec()<deadline:await t.frames(1)
 		var reached: bool=view.stage==phase
-		var event:=InputEventKey.new();event.keycode=KEY_ESCAPE;event.physical_keycode=KEY_ESCAPE;event.pressed=true;Input.parse_input_event(event)
-		await t.frames(2);event.pressed=false;Input.parse_input_event(event)
+		# Physics ticks can share an input frame. Never mutate a queued key press.
+		for down: bool in [true,false]:
+			var event:=InputEventKey.new()
+			event.keycode=KEY_ESCAPE
+			event.physical_keycode=KEY_ESCAPE
+			event.pressed=down
+			Input.parse_input_event(event)
+			if down:await t.frames(2)
 		while view.active:await t.frames(1)
 		t.check("TASTING_CANCEL","Esc during %s preserves the sample and restores the camera and freeze"%phase,reached and view.aborted and batch.tasters.is_empty() and GameState.count(str(batch.iid))==3 and main.player.frozen and main.player.auto_move==Vector3.ZERO and get_camera()==main.rig.cam)
 		view.queue_free();await t.frames(2)

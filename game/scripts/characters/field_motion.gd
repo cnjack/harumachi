@@ -46,7 +46,7 @@ func _lower(depth: float,lean: float,back:=0.,spread:=1.) -> void:
 	if task in ["sow","till","pick","fert"]:
 		# Complete the last step before fully straightening the legs.
 		var settling:=smoothstep(.03,.112,phase)*(1.-smoothstep(.802,.878,phase))
-		hips.origin.y-=maxf(0.,.043*settling-depth)
+		hips.origin.y-=maxf(0.,.062*settling-depth)
 	sk.set_bone_global_pose(joint("hips"),hips)
 	rotate_joint("Spine",Vector3.RIGHT,lean*.62)
 	rotate_joint("Spine1",Vector3.RIGHT,lean*.38)
@@ -55,21 +55,19 @@ func _lower(depth: float,lean: float,back:=0.,spread:=1.) -> void:
 		var side: String=".R" if i==0 else ".L"
 		var out: float=-1. if i==0 else 1.
 		var shoe: Transform3D=feet[i]
-		var axis:=Vector3(.24*out,0,1)
+		var width:=0.
 		if task in ["sow","till","pick","fert"]:
 			# Step out as the body settles, then keep the soles fixed through
 			# the pull. The feet come together in reverse order on the rise.
 			var t:=.098*i
 			var step:=smoothstep(.008+t,.104+t,phase)*(1.-smoothstep(.801-t,.897-t,phase))
-			var across:=lerpf(.078,.161,spread)
-			var forward:=lerpf(.076,.117,spread)+out*.006
+			var across:=lerpf(.012,.057,spread)
+			var forward:=lerpf(.119,.22,spread)+out*.021
 			shoe.origin+=Vector3(out*across*step,.033*sin(step*PI),forward*step)
-			shoe.basis=shoe.basis.rotated(Vector3.UP,out*.099*step)
-			# Project a preferred shin direction on the knee circle. The knee
-			# now tracks over the shoe rather than falling outside its edge.
-			var set_down:=smoothstep(.022,.152,depth)
-			axis=axis.lerp(Vector3(out*.146,1.,.38),set_down)
-		limb("thigh"+side,"shin"+side,"foot"+side,shoe.origin,axis)
+			shoe.basis=shoe.basis.rotated(Vector3.UP,out*.052*step)
+			width=lerpf(.217,.275,spread)
+			if i==0 and _blade_outside():width=.153
+		_plant_leg(side,shoe.origin,out,width,depth)
 		var knee:=pose_of("shin"+side)
 		if knee.origin.y<.354:knee_front=maxf(knee_front,knee.origin.z)
 		var ankle:=pose_of("foot"+side)
@@ -84,6 +82,30 @@ func _lower(depth: float,lean: float,back:=0.,spread:=1.) -> void:
 		ankle.basis=shoe.basis
 		sk.set_bone_global_pose(joint("foot"+side),ankle)
 
+# Feet determine a circle of possible knee positions. Limit the lateral
+# distance from the centreline, keeping the working knee under the right
+# shoulder when the blade passes outside the leg.
+func _plant_leg(side: String,target: Vector3,out: float,width: float,depth: float) -> void:
+	var hip:=pose_of("thigh"+side).origin
+	var knee:=pose_of("shin"+side).origin
+	var upper:=hip.distance_to(knee)
+	var lower:=knee.distance_to(pose_of("foot"+side).origin)
+	var line:=(target-hip).normalized()
+	var span:=clampf(hip.distance_to(target),absf(upper-lower)+.001,upper+lower-.0004)
+	var along:=(upper*upper-lower*lower+span*span)/(2.*span)
+	var radius:=sqrt(maxf(0.,upper*upper-along*along))
+	var pole:=Vector3(.24*out,0,1)
+	if width>0.:
+		var lateral:=Vector3(out,0,0).slide(line).normalized()
+		var ahead:=out*line.cross(lateral)
+		var centre:=(hip+line*along).x*out
+		var fraction:=clampf((width-centre)/maxf(.001,radius*absf(lateral.x)),.11,.58)
+		var aim:=lateral*fraction+ahead*sqrt(1.-fraction*fraction)
+		pole=pole.lerp(aim,smoothstep(.022,.152,depth))
+	var bend:=joint("shin"+side)
+	_aim(joint("thigh"+side),bend,line*along+pole.slide(line).normalized()*radius)
+	_aim(bend,joint("foot"+side),hip+line*span-pose_of("shin"+side).origin)
+
 func _fit(at: Vector3,basis: Basis,anchor: Vector3,tip: Vector3) -> void:
 	var sk:=get_skeleton()
 	var oriented:=sk.global_basis*basis
@@ -91,27 +113,36 @@ func _fit(at: Vector3,basis: Basis,anchor: Vector3,tip: Vector3) -> void:
 	outlet=tool.to_global(tip)
 	hand_error=tool.to_global(anchor).distance_to(palm_world.R)
 
+func _blade_outside() -> bool:
+	return task in ["sow","till","fert","pick"]
+
 func _elbow(side: String) -> Vector3:
-	var base:=super._elbow(side)
-	# Keep the trowel arm ahead of the bent thigh as the blade descends.
-	if side=="R" and task=="pick" and tool.get_meta("model_id","")=="HW_trowel":
-		return base.lerp(Vector3(.48,-.86,.4),contact*.62)
-	return base
+	if _blade_outside():
+		if side=="R":return Vector3(-1.4,.23,.41)
+		if stem!=Vector3.INF:return Vector3(-1.,-.27,1.26)
+		return Vector3(1.45,.17,.28)
+	return super._elbow(side)
+
+func _spade(point: Vector3,basis: Basis,blend: float) -> Transform3D:
+	var local:=Basis(-FRONT,Vector3.UP,Vector3.RIGHT)*basis.get_scale().x
+	var edge:=local*(FieldProps.SPADE_EDGE-FieldProps.SPADE_GRIP)
+	var hand:=grasp("R",point,basis.y,basis.z,blend,.020,.061,edge)
+	return Transform3D(hand.basis*local,hand.origin)
 
 func _dig(blend: float) -> void:
 	# Set, cut, then lever the blade backwards before withdrawing.
 	var cut:=smoothstep(.30,.47,phase)
 	var lift:=smoothstep(.53,.705,phase)
 	var plant:=cut*(1.-lift)
-	var angle:=.87-.37*cut+.45*lift
+	var angle:=.60-.31*cut+.42*lift
 	var handle:=Vector3.UP*cos(angle)-FRONT*sin(angle)
 	var across:=FRONT*cos(angle)+Vector3.UP*sin(angle)
-	var basis:=Basis(Vector3.RIGHT,handle,across).scaled(Vector3.ONE*.221)
+	var basis:=(Basis(FRONT,.52)*Basis(Vector3.RIGHT,handle,across)).scaled(Vector3.ONE*.221)
 	var strike:=surface-basis*(FieldProps.SPADE_EDGE-FieldProps.SPADE_GRIP)
 	var point:=Vector3(-.215,.992,.278).lerp(strike+Vector3(0,.127,-.047),contact)
-	point+=Vector3(.009,-.15,-.036*lift)*plant
-	var hand:=grip("R",point,handle.rotated(RIGHT,-.69),across.rotated(RIGHT,-.69),blend)
-	_fit(hand,basis,FieldProps.SPADE_GRIP,FieldProps.SPADE_EDGE)
+	point+=Vector3(-.027,-.143,-.036*lift)*plant
+	var spade:=_spade(point+surface-strike,basis,blend)
+	_fit(spade.origin,spade.basis,FieldProps.SPADE_GRIP,FieldProps.SPADE_EDGE)
 	if stem!=Vector3.INF:
 		# The blade loosens the root before the left fingers take its weight.
 		var reach:=smoothstep(.084,.41,phase)
@@ -123,7 +154,11 @@ func _dig(blend: float) -> void:
 		grip("L",palm,roll.y,roll.z,blend,.37+.55*reach)
 		return
 	var knee:=pose_of("shin.L").origin
-	grip("L",Vector3(.21,.861,.18).lerp(knee+Vector3(.03,.098,.031),contact),RIGHT,FRONT+Vector3.DOWN,blend,.28)
+	# Ease the open hand onto the knee. Lift the fingertips clear before
+	# the supporting leg starts to straighten.
+	var rest:=knee+Vector3(.002,.021,.040)
+	rest.y+=.052*(1.-smoothstep(.68,1.,contact))
+	grip("L",Vector3(.21,.861,.18).lerp(rest,contact),RIGHT,FRONT+Vector3.DOWN,blend,.28,.032,Hold.CUP)
 
 func _pour(blend: float) -> void:
 	var tilt:=smoothstep(.18,.405,phase)*(1.-smoothstep(.66,.87,phase))
@@ -131,22 +166,23 @@ func _pour(blend: float) -> void:
 	var basis:=Basis(Vector3.RIGHT,.78*tilt)*Basis(Vector3.UP,.41)
 	basis=Basis(Vector3.UP,sweep*.15)*basis
 	var point:=Vector3(-.164+.084*tilt,.981+.123*contact+.041*tilt,.218+.183*contact)
-	var hand:=grip("R",point,basis.x,FRONT+Vector3.DOWN*.36,blend)
-	_fit(hand,basis.scaled(Vector3.ONE*.169),FieldProps.CAN_GRIP,FieldProps.ROSE)
-	# Support the solid bottom with the palm. A side grip puts the thumb
-	# through the thin metal when the can rolls forward.
-	var brace:=tool.to_global(Vector3(.312,-.956,-.336))
-	grip("L",get_skeleton().to_local(brace),basis.z,-basis.x,blend,.16)
+	var hand:=grasp("R",point,basis.x,FRONT+Vector3.DOWN*.36,blend,.018,.25)
+	basis=Basis(Quaternion(basis.x,hand.basis.y))*basis
+	_fit(hand.origin,basis.scaled(Vector3.ONE*.169),FieldProps.CAN_GRIP,FieldProps.ROSE)
+	# Slide an open hand under the base as the can tips. Follow the
+	# sideways sweep, then withdraw before the can comes upright.
+	var brace:=tool.to_global(Vector3(.312+.77*(1.-tilt),-.986+.012*sweep,-.336))
+	grip("L",get_skeleton().to_local(brace),basis.z,-basis.x,blend,.16,.032,Hold.CUP)
 
 func _cast_grain(blend: float) -> void:
 	var toss:=smoothstep(.23,.50,phase)*(1.-smoothstep(.62,.87,phase))
 	var roll:=.33*sin(smoothstep(.17,.73,phase)*TAU)
 	var angle: float=-.28+.75*toss+roll*.46
-	var basis:=Basis(Vector3.RIGHT,angle)
-	var palm:=Vector3(-.25+.168*toss,.945+contact*.133+.067*roll,.16+.281*toss)
-	var cant:=1.01+.72*angle
-	var hand:=grip("R",palm,basis.z.rotated(RIGHT,cant),-basis.y.rotated(RIGHT,cant),blend)
-	_fit(hand,basis.scaled(Vector3.ONE*.169),FieldProps.SCOOP_GRIP,FieldProps.SCOOP_LIP)
+	var basis:=Basis(Vector3.UP,.67)*Basis(Vector3.RIGHT,angle)
+	var palm:=Vector3(-.285+.097*toss,.945+contact*.133+.067*roll,.181+.205*toss)
+	var hand:=grasp("R",palm,basis.z,-basis.y,blend,.020,.29)
+	basis=Basis(Quaternion(basis.z,hand.basis.y))*basis
+	_fit(hand.origin,basis.scaled(Vector3.ONE*.169),FieldProps.SCOOP_GRIP,FieldProps.SCOOP_LIP)
 	grip("L",Vector3(.22,.96+.11*contact,.196),Vector3.UP,FRONT,blend,.34)
 
 func _receive(blend: float) -> void:
@@ -158,26 +194,30 @@ func _receive(blend: float) -> void:
 	var sk:=get_skeleton()
 	var axis:=(sk.global_basis.inverse()*tool.global_basis.x).normalized()
 	if axis.x<0.:axis=-axis
-	var hand:=grip("R",target,axis,FRONT+Vector3.UP*.17,blend)
+	var hand:=grasp("R",target,axis,FRONT+Vector3.UP*.17,blend,.011,.25).origin
 	var point:=sk.to_global(hand)
 	if phase>=.384:tool.global_position=point-tool.global_basis*FieldProps.BASKET_GRIP
 	outlet=tool.global_position
 	hand_error=tool.to_global(FieldProps.BASKET_GRIP).distance_to(point)
-	var support:=Vector3(.205,.955,.178).lerp(hand+Vector3(.128,-.213,.012),lift)
-	grip("L",support,Vector3.RIGHT,FRONT,blend,.38)
+	# Approach from outside the wicker. Slide the left palm onto the side
+	# after the basket clears the rail, with the thumb above the fingers.
+	var brace:=hand+Vector3(.167,-.206,-.028)
+	var support:=Vector3(.225,.955,.178).lerp(brace,lift)
+	support.x+=.045*sin(lift*PI)
+	grip("L",support,Vector3.UP,FRONT,blend,.18,.027,Hold.CUP)
 
 func _process_modification_with_delta(_delta: float) -> void:
 	if not is_instance_valid(tool) or not is_inside_tree():return
 	updates+=1
-	var blend:=smoothstep(.0,.16,phase)*(1.-smoothstep(.84,1.,phase))
+	var blend:=smoothstep(.0,.088,phase)*(1.-smoothstep(.91,1.,phase))
 	contact=smoothstep(.052,.353,phase)*(1.-smoothstep(.597,.953,phase))
 	match task:
 		"sow","till","pick","fert":
 			# The unfenced furrows are lower than a raised planter. Sit back
 			# into the crouch rather than extending the forearm past its reach.
 			var low:=1.-smoothstep(.078,.257,surface.y)
-			_lower(((.39 if stem!=Vector3.INF else .31)+.079*low)*contact,
-				((1.013 if stem!=Vector3.INF else .813)+.083*low)*contact)
+			_lower(((.435 if stem!=Vector3.INF else .414)+.079*low)*contact,
+				((1.071 if stem!=Vector3.INF else 1.03)+.083*low)*contact,.115*contact)
 			_dig(blend)
 		"water","drink":
 			_lower(.047*contact,.082*contact)

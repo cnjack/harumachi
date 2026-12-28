@@ -15,6 +15,15 @@ var sideways:=0.
 var slide:=0.
 var sole_gap:=INF
 var spade_clearance:=INF
+var stance_width:=0.
+var knee_width:=0.
+var tool_error:=0.
+var barrel: Array[float]=[]
+var grip_ok:=true
+var brace_gap:=0.
+var support_gap:=0.
+var support_clear:=true
+var cut_pose_ok:=true
 const GRIP_PHASES:=[.356,.44,.501,.61,.774]
 
 func watch(move: FieldMotion,runner: Node) -> void:
@@ -26,6 +35,30 @@ func _measure(move: FieldMotion,runner: Node) -> void:
 	var sk:=move.get_skeleton()
 	var u:=move.phase
 	samples[0 if u<.30 else (1 if u<.60 else 2)]+=1
+	if u>=.30 and u<=.70 and move.task in ["pick","sow","till","fert"]:
+		stance_width=maxf(stance_width,absf(move.pose_of("foot.L").origin.x-move.pose_of("foot.R").origin.x))
+		knee_width=maxf(knee_width,absf(move.pose_of("shin.L").origin.x-move.pose_of("shin.R").origin.x))
+	if move.task in ["sow","till","fert"] and u>=.4 and u<=.56:
+		var knuckle:=sk.get_bone_global_pose(LivingPose.bone(sk,"LeftHandMiddle1")).origin
+		brace_gap=maxf(brace_gap,knuckle.distance_to(move.pose_of("shin.L").origin))
+	if move is HarvestMotion and move.kind in CropPlant.CUT and u>.704 and u<.86:
+		# After the cut, the free elbow used to fold across the chest
+		# while the elbow on the blade side rose above the shoulder.
+		var left:=move.pose_of("fore.L").origin-move.pose_of("upper.L").origin
+		var right:=move.pose_of("fore.R").origin-move.pose_of("upper.R").origin
+		if left.x<-.02 or maxf(left.y,right.y)>-.065:cut_pose_ok=false
+	if u>.1 and u<.90 and move.task in ["collect","water","drink"]:
+		_check_support(move,u)
+	if u>=.4 and u<=.81:
+		var prop: MeshInstance3D=move.blade if move is HarvestMotion else move.tool
+		if prop:
+			var id: String=prop.get_meta("model_id","")
+			var axis: Vector3=prop.global_basis.y
+			if id in ["HW_basket","HW_can"]:axis=prop.global_basis.x
+			elif id=="HW_scoop":axis=prop.global_basis.z
+			tool_error=maxf(tool_error,handle_error(sk,axis))
+			if barrel.is_empty() and u>=.485:
+				_check_handle(move,axis,id,runner)
 	for side: String in ["R","L"]:
 		var prefix:="Right" if side=="R" else "Left"
 		if move.task in ["pick","sow","till","fert"] and u>=.11 and u<=.86:
@@ -62,6 +95,59 @@ func _measure(move: FieldMotion,runner: Node) -> void:
 
 	if move is HarvestMotion and move.kind=="cucumber" and radii.size()<GRIP_PHASES.size() and u>=GRIP_PHASES[radii.size()]:
 		_check_rind(move,runner)
+
+# A hand can be close to the weave or the metal on the wrong side.
+# Track the outer envelope in the tool's local units, including the
+# approach and release. Only require contact while carrying the load.
+func _check_support(move: FieldMotion,u: float) -> void:
+	var sk:=move.get_skeleton()
+	var local:=move.tool.global_transform.affine_inverse()*sk.global_transform
+	var basket:=move.task=="collect"
+	var gap:=INF
+	for finger: String in ["Thumb","Index","Middle","Ring","Pinky"]:
+		var joint:=LivingPose.bone(sk,"LeftHand"+finger+"3")
+		var tip:=local*sk.get_bone_global_pose(joint).origin
+		if basket:
+			var radius:=Vector2(tip.x,tip.z).length()
+			if tip.y<0. and radius<.86:support_clear=false
+			if tip.y<0.:gap=minf(gap,absf(radius-.92))
+		elif Vector2(tip.x,tip.z+.18).length()<.47:
+			if tip.y>-.95:support_clear=false
+			gap=minf(gap,absf(tip.y+.95))
+	if (basket and u>=.68 and u<=.8) or (not basket and u>=.41 and u<=.65):
+		support_gap=maxf(support_gap,gap*move.tool.global_basis.x.length())
+
+# Check the actual shaft against the line across the knuckles. The index
+# and little finger must both wrap it. A centred prop pivot alone can pass
+# even when the tool runs through the fist along the forearm.
+static func handle_error(sk: Skeleton3D,axis: Vector3) -> float:
+	var wrist:=sk.get_bone_global_pose(LivingPose.bone(sk,"RightHand")).origin
+	var middle:=sk.get_bone_global_pose(LivingPose.bone(sk,"RightHandMiddle1")).origin
+	var index:=sk.get_bone_global_pose(LivingPose.bone(sk,"RightHandIndex1")).origin
+	var pinky:=sk.get_bone_global_pose(LivingPose.bone(sk,"RightHandPinky1")).origin
+	var across:=(index-pinky).slide((middle-wrist).normalized()).normalized()
+	var alignment:=absf(across.dot((sk.global_basis.inverse()*axis).normalized()))
+	return rad_to_deg(acos(clampf(alignment,.0,1.)))
+
+# Three slices through the closed hand, in skeleton metres. The tool
+# radii are measured on the GLBs. Include taper and the curved basket bow.
+func _check_handle(move: FieldMotion,axis: Vector3,id: String,runner: Node) -> void:
+	var sk:=move.get_skeleton()
+	var line:=(sk.global_basis.inverse()*axis).normalized()
+	var centre:=sk.to_local(move.palm_world.R)
+	var radius: float={"HW_trowel":.020,"CL_sickle":.018,"HW_can":.017,
+		"HW_scoop":.019,"HW_basket":.011}.get(id,.018)
+	barrel=[INF,INF,INF]
+	for mesh: MeshInstance3D in WorldBuilder.find_meshes(sk):
+		if not mesh.skin:continue
+		var points: PackedVector3Array=runner._skinned(mesh,sk)[0]
+		for vertex in points:
+			var point:=vertex-centre
+			var along:=point.dot(line)
+			if absf(along)>=.045:continue
+			var slice:=clampi(floori((along+.045)/.03),0,2)
+			barrel[slice]=minf(barrel[slice],point.slide(line).length())
+	grip_ok=barrel.min()>radius-.006 and barrel.max()<radius+.008
 
 # Use the final sampled sole, including the toe roll at the end of a walk.
 func _check_step(sk: Skeleton3D,side: String) -> void:
@@ -113,13 +199,16 @@ func touches_rind() -> bool:
 func aligned() -> bool:
 	return (samples.min()>0 and bend<29. and rotation<50. and face_clearance>.132 and handle_flex>35.
 		and ankle_angle<48. and sideways<sin(deg_to_rad(23.)) and slide<.005
-		and sole_gap>-.004 and spade_clearance>.119)
+		and stance_width<.37 and knee_width<.56 and tool_error<24. and grip_ok and brace_gap<.105
+		and cut_pose_ok and support_clear and support_gap<.032 and sole_gap>-.004 and spade_clearance>.119)
 
 func report() -> Dictionary:
 	return {"phases":samples,"bend":snappedf(bend,.1),"wrist_rotation":snappedf(rotation,.1),
 		"at":snappedf(worst_at,.01),"rind":radii,
 		"head_distance":face_clearance if is_finite(face_clearance) else null,
 		"handle_flex":handle_flex if is_finite(handle_flex) else null,
+		"cut_pose_ok":cut_pose_ok,"support_clear":support_clear,"support_gap":support_gap if is_finite(support_gap) else null,
+		"brace":brace_gap,"stance":stance_width,"knees":knee_width,"shaft_angle":tool_error,"handle_radii":barrel,
 		"ankle":snappedf(ankle_angle,.1),"lateral":snappedf(rad_to_deg(asin(sideways)),.1),"slide":slide,
 		"sole_gap":sole_gap if is_finite(sole_gap) else null,
 		"spade_clearance":spade_clearance if is_finite(spade_clearance) else null}

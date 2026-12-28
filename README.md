@@ -4,7 +4,7 @@
 
 <img src="game/assets/ui/title_keyart.jpg" alt="榕湾寨的夏天" width="100%">
 
-**第一茬收完，去荷塘菜园南边的村队签工单。** 按 **G → 村队** 看开路条件，到柜台按 **E** 交材料、领地、买种子和鸡鸭。北坡能种四行田，锄头和水壶改好后，一次最多照料五格。[村队、农具和养殖指南](docs/game-design/CROPLAND.md) · [十五种采收近景](evidence/harvest_wrist_20261228/harvest.mp4) · [村队与牧场](evidence/cropland_20261228/village.mp4) · [从村队跑到北坡](evidence/cropland_20261228/north.mp4) · [新旧截图对照与慢放](evidence/harvest_wrist_20261228/index.html)
+**第一茬收完，去荷塘菜园南边的村队签工单。** 按 **G → 村队** 看开路条件，到柜台按 **E** 交材料、领地、买种子和鸡鸭。北坡能种四行田，锄头和水壶改好后，一次最多照料五格。[村队、农具和养殖指南](docs/game-design/CROPLAND.md) · [前版十五种采收](evidence/harvest_wrist_20261228/harvest.mp4) · [村队与牧场](evidence/cropland_20261228/village.mp4) · [从村队跑到北坡](evidence/cropland_20261228/north.mp4) · [蹲姿和工具握法对照](evidence/tool_grips_20261228/index.html)
 
 奶奶家门前能剪香茅草、摘薄荷。从老街往北走，去荷塘钓鲫鱼和河虾，顺路取米和竹筒。上山可以喂鸡、烤鱼。回家开灶，选 **榕湾风味** 做两份绿叶手抓饭。见[八道菜和食材路线](docs/game-design/VILLAGE_FOOD.md)。
 

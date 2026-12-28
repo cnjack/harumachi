@@ -103,7 +103,7 @@ func start(host: GameUI,kind: String,index:=0,plot: PlotView=null) -> void:
 			elif task=="pick" and bed.crops.get_child_count()>0 and bed.crops.get_child(0).get_meta("model_id","")=="HW_greens":
 				row_aim=((goal-path[-1])*Vector3(1,0,1)).normalized()
 				# Stand a palm-width off centre, on the open side of the row.
-				path[-1]=goal-row_aim*1.069-row_aim.cross(Vector3.UP)*.203
+				path[-1]=goal-row_aim*.968-row_aim.cross(Vector3.UP)*.269
 			bed.glow.hide()
 		"bait":
 			var pond: Vector2=PondNets.CENTRES[index]
@@ -210,7 +210,7 @@ func _begin_work() -> void:
 			tool.physics_interpolation_mode=Node.PHYSICS_INTERPOLATION_MODE_OFF
 			tool.hide()
 	elif bed:
-		var point:=player.global_position+facing*.66+facing.cross(Vector3.UP)*.16
+		var point:=player.global_position+facing*.606+facing.cross(Vector3.UP)*.16
 		if task=="water":point=goal-facing*.26
 		if task=="pick":
 			var distance:=INF
@@ -222,7 +222,7 @@ func _begin_work() -> void:
 					distance=d
 					greens=plant
 			if greens:
-				point-=facing.cross(Vector3.UP)*.195
+				point-=facing.cross(Vector3.UP)*.076+facing*.019
 				plant_base=greens.global_transform
 				stem_offset=Vector3.UP*.046
 				duration=2.67
@@ -283,10 +283,11 @@ func _eye() -> void:
 			point=origin+side*(1.003-.108*push)+facing*.424+Vector3.UP*(mid+.265-.058*push)
 			zoom=53.-10.*push
 	elif task=="pick" and not row_aim.is_zero_approx():
-		# Look past the end of the row, clear of the crop sign on the left.
-		point=origin+side*(1.67-.435*low)+facing*1.11+Vector3.UP*(1.33-.38*low)
-		focus=origin+facing*.463+Vector3.UP*(.866-.445*low)
-		zoom=40.
+		# Separate the trowel and the stem in projection, including on the
+		# rise when the end-of-row label used to line up with the blade.
+		point=origin+side*(1.08-.31*low)+facing*1.852+Vector3.UP*(1.35-.48*low)
+		focus=origin+facing*.366+Vector3.UP*(.847-.426*low)
+		zoom=38.
 	elif task in ["feed","drink","collect"]:
 		if task=="drink":
 			point=origin+Vector3(1.46,1.99,2.42)

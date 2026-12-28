@@ -220,6 +220,12 @@ func _rod(panel: FishingPanel,view: FishingView) -> void:
 	var count:=GameState.count("fish_crucian")
 	panel.set_process(false)
 	await t.frames(3)
+	var wrists:=preload("res://scripts/tests/wrist_checks.gd")
+	var readings: Array[float]=[]
+	var sample:=func() -> void:
+		if view.rod.visible:
+			readings.append(wrists.handle_error(view.pose.get_skeleton(),view.pose.pole_transform.basis.y))
+	view.pose.modification_processed.connect(sample)
 	var resting:=view.rod.to_global(FieldProps.TIP)
 	await probe.key(KEY_E)
 	panel._process(.10)
@@ -229,7 +235,9 @@ func _rod(panel: FishingPanel,view: FishingView) -> void:
 	var cork:=view.rod.to_global(FieldProps.CORK)
 	var error: float=cork.distance_to(view.pose.palm_world.R)
 	var left_error: float=view.wheel.to_global(FieldProps.KNOB).distance_to(view.pose.palm_world.L)
-	check("a real backswing lifts the tip and keeps both grips attached",lifted.y>resting.y+.57 and error<.005 and left_error<.045 and not view.ring.visible,[resting,lifted,error,left_error])
+	view.pose.modification_processed.disconnect(sample)
+	var shaft_angle: float=readings.max() if not readings.is_empty() else 180.
+	check("a real backswing lifts the tip and keeps both grips attached",lifted.y>resting.y+.57 and error<.005 and left_error<.045 and shaft_angle<24. and not view.ring.visible,[resting,lifted,error,left_error,shaft_angle])
 	var caught:=await _land(panel)
 	for j in 7:panel._process(.1)
 	await t.frames(5)

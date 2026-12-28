@@ -420,15 +420,17 @@ Godot 这边是 `Audio` 自动加载（`game/scripts/autoload/audio.gd`）：
 
 - 寨北和山寺沿用下方测试入口。用 `--only=harvest --walk-north` 走完两条北上环路，用 `--only=mountain --climb` 检查上下山和供桌。原生窗口用 `--only=harvest --food-shots=<绝对路径>` 记录双岸钓鱼、八道炭烤菜与厨房。山顶实景可用 `--views=mountain_hall,harvest_tower,harvest_summit`。
 - [北坡开田与采收](CROPLAND.md)使用 24 件 Hyper3D Rodin 成品。用 `python3 art/tools/cropland.py` 核对来源、网格与色图。本机原件在 `art/models/raw/cropland/`。单独跑 `--only=cropland` 检查按键、作物握点、解锁和牧场存读档。接着跑 `--only=fields`、`--only=country`、`--only=lakeside`，复查网箱和封路提示的交界、两处食盆及北界。录像按成熟地块分别操作，逐帧看收获前后是否还握着同一个果实。
+- 从正面和侧面看翻地、挖土豆、起青菜的下蹲和起身。双脚落定时，踝关节横向间距要小于 37 厘米，膝关节间距小于 56 厘米。再从侧面看铲尖是否落在根旁，抬手时铲刃是否离开膝盖。
+- 检查握柄时，在掌背平面取垂直于腕到中指根的横向，用它与工具轴线的锐角检查斜握，角度应低于 24°。握持中段沿柄分三段取最近的皮肤顶点，比较实测半径，防止柄穿掌或悬空。近景和骨骼记录保存在 `evidence/tool_grips_20261228/`。
 - 改动采收动作时，单跑 `--only=cropland` 和 `--only=handwork`。在 `modification_processed` 内读取肘、腕和中指根关节，覆盖伸手、握持、收手三个阶段。两侧前臂与掌背的夹角须低于 29°，手腕相对静止姿势的转角须低于 50°。下蹲和起身时检查脚踝相对绑定姿势的转角。双脚落地发力时，检查小腿向鞋侧偏斜的角度，脚踝与前脚掌在世界坐标里的移动须小于 5 毫米。采收时检查双手与头部的间距，摘黄瓜时另取五帧，检查变形后的角色网格到瓜身中轴的最小距离。检验代码见 [wrist_checks.gd](../../game/scripts/tests/wrist_checks.gd)。最后看[新旧截图对照与慢放](../../evidence/harvest_wrist_20261228/index.html)，检查指尖、果皮和叶柄。
 - 田园近景见[收菜、钓鱼与养鸡](HANDWORK.md)。用 `python3 art/tools/handwork.py` 核对 16 份 Rodin 成品。原始 GLB 在 `art/models/raw/handwork/`，保留原网格，色图单独打包。运行 `--only=handwork` 复查相机、手脚和工具接触，再看四面收菜与沿途实录。
 
 - 田园扩展见[从荷塘菜园到三鲜摊](COUNTRY_LIFE.md)。`--only=country` 跑 222 项。原生窗口加 `--fixed-fps 30 --resolution 1600x900`，在 `--` 后加 `--graphics-benchmark --graphics-profile=quality --country-shots=<绝对路径>`，此时共查 247 项，包括相册真实渲染、取景和落盘。游戏内相册 JPEG 在隔离存档的 `field_photos/`。
 - [15 个动物及配套物件](../../art/manifests/models_field_animals.json)由 Hyper3D Rodin Gen-2.5 Medium 生成。原始 GLB 及回执在本机 `art/models/raw/fourways/`。用 `python3 art/tools/field_animals.py` 验证成品。有原件时加 `--pack` 将颜色贴图转为底色，保持顶点、索引、法线与 UV。足底和游动方向另在游戏内测。四段鸡叫从 Sound 生成的两段音效中分切。
 - 田园手记可以通过 `--only=fields` 单独检查。用原生窗口再加 `--field-shots=<绝对路径>` 记录西岸抛竿、稻田、菜畦、网箱、鸡舍、菜篮和备菜流程。单独检查不要和完整回归同时运行，先给 `HARUMACHI_SAVE_DIR` 指定空目录并在进程内使用 `--audio-driver Dummy`。
-- 自动测试：`res://scenes/tests.tscn`，当前 3721 项独占完整功能回归通过、退出 0，见[本机验收记录](../../evidence/harvest_wrist_20261228/delivery.json)。独立 `HARUMACHI_SAVE_DIR`、超时和 SCRIPT/SHADER ERROR 检查必须同时使用，全量不与其他 Godot 并发。原 5mm 衣面、12cm 模板及 8ms 求解门槛不变。dummy renderer 与主动制造的保存失败日志已分类，不能称为严格零 ERROR；最终数量以 JSON 报告为准。
+- 自动测试：`res://scenes/tests.tscn`，当前 3721 项独占完整功能回归通过、退出 0，见[本机验收记录](../../evidence/tool_grips_20261228/delivery.json)。独立 `HARUMACHI_SAVE_DIR`、超时和 SCRIPT/SHADER ERROR 检查必须同时使用，全量不与其他 Godot 并发。原 5mm 衣面、12cm 模板及 8ms 求解门槛不变。dummy renderer 与主动制造的保存失败日志已分类，不能称为严格零 ERROR；最终数量以 JSON 报告为准。
 - 卡顿检查要让时钟实际推进，记录逐帧耗时，不能只看平均FPS。工具`evidence/desktop_stutter_20261007/perf_probe.gd`的`--fixed`模式在真实起床卧室和商店街记录480帧，截图回读放在计时之后；使用固定引擎、置顶原生窗口和独立存档。运动清晰度检查在固定镜头距离下核对人物与镜头的渲染插值位置，镜头避障另跑`--only=camera-body`。桌面缓存用晚会专项检查移动、旋转后的实际食物支撑；方法与结果见[卡顿修复](DESKTOP_STUTTER_20261008.md)。
-- 自动演示：普通标题入口`--autoplay`沿实际碰撞路径、Story交互、摆放控制器、料理面板、灯笼输入、日历赴约和拍照完成新夏季至Q15，检查控制与保存恢复。本轮解压包 211 项通过，见[新档演示报告](../../evidence/harvest_wrist_20261228/summer.json)。自动对白与阶段暂停明确记录，不作为自然四小时；`--showcase`是节日展示夹具。打印的AP mark/frame用于录像剪辑。
+- 自动演示：普通标题入口`--autoplay`沿实际碰撞路径、Story交互、摆放控制器、料理面板、灯笼输入、日历赴约和拍照完成新夏季至Q15，检查控制与保存恢复。本轮解压包 211 项通过，见[新档演示报告](../../evidence/tool_grips_20261228/summer.json)。自动对白与阶段暂停明确记录，不作为自然四小时；`--showcase`是节日展示夹具。打印的AP mark/frame用于录像剪辑。
 - 录制时游戏窗口不能被别的窗口完全挡住：macOS 会停止给被挡住的窗口画帧，演示就停在原地。本会话按用户要求只使用现有显示器，不创建或启动虚拟屏幕；实测屏幕编号与 Godot 像素坐标后设置 `--screen`、`-t --position`，并在测试进程使用 `--audio-driver Dummy`。以下历史命令中的机位须按当前可见屏幕调整。
 
   ```bash
