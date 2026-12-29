@@ -31,6 +31,7 @@ var _avoid: Array=[]
 var beds: Array[PlotView]=[]
 var channels: TerraceChannels
 var paddy: PaddyView
+var grain_rows:=Node3D.new()
 var north: NorthFarm
 
 func build(world: WorldBuilder) -> void:
@@ -51,6 +52,7 @@ func build(world: WorldBuilder) -> void:
 	refresh()
 
 func refresh() -> void:
+	grain_rows.visible=VillageTeam.stage()>=1
 	for id: String in harvests:
 		harvests[id].visible=not VillageFood.spent(id)
 	if not collecting:
@@ -72,11 +74,18 @@ func _lane() -> void:
 	var land:=LakesideLayout.NORTH
 	var corner:=land.position
 	builder._plane([corner.x,corner.y,land.end.x,land.end.y],WorldBuilder.ground_material("grass"),.001)
-	var gravel:=WorldBuilder.ground_material("gravel")
+	var gravel:=WorldBuilder.verge(WorldBuilder.ground_material("gravel"),.64,.76)
+	gravel.set_shader_parameter("tint",Color("e5d4bb"))
+	var roads: Array=[]
 	for road: Array in VillageFood.ROADS:
 		var path: Array=[minf(road[0],road[2])-1.62,minf(road[1],road[3])-1.62,maxf(road[0],road[2])+1.62,maxf(road[1],road[3])+1.62]
 		_avoid.append(path)
-		builder._plane(path,gravel,.005 if road[0]==road[2] else .007)
+		roads.append(path)
+	for i in roads.size():
+		var mat:=WorldBuilder.path_material(gravel,roads[i],roads)
+		var road: Array=VillageFood.ROADS[i]
+		var patch:=builder._plane(roads[i],mat,(.005 if road[0]==road[2] else .008)+.00016*(i%7))
+		patch.name="VillagePath%d"%i
 	for x: float in [-44.,19.7]:
 		var word: String="← 荷塘" if x>0 else "荷塘 →"
 		var turn:=trail_sign(word,Vector3(x-signf(x)*2.51,.005,-32.48),0.,1.34)
@@ -115,7 +124,9 @@ func _lane() -> void:
 			plant("orchid",pos+Vector3(.94*sin(i*1.8),0,.94*cos(i*1.8)),1.4*i,.92,42)
 	for j in 13:
 		if j in [1,10]:continue
-		plant("bamboo",Vector3(-48+j*6.98,-.014,-131.3+cos(j)*.93),float(j),1.12)
+		var base:=Vector3(-48+j*6.98,-.014,-131.3+cos(j)*.93)
+		plant("bamboo",base,float(j),1.12)
+		barrier(base+Vector3.UP*1.5,Vector3(.86,3.,.86))
 
 func _pond() -> void:
 	var shape:=VillageFood.outline()
@@ -226,7 +237,10 @@ func _fields() -> void:
 	# Batches of curved rice leaves and bent seed heads. Paths between paddies stay open.
 	var rng:=RandomNumberGenerator.new()
 	rng.seed=17290
-	var mud:=WorldBuilder.ground_material("sand")
+	grain_rows.name="RiceHills"
+	add_child(grain_rows)
+	var mud:=WorldBuilder.verge(WorldBuilder.ground_material("gravel"),.64,.68)
+	mud.set_shader_parameter("tint",Color("b79474"))
 	for field: Vector2 in [Vector2(29,-50),Vector2(29,-72),Vector2(-13,-98),Vector2(9,-62)]:
 		var w:=2.5 if field.x==9 else 5.
 		var l:=5. if field.x==9 else 7.1
@@ -242,15 +256,13 @@ func _fields() -> void:
 				paddy.build(builder)
 				continue
 			builder._plane(plot,mud,.009)
-			for ix in int(w*3.6):
-				for iz in int(l*1.54):
-					var foot:=Vector3(x0+.23+ix*.55+rng.randf_range(-.06,.06),.01,plot[1]+.25+iz*.55)
-					var tip:=foot+Vector3(.13,rng.randf_range(.55,.85),.07)
-					stick(foot,tip,.026,"90ad44",.4)
-					stick(tip,tip+Vector3(.16,-.12,.05),.064,"edba48",.46)
-					for k in 3:
-						var angle:=k*TAU/3.+ix
-						stick(foot,foot+Vector3(.24*sin(angle),.59,.24*cos(angle)),.066,"92b83c" if k else "aecf4b",.025)
+			var feet: Array[Vector3]=[]
+			for ix in int(w*2.8):
+				for iz in int(l*1.16):
+					var x:=x0+.47+ix*.695+rng.randf_range(-.095,.095)
+					var z: float=plot[1]+.48+iz*.743+rng.randf_range(-.098,.098)
+					feet.append(Vector3(x,.006,z))
+			CropPlant.rice(grain_rows,feet,rng)
 	_model("F04_scarecrow",24.8,-46.,0.,1.,1)
 	_model("RV_granary",29.,-41.,-90.,1.,1)
 	_model("I08_stone_mill",22.87,-43.,-90.,1.15,2)
@@ -326,6 +338,7 @@ func _grove() -> void:
 		for j in 6:
 			var p:=cluster+Vector2(4.3*cos(j*1.05),4.3*sin(j*1.05))
 			plant("tea",Vector3(p.x,-.05,p.y),j*.64,.65)
+			barrier(Vector3(p.x,.5,p.y),Vector3(.52,1.,.52),WorldBuilder.L_BLOCK)
 	for row in 4:
 		for j in 4:
 			var x:=-24.5+j*4.15
@@ -359,6 +372,14 @@ func _grove() -> void:
 	add_child(ground)
 	var lawn:=[[-51.,-194.,41.5,-25.41]]
 	ground.lawn(lawn,_avoid,"lawn",2.7,4302,.002)
+	# The low grass between furrows is shorter than the orchard, with
+	# just the tips spilling onto the outer soil. Keep irrigation and feet clear.
+	var rows: Array=[]
+	for i in TerraceGarden.BEDS.size():
+		var bed:=TerraceGarden.position(i)
+		rows.append([bed.x-1.,bed.z-1.12,bed.x+1.,bed.z+1.])
+	ground.lawn([[7.04,-49.07,16.41,-42.48]],rows,"plaza",7.2,1829,.002)
+	ground.lawn([[16.54,-70.,24.,-36.1]],_avoid,"plaza",4.2,1421,.002)
 	ground.scatter(lawn,.092,_avoid,GrassField.MIX_FLOWERS,Vector2(.21,.41),811,.002)
 
 

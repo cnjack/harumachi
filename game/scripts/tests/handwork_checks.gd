@@ -140,6 +140,7 @@ func _height(part: MeshInstance3D,faces: PackedVector3Array,origin: Vector3,ray:
 	return origin.y+ray.y*distance
 
 func _scenarios() -> void:
+	GameState.open_plots(TerraceGarden.BEDS,true) # expanded garden fixture
 	var yard: VillageOrchard=main.world.harvest
 	await probe.move_to(TerraceGarden.position(3)+Vector3.BACK*1.29)
 	if await _press("plot_bed3") and await _opened("beds"):

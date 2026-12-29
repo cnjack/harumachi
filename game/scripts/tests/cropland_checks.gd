@@ -18,7 +18,7 @@ func _scenarios() -> void:
 	check("north extends beyond the old bamboo line",LakesideLayout.TOWN_BOUNDS.has_point(Vector2(18,-184)))
 	check("village team desk can be visited in person",main.get_node_or_null("P_team_desk")!=null)
 	check("new farms have more than the original 29 plots",g.plots.size()>=53)
-	check("new families start with only the six shared beds",g.plots.values().filter(func(x):return x.open).size()==6 and VillageTeam.stage()==0)
+	check("new families start with only two shared beds",g.plots.values().filter(func(x):return x.open).size()==2 and VillageTeam.stage()==0)
 	var checked_berry:=false
 	var start:=g.coins
 	g.farm_xp=int(g.LEVELS[2])

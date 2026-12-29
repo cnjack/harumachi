@@ -11,7 +11,7 @@ const PRICE:=[0,135,225,360]
 const MATERIALS:={"can_copper":{"bamboo_tube":2},"can_gold":{"bamboo_tube":3,"raw_latex":2},
 	"hoe1":{"bamboo_tube":1,"banana_leaf":2},"hoe2":{"bamboo_tube":2,"raw_latex":1}}
 const CHAPTERS:=[
-	["一篮新菜","竹林和蕉林","岩伯把一把旧钥匙压在菜篮下。「头一茬菜能长出来，就能带你去认北边的竹林了。」","收一次菜，或帮春婆婆摘完院里的番茄。",{},80],
+	["一篮新菜","菜园后四畦、竹林和蕉林","岩伯把一把旧钥匙压在菜篮下。「头一茬菜能长出来，就能带你去认北边的竹林了。」","收一次菜，或帮春婆婆摘完院里的番茄。",{},80],
 	["接回竹渠","山腰鸡舍和橡胶林","阿婆说，山路塌了半边，修路的人还在等竹筒饭。带点新米和香竹来，跟大伙一起上山。","交新米 1 份、香竹筒 1 个。米在菜园东边，竹筒在西北竹林。",{"rice":1,"bamboo_tube":1},100],
 	["给领舞人捎个信","茶坪、山寺和山顶","阿妍托我问山腰的鸡舍还好不好。带枚鸡蛋给修路的人，或把割到的乳胶送来补雨靴吧。","交鸡蛋或生乳胶 1 份。山腰鸡舍和橡胶林都在上山路旁。",{},120],
 	["荒田有了水","北坡新田","岩伯摊开旧田册。竹渠通了，北坡可以重新分田。帮忙扎好进水口，头一行六块田归你管。","交香竹筒、芭蕉叶各 1 份。领田后可在村队增购三行。",{"bamboo_tube":1,"banana_leaf":1},0],
@@ -88,6 +88,7 @@ static func sign_card(pos: Vector3,chapter: int) -> String:
 	why=FieldJournal.exchange(story_cost(),{},10)
 	if why!="":return why
 	card().stage=chapter+1
+	if chapter==0:g.open_plots(TerraceGarden.BEDS.slice(2),true)
 	if chapter==3:
 		g.open_plots(row_ids(0))
 		for key in ["hoe","farm_can"]:

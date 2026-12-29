@@ -1,0 +1,16 @@
+{
+  "id": "CL_rice",
+  "src": "raw/cropland/exports/CL_rice.glb",
+  "provider": "Hyper3D Rodin",
+  "tris": 18500,
+  "sha256": "f9a525754f5fdafba84a86947a435ab9d358d025d89dc27cb3cfeab783a65f46",
+  "bytes": 2327876,
+  "preserve_parts": true,
+  "origin_preserved": true,
+  "tex": 1024,
+  "godot_size_m_xyz": [
+    1.7395,
+    1.88,
+    1.0767
+  ]
+}

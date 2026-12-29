@@ -5667,6 +5667,17 @@
       "level": false,
       "image_format": "AUTO",
       "note": "Original Rodin geometry. Runtime grip and mounting points in CropPlant."
+    },
+    "CL_rice": {
+      "src": "raw/cropland/exports/CL_rice.glb",
+      "tex": 1024,
+      "provider": "Hyper3D Rodin",
+      "source_page": "https://hyper3d.ai/workspace/rodin/89123c71-2ce2-4013-89f1-dd58f3bec563",
+      "preserve_parts": true,
+      "preserve_origin": true,
+      "level": false,
+      "image_format": "AUTO",
+      "note": "Original Rodin rice hill. Wind and contact follow the planted root."
     }
   },
   "procedural_overrides": {

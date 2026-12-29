@@ -5193,6 +5193,57 @@
       "inherited_pbr_maps": 0,
       "metallic_max": 0
     },
+    "CL_rice": {
+      "id": "CL_rice",
+      "sha256": "f9a525754f5fdafba84a86947a435ab9d358d025d89dc27cb3cfeab783a65f46",
+      "source_mtime": 1798518894.0025568,
+      "triangles": 18500,
+      "bounds_godot": {
+        "min": [
+          -0.8700703978538513,
+          -0.9523295760154724,
+          -0.5423955917358398
+        ],
+        "max": [
+          0.8694725632667542,
+          0.9276238083839417,
+          0.5342587232589722
+        ]
+      },
+      "size_m": [
+        1.7395429611206055,
+        1.879953384399414,
+        1.076654314994812
+      ],
+      "surface_area_m2": 4.709,
+      "albedo_image_sizes": [
+        [
+          1024,
+          1024
+        ]
+      ],
+      "topology": {
+        "components": 134,
+        "largest_component_area_fraction": 0.5927,
+        "boundary_edge_fraction": 0.0
+      },
+      "uv_density_px_m": {
+        "p10": 363.6,
+        "median": 367.24
+      },
+      "material_density_px_m": {
+        "0": {
+          "p10": 363.6,
+          "median": 367.24
+        }
+      },
+      "node_density_px_m": {
+        "Mesh": 367.24
+      },
+      "untextured_area_fraction": 0.0,
+      "inherited_pbr_maps": 0,
+      "metallic_max": 0
+    },
     "CL_runner": {
       "id": "CL_runner",
       "sha256": "004ee99d65437e54a47684650a68b3d3e285a29e7a4e2759d153482078c049a9",
@@ -21931,8 +21982,8 @@
     },
     "RV_sora": {
       "id": "RV_sora",
-      "sha256": "4478d4061255fbbbe407deb33bdadb4663f4a12554a2e422c39620bfd113c3d5",
-      "source_mtime": 1798460740.3135455,
+      "sha256": "dfb63cbcead47ff1fb94207a50114acb5487ca5ca0ad9d5dc7e296d9864f8697",
+      "source_mtime": 1798518650.365965,
       "triangles": 87000,
       "bounds_godot": {
         "min": [

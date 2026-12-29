@@ -71,6 +71,7 @@ func prompt_for(id: String) -> String:
 		var pid:=id.trim_prefix("plot_")
 		if pid in TerraceGarden.BEDS:
 			var plot: Dictionary=GameState.plots[pid]
+			if not plot.open:return "未领地 · 村队工单「一篮新菜」"
 			return "荷塘菜园 · 第 %d 畦　%s"%[TerraceGarden.BEDS.find(pid)+1,GameState.item_name(plot.crop) if plot.crop!="" else "播种"]
 	if id.begins_with("harvest_"):return VillageFood.prompt(id)
 	if id.begins_with("trail_"):return TrailLedger.prompt(id)

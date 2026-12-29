@@ -9,19 +9,14 @@ var _serial := 0
 var _fish_report_key := ""
 const MAX_REFLECTION_LAMPS := 8
 
-func build(world: WorldBuilder) -> void:
+const STAGES: Array[StringName]=[&"_terrain",&"_water",&"_creek_stones",&"_shoals",&"_paths_and_shores",
+	&"_barriers",&"_deck",&"_greenery",&"_rest_places",&"_meadow",&"_fish"]
+
+func prepare(world: WorldBuilder) -> void:
 	wb = world
 	name = "Lakeside"
-	_terrain()
-	_water()
-	_creek_stones()
-	_shoals()
-	_paths_and_shores()
-	_barriers()
-	_deck()
-	_greenery()
-	_rest_places()
-	_meadow()
+
+func _fish() -> void:
 	var fish: Node3D=load("res://scripts/world/river_fish.gd").new()
 	add_child(fish);fish.call("build",wb)
 	_seat_pier_marker.call_deferred()
@@ -40,6 +35,7 @@ func _terrain() -> void:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var step := 1.5
+	var samples: Dictionary[Vector2,Vector4]={}
 	for ix in 166:
 		for iz in 126:
 			var x := -66.0 + float(ix) * step
@@ -50,7 +46,7 @@ func _terrain() -> void:
 			var divisions: int=3 if near_water else 1
 			for cell_x: int in range(divisions):
 				for cell_z: int in range(divisions):
-					_terrain_cell(st,x+float(cell_x)*step/float(divisions),z+float(cell_z)*step/float(divisions),step/float(divisions))
+					_terrain_cell(st,samples,x+float(cell_x)*step/float(divisions),z+float(cell_z)*step/float(divisions),step/float(divisions))
 	st.index()
 	ground_mesh = MeshInstance3D.new()
 	ground_mesh.name = "Continuous_walkable_terrain"
@@ -80,15 +76,21 @@ func _terrain() -> void:
 	body.add_child(collision)
 	add_child(body)
 
-func _terrain_cell(st: SurfaceTool,x: float,z: float,step: float) -> void:
+func _terrain_cell(st: SurfaceTool,samples: Dictionary[Vector2,Vector4],x: float,z: float,step: float) -> void:
 	var points: Array[Vector2]=[Vector2(x,z),Vector2(x,z+step),Vector2(x+step,z+step),Vector2(x+step,z)]
 	for corner: int in [0,2,1,0,3,2]:
 		var point: Vector2=points[corner]
 		st.set_uv(point/5.0)
-		var dx: float=LakesideLayout.height_at(point-Vector2(.1,0))-LakesideLayout.height_at(point+Vector2(.1,0))
-		var dz: float=LakesideLayout.height_at(point-Vector2(0,.1))-LakesideLayout.height_at(point+Vector2(0,.1))
-		st.set_normal(Vector3(dx,.2,dz).normalized())
-		st.add_vertex(Vector3(point.x,LakesideLayout.height_at(point),point.y))
+		# Neighbouring triangles use the same half-metre lattice. Compute
+		# each surface normal and height once, keeping the exact grid and UVs.
+		if not samples.has(point):
+			var dx:=LakesideLayout.height_at(point-Vector2(.1,0))-LakesideLayout.height_at(point+Vector2(.1,0))
+			var dz:=LakesideLayout.height_at(point-Vector2(0,.1))-LakesideLayout.height_at(point+Vector2(0,.1))
+			var n:=Vector3(dx,.2,dz).normalized()
+			samples[point]=Vector4(n.x,n.y,n.z,LakesideLayout.height_at(point))
+		var sample:=samples[point]
+		st.set_normal(Vector3(sample.x,sample.y,sample.z))
+		st.add_vertex(Vector3(point.x,sample.w,point.y))
 
 func _water() -> void:
 	var st := SurfaceTool.new()

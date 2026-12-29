@@ -3,6 +3,8 @@ extends RefCounted
 ## The six planting beds use the same crop, level, inventory and weather rules
 ## as the main farm. Spacing and rotations are benefits, never penalties.
 const BEDS:=["bed0","bed1","bed2","bed3","bed4","bed5"]
+const STARTER:=["bed0","bed1"]
+const UNLOCK:="先收一茬菜，或帮春婆婆摘完番茄，再去菜园南边的村队签「一篮新菜」。"
 const START:={"seed_komatsuna":2,"seed_carrot":2,"seed_radish":1,"seed_sunflower":1}
 const FAMILY:={"komatsuna":"叶菜","carrot":"根菜","radish":"根菜","potato":"根菜","onion":"根菜",
 	"tomato":"果菜","cucumber":"果菜","eggplant":"果菜","pumpkin":"果菜","watermelon":"果菜",
@@ -132,6 +134,7 @@ static func work(pid: String, action: String, arg: String="") -> String:
 	if pid not in BEDS:return ""
 	var p: Dictionary=g.plots[pid]
 	var state:=g.plot_state(pid)
+	if state=="locked":return UNLOCK
 	if not FieldJournal.can_work(3):return "明天再来照料吧。"
 	var msg:=""
 	match action:
@@ -233,7 +236,7 @@ static func irrigate() -> String:
 	for i: int in wet:
 		var pid: String=BEDS[i]
 		var p: Dictionary=g.plots[pid]
-		if p.crop!="" and not p.water and g.plot_state(pid)!="ripe":
+		if p.open and p.crop!="" and not p.water and g.plot_state(pid)!="ripe":
 			p.water=true
 			count+=1
 	if count==0:return "流到的地方现在不缺水。再接几节，或者先去播种。"

@@ -52,6 +52,7 @@ func run(runner: Node,controls: RefCounted) -> void:
 	await t.frames(5)
 
 func _scenarios() -> void:
+	GameState.open_plots(TerraceGarden.BEDS,true) # expanded garden fixture
 	await _map()
 	await _beds()
 	await _cast()

@@ -99,6 +99,16 @@ def character(key):
             width = matrices[:,reader.idx['LeftFoot'],0,3]-matrices[:,reader.idx['RightFoot'],0,3]
             record['stance_width_m'] = [round(float(v),6) for v in (width.min(),width.max())]
             assert width.min()>=.13 and width.max()<=.18,record
+        if key=='sora' and name=='run':
+            # A pitch singularity used to kick the head down twice each
+            # stride. Test the root-relative motion including the loop seam.
+            head = matrices[:,reader.idx['Head'],:3,3]-matrices[:,reader.idx['Hips'],:3,3]
+            step = np.max(np.linalg.norm(np.roll(head,1,axis=0)-head,axis=1))
+            chest = matrices[:,reader.idx['Spine2'],0,3]
+            widths = [np.ptp(matrices[:,reader.idx[s+'Hand'],0,3]-chest) for s in SIDES]
+            record['head_step_m'] = round(float(step),6)
+            record['wrist_span_m'] = [round(float(v),6) for v in widths]
+            assert step<.009 and max(widths)<.19,(key,name,record)
         if key=='sora':
             # Test the whole palm, including the outside edge of the little finger.
             bends = []

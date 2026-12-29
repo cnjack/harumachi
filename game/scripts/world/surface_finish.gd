@@ -76,7 +76,11 @@ static func decorate_timber(root: Node3D) -> void:
 
 static func _component_root(parents: PackedInt32Array,index: int) -> int:
 	var cursor: int=index
-	while parents[cursor]!=cursor:cursor=parents[cursor]
+	# Joined Rodin timbers can contain long chains of triangles. Shorten
+	# each path while finding its root. Component order and bounds stay exact.
+	while parents[cursor]!=cursor:
+		parents[cursor]=parents[parents[cursor]]
+		cursor=parents[cursor]
 	return cursor
 
 static func timber_components(mesh: Mesh,surface: int) -> Array[AABB]:

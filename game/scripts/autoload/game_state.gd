@@ -734,6 +734,7 @@ func buy_block(iid: String, n: int = 1) -> String:
 		return "没有这种东西"
 	if level() < item_level(iid):
 		return "种植等级 %d 解锁" % item_level(iid)
+	if iid in ["up_yard","up_gh"] and not plots["yard0"].open:return "先到河边农园找岩伯借地"
 	if n<=0:return "数量不对"
 	if iid in ["can_gold","can_copper"]:
 		if n!=1 or can_level>=(2 if iid=="can_gold" else 1):return "已换上这把壶或更好的壶"
@@ -1212,7 +1213,7 @@ static func plot_region(id: String) -> String:
 func _fresh_plots() -> Dictionary:
 	var d := {}
 	for id in plot_ids():
-		d[id] = {"open": id in TerraceGarden.BEDS, "tilled": id in TerraceGarden.BEDS, "crop": "", "days": 0, "water": false, "fert": false, "boost": false, "regrown": false}
+		d[id] = {"open": id in TerraceGarden.STARTER, "tilled": id in TerraceGarden.STARTER, "crop": "", "days": 0, "water": false, "fert": false, "boost": false, "regrown": false}
 	return d
 
 
@@ -1476,6 +1477,7 @@ func farm_expand_cost() -> int:
 
 func expand_farm() -> String:
 	var cost := farm_expand_cost()
+	if not plots.farm0.open:return "先找岩伯借前排四块地"
 	if cost < 0:
 		return "农园已经全部租下来了"
 	if level() < int(FARM_EXPAND_LV[farm_expansions]):
@@ -1878,6 +1880,8 @@ func from_dict(d: Dictionary) -> bool:
 	_last_min = -1
 	weather = str(d.get("weather", weather_for(day)))
 	plots = _fresh_plots()
+	# Earlier saves may own six beds without a work card. Keep grants and
+	# occupied plots even if the original record predates the open flag.
 	var sp = d.get("plots", {})
 	if typeof(sp) == TYPE_DICTIONARY:
 		for id in sp:
@@ -1887,6 +1891,10 @@ func from_dict(d: Dictionary) -> bool:
 				for k in p:
 					if src.has(k):
 						p[k] = int(src[k]) if typeof(p[k]) == TYPE_INT else (bool(src[k]) if typeof(p[k]) == TYPE_BOOL else str(src[k]))
+		for id: String in TerraceGarden.BEDS:
+			if plots[id].crop!="" or VillageTeam.stage()>0 or not sp.has("bed0"):
+				plots[id].open=true
+				plots[id].tilled=true
 	can_water = int(d.get("can_water", 0))
 	compost = int(d.get("compost", 0))
 	compost_ready = int(d.get("compost_ready", 0))

@@ -390,6 +390,7 @@ func source_bone_count(id: String, model: Node3D) -> int:
 
 func cross_chest_profile(model: Node3D) -> bool:
 	var authored: Dictionary = source_extras(model).get("source_running_style", {})
+	if authored.get("profile","")=="forward_jog":return int(authored.pose_revision)==5
 	return int(authored.get("pose_revision", 0)) in [3, 4] and str(authored.get("profile", "")) in ["cross_chest_front_outward_rear", "lower_compact_crossbody"]
 
 func cross_chest_geometry(pose: Dictionary, skeleton: Skeleton3D, model: Node3D, side: String) -> Dictionary:
@@ -416,6 +417,16 @@ func cross_chest_peaks_ok(peaks: Dictionary, actor_id: String) -> bool:
 		if front.is_empty() or rear.is_empty(): return false
 		if not bool(front.valid) or not bool(rear.valid): return false
 		if float(front.forearm_elevation_deg) < 10.0 or float(front.forearm_elevation_deg) > 22.0: return false
+		if actor_id=="sora":
+			# Lin now runs parallel to the path. The leading fist must stay
+			# on its own side of the sternum, not cross to the other shoulder.
+			if float(front.upper_frontal_deg)<1. or float(front.upper_frontal_deg)>16.:return false
+			if float(front.fist_own_side_m)<.055 or float(front.fist_own_side_m)>.20:return false
+			if float(front.elbow_flex_deg)<80. or float(front.elbow_flex_deg)>100.:return false
+			if absf(front.fist_above_chest_m)>.15 or float(front.fist_forward_m)<.23:return false
+			if float(rear.elbow_forward_m)>-.03 or float(rear.upper_frontal_deg)<7.:return false
+			if float(peaks[side].max_x)-float(peaks[side].min_x)>.19 or float(peaks[side].min_x)<.035:return false
+			continue
 		if float(front.upper_frontal_deg) < -12.0 or float(front.upper_frontal_deg) > -4.0: return false
 		if float(front.elbow_flex_deg) < 80.0 or float(front.elbow_flex_deg) > 100.0: return false
 		if float(front.fist_own_side_m) > .025 or float(front.fist_above_chest_m) > .085 or float(front.fist_above_chest_m) < -.20: return false
@@ -427,6 +438,10 @@ func cross_chest_peaks_ok(peaks: Dictionary, actor_id: String) -> bool:
 func accumulate_cross_chest(peaks: Dictionary, pose: Dictionary, skeleton: Skeleton3D, model: Node3D) -> void:
 	for side: String in ["L", "R"]:
 		var geometry: Dictionary = cross_chest_geometry(pose, skeleton, model, side)
+		var lateral:=model.global_basis.inverse()*(position(pose,skeleton,"hand."+side)-position(pose,skeleton,"chest"))
+		var own:=lateral.x*(1. if side=="L" else -1.)
+		peaks[side].min_x=minf(peaks[side].get("min_x",INF),own)
+		peaks[side].max_x=maxf(peaks[side].get("max_x",-INF),own)
 		if (peaks[side].front as Dictionary).is_empty() or float(geometry.pitch_deg) > float(peaks[side].front.pitch_deg): peaks[side].front = geometry
 		if (peaks[side].rear as Dictionary).is_empty() or float(geometry.pitch_deg) < float(peaks[side].rear.pitch_deg): peaks[side].rear = geometry
 
@@ -468,7 +483,7 @@ func source_arm_contract(id: String, model: Node3D, skeleton: Skeleton3D, contro
 	var authored: Dictionary = source_extras(model).get("source_running_style", {})
 	var declared_ok: bool = int(authored.get("version", 0)) == 1 and bool(authored.get("arms_authored", false)) and bool(authored.get("wrists_authored", false)) and bool(authored.get("grip_authored", false)) and not bool(authored.get("runtime_arm_style_required", true))
 	if cross_profile:
-		check(id + " source run lowers the forearm and fist while retaining a compact cross-body swing", declared_ok and fresh == PHASE_STEPS + 1 and cross_chest_peaks_ok(cross_peaks, id), {"fresh_samples": fresh, "peaks": cross_peaks, "forearm_elevation_limits_deg": [10, 22], "front_adduction_limits_deg": [4, 12], "elbow_flex_limits_deg": [80, 100], "all_game_modifiers_disabled": true})
+		check(id + " source run follows the authored arm track without modifiers", declared_ok and fresh == PHASE_STEPS + 1 and cross_chest_peaks_ok(cross_peaks, id), {"fresh_samples": fresh, "peaks": cross_peaks, "forearm_elevation_limits_deg": [10, 22], "front_adduction_limits_deg": [-16,-1] if id=="sora" else [4,12], "elbow_flex_limits_deg": [80, 100], "all_game_modifiers_disabled": true})
 	else:
 		check(id + " source run keeps low compact arms without game modifiers", declared_ok and geometry_ok, {"fresh_samples": fresh, "expected": PHASE_STEPS + 1, "statistics": statistics, "upper_span_limits_deg": [25, 42], "rear_pitch_at_most_deg": -20, "forward_pitch_at_most_deg": 12, "wrist_shoulder_limit_m": wrist_limits[id], "source_profile": authored, "all_game_modifiers_disabled": true})
 	check(id + " source running wrists stay neutral and slightly inward", declared_ok and fresh == PHASE_STEPS + 1 and hands_ok, {"fresh_samples": fresh, "minimum_inward_deg": minimum_inward, "maximum_wrist_angle_deg": maximum_wrist_angle, "limits_deg": {"minimum_inward": 2, "maximum_total": 10}})

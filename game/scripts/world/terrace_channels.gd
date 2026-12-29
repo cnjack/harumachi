@@ -2,6 +2,7 @@ class_name TerraceChannels
 extends TrailArt
 ## Low bamboo runnels tucked around the north and west edges of the beds.
 ## The six sockets, supply port and stored water all follow the player's save.
+var taps: Array[MeshInstance3D]=[]
 var heads: Array[Vector3]=[]
 var valves: Array[Node3D]=[]
 var labels: Array[Label3D]=[]
@@ -25,6 +26,7 @@ func build(world: WorldBuilder) -> void:
 		# Aim the hollow branch inwards from each channel junction.
 		var direction:=Vector3(.327,0,.391).normalized()
 		var tube:=FieldProps.item(self,"spout",hub+direction*.034+Vector3.UP*.027,.196)
+		taps.append(tube)
 		tube.rotation.y=atan2(direction.x,direction.z)
 		valves.append(cylinder(hub+Vector3.UP*.19,.042,.008,paint("57c1c6",.18)))
 		var spout:=hub+direction*.144+Vector3.UP*.092
@@ -75,7 +77,7 @@ func _tower() -> void:
 func refresh() -> void:
 	var g:=GameState
 	var sluice: bool=g.daily.get("opened_pond",false)
-	var key:=str([g.day,g.daily.get("pipes",[]),sluice])
+	var key:=str([g.day,g.daily.get("pipes",[]),sluice,g.plots.bed5.open])
 	if last_key!=key:
 		last_key=key
 		_layout(TerraceGarden.channels(),sluice)
@@ -84,7 +86,8 @@ func refresh() -> void:
 		var crop:=str(g.plots.get(id,{}).get("crop",""))
 		var state:=g.plot_state(id)
 		var wet: bool=g.plots.get(id,{}).get("water",false)
-		labels[i].text="%d %s"%[i+1,"空" if crop=="" else ("收" if state=="ripe" else ("润" if wet else "干"))]
+		taps[i].visible=g.plots[id].open
+		labels[i].text="%d %s"%[i+1,"待领" if state=="locked" else "空" if crop=="" else ("收" if state=="ripe" else ("润" if wet else "干"))]
 		labels[i].modulate=Color("ffdf72" if state=="ripe" else ("a5ffef" if wet else "fff0ca"))
 		flasks[i].visible=int(TerraceGarden.get_info(id).get("stored",0))>g.day
 		splashes[i].visible=i in flowing and wet and crop!="" and state!="ripe"
@@ -100,10 +103,12 @@ func _layout(tiles: Array, opened: bool) -> void:
 	add_child(waterline)
 	flowing=TerraceGarden.connected(tiles) if opened else []
 	for i in heads.size():
-		valves[i].visible=i in flowing
+		valves[i].visible=i in flowing and GameState.plots[TerraceGarden.BEDS[i]].open
+		if not GameState.plots[TerraceGarden.BEDS[i]].open:continue
 		for d in 4:
 			if not int(tiles[i])&TerraceGarden.PORTS[d]:continue
 			var j:=TerraceGarden.neighbor(i,d)
+			if j>=0 and not GameState.plots[TerraceGarden.BEDS[j]].open:continue
 			var dir:=Vector3(TerraceGarden.DIRECTIONS[d].x,0,TerraceGarden.DIRECTIONS[d].y)
 			var length:=.37 if j<0 else heads[i].distance_to(heads[j])*.5
 			var p:=heads[i]+dir*.103

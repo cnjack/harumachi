@@ -48,6 +48,15 @@ float noise(vec2 p) {
 	return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
 }
 
+#include "res://shaders/pasture.gdshaderinc"
+uniform float verge_width=0.;
+uniform float corner_radius=.30;
+uniform int join_count=0;
+uniform vec4 joins[12];
+float bank_distance(vec2 local,vec2 half_size,float radius){
+	vec2 v=abs(local)-half_size+radius;
+	return radius-length(max(v,0.))-min(0.,max(v.x,v.y));
+}
 void vertex() { wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; }
 
 vec3 lawn_tip(vec2 p) {
@@ -60,7 +69,23 @@ vec3 lawn_tip(vec2 p) {
 }
 
 void fragment() {
-	if (feather > 0.0 && plane_size.x > 0.0) {
+	float bank=1.;
+	if(verge_width>0. && plane_size.x>0.){
+		vec2 p=wpos.xz;
+		float d=bank_distance((UV-.5)*plane_size,plane_size*.5,corner_radius);
+		// Continue the surface across a T or a bend. Only the actual
+		// intersecting roads are included, in the same world coordinates.
+		if(d<verge_width*1.3){
+			for(int k=0;k<join_count;k++){
+				vec4 rect=joins[k];
+				d=max(d,bank_distance(p-rect.xy,rect.zw,corner_radius));
+			}
+			float broken=.47*noise(p*1.65)+.31*noise(p*5.1+7.2)+.22*noise(p*21.);
+			float distance_in=d/verge_width+.82*(broken-.5);
+			if(distance_in<.085)discard;
+			bank=smoothstep(.09,.94,distance_in+.19*(noise(p*43.)-.5));
+		}
+	} else if (feather > 0.0 && plane_size.x > 0.0) {
 		vec2 e = min(UV, 1.0 - UV) * plane_size;
 		float d = min(e.x, e.y);
 		float n = noise(wpos.xz * 1.23) * 0.44 + noise(wpos.xz * 3.7 + 3.0) * 0.34 + noise(wpos.xz * 14.2) * 0.22;
@@ -149,6 +174,12 @@ void fragment() {
 	}
 	c = mix(c, c * 0.55, wet);
 	ALBEDO = c * tint.rgb;
+	if(bank<1.){
+		float grain=noise(wpos.xz*16.);
+		vec3 margin=mix(vec3(.147,.092,.048),ALBEDO,.36+.37*grain);
+		vec3 dirt=mix(margin,ALBEDO,smoothstep(.34,.99,bank));
+		ALBEDO=mix(pasture(wpos.xz,verge_grass),dirt,smoothstep(.01,.58,bank));
+	}
 	}
 	ROUGHNESS = 1.0;
 	if(landscape_contours){

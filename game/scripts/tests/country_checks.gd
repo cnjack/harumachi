@@ -59,6 +59,7 @@ func _flight(surface: BeeGarden,dest: Vector2) -> bool:
 	return false
 
 func _garden_round() -> void:
+	GameState.open_plots(TerraceGarden.BEDS,true) # expanded garden fixture
 	var g:=GameState
 	var pos:=TerraceGarden.position(0)+Vector3.BACK*1.27
 	await probe.move_to(pos)
@@ -627,6 +628,7 @@ func _net_rules() -> void:
 
 func _rotations() -> void:
 	_morning()
+	GameState.open_plots(TerraceGarden.BEDS,true) # expanded garden fixture
 	var g:=GameState
 	var pos:=TerraceGarden.position(0)+Vector3.BACK*1.27
 	var plan:={"bed0":"tomato","bed1":"cucumber","bed2":"eggplant"}
@@ -717,6 +719,7 @@ func _rotations() -> void:
 
 func _fair() -> void:
 	_morning()
+	GameState.open_plots(TerraceGarden.BEDS,true) # expanded garden fixture
 	var g:=GameState
 	var at:=Vector3(14.16,0,-38.10)
 	var allotment:=TerraceGarden.position(0)

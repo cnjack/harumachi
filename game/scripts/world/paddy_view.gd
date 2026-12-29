@@ -115,22 +115,12 @@ func _replant(stage: int) -> void:
 	last_stage=stage
 	var rng:=RandomNumberGenerator.new()
 	rng.seed=1245
+	if stage<0:return
+	var feet: Array[Vector3]=[]
 	for x in 4:
-		for j in 11:
-			var root:=ORIGIN+Vector3(-1.26+.88*x+.034*sin(j),.019,-1.983+.319*j)
-			if stage<0:
-				crop.stick(root,root+Vector3(.02,.094,0),.034,"bd8a55")
-				continue
-			var strength:=.32+.165*stage
-			for k in 6:
-				var dir:=Vector3(sin(k*2.4),0,cos(k*2.4))
-				var tip:=root+Vector3.UP*strength*rng.randf_range(.82,1.07)+dir*(.11+.038*stage)
-				crop.stick(root,tip,.044,("c2a83c" if k%2 else "d6c349") if stage==3 else ("77ae35" if k%2 else "91c44f"),.042)
-				if stage>=1 and k%2==0:
-					var mid:=tip+dir*.089-Vector3.UP*.007
-					crop.stick(tip,mid,.023,"e5c545")
-					crop.stick(mid,mid+dir*.069-Vector3.UP*(.051+.041*stage),.043,"f7bb32" if stage==3 else "d4ca46",.412)
-	crop.flush()
+		for j in 7:
+			feet.append(ORIGIN+Vector3(-1.26+.88*x+.052*sin(j),.019,-1.87+.581*j))
+	CropPlant.rice(crop,feet,rng,stage)
 
 func tile_position(i: int) -> Vector3:
 	# Inside the rice rows, never on top of the wooden walls.

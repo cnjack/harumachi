@@ -117,6 +117,8 @@ func plot_prompt(pid: String) -> String:
 	var p: Dictionary = G.plots[pid]
 	match G.plot_state(pid):
 		"locked":
+			if pid.begins_with("yard"):return "院里空地 · 先找岩伯借地" if not G.plots.yard0.open else "院里空地 · 购买菜地扩建"
+			if pid.begins_with("farm"):return "空田 · 找岩伯借地" if not G.plots.farm0.open else "空田 · 找岩伯扩租"
 			return "看看空地"
 		"wild":
 			return "翻土" if G.has("hoe") else "看看荒地"

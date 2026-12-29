@@ -28,6 +28,7 @@ static func available() -> Array[String]:
 static func check(plan: Dictionary) -> String:
 	if plan.is_empty():return "先点选空畦，给它挑一包种子。"
 	for id in plan:
+		if id in BEDS and GameState.plot_state(id)=="locked":return TerraceGarden.UNLOCK
 		if id not in BEDS or GameState.plot_state(id)!="tilled":return "这畦已经种了菜，先把安排清掉。"
 		if not plan[id] is String or not allowed(plan[id]):return "选能种在露天地里的种子。"
 	var need:=counts(plan)

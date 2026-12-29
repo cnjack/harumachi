@@ -243,6 +243,9 @@ func _garden() -> void:
 		var info: String="待播种" if crop=="" else g.item_name(crop)
 		var days:=int(g.crop_def(crop).get("days",0))-int(plot.days)
 		var status: String="空畦" if crop=="" else ("能采啦" if days<=0 else ("已浇" if plot.water else "待浇")+" · %d 天"%days)
+		if not plot.open:
+			info="未开垦"
+			status="村队领地"
 		var tile:=button(tiles,"Bed%d"%i,"",_choose_bed.bind(i),i==bed)
 		_bed_card(tile,i,crop,info,status,days,plot.water)
 		keys.append(tile)
@@ -262,16 +265,22 @@ func _garden() -> void:
 	if detail=="save":
 		_save_seeds(near)
 		return
+	if not plot.open:
+		heading(right,"第 %d 畦　·　尚未领地"%(bed+1),"farm")
+		line(right,TerraceGarden.UNLOCK)
+		button(right,"FirstBed","去第 1 畦",_choose_bed.bind(0),true,"seed_komatsuna")
+		link(right,"标记村队办事处","team_desk")
+		return
 	if not near:
 		heading(right,"出发去菜园","compass")
-		line(right,"在主街往北走，过稻场后往荷塘这边拐。六块菜畦都可以从第一天开始种。")
+		line(right,"从主街往北，过稻场往荷塘拐。先种第 1、2 畦，其余四畦见村队工单「一篮新菜」。")
 		if crop!="":_report(pid)
 		else:line(right,"先到菜地前领取种子盒。旁边有水桶，不用等借到洒水壶。")
 		link(right,"标记荷塘菜园","plot_bed4")
 		return
 	if FieldJournal.progress("starter")==0 and crop=="" and not skip_kit:
 		heading(right,"开园种子盒","seed_carrot")
-		line(right,"两包青菜、两包胡萝卜，再加萝卜和向日葵各一包。六畦刚好够种。")
+		line(right,"两包青菜、两包胡萝卜，再加萝卜和向日葵各一包。先用两包，其余留着扩种。")
 		line(right,"先把青菜和胡萝卜种在一起。播完点「接竹渠」，或从塘边提水浇一畦。")
 		button(right,"Starter","领六包种子",_start,true,"backpack")
 		button(right,"NoKit","我有种子",_keep_seeds)

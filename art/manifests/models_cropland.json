@@ -526,5 +526,27 @@
     ],
     "texture_sha256": "4640bbafc341e2efa5ac98ba8dcaa0dde992ea5bfaaf218d26946d6dfc80facb",
     "triangles": 29500
+  },
+  {
+    "key": "rice",
+    "source": "https://hyper3d.ai/workspace/rodin/89123c71-2ce2-4013-89f1-dd58f3bec563",
+    "generation_id": "89123c71-2ce2-4013-89f1-dd58f3bec563",
+    "params": {
+      "prompt": "A single natural tuft of mature rice plants, Oryza sativa, for a stylized hand-painted 3D rural Yunnan life sim. One connected rice hill, about 80 cm tall, 50 cm wide. Five slender stalks emerging from a single narrow base, gently arching loose panicles bowed down under the weight of individual golden rice grains on fine branching stems, long narrow tapering sage and fresh olive green blade leaves arching outward, soft ochre highlights. Airy asymmetrical fan silhouette with spaces between stems. Realistic rice panicles, delicate separated grains. Attractive painterly PBR, soft diffuse color, soft matte. Isolated plant, base ends cut at soil level. No roots, no ground, no pot, no terrain, no tied bundle, no wheat cobs, no flowers, no text.",
+      "geometry_file_format": "glb",
+      "mesh_mode": "Raw",
+      "quality_override": 18500,
+      "tier": "Gen-2.5-Medium"
+    },
+    "source_sha256": "4a30afa6205a2443da9341f3bec5d5130f31468cba40e19a21f5b935625ba2bb",
+    "geometry_sha256": "6b98bdab2d8b714724ed95554c3c3e0e505a2c842739fdec182b333836898fed",
+    "path": "game/assets/models/CL_rice.glb",
+    "sha256": "f9a525754f5fdafba84a86947a435ab9d358d025d89dc27cb3cfeab783a65f46",
+    "texture": [
+      1024,
+      1024
+    ],
+    "texture_sha256": "4366a46cac42107a8bbff894c5d67dfbe8eee6f3bbe4e576b8d1230430ae8197",
+    "triangles": 18500
   }
 ]

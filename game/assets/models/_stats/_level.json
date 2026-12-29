@@ -1312,6 +1312,19 @@
     "tilt": 36.7,
     "verts": 27399
   },
+  "CL_rice": {
+    "base_frac": 0.117,
+    "normal": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "rect_fill": 0.709,
+    "source_sha256": "f9a525754f5fdafba84a86947a435ab9d358d025d89dc27cb3cfeab783a65f46",
+    "square_deg": -21.78,
+    "tilt": 0.0,
+    "verts": 22067
+  },
   "CL_runner": {
     "base_frac": 0.281,
     "normal": [
@@ -5298,7 +5311,7 @@
       -0.9998
     ],
     "rect_fill": 0.785,
-    "source_sha256": "4478d4061255fbbbe407deb33bdadb4663f4a12554a2e422c39620bfd113c3d5",
+    "source_sha256": "dfb63cbcead47ff1fb94207a50114acb5487ca5ca0ad9d5dc7e296d9864f8697",
     "square_deg": 0.0,
     "tilt": 1.17,
     "verts": 50856

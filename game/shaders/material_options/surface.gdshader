@@ -16,6 +16,7 @@ instance uniform vec2 plane_size = vec2(0.0);
 varying vec3 wp;
 float hash(vec2 q) { return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453); }
 float noise(vec2 q) { vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1)),f.x),f.y); }
+#include "res://shaders/pasture.gdshaderinc"
 vec2 stone_cell(vec2 p) {
     vec2 i=floor(p),f=fract(p);float nearest=99.;float second=99.;float identity=0.;
     for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++) {
@@ -50,18 +51,7 @@ void fragment(){
     } else {
         col*=.91+macro*.20;
         if(painted_meadow){
-            vec2 diagonal=mat2(vec2(.8,.6),vec2(-.6,.8))*p;
-            float shade=noise(p*.16+7.);
-            float nest=noise(diagonal*.82+42.);
-            float roots=noise(p*3.2+12.);
-            float sand=noise(diagonal*11.);
-            vec3 leaf=mix(texture(albedo_tex,uv).rgb,texture(albedo_tex,diagonal/4.9).rgb,.18+.39*nest);
-            vec3 blades=leaf*mix(vec3(.43,.65,.51),vec3(1.07,1.02,.68),
-                smoothstep(.17,.79,.46*shade+.32*nest+.22*roots));
-            float dry=smoothstep(.66,.94,.32*roots+.47*nest+.21*sand);
-            col=mix(col,blades,plaza_lawn?.52:.67);
-            col=mix(col,vec3(.236,.183,.074),.44*dry);
-            col*=.9+.13*roots+.07*sand;
+            col=pasture(p,albedo_tex);
         }
         if(plaza_lawn){
             float growth=noise(p*.75+19.0);

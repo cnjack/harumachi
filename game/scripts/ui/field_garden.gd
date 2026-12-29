@@ -97,8 +97,10 @@ static func draw_plan(book: FieldBook,near: bool) -> void:
 		if gain.rotate.has(pid):tag=("搭种＋轮作" if gain.pair.has(pid) else "轮作")
 		var missing: bool=draft.has(pid) and int(cost.get(crop,0))>GardenPlan.stock(crop)
 		if missing:tag="缺种子"
+		if not g.plots[pid].open:tag="未领地"
 		var title: String="%d  %s\n%s"%[i+1,g.item_name(crop) if crop!="" else "—",tag]
 		var card:=book.button(grid,"PlanBed%d"%i,title,_select.bind(book,i),book.bed==i,"" if crop=="" else g.item(crop).icon)
+		card.disabled=not g.plots[pid].open
 		card.custom_minimum_size=Vector2(160,75)
 		card.add_theme_font_size_override("font_size",18)
 		card.add_theme_constant_override("icon_max_width",27)
@@ -113,6 +115,9 @@ static func draw_plan(book: FieldBook,near: bool) -> void:
 	book.button(bottom,"ResetPlan","清空草稿",open_plan.bind(book))
 	book.button(bottom,"LeavePlan","回菜园",book.select_page.bind("beds"))
 	var selected: String=TerraceGarden.BEDS[book.bed]
+	if not g.plots[selected].open:
+		book.line(b,TerraceGarden.UNLOCK)
+		return
 	var can: bool=g.plot_state(selected)=="tilled"
 	var right:=book.row(b)
 	right.add_child(UITheme.label("第 %d 畦　·　%s"%[book.bed+1,"可用种子" if can else "已经种好"],24,FieldBook.INK))

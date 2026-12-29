@@ -88,11 +88,11 @@ static func clump_mesh(style: String, variant: int) -> ArrayMesh:
 		var rad := sqrt(rng.randf()) * float(S.r)
 		var base := Vector3(cos(ang) * rad, 0, sin(ang) * rad)
 		var h := rng.randf_range(S.h.x, S.h.y)
-		var w := rng.randf_range(0.035, 0.058) * (1.2 if style == "tall" else 1.0)
+		var w := rng.randf_range(0.015, 0.032) * (1.2 if style == "tall" else 1.0)
 		var face := rng.randf() * TAU
 		var side := Vector3(cos(face), 0, sin(face))
 		var out := Vector3(cos(ang), 0, sin(ang)) * (0.4 + rad / float(S.r)) + Vector3(rng.randf_range(-0.5, 0.5), 0, rng.randf_range(-0.5, 0.5))
-		var lean: float = float(S.lean) * rng.randf_range(0.5, 1.6)
+		var lean: float = float(S.lean) * rng.randf_range(0.55, 1.84)
 		var r1 := rng.randf()
 		var r2 := rng.randf()
 		var pts := []

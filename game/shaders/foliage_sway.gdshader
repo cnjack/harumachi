@@ -17,6 +17,7 @@ uniform int stem_palette=0; // 1 flower / 2 grain: green stems below the coloure
 varying vec3 tree_position;
 varying vec3 tree_normal;
 global uniform float wind_strength;
+global uniform vec4 grass_push;
 global uniform vec2 wind_direction;
 float bark_hash(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}
 float bark_noise(vec3 p){
@@ -32,6 +33,15 @@ void vertex() {
  float slow=sin(t*.65+phase)*.7+sin(t*1.07+phase*1.4)*.3;
  float amount=(part_role==0?.002:(part_role==1?.008:amp))*wind_strength*gust*weight*max(height,.3);
  vec3 bend=vec3(wind_direction.x,0,wind_direction.y)*slow*amount;
+ if(part_role==2 && anchored_height<.01){
+  vec3 base=MODEL_MATRIX[3].xyz;
+  vec2 away=base.xz-grass_push.xz;
+  float r=length(away);
+  float size=min(1.35,height*length(MODEL_MATRIX[1].xyz));
+  float brush=(1.-smoothstep(.12,max(grass_push.w,.15),r))*h*h*size;
+  bend.xz+=.34*brush*away/max(.15,r);
+  bend.y-=.055*brush;
+ }
  VERTEX+=(inverse(MODEL_MATRIX)*vec4(bend,0)).xyz;
  if(part_role==1) {
   float leaf_phase=dot(VERTEX.xz,vec2(2.7,3.9));float flutter=sin(t*2.1+leaf_phase)*.004*wind_strength;

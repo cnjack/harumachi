@@ -136,7 +136,11 @@ func _process(delta: float) -> void:
 	bubble.visible=show_exchange
 	if bubble.visible:
 		bubble.text="豆豆：现在能浇水吗？\n春婆婆：先摸摸土，湿着就先不浇。"
-	if not active:sync_tray()
+	# The nine support samples and moving obstructions matter around this
+	# bench. Do not rescan the whole village on a half-second timer while
+	# the player is elsewhere. Loading and explicit moves still check now.
+	if not active and s.player.global_position.distance_squared_to(original_tray)<100.:
+		sync_tray()
 
 func readable() -> bool:
 	if not together():return false
@@ -238,7 +242,7 @@ func legal(at: Vector3) -> bool:
 			return false
 	if meshes_dirty:
 		nearby_meshes.clear()
-		for mesh: MeshInstance3D in WorldBuilder.find_meshes(s.main):
+		for mesh: MeshInstance3D in s.main.find_children("*","MeshInstance3D",true,false):
 			if not model.is_ancestor_of(mesh) and not tray.is_ancestor_of(mesh):nearby_meshes.append(mesh)
 		meshes_dirty=false
 	for mesh: MeshInstance3D in nearby_meshes:

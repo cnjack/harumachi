@@ -45,6 +45,8 @@ func _ready() -> void:
 	add_child(world)
 	if Loading.scene_busy:
 		await world.build_async()
+		Loading.progress("铺好村道",.925)
+		await get_tree().process_frame
 	else:
 		world.build()
 	ResidentPlaces.build_doors(world)
@@ -73,6 +75,9 @@ func _ready() -> void:
 	for id in world.house.yard_plots:
 		_add_point("plot_" + id, (world.house.yard_plots[id] as Node3D).global_position + Vector3(0, 0.55, 0), 1.25)
 
+	if Loading.scene_busy:
+		Loading.progress("准备村民和行装",.95)
+		await get_tree().process_frame
 	placement = PlacementSystem.new()
 	placement.name = "Placement"
 	add_child(placement)
@@ -1049,7 +1054,8 @@ func _process(delta: float) -> void:
 		return
 	world.update_time(GameState.minute, GameState.weather)
 	NPC.freeze = story.busy or story.cutscene or dancing or _transition or GameState.input_locked()
-	var pp := player.global_position
+	var pp := player.get_global_transform_interpolated().origin
+	PlotView.visitor=pp
 	RenderingServer.global_shader_parameter_set("grass_push", Vector4(pp.x, pp.y, pp.z, 0.85))
 	_amb_check -= delta
 	if _amb_check <= 0.0:

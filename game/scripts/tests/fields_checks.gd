@@ -14,7 +14,7 @@ func run(runner: Node) -> void:
 	probe=load("res://scripts/tests/mountain_checks.gd").new(t)
 	for arg: String in OS.get_cmdline_user_args():
 		if arg.begins_with("--field-shots="):probe.capture=arg.get_slice("=",1)
-	check("six starter beds with real soil in the north",GameState.plots.has("bed5") and main.world.harvest.find_child("Plot_bed5",true,false)!=null)
+	check("six garden sites with real soil in the north",GameState.plots.has("bed5") and main.world.harvest.find_child("Plot_bed5",true,false)!=null)
 	check("custom lures can be crafted from harvested food",GameState.items_db.has("bait_green") and GameState.items_db.has("bait_prawn"))
 	check("chick care and stocking are available through the field journal",InputMap.has_action("fields") and GameState.items_db.has("feed_mix"))
 	await t.frames(1)
@@ -41,6 +41,7 @@ func _garden() -> void:
 	var g:=GameState
 	g.new_game()
 	g.clock_paused=true
+	g.open_plots(TerraceGarden.BEDS,true)
 	g.minute=610.
 	g.weather="sunny"
 	var before:=g.inventory.duplicate()
@@ -367,6 +368,7 @@ func _orders() -> void:
 	check("one shared screen filters both stocked nets",PondNets.washed(PondNets.get_net(1)))
 	g.weather="sunny"
 	TerraceGarden.seed_box()
+	g.open_plots(TerraceGarden.BEDS,true)
 	TerraceGarden.work("bed3","sow","seed_radish")
 	g.plots.bed3.water=false
 	g.daily.pipes=[10,10,12,2,10,9]
@@ -556,7 +558,7 @@ func _planning() -> void:
 	g.plots.farm0.crop="corn"
 	g.plots.farm0.water=true
 	var status:=FieldPlanner.overview()
-	check("today includes all districts, greenhouse, watering, ripe crop and fallow counts",status.yard.ripe==1 and status.greenhouse.dry==1 and status.farm.filled==1 and status.courtyard.free==1 and status.terrace.free==6 and FieldPlanner.origin("tomato")[0]=="home",status)
+	check("today includes all districts, greenhouse, watering, ripe crop and fallow counts",status.yard.ripe==1 and status.greenhouse.dry==1 and status.farm.filled==1 and status.courtyard.free==1 and status.terrace.free==TerraceGarden.STARTER.size() and FieldPlanner.origin("tomato")[0]=="home",status)
 	_fresh()
 	g.inventory={"rice":1,"bamboo_tube":1}
 	g.bag_cap=g.slots_used()

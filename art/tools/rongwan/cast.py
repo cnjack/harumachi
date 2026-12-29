@@ -246,7 +246,11 @@ class Cast:
             phase = times/times[-1]
             # Two brief flight phases per stride, centred on toe-off.
             air = np.maximum(0.,np.cos(4.*np.pi*(phase-.422)))**3 if name=='run' else 0.
-            t[:,0,1] += .009+.052*air-floor
+            if name=='run' and self.who=='sora':
+                from gait import continuous_root
+                continuous_root(t,floor,air)
+            else:
+                t[:,0,1] += .009+.052*air-floor
         else:
             t[:,0,1] += (.008 if name=='dance' else .002)-floor
         self.ground[name] = [float(v) for v in np.round([self.floor(t,q).min(),self.floor(t,q).max()],5)]
@@ -365,7 +369,8 @@ class Cast:
         args = json.loads((self.folder/'job.json').read_text())
         extra = dict(character_id=self.who,sole_landmarks=self.sole_landmarks(), rodin_presets=self.presets, rig_task=args['generation_id'],
                      source_pose_foundation={'standing':True, 'idle':True,'walk':True},
-                     source_running_style=dict(version=1,pose_revision=4,profile='lower_compact_crossbody',
+                     source_running_style=dict(version=1,pose_revision=5 if self.who=='sora' else 4,
+                         profile='forward_jog' if self.who=='sora' else 'lower_compact_crossbody',
                          arms_authored=True,wrists_authored=True,grip_authored=True,runtime_arm_style_required=False),
                      source_flat_floor_contact=dict(version=1,verified_flat_clips=[name for name in ('walk','run')
                          if self.ground[name][0]>=.006],clearance_m=.009),

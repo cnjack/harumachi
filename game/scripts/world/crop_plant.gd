@@ -31,10 +31,42 @@ const STEMS:={
 const MELONS:=["pumpkin","watermelon"]
 const CUT:=["wheat","sunflower"]
 
+# One material per batch, no per-frame CPU transform uploads.
+const RICE_ROOT:=Vector3(-.007,-.952,.061)
+
+static func breeze(mesh: Mesh,stage:=3) -> ShaderMaterial:
+	var mat:=ShaderMaterial.new()
+	mat.shader=preload("res://shaders/field_breeze.gdshader")
+	var base:=mesh.surface_get_material(0) as BaseMaterial3D
+	mat.set_shader_parameter("leaves",base.albedo_texture)
+	mat.set_shader_parameter("tint",base.albedo_color)
+	mat.set_shader_parameter("height",mesh.get_aabb().size.y)
+	mat.set_shader_parameter("root",Vector3.UP*mesh.get_aabb().position.y)
+	mat.set_shader_parameter("maturity",[.0,.07,.35,1.][stage])
+	return mat
+
+static func rice(host: Node3D,feet: Array[Vector3],rng: RandomNumberGenerator,stage:=3) -> void:
+	var poses: Array[Transform3D]=[]
+	for foot in feet:
+		var scale: float=rng.randf_range(.39,.48)*[.38,.55,.73,1.][stage]
+		var turn:=Basis(Vector3.UP,rng.randf()*TAU).scaled(Vector3.ONE*scale)
+		poses.append(Transform3D(turn,foot-turn*RICE_ROOT))
+	var mesh:=FieldProps.mesh("CL_rice")
+	var batch:=WorldBuilder.YARD.place(host,mesh,poses,"RiceRows%d"%host.get_child_count(),42.)
+	batch.set_meta("module","CL_rice")
+	batch.extra_cull_margin=.43
+	var mat:=breeze(mesh,stage)
+	mat.set_shader_parameter("root",RICE_ROOT)
+	batch.material_override=mat
+
 static func soil(host: Node,at: Vector3,size: float) -> MeshInstance3D:
 	var part:=FieldProps.item(host,"CL_soil",at+Vector3.UP*.009,1.,67.)
 	# Sink only the flat backing, keeping the furrow crowns above ground.
 	part.scale=Vector3(size,.254,size)
+	var earth:=ShaderMaterial.new()
+	earth.shader=preload("res://shaders/field_soil.gdshader")
+	earth.set_shader_parameter("furrows",(part.mesh.surface_get_material(0) as BaseMaterial3D).albedo_texture)
+	part.material_override=earth
 	return part
 
 static func _support(host: Node,key: String,at: Vector3,ratio: float) -> MeshInstance3D:

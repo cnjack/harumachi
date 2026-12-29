@@ -23,35 +23,38 @@ static func rest_on(instance: Node3D,surface_y: float,embed: float=0.0) -> void:
 	instance.set_meta("support_y",surface_y)
 	instance.set_meta("support_embed",embed)
 
+# A scenery probe only needs terrain. Prune whole imported models up
+# front instead of repeatedly walking every ancestor of every mesh.
+static func _terrain_meshes(node: Node,out: Array[MeshInstance3D]) -> void:
+	if node.has_meta("model_id"):return
+	if node is MeshInstance3D:out.append(node)
+	for child in node.get_children():_terrain_meshes(child,out)
+
 ## Intersect a vertical line with rendered triangles (including supports without colliders).
 static func surface_height(instance: Node3D,at: Vector2,ceiling: float=INF,terrain_only: bool=false) -> float:
 	var highest: float=-INF
-	for mesh_instance: MeshInstance3D in find_meshes(instance):
-		if terrain_only:
-			var ancestor: Node=mesh_instance
-			var belongs_to_model:=false
-			while ancestor!=null:
-				if ancestor.has_meta("model_id"):belongs_to_model=true;break
-				ancestor=ancestor.get_parent()
-			if belongs_to_model:continue
+	var surfaces: Array[MeshInstance3D]=[]
+	if terrain_only:_terrain_meshes(instance,surfaces)
+	else:surfaces=find_meshes(instance)
+	for mesh_instance in surfaces:
 		var bounds: AABB=mesh_instance.global_transform*mesh_instance.get_aabb()
 		if not Rect2(Vector2(bounds.position.x,bounds.position.z),Vector2(bounds.size.x,bounds.size.z)).grow(.001).has_point(at):continue
-		for surface in mesh_instance.mesh.get_surface_count():
-			var arrays: Array=mesh_instance.mesh.surface_get_arrays(surface)
-			var vertices: PackedVector3Array=arrays[Mesh.ARRAY_VERTEX]
-			var indices: PackedInt32Array=arrays[Mesh.ARRAY_INDEX] if arrays[Mesh.ARRAY_INDEX]!=null else PackedInt32Array()
-			var count: int=indices.size() if not indices.is_empty() else vertices.size()
-			for offset in range(0,count-2,3):
-				var a: Vector3=mesh_instance.global_transform*vertices[indices[offset] if not indices.is_empty() else offset]
-				var b: Vector3=mesh_instance.global_transform*vertices[indices[offset+1] if not indices.is_empty() else offset+1]
-				var c: Vector3=mesh_instance.global_transform*vertices[indices[offset+2] if not indices.is_empty() else offset+2]
-				var ab:=Vector2(b.x-a.x,b.z-a.z);var ac:=Vector2(c.x-a.x,c.z-a.z);var ap:=at-Vector2(a.x,a.z)
-				var determinant:=ab.cross(ac)
-				if absf(determinant)<.0000001:continue
-				var u:=ap.cross(ac)/determinant;var v:=ab.cross(ap)/determinant
-				if u<-.001 or v<-.001 or u+v>1.001:continue
-				var height:=a.y+(b.y-a.y)*u+(c.y-a.y)*v
-				if height<=ceiling:highest=maxf(highest,height)
+		# Mesh owns the acceleration structure and invalidates it on change.
+		# Query in local space so every shelf and rotated copy shares it.
+		var start:=minf(bounds.end.y+.02,ceiling+.00002)
+		if start<bounds.position.y or highest>=start:continue
+		var tree:=mesh_instance.mesh.generate_triangle_mesh()
+		if tree==null:continue
+		var local:=mesh_instance.global_transform.affine_inverse()
+		var from:=local*Vector3(at.x,start,at.y)
+		var hit:=tree.intersect_segment(from,local*Vector3(at.x,bounds.position.y-.02,at.y))
+		# Keep precision near the ceiling on multi-level shelves. Only retry
+		# a miss with a longer segment for very small tabletop triangles.
+		if hit.is_empty():
+			hit=tree.intersect_segment(from,local*Vector3(at.x,bounds.position.y-32.,at.y))
+		if not hit.is_empty():
+			var y: float=(mesh_instance.global_transform*(hit.position as Vector3)).y
+			if y<=ceiling+.00002:highest=maxf(highest,y)
 	return highest
 
 static func rest_on_terrain(instance: Node3D,fallback_y: float,embed: float=.025) -> void:
@@ -329,9 +332,12 @@ func build() -> void:
 
 func build_async() -> void:
 	var steps := build_steps()
+	var slice:=Time.get_ticks_usec()
 	for i in steps.size():
-		Loading.progress("布置榕湾的街道", 0.7 + 0.25 * float(i) / float(steps.size()))
-		await get_tree().process_frame
+		if Time.get_ticks_usec()-slice>6000:
+			Loading.progress("布置榕湾的街道", .46 + .46 * float(i) / steps.size())
+			await get_tree().process_frame
+			slice=Time.get_ticks_usec()
 		steps[i].call()
 
 
@@ -344,7 +350,12 @@ func build_steps() -> Array[Callable]:
 	for t in Layout.PLANTS:
 		steps.append(_spawn_plant.bind(t))
 	steps.append(_build_residential)
-	steps.append_array([_build_planter, _build_mg_stations, _build_stall_extras, _build_board_poster, _build_lamps, _build_build_sign, _build_backdrop, _build_house, _build_farm, _build_town_v05, _build_festivals, _build_detail_signs, _build_model_diversity, _build_mountain, _build_scene_lifecycle, set_region.bind("town")])
+	steps.append_array([_build_planter, _build_mg_stations, _build_stall_extras, _build_board_poster, _build_lamps, _build_build_sign, _build_backdrop, _build_house])
+	for kind: String in InteriorBuilder.SPECS:steps.append(_build_interior.bind(kind))
+	steps.append(_build_farm)
+	for task: StringName in LakesideBuilder.STAGES:steps.append(_lake_stage.bind(task))
+	for task: StringName in FarmBuilder.STAGES:steps.append(_farm_stage.bind(task))
+	steps.append_array([_finish_farm, _build_town_v05, _build_festivals, _build_detail_signs, _build_model_diversity, _build_mountain, _build_orchard, _build_scene_lifecycle, set_region.bind("town")])
 	return steps
 
 
@@ -366,6 +377,8 @@ func _build_mountain() -> void:
 	mountain.name="CloudMountain"
 	add_child(mountain)
 	mountain.build()
+
+func _build_orchard() -> void:
 	harvest=VillageOrchard.new()
 	harvest.name="VillageOrchard"
 	add_child(harvest)
@@ -474,7 +487,31 @@ func _build_environment() -> void:
 	PerformanceMode.apply_world(self)
 
 
-func _plane(rect: Array, mat: Material, y: float = 0.0) -> MeshInstance3D:
+static func verge(mat: ShaderMaterial,width: float,radius:=.32) -> ShaderMaterial:
+	mat.set_shader_parameter("verge_width",width)
+	mat.set_shader_parameter("corner_radius",radius)
+	mat.set_shader_parameter("verge_grass",preload("res://assets/textures/town_detail/grass.png"))
+	return mat
+
+
+static func path_material(base: ShaderMaterial,rect: Array,roads: Array,origin:=Vector2.ZERO) -> ShaderMaterial:
+	var material:=base.duplicate() as ShaderMaterial
+	var neighbours:=PackedVector4Array()
+	for row: Array in roads:
+		if row==rect or row[2]<rect[0] or row[3]<rect[1] or row[0]>rect[2] or row[1]>rect[3]:continue
+		neighbours.append(Vector4((row[0]+row[2])*.5+origin.x,(row[1]+row[3])*.5+origin.y,(row[2]-row[0])*.5,(row[3]-row[1])*.5))
+	assert(neighbours.size()<=12)
+	material.set_shader_parameter("join_count",neighbours.size())
+	neighbours.resize(12)
+	material.set_shader_parameter("joins",neighbours)
+	return material
+
+
+func _plane(rect: Array,mat: Material,y:=0.) -> MeshInstance3D:
+	return ground_patch(self,rect,mat,y)
+
+
+static func ground_patch(parent: Node,rect: Array,mat: Material,y:=0.) -> MeshInstance3D:
 	var mi := MeshInstance3D.new()
 	var pm := PlaneMesh.new()
 	pm.size = Vector2(rect[2] - rect[0], rect[3] - rect[1])
@@ -483,7 +520,7 @@ func _plane(rect: Array, mat: Material, y: float = 0.0) -> MeshInstance3D:
 	mi.set_instance_shader_parameter("plane_size", pm.size)
 	mi.position = Vector3((rect[0] + rect[2]) / 2.0, y, (rect[1] + rect[3]) / 2.0)
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(mi)
+	parent.add_child(mi)
 	return mi
 
 
@@ -1420,7 +1457,15 @@ var region := "town"
 func _build_farm() -> void:
 	farm = FarmBuilder.new()
 	add_child(farm)
-	farm.build(self)
+	farm.prepare(self)
+
+func _lake_stage(task: StringName) -> void:
+	farm.lakeside.call(task)
+
+func _farm_stage(task: StringName) -> void:
+	farm.call(task)
+
+func _finish_farm() -> void:
 	lamp_lights.append_array(farm.lamp_lights)
 
 
@@ -1447,11 +1492,12 @@ func _build_house() -> void:
 	add_child(house)
 	house.build(self)
 	# v0.6: the general store and the bakery have insides too (InteriorBuilder)
-	for k in InteriorBuilder.SPECS:
-		var ib := InteriorBuilder.new()
-		add_child(ib)
-		ib.build(self, k)
-		interiors[k] = ib
+
+func _build_interior(k: String) -> void:
+	var ib := InteriorBuilder.new()
+	add_child(ib)
+	ib.build(self, k)
+	interiors[k] = ib
 
 
 # ------------------------------------------------------------------ phase look

@@ -18,7 +18,8 @@ var _last_cap := -1
 var _physics_steps_at_start := 8
 var _world: WeakRef
 var _foliage: Array[WeakRef] = []
-var _foliage_time := 0.0
+var _foliage_next:=0
+var _foliage_end:=0
 var _shadow_size := -1
 var _foliage_position := Vector3(INF, INF, INF)
 var _foliage_generation := -1
@@ -108,10 +109,27 @@ func _process(delta: float) -> void:
 	if DisplayServer.get_name() != "headless":
 		minimized = DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_MINIMIZED
 	_update_cap()
-	_foliage_time += delta
-	if _foliage_time >= .2 and not get_tree().paused:
-		_foliage_time = 0.0
-		refresh_foliage(false)
+	if get_tree().paused:return
+	var camera:=get_viewport().get_camera_3d()
+	if camera==null:return
+	# Profiles, teleports and zoom swaps need immediate results (photo mode
+	# captures on this frame). While travelling, budget one pass per 0.2s.
+	var travel:=camera.global_position.distance_squared_to(_foliage_position)
+	if camera.get_instance_id()!=_foliage_camera_id or not is_equal_approx(camera.fov,_foliage_fov) or (profile!="quality" and travel>64.):
+		refresh_foliage()
+		return
+	if profile=="quality":return
+	if _foliage_next>=_foliage_end:
+		if travel<.09:return
+		_foliage_position=camera.global_position
+		_foliage_next=0
+		_foliage_end=_foliage.size()
+	var count:=maxi(1,ceili(_foliage_end*delta*5.))
+	var end:=mini(_foliage_end,_foliage_next+count)
+	for i in range(_foliage_next,end):
+		var node:=_foliage[i].get_ref() as GeometryInstance3D
+		if node!=null and node.is_visible_in_tree():_apply_foliage(node,camera)
+	_foliage_next=end
 
 func register_foliage(node: GeometryInstance3D) -> void:
 	if node.has_meta("budget_original_range"): return
@@ -126,6 +144,8 @@ func refresh_foliage(force: bool = true) -> void:
 	var camera_id: int = camera.get_instance_id() if camera != null else 0
 	var fov: float = camera.fov if camera != null else 0.0
 	if not force and _foliage_generation == generation and camera_id == _foliage_camera_id and is_equal_approx(fov, _foliage_fov) and (profile == "quality" or position.distance_squared_to(_foliage_position) < .09): return
+	_foliage_next=0
+	_foliage_end=0
 	_foliage_camera_id = camera_id
 	_foliage_fov = fov
 	_foliage_position = position

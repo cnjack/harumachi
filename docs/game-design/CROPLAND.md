@@ -1,6 +1,8 @@
 # 榕湾寨的第一茬菜
 
-从老街向北，沿邮局旁的小路走到荷塘。菜园在东南岸。第一次来，可以在六块公用地里挑一块，按 **E** 打开田园手记，领种、播种、浇水。青菜两天成熟。收菜后，先别把新米和香竹筒都拿去做饭，回菜园南面的「村队办事处」看看岩伯留下的工单。
+从老街向北，沿邮局旁的小路走到荷塘。菜园在东南岸。第一次来，先选翻好土的 1 号或 2 号菜畦，按 **E** 打开田园手记，领种、播种、浇水。青菜两天成熟。收菜后，先别把新米和香竹筒都拿去做饭，回菜园南面的「村队办事处」看看岩伯留下的工单。
+
+签完「一篮新菜」，3 到 6 号菜畦才会翻好土、接上竹渠，村里的稻场也会长出稻穗。家门口另有一块空地。接到春婆婆的信后，从主街东头下坡，到河边农园交给岩伯。借地后能用农园前排和自家院子各四块地，院里最后两块还要买「菜地扩建」。[开局、签单与借地后的同机位画面](../../evidence/first_steps_20261229/index.html#field)
 
 [前版实录，村队到新田和牧场](../../evidence/cropland_20261228/north.mp4) · [蹲姿和工具握法对照](../../evidence/tool_grips_20261228/index.html) · [前版十五种采收](../../evidence/harvest_wrist_20261228/harvest.mp4) · [开田、改农具和养鸡鸭](../../evidence/cropland_20261228/village.mp4)
 
@@ -10,7 +12,7 @@
 
 | 工单 | 要做的事 | 签完能去哪里 | 领到什么 |
 | --- | --- | --- | --- |
-| 一篮新菜 | 收一次菜，或完成春婆婆院里的番茄任务 | 青竹林、蕉林果园 | 80 生活币 |
+| 一篮新菜 | 收一次菜，或完成春婆婆院里的番茄任务 | 菜园后四畦、青竹林、蕉林果园 | 80 生活币 |
 | 接回竹渠 | 去东边稻场取新米、西北竹林取香竹筒，各交 1 份 | 山腰鸡舍、橡胶林 | 100 生活币 |
 | 给领舞人捎个信 | 带 1 枚鸡蛋或 1 份生乳胶。有两样时先交鸡蛋 | 竹竿舞茶坪、山寺、山顶 | 120 生活币 |
 | 荒田有了水 | 交 1 个香竹筒和 1 片芭蕉叶 | 北坡新田 | 一行六格地，补齐锄头和洒水壶并加满水 |
@@ -63,7 +65,7 @@
 | 47.3 | [茄子](https://hyper3d.ai/workspace/rodin/d36294e5-4743-493c-9b59-bfb7eb6c3510) | 从侧面握住茄子，扭动果梗再向外取 |
 | 50.8 | [青菜](HANDWORK.md) | 扶住叶丛，手铲松土，把根一起带出 |
 
-这次的 24 件模型均用 Hyper3D Rodin Gen-2.5 Medium 生成，保留原几何和 UV。上表里的作物名和下方的物件名可以打开原生成任务。青菜和手铲沿用[上一批 Rodin 成品](HANDWORK.md)。[模型清单](../../art/manifests/models_cropland.json)记录任务编号、提示词、网格、色图和校验值。
+村里的稻场和能亲手栽种的水田共用一丛[水稻](https://hyper3d.ai/workspace/rodin/89123c71-2ce2-4013-89f1-dd58f3bec563)，共 18,500 个三角面。算上它，田间这 25 件模型均用 Hyper3D Rodin Gen-2.5 Medium 生成，保留原几何和 UV。上表里的作物名和下方的物件名可以打开原生成任务。青菜和手铲沿用[上一批 Rodin 成品](HANDWORK.md)。[模型清单](../../art/manifests/models_cropland.json)记录任务编号、提示词、网格、色图和校验值。
 
 - 土垄和植株用到[裸土田垄](https://hyper3d.ai/workspace/rodin/019d66fe-9d2a-4b7b-bc9b-a39aabf6a08a)、[瓜藤](https://hyper3d.ai/workspace/rodin/60eae0a4-0417-4aae-8aca-a0075a70ca88)、[果枝](https://hyper3d.ai/workspace/rodin/ff022099-dc5b-447d-898e-69db0251e3bd)、[玉米秆](https://hyper3d.ai/workspace/rodin/3689ada0-dbfe-48f7-93bb-19824876a56b)、[匍匐瓜蔓](https://hyper3d.ai/workspace/rodin/042cbd36-ecd4-4ad4-946b-3f9b7cb75752)、[豆茎](https://hyper3d.ai/workspace/rodin/f42b96e2-161e-49b1-a476-8bb2d3fe7740)。
 - 新增的工具和经营场景物件有[手镰](https://hyper3d.ai/workspace/rodin/d80c0da3-3768-40c1-a8fd-cb8084c5d397)、[村队柜台](https://hyper3d.ai/workspace/rodin/b6fd9da4-b3ec-4ba9-9720-10d83d82cbf8)、[高脚鸡舍](https://hyper3d.ai/workspace/rodin/23385bcf-ac91-4e0a-98e4-3beef7da611a)、[饮水器](https://hyper3d.ai/workspace/rodin/caeded8f-c510-4414-a2c9-47e8099e185d)。

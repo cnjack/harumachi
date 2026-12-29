@@ -4,7 +4,9 @@
 
 <img src="game/assets/ui/title_keyart.jpg" alt="榕湾寨的夏天" width="100%">
 
-**第一茬收完，去荷塘菜园南边的村队签工单。** 按 **G → 村队** 看开路条件，到柜台按 **E** 交材料、领地、买种子和鸡鸭。北坡能种四行田，锄头和水壶改好后，一次最多照料五格。[村队、农具和养殖指南](docs/game-design/CROPLAND.md) · [前版十五种采收](evidence/harvest_wrist_20261228/harvest.mp4) · [村队与牧场](evidence/cropland_20261228/village.mp4) · [从村队跑到北坡](evidence/cropland_20261228/north.mp4) · [蹲姿和工具握法对照](evidence/tool_grips_20261228/index.html) · [林川动作对照，含 11 个机位和原机位录像](evidence/wrist_views_20261228/index.html)
+**新档先种荷塘边的两畦地。** 收一茬菜或帮春婆婆摘完番茄，去菜园南边的村队签「一篮新菜」，再领四畦。等春婆婆托你送信，带到河边农园交给岩伯，就能翻家门口的地。[起跑、待机与稻田实录](evidence/first_steps_20261229/index.html) · [摆臂半速对照](evidence/first_steps_20261229/paired.mp4)
+
+按 **G → 村队** 看开路条件，到柜台按 **E** 交材料、领地、买种子和鸡鸭。北坡能种四行田，锄头和水壶改好后，一次最多照料五格。[村队、农具和养殖指南](docs/game-design/CROPLAND.md) · [前版十五种采收](evidence/harvest_wrist_20261228/harvest.mp4) · [村队与牧场](evidence/cropland_20261228/village.mp4) · [从村队跑到北坡](evidence/cropland_20261228/north.mp4) · [蹲姿和工具握法对照](evidence/tool_grips_20261228/index.html) · [林川动作对照，含 11 个机位和原机位录像](evidence/wrist_views_20261228/index.html)
 
 沿河走到镜波湖栈桥，浅水里能看到细沙、水草和没入水中的石头。村北荷塘的鱼漂旁偶尔泛起涟漪，抛竿后可以专心看自己的浮漂。[29 秒实机短片](evidence/lake_shallows_20261229/lake.mp4) · [17 组同机位对照](evidence/lake_shallows_20261229/index.html)
 
@@ -12,7 +14,7 @@
 
 **按 G 打开[田园手记](docs/game-design/FIELD_JOURNAL.md)**。在荷塘东南的菜园领六包种子，转竹管引水。到西岸换饵钓鱼，在北岸放养鱼虾。山腰鸡舍可以孵小鸡、沤堆肥。菜园南边的收菜亭能送菜篮、做农具。到东岸稻花田插秧、放鱼、赶鸭。厨房另有七道「田园小菜」。点手记上方的「今日 · 备菜」能查缺料和种植历。
 
-在荷塘菜园排好六畦，带蜜蜂去花间留种。到钓点按 **E** 借竿、**V** 打三竿赛。去北岸引鱼巡网，回山腰听鸡叫、带鸡群回家。每周留一份菜、一尾鱼和一份养殖收成，到收菜亭摆摊。[第一周赶集指南](docs/game-design/COUNTRY_LIFE.md) · [三天实机](evidence/fourways_20261227/fieldwork.mp4)
+领齐荷塘菜园的六畦地，排好作物，带蜜蜂去花间留种。到钓点按 **E** 借竿、**V** 打三竿赛。去北岸引鱼巡网，回山腰听鸡叫、带鸡群回家。每周留一份菜、一尾鱼和一份养殖收成，到收菜亭摆摊。[第一周赶集指南](docs/game-design/COUNTRY_LIFE.md) · [三天实机](evidence/fourways_20261227/fieldwork.mp4)
 
 从菜园到荷塘再去山腰鸡舍，能看到林川蹲下松土、提壶浇菜、转动绕线轮和隔栏喂鸡。想继续操作，按空格跳过当前动作。[路线与操作](docs/game-design/HANDWORK.md) · [实机录像](evidence/handwork_20261227/handwork.mp4) · [动作近景](evidence/handwork_20261227/details.mp4)
 
@@ -20,7 +22,7 @@
 
 [山路玩法](docs/game-design/CLOUD_TRAIL.md) · [巷口与沿途小物](docs/game-design/ROADSIDE.md) · [实机分章与前后对照](evidence/fourways_20261227/index.html) · [连续步行录像](evidence/fourways_20261227/roadside.mp4) · [近景选段](evidence/fourways_20261227/nearby.mp4) · [路边小物图鉴](evidence/roadside_20261227/models.html) · [山寺与墙段图鉴](evidence/cloud_craft_20261227/models.html) · [首版图鉴](evidence/rongwan_mountain_20261227/models.html)
 
-单独运行的 3730 项功能回归和解压应用的 211 项夏季演示通过。
+单独运行的 3741 项功能回归和解压应用的 211 项夏季演示通过。
 
 2026-12-27　主街和巷子里的 17 处街屋、谷仓和院门已换新。七位居民重新建模和绑定，玉香不再背挎包。村活动室门廊有一本节日相册，按 E 可以同街坊互泼祝福，也能敲象脚鼓、围着篝火跳舞。
 

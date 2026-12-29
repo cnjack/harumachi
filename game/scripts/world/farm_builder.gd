@@ -48,6 +48,7 @@ const DECOR := [
 
 var wb: WorldBuilder
 var plot_views := {}
+var neighbour_crops:=Node3D.new()
 var fx: FestivalFX
 var fest_nodes := {}
 var water_mat: ShaderMaterial
@@ -62,22 +63,22 @@ static func plot_pos(id: String) -> Vector3:
 	return Vector3(PLOT_COLS[i % 4], 0, PLOT_ROWS[i / 4])
 
 
+const STAGES: Array[StringName] = [&"_ground", &"_river", &"_field", &"_buildings", &"_greenery", &"_boundary", &"_lamps", &"_backdrop", &"_landmarks", &"_decor", &"_grass", &"_festival_decor", &"_finish_build"]
+
 func build(world: WorldBuilder) -> void:
+	prepare(world)
+	for task: StringName in LakesideBuilder.STAGES:lakeside.call(task)
+	for task: StringName in STAGES:call(task)
+
+func prepare(world: WorldBuilder) -> void:
 	wb = world
 	name = "Farm"
 	position = ORIGIN
-	_ground()
-	_river()
-	_field()
-	_buildings()
-	_greenery()
-	_boundary()
-	_lamps()
-	_backdrop()
-	_landmarks()
-	_decor()
-	_grass()
-	_festival_decor()
+	lakeside=LakesideBuilder.new()
+	add_child(lakeside)
+	lakeside.prepare(wb)
+
+func _finish_build() -> void:
 	fx = FestivalFX.new()
 	fx.name = "FestivalFX"
 	add_child(fx)
@@ -91,6 +92,7 @@ func build(world: WorldBuilder) -> void:
 
 
 func refresh_plots() -> void:
+	_refresh_neighbours()
 	for id in plot_views:
 		(plot_views[id] as PlotView).refresh()
 
@@ -123,23 +125,20 @@ func _solid(size: Vector3, pos: Vector3, layer: int = WorldBuilder.L_SOLID) -> v
 
 
 func _ground() -> void:
-	lakeside = LakesideBuilder.new()
-	add_child(lakeside)
-	lakeside.build(wb)
 	water_mat = lakeside.water_mat
 	var path := WorldBuilder.ground_material("gravel")
 	path.set_shader_parameter("tint", preload("res://scripts/world/farm_timber.gd").ROAD)
-	path.set_shader_parameter("feather", 0.3)        # grass creeps over the path edges
-	_plane([-32, -0.9, 20, 1.5], path, 0.012)            # main path along the field
-	_plane([-1.1, 1.5, 1.1, RIVER[0]], path, 0.012)      # to the bridge
-	_plane([-1.1, RIVER[1], 1.1, 25.0], path, 0.012)     # off the bridge on the far bank
-	_plane([-9.0, 24.6, 10.5, 26.2], path, 0.012)        # the riverside walk: shrine, lanterns, bench
-	_plane([-12.5, -6.2, -5.5, -0.9], path, 0.011)       # yard in front of the shed
-	_plane([9.8, -4.4, 13.8, -0.9], path, 0.011)         # greenhouse apron
-	_plane([13.6, -12.0, 14.8, -0.9], path, 0.011)       # to the second greenhouse
-	var soil := WorldBuilder.ground_material("gravel")
-	soil.set_shader_parameter("tint", Color(0.55, 0.42, 0.32))
-	_plane([-5.0, -9.0, 5.0, -1.8], soil, 0.01)          # worked soil between the beds
+	WorldBuilder.verge(path,.56,.46)
+	# The paths overlap at the bridge, shop apron and greenhouse. Offset
+	# crossing surfaces by height so the dirt continues through the join.
+	var roads: Array=[
+		[-32.,-1.03,20.,1.63], [-1.22,.68,1.22,RIVER[0]+.20],
+		[-1.22,RIVER[1]-.20,1.22,25.84],[-9.,24.42,10.5,26.38],
+		[-12.5,-6.2,-5.5,-.19],[9.8,-4.4,13.92,-.19],[13.44,-12.,14.94,-.19]]
+	for i in roads.size():
+		var mat:=WorldBuilder.path_material(path,roads[i],roads,Vector2(ORIGIN.x,ORIGIN.z))
+		var patch:=_plane(roads[i],mat,.015 if i in [0,3] else (.012 if i==6 else .013))
+		patch.name="FarmPath%d"%i
 
 
 func _river() -> void:
@@ -311,8 +310,14 @@ func _lamps() -> void:
 	_neighbour_plots()
 
 
-## Other gardeners' beds east of the greenhouse and behind the shed, so the allotment feels used.
+## Leave the neighbouring beds fallow until the first plot loan.
+func _refresh_neighbours() -> void:
+	var loan: bool=GameState.plots.get("farm0",{}).get("open",false)
+	neighbour_crops.visible=loan
+
 func _neighbour_plots() -> void:
+	add_child(neighbour_crops)
+	_refresh_neighbours()
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 41
 	var crops := ["C04_tomato", "C05_cucumber", "C06_edamame", "C02_radish", "C03_komatsuna", "C07_sunflower"]
@@ -324,7 +329,7 @@ func _neighbour_plots() -> void:
 		for c in 2:
 			beds.append(Vector3(-20.8 + c * 2.3, 0, -6.6 - r * 2.3))
 	for b in beds:
-		var bed := CropPlant.soil(self, b, .95)
+		var bed := CropPlant.soil(neighbour_crops, b, .95)
 		bed.rotation_degrees.y = rng.randf_range(-3, 3)
 		var model: String = crops[rng.randi() % crops.size()]
 		var n := 1 if model in ["C05_cucumber"] else (2 if model in ["C04_tomato", "C07_sunflower", "C06_edamame"] else 4)
@@ -334,7 +339,7 @@ func _neighbour_plots() -> void:
 			var here:=to_global(spot)
 			var ground:=WorldBuilder.surface_height(bed,Vector2(here.x,here.z))
 			spot.y = ground-here.y-.009 if is_finite(ground) else .042
-			wb.spawn(model, spot, rng.randf() * 360.0, 0, self, rng.randf_range(0.6, 1.0))
+			wb.spawn(model, spot, rng.randf() * 360.0, 0, neighbour_crops, rng.randf_range(0.6, 1.0))
 	# a few odds and ends: a watering can by the beds, stacked crates at the shed
 	wb.spawn("A16_planter_box", Vector3(19.0, 0, -9.8), 90.0, 1, self, 0.9)
 	wb.spawn("A15_potted_plant", Vector3(-17.8, 0, -4.2), 0.0, 0, self, 1.0)
@@ -510,7 +515,11 @@ func _grass() -> void:
 	var near_keep: Callable = func(p:Vector2)->bool:return p.y<LakesideLayout.river_z(p.x) and LakesideLayout.water_distance(p)>1.25
 	var far_keep: Callable = func(p:Vector2)->bool:return p.y>LakesideLayout.river_z(p.x) and LakesideLayout.water_distance(p)>1.25
 	var dry_keep: Callable = func(p:Vector2)->bool:return LakesideLayout.water_distance(p)>1.25
-	var n := g.lawn(near,avoid,"meadow",6.0,7,0.0,height_fn,near_keep)
+	var rows: Array=[]
+	for x: float in PLOT_COLS:
+		for z: float in PLOT_ROWS:rows.append([x-.95,z-.96,x+.95,z+.96])
+	var n:=g.lawn([[-5.7,-9.6,5.7,-1.26]],rows,"plaza",8.3,192,0.,height_fn)
+	n += g.lawn(near,avoid,"meadow",6.0,7,0.0,height_fn,near_keep)
 	n += g.lawn(far,avoid,"meadow",5.0,8,0.0,height_fn,far_keep)
 	n += g.lawn([[-45.0, -24.0, -30.0, LANE_Z - LANE_BANK], [-45.0, LANE_Z + LANE_BANK, -30.0, 30.0],
 			[-30.0, -24.0, 27.5, -15.5]], [], "meadow", 1.4, 9)

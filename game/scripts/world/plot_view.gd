@@ -18,8 +18,8 @@ const SLOTS := {
 var pid := ""
 var wb: WorldBuilder
 var bed: Node3D
-var soil_mats: Array[StandardMaterial3D] = []
-var soil_base: Array[Color] = []
+var soil_material: ShaderMaterial
+var margin: MeshInstance3D
 var top := 0.26          # soil surface height (local)
 var inner := 1.0         # scale of the planting area (the greenhouse beds are smaller)
 var spread := Vector2.ONE  # extra x / z spread of the plant slots (the long courtyard planter)
@@ -27,7 +27,14 @@ var crops: Node3D
 var weeds: Node3D
 var glow: Sprite3D
 var _key := ""
-var awaiting_contact:=false
+static var visitor:=Vector3(0,-100,0)
+var _stems: Array[Dictionary]=[]
+var _bent:=false
+var _wind_time:=0.
+var awaiting_contact:=false:
+	set(value):
+		if value:_straighten()
+		awaiting_contact=value
 var _t := 0.0
 
 
@@ -44,16 +51,13 @@ func setup(world: WorldBuilder, plot_id: String, with_bed: bool = true, bed_scal
 		bed = CropPlant.soil(self, Vector3.ZERO, bed_scale)
 		if bed:
 			top = .059
-			for mi in WorldBuilder.find_meshes(bed):
-				for si in mi.mesh.get_surface_count():
-					var m := mi.mesh.surface_get_material(si)
-					if m is StandardMaterial3D:
-						var d := (m as StandardMaterial3D).duplicate() as StandardMaterial3D
-						if plot_id.begins_with("farm") or plot_id.begins_with("gh"):
-							d.albedo_color *= preload("res://scripts/world/farm_timber.gd").BED
-						mi.set_surface_override_material(si, d)
-						soil_mats.append(d)
-						soil_base.append(d.albedo_color)
+			soil_material=(bed as MeshInstance3D).material_override as ShaderMaterial
+			var allotment:=plot_id.begins_with("farm") or plot_id.begins_with("gh")
+			if allotment:soil_material.set_shader_parameter("soil_tint",Color(.83,.77,.70))
+			var loam:=WorldBuilder.verge(WorldBuilder.ground_material("gravel"),.53,.52)
+			var extent:=bed_scale*1.13
+			margin=WorldBuilder.ground_patch(self,[-extent,-extent,extent,extent],loam,.011)
+			margin.name="FurrowMargin"
 	crops = Node3D.new()
 	crops.position.y = top
 	add_child(crops)
@@ -63,7 +67,7 @@ func setup(world: WorldBuilder, plot_id: String, with_bed: bool = true, bed_scal
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(plot_id)
 	for i in 4:
-		var w := wb.spawn("M12b_shrub", Vector3(rng.randf_range(-0.38, 0.38) * inner * spread.x, 0, rng.randf_range(-0.38, 0.38) * inner * spread.y), rng.randf() * 360.0, 0, weeds, rng.randf_range(0.14, 0.22))
+		var w := wb.spawn("CC_grass", Vector3(rng.randf_range(-0.38, 0.38) * inner * spread.x, 0, rng.randf_range(-0.38, 0.38) * inner * spread.y), rng.randf() * 360.0, 0, weeds, rng.randf_range(.4,.68))
 		if w:
 			for mi in WorldBuilder.find_meshes(w):
 				mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -98,11 +102,15 @@ func refresh(force: bool = false) -> void:
 	if key == _key and not force:
 		return
 	_key = key
-	weeds.visible = st == "wild" or st == "locked"
+	weeds.visible = st == "wild"
+	if bed:bed.visible=st!="locked"
 	var wet: bool = p.get("water", false) and not (st in ["locked", "wild"])
-	for i in soil_mats.size():
-		soil_mats[i].albedo_color = soil_base[i] * (Color(0.66, 0.6, 0.58) if wet else Color(1, 1, 1))
-		soil_mats[i].roughness = 0.55 if wet else 1.0
+	if soil_material:
+		soil_material.set_shader_parameter("watered",wet)
+		margin.visible=st!="locked" or pid in TerraceGarden.BEDS
+		(margin.material_override as ShaderMaterial).set_shader_parameter("tint",Color("b3b490") if st=="locked" else Color("987b67"))
+	_stems.clear()
+	_bent=false
 	for c in crops.get_children():
 		c.hide()
 		c.queue_free()
@@ -133,7 +141,10 @@ func refresh(force: bool = false) -> void:
 				at.y = soil_y - crops.global_position.y
 		var yaw := rng.randf_range(-40.0, 40.0)
 		if cid in CropPlant.PARTS and st in ["growing","ripe"]:
+			var first:=crops.get_child_count()
 			CropPlant.grow(crops,cid,at,st=="ripe",p.get("regrown",false))
+			if cid in CropPlant.STEMS or cid in CropPlant.CUT:
+				_stem(first,at)
 			continue
 		if cid=="komatsuna" and st in ["growing","sprout","ripe"]:
 			var large:=st=="ripe"
@@ -143,6 +154,7 @@ func refresh(force: bool = false) -> void:
 			crop.scale=Vector3.ONE*(height/bounds.size.y)
 			crop.position.y-=bounds.position.y*crop.scale.y+(.032 if large else .012)
 			crop.rotation.y=deg_to_rad(yaw if large else 32.+yaw*.5)
+			_stem(crops.get_child_count()-1,at)
 			continue
 		match st:
 			"seeded":
@@ -169,7 +181,40 @@ func _mound(at: Vector3) -> void:
 	mound.rotation.y=at.x*11.+at.z*3.
 
 
+# Keep each fruit and its support on one axis. Reconstruct from the rest
+# transform each time so a picked fruit never drifts away from its socket.
+func _stem(first: int,root: Vector3) -> void:
+	var parts: Dictionary={}
+	for i in range(first,crops.get_child_count()):
+		var part:=crops.get_child(i) as Node3D
+		parts[part]=part.transform
+	_stems.append({"root":root,"parts":parts})
+
+func _straighten() -> void:
+	if not _bent:return
+	for stem in _stems:
+		for part: Node3D in stem.parts:part.transform=stem.parts[part]
+	_bent=false
+
+func _sway(delta: float) -> void:
+	if awaiting_contact or _stems.is_empty():return
+	if not GameState.time_running() or visitor.distance_squared_to(global_position)>22.*22.:
+		_straighten()
+		return
+	_wind_time+=delta
+	var here:=crops.to_local(visitor)
+	for stem in _stems:
+		var pivot: Vector3=stem.root
+		var away:=Vector2(pivot.x-here.x,pivot.z-here.z)
+		var gust:=.022*sin(_wind_time*2.26+global_position.x*.8+pivot.x*4.+global_position.z*1.2)
+		var bend:=away/maxf(.16,away.length())*.32*(1.-smoothstep(.13,.78,away.length()))+Vector2(gust,.4*gust)
+		var turn:=Basis.from_euler(Vector3(bend.y,0.,-bend.x))
+		var around:=Transform3D(turn,pivot-turn*pivot)
+		for part: Node3D in stem.parts:part.transform=around*stem.parts[part]
+	_bent=true
+
 func _process(delta: float) -> void:
+	_sway(delta)
 	if glow.visible:
 		_t += delta
 		var s := 0.85 + 0.2 * sin(_t * 3.2)

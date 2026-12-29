@@ -11,7 +11,7 @@ from field_animals import ROOT, check, package, register
 
 RAW = ROOT / "art/models/raw/cropland"
 INDEX = ROOT / "art/manifests/models_cropland.json"
-KEYS = ["radish","carrot","tomato","cucumber","corn","onion","potato","edamame","eggplant","pumpkin","watermelon","strawberry","sunflower","wheat","soil","vine","bush","stalk","runner","stem","sickle","desk","house","drinker"]
+KEYS = ["radish","carrot","tomato","cucumber","corn","onion","potato","edamame","eggplant","pumpkin","watermelon","strawberry","sunflower","wheat","soil","vine","bush","stalk","runner","stem","sickle","desk","house","drinker","rice"]
 
 
 if __name__ == "__main__":

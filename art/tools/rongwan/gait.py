@@ -52,11 +52,17 @@ def level_shoulders(c,t,q,running):
         # A shorter stride needs less axial twist to let the arms
         # counterbalance the feet, particularly with a narrow shoulder span.
         yaw_weight = .53 if running and c.who=='mio' else 1.
+        if running and c.who=='sora':
+            # The chest used to pitch forward by 46 degrees twice a stride
+            # when its yaw crossed zero. Bound pitch independently of yaw.
+            yaw_weight = .50 if name=='Spine2' else .74
         front = unit(z*np.array([yaw_weight,0,1]))
         horizontal = np.cross([0,1,0],front)
         lean = np.arctan2(-z[:,1],norm(z*np.array([1,0,1])).ravel())
         # Bound lateral deviation of the up-vector even at peak yaw.
         limit = (.034 if name=='Spine2' else .012)/np.maximum(abs(front[:,0]),.01)
+        if running and c.who=='sora':
+            limit = np.minimum(limit,.092 if name=='Spine2' else .046)
         tilt = np.clip(lean,-limit,limit)[:,None]
         aim = front*np.cos(tilt)-np.array([0,1,0])*np.sin(tilt)
         basis = np.stack((horizontal,np.cross(aim,horizontal),aim),axis=-1)
@@ -100,14 +106,18 @@ def compact_arms(c,t,q,original):
         outward = np.cross([0,1,0],flat)
         rear = unit(s*.31*right-.64*up+.60*forward)
         if c.who == 'sora':
-            # Let the elbow round the seam before the fist crosses in front.
-            # Preserve the inward pose of the fist at the top of the stride.
-            inward = np.clip((phase-.33)/.49,0,1)
-            inward = inward*inward*(3.-2.*inward)
-            upper = unit(-up+s*(.43-.547*inward)*right+(-.48+1.1*phase)*forward)
-            raised = unit(flat*0.80-s*outward*0.6+np.array([0,0.361,0]))
-            preferred = unit(rear*(1.-phase)+raised*phase)
-            flex = np.deg2rad(91.-8.*phase)
+            # Keep the hand on a fore-aft track beside the ribs. The original
+            # chest yaw and elbow sweep used to add up at both reversals.
+            # Filter cyclically, excluding the repeated last key.
+            cycle = phase[:-1]
+            phase = .66*cycle + .17*(np.roll(cycle,1,0)+np.roll(cycle,-1,0))
+            phase = np.concatenate((phase,phase[:1]))
+            swing_axis = unit(.38*flat+np.array([0.,0.,.62]))
+            lateral = np.cross([0,1,0],swing_axis)
+            upper = unit(-up+s*(.30-.215*phase)*lateral+(-.48+.91*phase)*swing_axis)
+            guide = unit(swing_axis-s*lateral*(.10+.109*phase))
+            preferred = guide
+            flex = np.deg2rad(88.+7.*phase)
         else:
             target = 94.5
             high = np.deg2rad(16)
@@ -224,6 +234,21 @@ def refine(c,name,times,t,q):
     if c.who=='sora':
         lin_stride(c,t,q,name=='run')
     return dense(times,t,q)
+
+
+def continuous_root(t, floor, air):
+    # Rodin 200 travels a little across the cut. Close the loop with a
+    # periodic filter, preserving foot timing and the two flight phases.
+    from scipy.ndimage import gaussian_filter1d
+    def smooth(values, sigma):
+        loop = gaussian_filter1d(values[:-1], sigma, mode='wrap')
+        return np.r_[loop,loop[:1]]
+    t[:,0,2] = .36*smooth(t[:,0,2],2.8)
+    # A change of lowest shoe (heel to toe, then across feet) must not
+    # snap the hips. Smooth the flight envelope, never lower a planted sole.
+    support = t[:,0,1]-floor
+    height = smooth(support+.067*air,2.9)
+    t[:,0,1] = np.maximum(support+.007, height+.009)
 
 
 def dense(times,t,q):

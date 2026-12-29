@@ -1,13 +1,17 @@
 class_name Player
 extends CharacterBody3D
-## Player: camera-relative movement, procedural walk animation, single nearest interaction.
+## Camera-relative motion. Match the village rig to actual ground travel.
 
 signal interact_requested(target: Interactable)
 signal target_changed(target: Interactable)
 
 const WALK := 1.8
 const RUN := 3.7
-const ACCEL := 14.0
+const ACCEL := 13.5 # metres per second squared, independent of input direction
+const BRAKE := 25.0
+const PUSH_TIME := .34
+const FIDGETS := ["look","stretch","look"]
+const REST_TIMES := [6.2,11.4,8.8]
 const GRAVITY := 22.0
 
 var rig: CameraRig
@@ -23,6 +27,11 @@ var auto_run := false
 var _walk_t := 0.0
 var _speed_now := 0.0
 var _notice_time:=0.
+var _launch:=0.
+var _jogging:=false
+var _rest_time:=0.
+var _rest_index:=0
+var _rest_clip:=""
 var _face_yaw := 0.0
 var anim: CharAnim
 var _in_own_move := false
@@ -41,6 +50,9 @@ func _notification(what: int) -> void:
 		# A completed physics move is not a teleport and must keep its snapshots.
 		if global_position.is_equal_approx(_physics_position): return
 		_skip_snap_next = true
+		_rest_time=0.
+		_launch=0.
+		_jogging=false
 		if is_inside_tree(): reset_physics_interpolation()
 
 
@@ -120,8 +132,14 @@ func _physics_process(delta: float) -> void:
 		dir = auto_move
 		spd = RUN if auto_run else WALK
 	var want := dir * spd
-	velocity.x = move_toward(velocity.x, want.x, ACCEL * delta * spd)
-	velocity.z = move_toward(velocity.z, want.z, ACCEL * delta * spd)
+	# Take a first step while the pose gains weight. A single vector ramp
+	# gives a diagonal start the same duration as a straight one.
+	var travel:=Vector2(velocity.x,velocity.z)
+	var desired:=Vector2(want.x,want.z)
+	var accelerating:=desired.length_squared()>travel.length_squared() and travel.dot(desired)>=0.
+	travel=travel.move_toward(desired,delta*(ACCEL if accelerating else BRAKE))
+	velocity.x=travel.x
+	velocity.z=travel.y
 	_notice_time=maxf(0.,_notice_time-delta)
 	var predicted:=global_position+velocity*delta
 	if VillageTeam.crossing(global_position,predicted):
@@ -138,8 +156,14 @@ func _physics_process(delta: float) -> void:
 		_skip_snap_next = false
 	_physics_position = global_position
 	_in_own_move = false
-	var hv := Vector2(velocity.x, velocity.z)
-	_speed_now = hv.length()
+	var shift:=get_position_delta()
+	var speed:=Vector2(shift.x,shift.z).length()/delta
+	var running:=spd==RUN and desired.length()>WALK
+	if running and _speed_now<.20 and speed>=.20:
+		_launch=PUSH_TIME
+	if not running or speed<.20:_launch=0.
+	_jogging=running or (_jogging and desired.is_zero_approx() and speed>=.25)
+	_speed_now=minf(speed,RUN)
 	if dir.length() > 0.1:
 		var t := atan2(dir.x, dir.z)
 		_face_yaw = lerp_angle(_face_yaw, t, 1.0 - exp(-14.0 * delta))
@@ -152,10 +176,13 @@ func _animate(delta: float) -> void:
 	if model == null:
 		return
 	if anim and anim.valid():
-		anim.update(_speed_now)
-		# the clip carries the gait; add only a slight forward lean when running
-		var lean := 0.03 * clampf((_speed_now - WALK) / (RUN - WALK), 0.0, 1.0)
-		model.rotation.x = lerpf(model.rotation.x, lean, 1.0 - exp(-8.0 * delta))
+		_rest_gesture(delta)
+		anim.update(_speed_now,_jogging)
+		# The first supporting leg accepts the weight before the stride settles.
+		_launch=maxf(0.,_launch-delta)
+		var push:=sin(PI*_launch/PUSH_TIME) if _speed_now>.2 else 0.
+		var lean:=.028*smoothstep(WALK,RUN,_speed_now)+.068*push
+		model.rotation.x=lerpf(model.rotation.x,lean,1.-exp(-16.*delta))
 		return
 	if _speed_now > 0.2:
 		_walk_t += delta * (6.0 + _speed_now * 1.4)
@@ -168,6 +195,26 @@ func _animate(delta: float) -> void:
 		model.rotation.z = lerpf(model.rotation.z, 0.0, 1.0 - exp(-12.0 * delta))
 		model.rotation.x = lerpf(model.rotation.x, 0.0, 1.0 - exp(-12.0 * delta))
 		model.scale = Vector3(1, 1.0 + sin(_walk_t) * 0.006, 1)
+
+
+func _rest_gesture(delta: float) -> void:
+	# Only cancel a gesture we started. Story, tools, camera and seated poses
+	# own their animations even if input was locked partway through a pause.
+	var relaxed:=not frozen and not seated and GameState.time_running() and anim.idle_clip=="idle"
+	if not relaxed or _speed_now>.1 or not auto_move.is_zero_approx():
+		if not _rest_clip.is_empty() and anim.ap.current_animation==_rest_clip and anim.busy():
+			anim.set_idle(anim.idle_clip,true)
+		_rest_clip=""
+		_rest_time=0.
+		return
+	if anim.busy():return
+	_rest_clip=""
+	_rest_time+=delta
+	if _rest_time>=REST_TIMES[_rest_index]:
+		_rest_clip=FIDGETS[_rest_index]
+		anim.play_once(_rest_clip,.90)
+		_rest_index=(_rest_index+1)%FIDGETS.size()
+		_rest_time=0.
 
 
 func _update_target() -> void:

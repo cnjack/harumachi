@@ -194,12 +194,16 @@ func _enqueue(key: String, xf: Transform3D, distance: int) -> void:
 
 func plant(key: String, pos: Vector3, yaw: float, size: float, distance:=108) -> void:
 	if not _meshes.has(key):
-		var root:=builder.spawn("MT_"+key,Vector3.ZERO,0,0,self)
+		var asset:=preload("res://scripts/world/roadside.gd").asset("MT_"+key,Vector3.ZERO)
+		var root:=WorldBuilder.model_scene(asset).instantiate() as Node3D
 		var pieces:=WorldBuilder.find_meshes(root)
 		assert(pieces.size()==1)
 		var mesh:=pieces[0].mesh.duplicate() as Mesh
 		for i in mesh.get_surface_count():
-			mesh.surface_set_material(i,pieces[0].get_active_material(i))
+			var mat:=pieces[0].get_active_material(i)
+			if i==0 and mesh.get_surface_count()==1 and mesh.surface_get_material(0) is BaseMaterial3D:
+				mat=CropPlant.breeze(mesh)
+			mesh.surface_set_material(i,mat)
 		_meshes[key]=mesh
 		root.free()
 	_enqueue(key,Transform3D(Basis(Vector3.UP,yaw).scaled(Vector3.ONE*size),pos),distance)

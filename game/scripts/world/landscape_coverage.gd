@@ -22,9 +22,10 @@ static func build(world: WorldBuilder,parent: Node3D,farm: bool) -> void:
 	var extent: Rect2=bounds.grow(FAR+32.0)
 	var material:=ShaderMaterial.new();material.shader=load("res://shaders/distant_meadow.gdshader")
 	var terrain:=Node3D.new();terrain.name="Terrain";root.add_child(terrain)
+	var heights: Dictionary[Vector2,float]={}
 	for z: int in range(int(floorf(extent.position.y/TILE)),int(ceilf(extent.end.y/TILE))):
 		for x: int in range(int(floorf(extent.position.x/TILE)),int(ceilf(extent.end.x/TILE))):
-			_terrain_tile(terrain,Vector2(x,z)*TILE,farm,material)
+			_terrain_tile(terrain,Vector2(x,z)*TILE,farm,material,heights)
 	var batches: Dictionary={}
 	var rng:=RandomNumberGenerator.new();rng.seed=261012+int(farm)*73
 	var count:=0
@@ -97,7 +98,7 @@ static func height_at(point: Vector2,farm: bool) -> float:
 	var d: float=_rise(origin+Vector2(4,0),farm)
 	return a*(1-f.y)+b*(f.y-f.x)+c*f.x if f.y>=f.x else a*(1-f.x)+c*f.y+d*(f.x-f.y)
 
-static func _terrain_tile(root: Node3D,origin: Vector2,farm: bool,material: Material) -> void:
+static func _terrain_tile(root: Node3D,origin: Vector2,farm: bool,material: Material,heights: Dictionary[Vector2,float]) -> void:
 	var st:=SurfaceTool.new();st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var count:=0
 	for z in 8:
@@ -106,7 +107,10 @@ static func _terrain_tile(root: Node3D,origin: Vector2,farm: bool,material: Mate
 			if not _terrain_allowed(p+Vector2(2,2),farm):continue
 			var corners: Array[Vector2]=[p,p+Vector2(0,4),p+Vector2(4,4),p+Vector2(4,0)]
 			for index: int in [0,2,1,0,3,2]:
-				var v: Vector2=corners[index];st.set_uv(v*.1);st.add_vertex(Vector3(v.x,_rise(v,farm),v.y))
+				var v: Vector2=corners[index]
+				if not heights.has(v):heights[v]=_rise(v,farm)
+				st.set_uv(v*.1)
+				st.add_vertex(Vector3(v.x,heights[v],v.y))
 			count+=1
 	if count==0:return
 	st.generate_normals()

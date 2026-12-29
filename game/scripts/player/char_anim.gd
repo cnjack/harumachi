@@ -150,7 +150,7 @@ func set_idle(clip: String, interrupt: bool = false) -> void:
 			_go(idle_clip, 1.0)
 
 
-func update(speed: float) -> void:
+func update(speed: float, jogging:=false) -> void:
 	if ap == null:
 		return
 	# Explicit controller fixture/reset writes to _oneshot also cancel a
@@ -201,8 +201,12 @@ func update(speed: float) -> void:
 				_idle_gesture_hold = _pending_gesture_loop
 				return
 		_go(idle_clip, 1.0)
-	elif speed > _run_threshold() and ap.has_animation("run"):
-		_go("run", speed / run_speed if "run" in rebuilt_clips else clampf(speed / run_speed, 0.8, 1.45))
+	elif (jogging or speed > _run_threshold()) and ap.has_animation("run"):
+		# One launch blend. Crossing the walk threshold during the first
+		# footfall used to seek the other side of the gait a frame later.
+		var cadence:=speed/run_speed
+		if jogging:cadence=maxf(.54,cadence)
+		_go("run", cadence if "run" in rebuilt_clips else clampf(cadence, 0.8, 1.45))
 	else:
 		_go("walk", speed / walk_speed if "walk" in rebuilt_clips else clampf(speed / walk_speed, 0.6, 1.35))
 	_check_step()

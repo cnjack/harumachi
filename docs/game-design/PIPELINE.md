@@ -16,6 +16,12 @@ Godot 的 `--only=village` 共 56 项，检查场景、相册、回礼、六拍�
 
 `python3 tools/check_rongwan.py` 扫描游戏台词、界面和序章引用。带 `--assets` 还会解码配音、检查图像及模型摘要。Godot 的 `--only=rongwan` 运行 38 项，其中六项使用旧模型复查早期裙摆动作。树干和镜头另用 `--only=tree-locomotion`。两组都使用独立存档。
 
+## 进村、起跑和田地（2026-12-29）
+
+- 用独立存档跑 `--only=first-steps`，检查开局两畦、锁地拒绝播种、签工单后的稻田、旧档和采摘接触。改过地面探测后复跑 `--only=props`、`--only=public-art` 和 `--only=furniture-hyper3d`。短线段会漏掉小三角面，长线段会损失货架层间精度，现在仅在短线段未命中时重试。
+- 林川源动作来自 `art/tools/rongwan/cast.py` 中的 200 号预设，跑步修订号为 5。用 `art/tools/rongwan/check_motion.py` 检查未启用游戏修正的 GLB，再用 `--only=character-gait`、`--only=character-running-arms` 复核实机。分别看起跑、前后摆臂、停步、张望和伸展。
+- 用 `RenderingServer.frame_post_draw` 记录从切换主场景到恢复操作的耗时，再记录约 9.4 秒的起跑、停步和第二次起跑。计时进程用 1600 × 900、均衡画质和 60 帧上限。固定 30 帧的录像只看动作。见[同机位对照与帧间隔](../../evidence/first_steps_20261229/index.html)。
+
 ## 镜波湖浅滩与村北荷塘（2026-12-29）
 
 - 镜波湖和河道共用连续水面。水面网格向坡内延伸，水线由实际湖床遮挡决定。水下地形与近岸都用 0.5 米网格，`_drawn_terrain_height` 与绘制面使用相同细分规则。改地形时复拍栈桥南侧，检查水下深浅交界是否出现细黑缝。
@@ -426,7 +432,7 @@ Godot 这边是 `Audio` 自动加载（`game/scripts/autoload/audio.gd`）：
 - **测试入口（2026-10-24）**：F5 用于普通试玩；F6 误开 `tests.tscn` 会回到标题。测试必须同时提供 `--run-tests` / `--only=…` / `--out=…` / `--test-db=…` 中的显式参数，以及真正独立的存档目录。例如 `HARUMACHI_SAVE_DIR="$(mktemp -d /tmp/harumachi-tests.XXXXXX)" timeout 240 ./tools/godot --headless --audio-driver Dummy --path game res://scenes/tests.tscn -- --only=dialogue-ui --out=/tmp/dialogue-ui.json`。对话专项现为 24 项，座位专项 27 项；完整回归未在本轮重跑。入口负例和复现见 [INTERACTION_ENTRY_20261024.md](INTERACTION_ENTRY_20261024.md)，独立检查为 `python3 tools/check_test_entry.py`。
 
 - 寨北和山寺沿用下方测试入口。用 `--only=harvest --walk-north` 走完两条北上环路，用 `--only=mountain --climb` 检查上下山和供桌。原生窗口用 `--only=harvest --food-shots=<绝对路径>` 记录双岸钓鱼、八道炭烤菜与厨房。山顶实景可用 `--views=mountain_hall,harvest_tower,harvest_summit`。
-- [北坡开田与采收](CROPLAND.md)使用 24 件 Hyper3D Rodin 成品。用 `python3 art/tools/cropland.py` 核对来源、网格与色图。本机原件在 `art/models/raw/cropland/`。单独跑 `--only=cropland` 检查按键、作物握点、解锁和牧场存读档。接着跑 `--only=fields`、`--only=country`、`--only=lakeside`，复查网箱和封路提示的交界、两处食盆及北界。录像按成熟地块分别操作，逐帧看收获前后是否还握着同一个果实。
+- [北坡开田与采收](CROPLAND.md)使用 25 件 Hyper3D Rodin 成品。用 `python3 art/tools/cropland.py` 核对来源、网格与色图。本机原件在 `art/models/raw/cropland/`。单独跑 `--only=cropland` 检查按键、作物握点、解锁和牧场存读档。接着跑 `--only=fields`、`--only=country`、`--only=lakeside`，复查网箱和封路提示的交界、两处食盆及北界。录像按成熟地块分别操作，逐帧看收获前后是否还握着同一个果实。
 - 从正面和侧面看翻地、挖土豆、起青菜的下蹲和起身。双脚落定时，踝关节横向间距要小于 37 厘米，膝关节间距小于 56 厘米。再从侧面看铲尖是否落在根旁，抬手时铲刃是否离开膝盖。
 - 用 `art/tools/rongwan/check_motion.py` 单独播放角色的原动画。林川掬水时，首尾各三帧的手指和大腿在左右方向至少留出 4 毫米。进入游戏后，`wrist_checks.gd` 在采收进度 2.4% 至 10% 之间检查双肘相对同侧肩膀的位置，最后 6% 检查收手。这两段都要采到。割麦和割向日葵起身时另查双肘高度。正面录像从动作第一帧开始，保留工具出现前的片段。[前版双臂记录](../../evidence/elbow_entry_20261228/elbows.json)
 - 林川的源动画由 `art/tools/rongwan/arm_clearance.py` 和 `gait.py` 调整。导出后用 `check_motion.py` 遍历全部角色。林川站立、掬取、撒水和行走时，肘到腕的向量与腕到四指指根中心的向量夹角应小于 11°。完整表演允许主动曲腕。
@@ -439,9 +445,9 @@ Godot 这边是 `Audio` 自动加载（`game/scripts/autoload/audio.gd`）：
 - 田园扩展见[从荷塘菜园到三鲜摊](COUNTRY_LIFE.md)。`--only=country` 跑 222 项。原生窗口加 `--fixed-fps 30 --resolution 1600x900`，在 `--` 后加 `--graphics-benchmark --graphics-profile=quality --country-shots=<绝对路径>`，此时共查 247 项，包括相册真实渲染、取景和落盘。游戏内相册 JPEG 在隔离存档的 `field_photos/`。
 - [15 个动物及配套物件](../../art/manifests/models_field_animals.json)由 Hyper3D Rodin Gen-2.5 Medium 生成。原始 GLB 及回执在本机 `art/models/raw/fourways/`。用 `python3 art/tools/field_animals.py` 验证成品。有原件时加 `--pack` 将颜色贴图转为底色，保持顶点、索引、法线与 UV。足底和游动方向另在游戏内测。四段鸡叫从 Sound 生成的两段音效中分切。
 - 田园手记可以通过 `--only=fields` 单独检查。用原生窗口再加 `--field-shots=<绝对路径>` 记录西岸抛竿、稻田、菜畦、网箱、鸡舍、菜篮和备菜流程。单独检查不要和完整回归同时运行，先给 `HARUMACHI_SAVE_DIR` 指定空目录并在进程内使用 `--audio-driver Dummy`。
-- 自动测试：`res://scenes/tests.tscn`，当前 3730 项独占完整功能回归通过、退出 0，见[本机验收记录](../../evidence/lake_shallows_20261229/delivery.json)。独立 `HARUMACHI_SAVE_DIR`、超时和 SCRIPT/SHADER ERROR 检查必须同时使用，全量不与其他 Godot 并发。原 5mm 衣面、12cm 模板及 8ms 求解门槛不变。dummy renderer 与主动制造的保存失败日志已分类，不能称为严格零 ERROR；最终数量以 JSON 报告为准。
+- 自动测试：`res://scenes/tests.tscn`，当前 3741 项独占完整功能回归通过、退出 0，见[本机验收记录](../../evidence/first_steps_20261229/delivery.json)。独立 `HARUMACHI_SAVE_DIR`、超时和 SCRIPT/SHADER ERROR 检查必须同时使用，全量不与其他 Godot 并发。原 5mm 衣面、12cm 模板及 8ms 求解门槛不变。dummy renderer 与主动制造的保存失败日志已分类，不能称为严格零 ERROR；最终数量以 JSON 报告为准。
 - 卡顿检查要让时钟实际推进，记录逐帧耗时，不能只看平均FPS。工具`evidence/desktop_stutter_20261007/perf_probe.gd`的`--fixed`模式在真实起床卧室和商店街记录480帧，截图回读放在计时之后；使用固定引擎、置顶原生窗口和独立存档。运动清晰度检查在固定镜头距离下核对人物与镜头的渲染插值位置，镜头避障另跑`--only=camera-body`。桌面缓存用晚会专项检查移动、旋转后的实际食物支撑；方法与结果见[卡顿修复](DESKTOP_STUTTER_20261008.md)。
-- 自动演示：普通标题入口`--autoplay`沿实际碰撞路径、Story交互、摆放控制器、料理面板、灯笼输入、日历赴约和拍照完成新夏季至Q15，检查控制与保存恢复。本轮解压包 211 项通过，见[新档演示报告](../../evidence/lake_shallows_20261229/summer.json)。自动对白与阶段暂停明确记录，不作为自然四小时；`--showcase`是节日展示夹具。打印的AP mark/frame用于录像剪辑。
+- 自动演示：普通标题入口`--autoplay`沿实际碰撞路径、Story交互、摆放控制器、料理面板、灯笼输入、日历赴约和拍照完成新夏季至Q15，检查控制与保存恢复。本轮解压包 211 项通过，见[新档演示报告](../../evidence/first_steps_20261229/summer.json)。自动对白与阶段暂停明确记录，不作为自然四小时；`--showcase`是节日展示夹具。打印的AP mark/frame用于录像剪辑。
 - 录制时游戏窗口不能被别的窗口完全挡住：macOS 会停止给被挡住的窗口画帧，演示就停在原地。本会话按用户要求只使用现有显示器，不创建或启动虚拟屏幕；实测屏幕编号与 Godot 像素坐标后设置 `--screen`、`-t --position`，并在测试进程使用 `--audio-driver Dummy`。以下历史命令中的机位须按当前可见屏幕调整。
 
   ```bash
