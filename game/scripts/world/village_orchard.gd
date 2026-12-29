@@ -2,6 +2,7 @@ class_name VillageOrchard
 extends TrailArt
 ## North of the original shop row. The same coordinates drive signs, collision,
 ## the map, interaction prompts, angling and native screenshot views.
+var pond_water: ShaderMaterial
 var harvests: Dictionary={}
 # Each ellipse leaves room for the bird to lean down without touching a wall.
 # Centre (x,z) followed by horizontal radii in metres.
@@ -123,27 +124,48 @@ func _pond() -> void:
 	var bank:=SurfaceTool.new()
 	bank.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var center:=Vector3(VillageFood.POND.x,VillageFood.WATER_Y,VillageFood.POND.y)
+	# Clear the approach paths (up to 7 mm), stay below the net schools.
+	var floor_center:=Vector3(center.x,.011,center.z)
+	var inner:=Vector2(-VillageFood.RADII.y,0)
+	var outer:=Vector2(.16*VillageFood.RADII.y,0)
 	for i in shape.size():
 		var p:=shape[i]
 		var q:=shape[(i+1)%shape.size()]
 		var a:=Vector3(p.x,VillageFood.WATER_Y,p.y)
 		var b:=Vector3(q.x,VillageFood.WATER_Y,q.y)
-		water.set_uv(Vector2.ZERO)
+		# The shore and floor share one signed radial coordinate. Keep the
+		# water perimeter and all collision segments on the original outline.
+		water.set_uv(inner)
 		water.add_vertex(center)
-		water.set_uv(Vector2.RIGHT)
+		water.set_uv(Vector2.ZERO)
 		water.add_vertex(a)
 		water.add_vertex(b)
-		var shore_a:=center+(a-center)*1.09-Vector3.UP*.071
-		var shore_b:=center+(b-center)*1.09-Vector3.UP*.071
-		for vertex: Vector3 in [a,shore_a,shore_b,a,shore_b,b]:
-			bank.set_uv(Vector2(vertex.x,vertex.z)*.42)
+		var foot_a:=Vector3(a.x,floor_center.y,a.z)
+		var foot_b:=Vector3(b.x,floor_center.y,b.z)
+		var shore_a:=floor_center+(foot_a-floor_center)*1.16
+		var shore_b:=floor_center+(foot_b-floor_center)*1.16
+		bank.set_uv(inner)
+		bank.add_vertex(floor_center)
+		bank.set_uv(Vector2.ZERO)
+		bank.add_vertex(foot_a)
+		bank.add_vertex(foot_b)
+		for vertex: Vector3 in [foot_a,shore_a,shore_b,foot_a,shore_b,foot_b]:
+			bank.set_uv(Vector2.ZERO if vertex==foot_a or vertex==foot_b else outer)
 			bank.add_vertex(vertex)
 		var delta:=q-p
 		barrier((a+b)*.5+Vector3.UP*.75,Vector3(delta.length()+.09,2.,.16),WorldBuilder.L_BLOCK,-rad_to_deg(delta.angle()))
 		if p.distance_to(VillageFood.SPOTS.pond_south.stand)<3.8 or p.distance_to(VillageFood.SPOTS.pond_east.stand)<3.8:continue
 		if p.distance_to(VillageFood.WEST.stand)<4. or p.distance_to(PondNets.BANK)<6.4:continue
-		if i%3==0:rock(shore_a,Vector3(.61,.37,.45),"8f8b71")
-		if i%5==1:_model("D11_reeds",shore_a.x,shore_a.z,18.*i,.7)
+		var rim:=foot_a.lerp(shore_a,.26+.23*sin(i*4.1))
+		if i%3==0:
+			rock(rim,Vector3(.61,.37,.45)*(1.+.37*sin(i*2.7)),"8f8b71")
+			rock(rim.lerp(foot_b,.59),Vector3(.26,.18,.27),"8f8b71")
+		if i%5==1:_model("D11_reeds",rim.x,rim.z,18.*i,.7)
+		if i%7 in [0,1,4]:
+			for j in 4:
+				var root:=rim.lerp(foot_b,.19*j)+Vector3(.23*sin(i+j),-.015,.18*cos(i-j))
+				var size:=.55+.3*cos(i*2.1+j)
+				repeat_model("grass",Transform3D(Basis(Vector3.UP,i+j*.67).scaled(Vector3.ONE*size),root),48)
 		if i%7 in [2,3,4]:
 			var pad:=center+(a-center)*(.76+.11*sin(i*7.))
 			_lotus(pad,i,i%7==3)
@@ -153,23 +175,23 @@ func _pond() -> void:
 	_lotus(center+Vector3(-1.36,0,9.65),96,true)
 	water.generate_normals()
 	bank.generate_normals()
-	var mat:=ShaderMaterial.new()
-	mat.shader=preload("res://shaders/village_pond.gdshader")
+	pond_water=LakesideMaterials.water(preload("res://shaders/village_pond.gdshader"))
 	var west: Vector2=PondNets.CENTRES[0]
 	var east: Vector2=PondNets.CENTRES[1]
-	mat.set_shader_parameter("pens",Vector4(west.x,west.y,east.x,east.y))
-	piece(water.commit(),Vector3.ZERO,mat).name="LotusPond"
-	piece(bank.commit(),Vector3.ZERO,WorldBuilder.ground_material("sand")).name="PondBank"
+	pond_water.set_shader_parameter("pens",Vector4(west.x,west.y,east.x,east.y))
+	var surface:=piece(water.commit(),Vector3.ZERO,pond_water)
+	surface.name="LotusPond"
+	surface.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var bed:=ShaderMaterial.new()
+	bed.shader=preload("res://shaders/pond_bed.gdshader")
+	bed.set_shader_parameter("shore_sand",LakesideMaterials.SAND)
+	var sand:=piece(bank.commit(),Vector3.ZERO,bed)
+	sand.name="PondBank"
+	sand.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	for id: String in VillageFood.all_spots():
 		var at: Vector2=LakesideLayout.spot(id)["float"]
 		var bobber:=FieldProps.float_at(self,Vector3(at.x,VillageFood.WATER_Y,at.y))
 		bobber.name="Fishing_marker_"+id
-		var ring:=TorusMesh.new()
-		ring.inner_radius=.48
-		ring.outer_radius=.504
-		var ripple:=piece(ring,Vector3.ZERO,paint("c0eee9"),bobber)
-		ripple.scale=Vector3.ONE/bobber.scale
-		ripple.position.y=-.021/bobber.scale.y
 	trail_sign("西岸  ·  看鱼讯",Vector3(-31.87,0,-64.47),-75,2.15)
 	trail_sign("北岸  ·  网箱",Vector3(-15.75,0,-76.3),180.,2.1)
 	var nets:=PondNursery.new()

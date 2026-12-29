@@ -39,8 +39,7 @@ func build(world: WorldBuilder) -> void:
 	surface=box(ORIGIN,Vector3(4.801,.018,3.676),"70b4a0")
 	surface.position.z-=.288
 	var sheet:=ShaderMaterial.new()
-	sheet.shader=preload("res://shaders/village_pond.gdshader")
-	sheet.set_shader_parameter("field",true)
+	sheet.shader=preload("res://shaders/paddy_water.gdshader")
 	(surface as MeshInstance3D).material_override=sheet
 	box(ORIGIN+Vector3(0,.067,1.843),Vector3(4.789,.052,.555),"468a88")
 	box(ORIGIN+Vector3(0,.058,1.568),Vector3(4.791,.171,.058),"986232")

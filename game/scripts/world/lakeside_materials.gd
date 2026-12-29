@@ -1,5 +1,6 @@
 class_name LakesideMaterials
 extends RefCounted
+const SAND: Texture2D = preload("res://assets/textures/town_detail/sand.png")
 const WOOD_SHADER: Shader = preload("res://shaders/aged_wood.gdshader")
 const STONE_SHADER: Shader = preload("res://shaders/creek_stone.gdshader")
 const SIGN_SHADER: Shader = preload("res://shaders/aged_sign_face.gdshader")
@@ -44,3 +45,27 @@ static func sign_face() -> ShaderMaterial:
     material.shader=SIGN_SHADER
     material.set_shader_parameter("painted_tex",load(SIGN_TEX) as Texture2D)
     return material
+
+static func water(shader: Shader) -> ShaderMaterial:
+    var mat:=ShaderMaterial.new()
+    mat.shader = shader
+    mat.set_shader_parameter("scene_reflections",PerformanceMode.profile != "eco" and not OS.has_feature("web"))
+    mat.set_shader_parameter("shallow_opacity",.34)
+    mat.set_shader_parameter("rain_ring_radius",.145)
+    mat.set_shader_parameter("rain_ring_width",.008)
+    mat.set_shader_parameter("rain_ring_strength",.11)
+    mat.set_shader_parameter("ripple_contrast",.072)
+    mat.set_shader_parameter("sun_path_width",24.0)
+    mat.set_shader_parameter("animation_time",-1.0)
+    for sky_time in ["day","dusk","night"]:
+        mat.set_shader_parameter("sky_"+sky_time,load("res://assets/textures/"+("sky_equirect.jpg" if sky_time=="day" else "sky_"+sky_time+".jpg")))
+    return mat
+
+static func shoal_material(mesh: Mesh, water_level: float, grass: bool) -> ShaderMaterial:
+    var painted:=mesh.surface_get_material(0) as StandardMaterial3D
+    var mat:=ShaderMaterial.new()
+    mat.shader=preload("res://shaders/shoal_detail.gdshader")
+    mat.set_shader_parameter("painted_tex",painted.albedo_texture)
+    mat.set_shader_parameter("water_level",water_level)
+    mat.set_shader_parameter("grass",grass)
+    return mat

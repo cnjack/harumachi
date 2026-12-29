@@ -109,12 +109,24 @@ func _fish_reports() -> void:
 	lake.sync_fish_reports(720,"rain",false)
 	var later: PackedVector4Array = lake.water_mat.get_shader_parameter("fish_sites")
 	check("visible fish activity follows the casting target and expires",sites.size()==4 and Vector2(sites[1].x,sites[1].y)==LakesideLayout.SPOTS.fish_bend["float"] and sites[1].z>later[1].z,sites)
+	var pond: ShaderMaterial=main.world.harvest.pond_water
+	var pond_sites: PackedVector4Array=pond.get_shader_parameter("fish_sites")
+	var aligned:=pond_sites.size()==4 and pond_sites[3].z==0.
+	var spots:=VillageFood.all_spots()
+	for i in spots.size():
+		var id: String=spots.keys()[i]
+		var active:=not G.spot_fish_pool(id,12.,"rain").is_empty()
+		aligned=aligned and Vector2(pond_sites[i].x,pond_sites[i].y)==spots[id]["float"] and (pond_sites[i].z>0.)==active
+	lake.sync_fish_reports(G.DAY_END,"rain",true)
+	var quiet: PackedVector4Array=pond.get_shader_parameter("fish_sites")
+	for slot in quiet:aligned=aligned and slot.z==0.
+	check("pond ripples follow three actual floats and stop before closing",aligned,pond_sites)
 	lake.sync_fish_reports(G.minute,G.weather,true)
 	var profile := PerformanceMode.profile
 	PerformanceMode.configure("eco")
-	var simple: bool = lake.water_mat.get_shader_parameter("scene_reflections")==false
+	var simple: bool = lake.water_mat.get_shader_parameter("scene_reflections")==false and pond.get_shader_parameter("scene_reflections")==false
 	PerformanceMode.configure("balanced")
-	check("eco keeps the panorama while disabling scene reflections",simple and lake.water_mat.get_shader_parameter("scene_reflections")==true and lake.water_mat.get_shader_parameter("sky_day") is Texture2D)
+	check("eco keeps the panorama while disabling scene reflections",simple and lake.water_mat.get_shader_parameter("scene_reflections")==true and pond.get_shader_parameter("scene_reflections")==true and lake.water_mat.get_shader_parameter("sky_day") is Texture2D)
 	PerformanceMode.configure(profile)
 
 func _visits() -> void:

@@ -72,9 +72,8 @@ func apply_world(world: Node3D) -> void:
 	if env == null or sun == null: return
 	var inside: bool = bool(world.get("indoor"))
 	var config: Dictionary = PROFILES[profile]
-	var farm: Node = world.get("farm")
-	if farm and farm.get("water_mat"):
-		farm.water_mat.set_shader_parameter("scene_reflections", profile != "eco" and not OS.has_feature("web"))
+	for water: ShaderMaterial in world.outdoor_waters():
+		water.set_shader_parameter("scene_reflections",profile != "eco" and not OS.has_feature("web"))
 	env.ssao_enabled = profile != "eco" and not OS.has_feature("web")
 	env.ssil_enabled = inside and profile == "quality" and not OS.has_feature("web")
 	env.volumetric_fog_enabled = inside and profile != "eco" and not OS.has_feature("web")

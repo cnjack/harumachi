@@ -16,11 +16,18 @@ Godot 的 `--only=village` 共 56 项，检查场景、相册、回礼、六拍�
 
 `python3 tools/check_rongwan.py` 扫描游戏台词、界面和序章引用。带 `--assets` 还会解码配音、检查图像及模型摘要。Godot 的 `--only=rongwan` 运行 38 项，其中六项使用旧模型复查早期裙摆动作。树干和镜头另用 `--only=tree-locomotion`。两组都使用独立存档。
 
+## 镜波湖浅滩与村北荷塘（2026-12-29）
+
+- 镜波湖和河道共用连续水面。水面网格向坡内延伸，水线由实际湖床遮挡决定。水下地形与近岸都用 0.5 米网格，`_drawn_terrain_height` 与绘制面使用相同细分规则。改地形时复拍栈桥南侧，检查水下深浅交界是否出现细黑缝。
+- `shore_sediment.gdshaderinc` 在真实地形、装饰沙岸和荷塘底面上读取同一张手绘沙纹。A、B 两套地表都要绑定它。水面共用 `lakeside_water_surface.gdshaderinc`，在深度命中处计算水下光纹。荷塘用距塘边的距离表现水色，用实际深度显示鱼苗。稻田保留独立的 `paddy_water.gdshader`。
+- 浅湾按组摆放原有 Hyper3D 的 `CC_stone` 和 `CC_grass`，共 181 处岩石、294 簇草。水线染色只作用在湖边批次。避开钓位、鱼漂、抛竿通道和桥面，不增加碰撞体。
+- `--only=water-landscape` 共 17 项，`--only=material-water` 共 14 项。另用独立存档从解压应用启动 `--lake-demo`，检查钓台步行、两次收线和存读档。实机检查见[29 秒实机短片](../../evidence/lake_shallows_20261229/lake.mp4) · [17 组同机位对照](../../evidence/lake_shallows_20261229/index.html)。
+
 ## 镜波湖、木牌与邻里分食（2026-12-13）
 
 `art/tools/lakeside_carpentry.py` 使用原 MS01 立柱和手绘桥木，生成两种路牌和独立钓台。`art/tools/repair_noticeboard_mount.py` 从原始公告栏重建贴合面。重新导出后跑 `level_check.py` 和带 `art/models/model_quality_contracts.json` 的 `model_audit.py`，更新测量报告后再做 Godot 导入。
 
-`--only=lake-life` 共 30 项。原生检查分别用 `--lake-demo` 和 `--daily-life-demo --qa-fish-share --qa-bakery-sample`。后者用固定位置和渔获复现分食，保留真实选择、动作、存读档与隔天对话。完整命令、截图和性能范围见[实机与回归记录](LAKE_LIFE_20261213.md)。
+`--only=lake-life` 现有 31 项，含荷塘鱼讯。原生检查分别用 `--lake-demo` 和 `--daily-life-demo --qa-fish-share --qa-bakery-sample`。后者用固定位置和渔获复现分食，保留真实选择、动作、存读档与隔天对话。完整命令、截图和性能范围见[实机与回归记录](LAKE_LIFE_20261213.md)。
 
 ## 实时神经预览测量（2026-10-26）
 
@@ -432,9 +439,9 @@ Godot 这边是 `Audio` 自动加载（`game/scripts/autoload/audio.gd`）：
 - 田园扩展见[从荷塘菜园到三鲜摊](COUNTRY_LIFE.md)。`--only=country` 跑 222 项。原生窗口加 `--fixed-fps 30 --resolution 1600x900`，在 `--` 后加 `--graphics-benchmark --graphics-profile=quality --country-shots=<绝对路径>`，此时共查 247 项，包括相册真实渲染、取景和落盘。游戏内相册 JPEG 在隔离存档的 `field_photos/`。
 - [15 个动物及配套物件](../../art/manifests/models_field_animals.json)由 Hyper3D Rodin Gen-2.5 Medium 生成。原始 GLB 及回执在本机 `art/models/raw/fourways/`。用 `python3 art/tools/field_animals.py` 验证成品。有原件时加 `--pack` 将颜色贴图转为底色，保持顶点、索引、法线与 UV。足底和游动方向另在游戏内测。四段鸡叫从 Sound 生成的两段音效中分切。
 - 田园手记可以通过 `--only=fields` 单独检查。用原生窗口再加 `--field-shots=<绝对路径>` 记录西岸抛竿、稻田、菜畦、网箱、鸡舍、菜篮和备菜流程。单独检查不要和完整回归同时运行，先给 `HARUMACHI_SAVE_DIR` 指定空目录并在进程内使用 `--audio-driver Dummy`。
-- 自动测试：`res://scenes/tests.tscn`，当前 3721 项独占完整功能回归通过、退出 0，见[本机验收记录](../../evidence/wrist_views_20261228/delivery.json)。独立 `HARUMACHI_SAVE_DIR`、超时和 SCRIPT/SHADER ERROR 检查必须同时使用，全量不与其他 Godot 并发。原 5mm 衣面、12cm 模板及 8ms 求解门槛不变。dummy renderer 与主动制造的保存失败日志已分类，不能称为严格零 ERROR；最终数量以 JSON 报告为准。
+- 自动测试：`res://scenes/tests.tscn`，当前 3730 项独占完整功能回归通过、退出 0，见[本机验收记录](../../evidence/lake_shallows_20261229/delivery.json)。独立 `HARUMACHI_SAVE_DIR`、超时和 SCRIPT/SHADER ERROR 检查必须同时使用，全量不与其他 Godot 并发。原 5mm 衣面、12cm 模板及 8ms 求解门槛不变。dummy renderer 与主动制造的保存失败日志已分类，不能称为严格零 ERROR；最终数量以 JSON 报告为准。
 - 卡顿检查要让时钟实际推进，记录逐帧耗时，不能只看平均FPS。工具`evidence/desktop_stutter_20261007/perf_probe.gd`的`--fixed`模式在真实起床卧室和商店街记录480帧，截图回读放在计时之后；使用固定引擎、置顶原生窗口和独立存档。运动清晰度检查在固定镜头距离下核对人物与镜头的渲染插值位置，镜头避障另跑`--only=camera-body`。桌面缓存用晚会专项检查移动、旋转后的实际食物支撑；方法与结果见[卡顿修复](DESKTOP_STUTTER_20261008.md)。
-- 自动演示：普通标题入口`--autoplay`沿实际碰撞路径、Story交互、摆放控制器、料理面板、灯笼输入、日历赴约和拍照完成新夏季至Q15，检查控制与保存恢复。本轮解压包 211 项通过，见[新档演示报告](../../evidence/wrist_views_20261228/summer.json)。自动对白与阶段暂停明确记录，不作为自然四小时；`--showcase`是节日展示夹具。打印的AP mark/frame用于录像剪辑。
+- 自动演示：普通标题入口`--autoplay`沿实际碰撞路径、Story交互、摆放控制器、料理面板、灯笼输入、日历赴约和拍照完成新夏季至Q15，检查控制与保存恢复。本轮解压包 211 项通过，见[新档演示报告](../../evidence/lake_shallows_20261229/summer.json)。自动对白与阶段暂停明确记录，不作为自然四小时；`--showcase`是节日展示夹具。打印的AP mark/frame用于录像剪辑。
 - 录制时游戏窗口不能被别的窗口完全挡住：macOS 会停止给被挡住的窗口画帧，演示就停在原地。本会话按用户要求只使用现有显示器，不创建或启动虚拟屏幕；实测屏幕编号与 Godot 像素坐标后设置 `--screen`、`-t --position`，并在测试进程使用 `--audio-driver Dummy`。以下历史命令中的机位须按当前可见屏幕调整。
 
   ```bash

@@ -3,6 +3,7 @@ shader_type spatial;
 // low-frequency tint noise to hide tiling. No specular, so the street always reads dry.
 render_mode diffuse_lambert, specular_disabled;
 #include "res://shaders/lakeside_shape.gdshaderinc"
+#include "res://shaders/shore_sediment.gdshaderinc"
 uniform bool landscape_contours=false;
 uniform vec3 terrain_origin=vec3(700,0,0);
 
@@ -152,8 +153,7 @@ void fragment() {
 	ROUGHNESS = 1.0;
 	if(landscape_contours){
 		float shore=water_distance(wpos.xz-terrain_origin.xz);
-		vec3 bed=mix(vec3(.34,.31,.23),vec3(.49,.45,.33),floor(noise(wpos.xz*3.7)*3.)/3.);
-		ALBEDO=mix(ALBEDO,bed,1.0-smoothstep(-.35,.7,shore));
+		ALBEDO=sand_verge(ALBEDO,wpos.xz,shore);
 	}
 	SPECULAR = 0.0;
 }

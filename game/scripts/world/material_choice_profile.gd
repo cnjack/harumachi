@@ -38,9 +38,9 @@ static func apply(world: WorldBuilder) -> Dictionary:
             if kind == "water":
                 material = original.duplicate(true) as ShaderMaterial
                 material.shader = WATER
-                material.set_shader_parameter("deep_color",Color(.035,.21,.34))
-                material.set_shader_parameter("shallow_color",Color(.43,.79,.70))
-                material.set_shader_parameter("middle_color",Color(.075,.46,.55))
+                material.set_shader_parameter("deep_color",Color(.018,.345,.435))
+                material.set_shader_parameter("shallow_color",Color(.34,.84,.77))
+                material.set_shader_parameter("middle_color",Color(.022,.63,.665))
                 material.set_shader_parameter("foam_color",Color(.87,.97,.95))
                 material.set_shader_parameter("flow_highlight",.18)
                 material.set_shader_parameter("foam_amount",.22)
@@ -71,6 +71,7 @@ static func apply(world: WorldBuilder) -> Dictionary:
                     material.set_shader_parameter("base_color",Color(.41,.56,.27))
                 if original.get_shader_parameter("landscape_contours")==true:
                     material.set_shader_parameter("landscape_contours",true)
+                    material.set_shader_parameter("shore_sand",original.get_shader_parameter("shore_sand"))
                     material.set_shader_parameter("terrain_origin",original.get_shader_parameter("terrain_origin"))
             cache[key] = material
         node.material_override = material

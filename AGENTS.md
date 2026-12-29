@@ -10,7 +10,7 @@
 - 设计文档：`docs/game-design/`，入口 [README.md](docs/game-design/README.md)，当前事实集中在 [CURRENT_STATUS.md](docs/game-design/CURRENT_STATUS.md)
 - 素材源文件和工具：`art/`
 - 录像、截图、测试结果：`evidence/`
-- 桌面包 `builds/HareMachi.zip` 使用 Godot 4.8-dev7，林川多机位动作复查的验收记录见 `evidence/wrist_views_20261228/delivery.json`。
+- 桌面包 `builds/HareMachi.zip` 使用 Godot 4.8-dev7，镜波湖与荷塘的验收记录见 `evidence/lake_shallows_20261229/delivery.json`。
 - 官方网站与网页试玩：`site/`，说明在 `site/README.md`
 
 ## builds 只保留最新交付（2026-10-05）
@@ -45,7 +45,7 @@ PY=/Users/jack/.copilot/session-state/ca10e179-b441-4d77-b938-250cea2ee4c6/files
 BLENDER=/Applications/Blender.app/Contents/MacOS/Blender
 
 $GODOT --headless --path game --import                               # 加了素材或 class_name 之后必须先跑
-$GODOT --headless --path game res://scenes/tests.tscn -- --out=/tmp/t.json   # 全部测试（当前3721项，单独运行，套timeout）
+$GODOT --headless --path game res://scenes/tests.tscn -- --out=/tmp/t.json   # 全部测试（当前3730项，单独运行，套timeout）
 HARUMACHI_SAVE_DIR="$(mktemp -d)" timeout 1200 ./tools/godot --headless --audio-driver Dummy --path game res://scenes/tests.tscn -- --only=fields  # 162 项菜园、稻田、养殖、巡水与备菜检查
 HARUMACHI_SAVE_DIR="$(mktemp -d)" timeout 1200 ./tools/godot --headless --audio-driver Dummy --path game res://scenes/tests.tscn -- --only=cropland  # 118 项村队、解锁、农具、家禽和采收接触检查
 HARUMACHI_SAVE_DIR="$(mktemp -d)" timeout 1200 ./tools/godot --headless --audio-driver Dummy --path game res://scenes/tests.tscn -- --only=country  # 222 项排种、引蜂、三竿赛、放养、巡游、三鲜摊与相册检查
@@ -60,7 +60,8 @@ python3 tools/check_cloud_craft.py   # 木牌、院墙、山寺和山路摆件�
 python3 tools/check_village.py   # 20处地块、七副独立骨架、70段预置、来源与成品摘要
 $GODOT --headless --audio-driver Dummy --path game res://scenes/tests.tscn -- --only=village # 56项，实按键、两场节日、存档、街屋和织饰
 $GODOT --headless --path game res://scenes/tests.tscn -- --only=rongwan # 38项，覆盖回信、榕树、布置视野、住宅、衣装和舞步
-$GODOT --headless --path game res://scenes/tests.tscn -- --only=lake-life # 30项，覆盖水面、路牌、公告栏、钓鱼、分食回访和面包店引导
+HARUMACHI_SAVE_DIR="$(mktemp -d)" timeout 240 ./tools/godot --headless --audio-driver Dummy --path game res://scenes/tests.tscn -- --only=water-landscape # 17 项，含水线接缝、浅滩、荷塘、鱼群、灯光与远山
+$GODOT --headless --path game res://scenes/tests.tscn -- --only=lake-life # 31项，覆盖水面、路牌、公告栏、钓鱼、分食回访和面包店引导
 $GODOT --headless --path game res://scenes/tests.tscn -- --only=farm-fish-feedback # 16项：深色农场、原纹理、共享实例隔离、道路与游鱼推进/滑行
 $GODOT --headless --path game res://scenes/tests.tscn -- --only=performance-mode # 32项：三档、设置、草叶、拍照恢复、人物预算与物理时钟
 $GODOT --headless --path game res://scenes/tests.tscn -- --only=modular-props # 50项：真实单体、拼柜支撑、相框凹槽、刻字与提示牌清理

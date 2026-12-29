@@ -352,6 +352,15 @@ var mountain: Mountain
 var harvest: VillageOrchard
 
 
+# The graphics profile can switch at runtime. Resolve the active water
+# materials after the player's chosen material variants have been applied.
+func outdoor_waters() -> Array[ShaderMaterial]:
+	var surfaces: Array[ShaderMaterial]=[]
+	if farm and farm.water_mat:surfaces.append(farm.water_mat)
+	if harvest and harvest.pond_water:surfaces.append(harvest.pond_water)
+	return surfaces
+
+
 func _build_mountain() -> void:
 	mountain=Mountain.new()
 	mountain.name="CloudMountain"
@@ -1628,17 +1637,18 @@ func _apply_look(minute: float, weather: String, force: bool = false) -> void:
 			material.set_shader_parameter("view_tint",Vector3(ct.r,ct.g,ct.b)*1.04)
 		if farm and farm.water_mat:
 			farm.lakeside.sync_fish_reports(minute,weather,force)
-			farm.water_mat.set_shader_parameter("dusk_w",clampf(L.dusk,0,1))
-			farm.water_mat.set_shader_parameter("night_w",clampf(L.night,0,1))
-			farm.water_mat.set_shader_parameter("sun_direction",sun.global_basis.z.normalized())
-			farm.water_mat.set_shader_parameter("sunlight_amount",clampf(L.sun,0.0,1.0))
-			farm.water_mat.set_shader_parameter("lamp_amount",clampf(L.lamp/2.0,0.0,1.0))
-			farm.water_mat.set_shader_parameter("moonlight_amount",0.0 if weather=="rain" else (.45 if weather=="cloudy" else 1.0))
-			if moon:farm.water_mat.set_shader_parameter("moon_position",moon.global_position)
-			farm.water_mat.set_shader_parameter("sky_drift", sky_mat.get_shader_parameter("drift"))
-			farm.water_mat.set_shader_parameter("sky_dusk_offset", sky_mat.get_shader_parameter("dusk_offset"))
-			farm.water_mat.set_shader_parameter("sky_night_offset", sky_mat.get_shader_parameter("night_offset"))
-			farm.water_mat.set_shader_parameter("cloud_cover", sky_mat.get_shader_parameter("cloud_cover"))
+			for water in outdoor_waters():
+				water.set_shader_parameter("dusk_w",clampf(L.dusk,0,1))
+				water.set_shader_parameter("night_w",clampf(L.night,0,1))
+				water.set_shader_parameter("sun_direction",sun.global_basis.z.normalized())
+				water.set_shader_parameter("sunlight_amount",clampf(L.sun,0.0,1.0))
+				water.set_shader_parameter("lamp_amount",clampf(L.lamp/2.0,0.0,1.0))
+				water.set_shader_parameter("moonlight_amount",0.0 if weather=="rain" else (.45 if weather=="cloudy" else 1.0))
+				if moon:water.set_shader_parameter("moon_position",moon.global_position)
+				water.set_shader_parameter("sky_drift", sky_mat.get_shader_parameter("drift"))
+				water.set_shader_parameter("sky_dusk_offset", sky_mat.get_shader_parameter("dusk_offset"))
+				water.set_shader_parameter("sky_night_offset", sky_mat.get_shader_parameter("night_offset"))
+				water.set_shader_parameter("cloud_cover", sky_mat.get_shader_parameter("cloud_cover"))
 		set_wind(weather)
 
 

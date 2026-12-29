@@ -15,6 +15,7 @@ func build(world: WorldBuilder) -> void:
 	_terrain()
 	_water()
 	_creek_stones()
+	_shoals()
 	_paths_and_shores()
 	_barriers()
 	_deck()
@@ -43,7 +44,9 @@ func _terrain() -> void:
 		for iz in 126:
 			var x := -66.0 + float(ix) * step
 			var z := -69.0 + float(iz) * step
-			var near_water: bool=absf(LakesideLayout.water_distance(Vector2(x+step*.5,z+step*.5)))<5.0
+			# Keep one resolution across the submerged floor. A fine/coarse
+			# T-junction here would show up as a dark crack through clear water.
+			var near_water: bool=LakesideLayout.water_distance(Vector2(x+step*.5,z+step*.5))<5.0
 			var divisions: int=3 if near_water else 1
 			for cell_x: int in range(divisions):
 				for cell_z: int in range(divisions):
@@ -56,6 +59,7 @@ func _terrain() -> void:
 	material.set_shader_parameter("feather",0.0)
 	material.set_shader_parameter("lawn_mix",.64)
 	material.set_shader_parameter("landscape_contours",true)
+	material.set_shader_parameter("shore_sand",LakesideMaterials.SAND)
 	material.set_shader_parameter("terrain_origin",FarmBuilder.ORIGIN)
 	ground_mesh.material_override = material
 	ground_mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -92,29 +96,22 @@ func _water() -> void:
 	# The old two-triangle plane only moved at its remote corners. Subdivide
 	# the actual wet footprint so metre-scale waves also move the shoreline.
 	var step: float=.70
+	# Let the rising bed, not an arbitrary contour, stop the waves. Compute
+	# both sides of each shared edge from the same integer grid before indexing.
+	var start:=Vector2(-330,-69)
 	for ix: int in ceili(513.0/step):
 		for iz: int in ceili(189.0/step):
-			var at:=Vector2(-330.0+float(ix)*step,-69.0+float(iz)*step)
-			if LakesideLayout.water_distance(at+Vector2.ONE*step*.5)>step:continue
-			var corners: Array[Vector2]=[at,at+Vector2(0,step),at+Vector2.ONE*step,at+Vector2(step,0)]
+			var cell:=Vector2(ix,iz)
+			if LakesideLayout.water_distance(start+(cell+Vector2(.5,.5))*step)>1.48:continue
+			var corners: Array[Vector2]=[start+cell*step,start+(cell+Vector2.DOWN)*step,
+				start+(cell+Vector2.ONE)*step,start+(cell+Vector2.RIGHT)*step]
 			for corner: int in [0,2,1,0,3,2]:
 				st.set_normal(Vector3.UP);st.set_uv(corners[corner]);st.add_vertex(Vector3(corners[corner].x,0,corners[corner].y))
 	st.index()
 	var water := MeshInstance3D.new()
 	water.name = "Connected_lake_and_river"
 	water.mesh = st.commit()
-	water_mat = ShaderMaterial.new()
-	water_mat.shader = load("res://shaders/lakeside_water.gdshader")
-	water_mat.set_shader_parameter("scene_reflections",PerformanceMode.profile != "eco" and not OS.has_feature("web"))
-	water_mat.set_shader_parameter("shallow_opacity",.34)
-	water_mat.set_shader_parameter("rain_ring_radius",.145)
-	water_mat.set_shader_parameter("rain_ring_width",.008)
-	water_mat.set_shader_parameter("rain_ring_strength",.11)
-	water_mat.set_shader_parameter("ripple_contrast",.072)
-	water_mat.set_shader_parameter("sun_path_width",24.0)
-	water_mat.set_shader_parameter("animation_time",-1.0)
-	for sky_time in ["day","dusk","night"]:
-		water_mat.set_shader_parameter("sky_"+sky_time,load("res://assets/textures/"+("sky_equirect.jpg" if sky_time=="day" else "sky_"+sky_time+".jpg")))
+	water_mat = LakesideMaterials.water(preload("res://shaders/lakeside_water.gdshader"))
 	water.material_override = water_mat
 	water.position.y = LakesideLayout.WATER_Y
 	water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -126,15 +123,21 @@ func sync_fish_reports(minute: float, weather: String, force: bool) -> void:
 	var key := "%d/%s/%s" % [floori(minute/60.),weather,late]
 	if not force and key == _fish_report_key: return
 	_fish_report_key = key
+	water_mat.set_shader_parameter("fish_sites",_surface_activity(LakesideLayout.SPOTS,minute,weather,late))
+	if wb.harvest and wb.harvest.pond_water:
+		wb.harvest.pond_water.set_shader_parameter("fish_sites",_surface_activity(VillageFood.all_spots(),minute,weather,late))
+
+func _surface_activity(spots: Dictionary,minute: float,weather: String,late: bool) -> PackedVector4Array:
 	var sites := PackedVector4Array()
-	for id: String in LakesideLayout.SPOTS:
-		var cast: Vector2 = LakesideLayout.SPOTS[id]["float"]
+	for id: String in spots:
+		var cast: Vector2 = spots[id]["float"]
 		var pool := GameState.spot_fish_pool(id,minute/60.,weather)
 		var activity := 0.0 if late or pool.is_empty() else 1.0
 		for fish: Dictionary in pool:
 			if not late and float(fish.weight) > float(GameState.fish_db[fish.id].weight): activity = 1.5
 		sites.append(Vector4(cast.x,cast.y,activity,sites.size()*2.03))
-	water_mat.set_shader_parameter("fish_sites",sites)
+	sites.resize(4) # The unused fourth pond slot has zero activity.
+	return sites
 
 
 func _bind_water_lamps() -> void:
@@ -250,7 +253,7 @@ func _drawn_terrain_height(point: Vector2) -> float:
 	# Exact barycentric height of _terrain_cell's existing adaptive triangles.
 	# This is evaluated once while building, with no per-frame triangle scan.
 	var coarse := Vector2(-66.0, -69.0) + ((point - Vector2(-66.0, -69.0)) / 1.5).floor() * 1.5
-	var step: float = .5 if absf(LakesideLayout.water_distance(coarse + Vector2(.75, .75))) < 5.0 else 1.5
+	var step: float = .5 if LakesideLayout.water_distance(coarse + Vector2(.75, .75)) < 5.0 else 1.5
 	var base: Vector2 = coarse + ((point - coarse) / step).floor() * step
 	var uv: Vector2 = (point - base) / step
 	var h00: float = LakesideLayout.height_at(base)
@@ -271,6 +274,7 @@ func _paths_and_shores() -> void:
 		_ribbon(route,2.6,material,true)
 	var beach := material.duplicate() as ShaderMaterial
 	beach.set_shader_parameter("shore", true)
+	beach.set_shader_parameter("shore_sand",LakesideMaterials.SAND)
 	beach.set_shader_parameter("terrain_origin", Vector2(FarmBuilder.ORIGIN.x, FarmBuilder.ORIGIN.z))
 	var shore := LakesideLayout.lake_outline(120,.7)
 	shore.append(shore[0])
@@ -440,19 +444,23 @@ func _stone_group(edge: Vector2,group: int,count: int,rng: RandomNumberGenerator
 		result=_add_creek_stone(edge+outward*rng.randf_range(.84,1.02)-along*rng.randf_range(.43,.60),rng.randf_range(.42,.66),rng.randf_range(.58,.76),group,"bank",result,rng)
 	return result
 
+func _stone_clear(point: Vector2,radius: float) -> bool:
+	if LakesideLayout.path_distance(point)<1.70+radius:return false
+	for spot_id: String in LakesideLayout.SPOTS:
+		var spot: Dictionary=LakesideLayout.SPOTS[spot_id]
+		if point.distance_to(spot.stand)<1.0+radius or point.distance_to(spot["float"])<1.35+radius:return false
+		var cast: Vector2=spot["float"]-spot.stand
+		var fraction: float=clampf((point-spot.stand).dot(cast)/cast.length_squared(),0.0,1.0)
+		if point.distance_to(spot.stand+cast*fraction)<.44+radius:return false
+	if absf(point.x)<1.85+radius and absf(point.y-LakesideLayout.river_z(point.x))<LakesideLayout.river_half(point.x)+1.2:return false
+	if absf(point.x-94.0)<1.9+radius and point.y>35.0-radius and point.y<48.0+radius:return false
+	return true
+
 func _add_creek_stone(point: Vector2,size: float,flat: float,group: int,role: String,index: int,rng: RandomNumberGenerator) -> int:
 	# D10's measured horizontal extent is <.60m at unit scale, including yaw.
 	# Conservatively reserve that whole footprint before spawning, not just its pivot.
 	var radius: float=.62*size+.025
-	if LakesideLayout.path_distance(point)<1.70+radius:return index
-	for spot_id: String in LakesideLayout.SPOTS:
-		var spot: Dictionary=LakesideLayout.SPOTS[spot_id]
-		if point.distance_to(spot.stand)<1.0+radius or point.distance_to(spot["float"])<1.35+radius:return index
-		var cast: Vector2=spot["float"]-spot.stand
-		var fraction: float=clampf((point-spot.stand).dot(cast)/cast.length_squared(),0.0,1.0)
-		if point.distance_to(spot.stand+cast*fraction)<.44+radius:return index
-	if absf(point.x)<1.85+radius and absf(point.y-LakesideLayout.river_z(point.x))<LakesideLayout.river_half(point.x)+1.2:return index
-	if absf(point.x-94.0)<1.9+radius and point.y>35.0-radius and point.y<48.0+radius:return index
+	if not _stone_clear(point,radius):return index
 	var bottom: float=_drawn_terrain_height(point)
 	var rock: Node3D=wb.spawn("D10_rocks",Vector3(point.x,bottom,point.y),rng.randf_range(0,360),0,self,size)
 	if rock==null:return index
@@ -491,3 +499,52 @@ func _meadow() -> void:
 	var height_fn := func(p:Vector2)->float:return LakesideLayout.height_at(p)
 	var keep_fn := func(p:Vector2)->bool:return LakesideLayout.water_distance(p)>1.23 and LakesideLayout.path_distance(p)>1.45 and not (absf(p.x-94.0)<2.0 and p.y>35.0 and p.y<49.0)
 	grass.lawn([[28,-34,142,62]],[[79.7,53.7,81.9,55.35]],"meadow",1.5,1003,0.0,height_fn,keep_fn)
+
+# Anchor small stands to the same lake floor the renderer and collision use.
+# Leave long clear reaches between the groups, notably around both fishing lanes.
+func _shoals() -> void:
+	var rim:=LakesideLayout.lake_outline(96)
+	var rng:=RandomNumberGenerator.new()
+	rng.seed=27104
+	var stone:=WorldBuilder.YARD.mesh_for(wb,"stone")
+	var grass:=WorldBuilder.YARD.mesh_for(wb,"grass")
+	var level:=global_position.y+LakesideLayout.WATER_Y
+	var stone_finish:=LakesideMaterials.shoal_material(stone,level,false)
+	var grass_finish:=LakesideMaterials.shoal_material(grass,level,true)
+	for station: int in [3,6,11,17,21,24,31,38,43,54,56,64,73,81,85,91]:
+		var edge:=rim[station]
+		var along: Vector2=(rim[station+1]-rim[station-1]).normalized()
+		var inward:=Vector2(-along.y,along.x)
+		var outcrop:=station in [3,11,21,31,43,56,73,85]
+		var bar:=edge+inward*rng.randf_range(1.2,2.7)
+		var stones: Array[Transform3D]=[]
+		var tufts: Array[Transform3D]=[]
+		for i in (15 if outcrop else 8):
+			var point:=bar+along*rng.randf_range(-2.5,2.6)+inward*rng.randf_range(-1.6,2.9)
+			var size:=rng.randf_range(.16,.58)
+			if i==0:
+				point=bar
+				size=rng.randf_range(1.71,2.48) if outcrop else .92
+			elif i<3:
+				point=bar+along*(1.14 if i==1 else -1.06)+inward*rng.randf_range(-.82,.73)
+				size=rng.randf_range(.66,1.25)
+			if not _stone_clear(point,size*.71) or LakesideLayout.water_distance(point)>.08:continue
+			var scale_xyz:=Vector3(size,size*rng.randf_range(.61,1.04),size*rng.randf_range(.67,.97))
+			stones.append(_bed_pose(stone,point,scale_xyz,rng.randf()*TAU,.12*size))
+		for group in (6 if outcrop else 3):
+			var root:=bar+along*rng.randf_range(-3.1,3.1)+inward*rng.randf_range(-1.5,2.2)
+			for i in rng.randi_range(3,6):
+				var point:=root+Vector2.from_angle(rng.randf()*TAU)*rng.randf_range(.13,.89)
+				if not _stone_clear(point,.5) or LakesideLayout.water_distance(point)>.14:continue
+				var size:=rng.randf_range(.43,1.12)
+				tufts.append(_bed_pose(grass,point,Vector3(size,size*.86,size),rng.randf()*TAU,.038))
+		if not stones.is_empty():
+			var rocks:=WorldBuilder.YARD.place(self,stone,stones,"ShoalRock%d"%station,81.)
+			rocks.material_override=stone_finish
+		if not tufts.is_empty():
+			var plants:=WorldBuilder.YARD.place(self,grass,tufts,"ShoalGrass%d"%station,60.)
+			plants.material_override=grass_finish
+
+func _bed_pose(mesh: Mesh, at: Vector2, dimensions: Vector3, yaw: float, burial: float) -> Transform3D:
+	var y:=_drawn_terrain_height(at)-mesh.get_aabb().position.y*dimensions.y-burial
+	return Transform3D(Basis(Vector3.UP,yaw)*Basis.from_scale(dimensions),Vector3(at.x,y,at.y))

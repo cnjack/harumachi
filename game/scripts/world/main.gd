@@ -677,9 +677,10 @@ func start_fishing(spot_id:String) -> void:
 	var bank: Node3D=world.harvest if pond else world.farm.lakeside
 	var marker := bank.get_node("Fishing_marker_"+spot_id) as MeshInstance3D
 	marker.hide()
-	if not pond:world.farm.water_mat.set_shader_parameter("angling",true)
+	var surface: ShaderMaterial=world.harvest.pond_water if pond else world.farm.water_mat
+	surface.set_shader_parameter("angling",true)
 	await ui.open_fishing(spot_id,view)
-	if not pond:world.farm.water_mat.set_shader_parameter("angling",false)
+	surface.set_shader_parameter("angling",false)
 	marker.show()
 	rig.yaw=old_view.x;rig.pitch=old_view.y;rig.dist=old_view.z;rig.snap()
 

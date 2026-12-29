@@ -1,6 +1,7 @@
 shader_type spatial;
 render_mode diffuse_toon, specular_disabled, cull_disabled;
 #include "res://shaders/lakeside_shape.gdshaderinc"
+#include "res://shaders/shore_sediment.gdshaderinc"
 uniform bool landscape_contours=false;
 uniform vec3 terrain_origin=vec3(700,0,0);
 uniform int surface_kind = 0; // dirt, sand, wood, stone, grass soil
@@ -70,9 +71,7 @@ void fragment(){
     }
     if(landscape_contours){
         float shore=water_distance(wp.xz-terrain_origin.xz);
-        float exposed=1.0-smoothstep(-.35,.7,shore);
-        vec3 bed=mix(vec3(.34,.31,.23),vec3(.49,.45,.33),floor(noise(p*3.7)*3.)/3.);
-        col=mix(col,bed,exposed);
+        col=sand_verge(col,wp.xz,shore);
     }
     ALBEDO=col;ROUGHNESS=1.;SPECULAR=0.;
 }
