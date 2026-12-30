@@ -44,7 +44,7 @@ static func build(ui: GameUI) -> void:
 	movement.offset_left=28;movement.offset_right=278;movement.offset_top=-63;movement.offset_bottom=-19
 	movement.mouse_filter=Control.MOUSE_FILTER_IGNORE;movement.add_theme_stylebox_override("panel",UITheme.paper("hud",16));ui.hud.add_child(movement)
 	var hints:=HBoxContainer.new();hints.add_theme_constant_override("separation",16);movement.add_child(hints)
-	for symbol: Array in [["move","WASD / 方向键 移动"],["run","Shift 奔跑"],["mouse","右键转镜头"],["zoom","滚轮缩放"]]:hints.add_child(ControlGlyph.make(str(symbol[0]),str(symbol[1]),30))
+	for symbol: Array in [["move","WASD / 方向键 移动"],["run","Shift 奔跑  ·  空格跳跃"],["mouse","右键转镜头"],["zoom","滚轮缩放"]]:hints.add_child(ControlGlyph.make(str(symbol[0]),str(symbol[1]),30))
 	ui.hint_label=UITheme.label("",1);ui.hint_label.visible=false;hints.add_child(ui.hint_label)
 	ui.shortcuts_bar=PanelContainer.new();ui.shortcuts_bar.name="Shortcuts";ui.shortcuts_bar.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 	ui.shortcuts_bar.offset_left=-548;ui.shortcuts_bar.offset_right=-28;ui.shortcuts_bar.offset_top=-65;ui.shortcuts_bar.offset_bottom=-19

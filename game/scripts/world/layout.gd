@@ -341,6 +341,12 @@ static func surface_at(p: Vector3, in_room: bool) -> String:
 		return HouseBuilder.surface_at(p)
 	if CloudTrail.on_hill(p):
 		return "gravel" if absf(p.x-CloudTrail.lane(p.z))<2.1 else "grass"
+	var point:=Vector2(p.x,p.z)
+	if LakesideLayout.NORTH.has_point(point):
+		for road: Array in VillageFood.ROADS:
+			if absf(point.x-clampf(point.x,minf(road[0],road[2]),maxf(road[0],road[2])))<1.45 and absf(point.y-clampf(point.y,minf(road[1],road[3]),maxf(road[1],road[3])))<1.45:
+				return "gravel"
+		return "grass"
 	for i in range(GROUND.size() - 1, -1, -1):
 		var g: Array = GROUND[i]
 		if p.x >= g[1] and p.x <= g[3] and p.z >= g[2] and p.z <= g[4]:

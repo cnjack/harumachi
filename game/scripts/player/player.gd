@@ -13,6 +13,18 @@ const PUSH_TIME := .34
 const FIDGETS := ["look","stretch","look"]
 const REST_TIMES := [6.2,11.4,8.8]
 const GRAVITY := 22.0
+const LIFT := .15
+const TOUCH := .60
+const IMPULSE := 4.8
+var _jump_time:=-1.
+var _in_air:=false
+var _step_surface:=""
+var stair: StaticBody3D
+var _on_steps:=false
+var _tread:=-100
+var eave_height:=INF
+var _brush_distance:=0.
+var _next_brush:=.43
 
 var rig: CameraRig
 var model: Node3D
@@ -50,6 +62,7 @@ func _notification(what: int) -> void:
 		# A completed physics move is not a teleport and must keep its snapshots.
 		if global_position.is_equal_approx(_physics_position): return
 		_skip_snap_next = true
+		_reset_jump()
 		_rest_time=0.
 		_launch=0.
 		_jogging=false
@@ -61,6 +74,7 @@ func _ready() -> void:
 	collision_layer = WorldBuilder.L_ACTORS
 	collision_mask = WorldBuilder.L_GROUND | WorldBuilder.L_SOLID | WorldBuilder.L_ACTORS | WorldBuilder.L_PLACED | WorldBuilder.L_BLOCK
 	floor_snap_length = 0.3
+	floor_max_angle=deg_to_rad(46.)
 	var cs := CollisionShape3D.new()
 	var cap := CapsuleShape3D.new()
 	cap.radius = 0.3
@@ -78,9 +92,10 @@ func _ready() -> void:
 		model = _capsule_model(Color(0.55, 0.78, 0.66))
 	model_root.add_child(model)
 	anim = CharAnim.new(model)
+	anim.enable_jump()
 	anim.stepped.connect(func():
-		if Audio.game_on:
-			Audio.footstep(Layout.surface_at(global_position, GameState.player_in_room)))
+		if Audio.game_on and is_on_floor() and not _on_steps and _jump_time<0. and not seated:
+			Audio.footstep(ground_sound(),-10. if _jogging else -13.))
 	for mi in WorldBuilder.find_meshes(model):
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 	_physics_position = global_position
@@ -112,16 +127,100 @@ func face_towards(p: Vector3) -> void:
 		set_facing(atan2(d.x, d.z))
 
 
+func ground_sound() -> String:
+	if not _step_surface.is_empty():return _step_surface
+	return Layout.surface_at(global_position,GameState.player_in_room)
+
+
+func stair_phase() -> float:
+	var profile: Vector4=stair.get_meta("treads")
+	var up: Vector3=stair.get_meta("uphill")
+	return (stair.to_local(global_position).dot(up)-profile.x)/profile.y
+
+
+func _support() -> void:
+	if is_on_floor() and get_slide_collision_count()==0:return
+	if is_on_floor():eave_height=INF
+	_step_surface=""
+	_on_steps=false
+	stair=null
+	if not is_on_floor():return
+	for i in get_slide_collision_count():
+		var hit:=get_slide_collision(i)
+		if hit.get_normal().y<.53:continue
+		var body:=hit.get_collider()
+		if body and body.has_meta("surface"):
+			_step_surface=body.get_meta("surface")
+			_on_steps=body.has_meta("treads")
+			if _on_steps:
+				stair=body
+			var building:=body.get_parent() as Node3D
+			if building and building.has_meta("eaves"):
+				eave_height=building.to_global(Vector3.UP*float(building.get_meta("eaves"))).y
+			return
+
+
+func _reset_jump() -> void:
+	if _jump_time>=0.:
+		velocity.y=0.
+		_jump_time=-1.
+		_in_air=false
+		if anim and anim.valid() and anim.ap.current_animation=="movement/jump":
+			anim.set_idle(anim.idle_clip,true)
+	_step_surface=""
+	_on_steps=false
+	stair=null
+	_tread=-100
+	_brush_distance=0.
+	eave_height=INF
+
+
+func request_jump() -> bool:
+	if seated or frozen or GameState.input_locked() or _jump_time>=0. or not is_on_floor():return false
+	if is_finite(eave_height) and eave_height-global_position.y<2.16:return false
+	if not anim or not anim.valid() or anim.idle_clip!="idle" or (anim.busy() and _rest_clip.is_empty()):return false
+	_rest_time=0.
+	_rest_clip=""
+	_launch=0.
+	_jump_time=0.
+	anim.jump()
+	return true
+
+
+func _jump_tick(delta: float) -> void:
+	if _jump_time<0.:return
+	if _jump_time<LIFT:
+		if frozen or GameState.input_locked() or not is_on_floor():
+			_reset_jump()
+			return
+		if _jump_time+delta>=LIFT-.00001:
+			_jump_time=LIFT
+			velocity.y=IMPULSE
+			_in_air=true
+			if Audio.game_on:Audio.fx("lift",-12.)
+			return
+	_jump_time+=delta
+	if _in_air and _jump_time>=TOUCH-.015:
+		anim.ap.speed_scale=0.
+	elif not _in_air and _jump_time>.78:
+		_jump_time=-1.
+
+
 func _physics_process(delta: float) -> void:
 	if rig!=null and is_instance_valid(rig.cam):ears.rotation.y=rig.cam.global_rotation.y
 	if seated:
+		if _jump_time>=0.:_reset_jump()
 		velocity=Vector3.ZERO;_speed_now=0.0;_physics_position=global_position
 		_animate(delta);_update_target();return
 	if not global_position.is_equal_approx(_physics_position):
 		_skip_snap_next = true
 		reset_physics_interpolation()
+		_reset_jump()
 	if not is_on_floor():
 		velocity.y -= GRAVITY * delta
+	elif _on_steps:
+		velocity.y=0.
+	_jump_tick(delta)
 	var input := Vector2.ZERO
 	var can_move := not frozen and not GameState.input_locked()
 	if can_move:
@@ -131,13 +230,17 @@ func _physics_process(delta: float) -> void:
 	if auto_move != Vector3.ZERO and not frozen:
 		dir = auto_move
 		spd = RUN if auto_run else WALK
+	# Keep a steady stride on a flight, even with Shift held.
+	if _on_steps and not _in_air:
+		var step: Vector4=stair.get_meta("treads")
+		spd=minf(spd,Vector2(step.y,step.z).length()*(3.23 if spd==RUN else 2.57))
 	var want := dir * spd
 	# Take a first step while the pose gains weight. A single vector ramp
 	# gives a diagonal start the same duration as a straight one.
 	var travel:=Vector2(velocity.x,velocity.z)
 	var desired:=Vector2(want.x,want.z)
 	var accelerating:=desired.length_squared()>travel.length_squared() and travel.dot(desired)>=0.
-	travel=travel.move_toward(desired,delta*(ACCEL if accelerating else BRAKE))
+	travel=travel.move_toward(desired,delta*(5.8 if _in_air else (ACCEL if accelerating else BRAKE)))
 	velocity.x=travel.x
 	velocity.z=travel.y
 	_notice_time=maxf(0.,_notice_time-delta)
@@ -150,15 +253,44 @@ func _physics_process(delta: float) -> void:
 	_in_own_move = true
 	if _skip_snap_next:
 		floor_snap_length = 0.0
+	floor_constant_speed=_on_steps
 	move_and_slide()
 	if _skip_snap_next:
 		floor_snap_length = 0.3
 		_skip_snap_next = false
 	_physics_position = global_position
 	_in_own_move = false
+	_support()
+	if _in_air and is_on_floor():
+		_in_air=false
+		_jump_time=TOUCH
+		anim.ap.speed_scale=1.
+		anim.ap.seek(TOUCH,true)
+		if Audio.game_on:
+			Audio.footstep(ground_sound(),-8.)
+			Audio.fx("land",-12.)
 	var shift:=get_position_delta()
 	var speed:=Vector2(shift.x,shift.z).length()/delta
-	var running:=spd==RUN and desired.length()>WALK
+	if _on_steps:
+		speed=shift.length()/delta
+		# One contact per tread, including the descent. Do not also play
+		# the longer level-walk clip's heel strikes on these steps.
+		var phase:=stair_phase()
+		if _tread==-100:_tread=roundi(phase)
+		elif absf(phase-_tread)>.58:
+			_tread=roundi(phase)
+			if Audio.game_on and _jump_time<0.:Audio.footstep(ground_sound(),-13.)
+	else:_tread=-100
+	if is_on_floor() and _jump_time<0. and speed>.18 and ground_sound()=="grass":
+		_brush_distance+=shift.length()
+		if _brush_distance>_next_brush:
+			_next_brush=randf_range(1.35,2.12)
+			_brush_distance=0.
+			if Audio.game_on:Audio.fx("brush_%d"%randi_range(0,2),-15. if speed>2. else -19.)
+	else:
+		_brush_distance=0.
+		_next_brush=.43
+	var running:=not _on_steps and spd==RUN and desired.length()>WALK
 	if running and _speed_now<.20 and speed>=.20:
 		_launch=PUSH_TIME
 	if not running or speed<.20:_launch=0.
@@ -176,12 +308,16 @@ func _animate(delta: float) -> void:
 	if model == null:
 		return
 	if anim and anim.valid():
+		if _jump_time>=0.:
+			model.rotation.x=lerpf(model.rotation.x,0.,1.-exp(-24.*delta))
+			return
 		_rest_gesture(delta)
 		anim.update(_speed_now,_jogging)
 		# The first supporting leg accepts the weight before the stride settles.
 		_launch=maxf(0.,_launch-delta)
 		var push:=sin(PI*_launch/PUSH_TIME) if _speed_now>.2 else 0.
 		var lean:=.028*smoothstep(WALK,RUN,_speed_now)+.068*push
+		if _on_steps and velocity.length()>.1:lean=.10 if velocity.dot(get_floor_normal())<0. else .028
 		model.rotation.x=lerpf(model.rotation.x,lean,1.-exp(-16.*delta))
 		return
 	if _speed_now > 0.2:
@@ -223,7 +359,7 @@ func _update_target() -> void:
 		return
 	var best: Interactable = null
 	var best_score := INF
-	if not frozen and not GameState.input_locked():
+	if not frozen and _jump_time<0. and not GameState.input_locked():
 		var fwd := Vector3(sin(_face_yaw), 0, cos(_face_yaw))
 		var space := get_world_3d().direct_space_state
 		for n in get_tree().get_nodes_in_group("interactables"):
@@ -232,6 +368,8 @@ func _update_target() -> void:
 				continue
 			var d := it.global_position - global_position
 			var flat := Vector2(d.x, d.z).length()
+			if it.id=="loft_door" and global_position.y<2.12:continue
+			if it.id=="home_door" and (_on_steps or global_position.y>.38):continue
 			if flat > it.radius or absf(d.y) > 3.0:
 				continue
 			if story and story.prompt_for(it.id) == "":
@@ -261,6 +399,10 @@ func _update_target() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if frozen or GameState.input_locked():
 		return
+	if event.is_action_pressed("jump") and not event.is_echo():
+		if request_jump():get_viewport().set_input_as_handled()
+		return
+	if _jump_time>=0.:return
 	if event.is_action_pressed("interact") and not event.is_echo() and target:
 		get_viewport().set_input_as_handled()
 		interact_requested.emit(target)

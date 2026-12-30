@@ -50,7 +50,9 @@ func _ready() -> void:
 	main.ui.instant = true
 	main.ui.auto_work_priority = true # this suite follows its declared work route; the topic-choice suite overrides it
 	await frames(10)
-	if OS.get_cmdline_user_args().has("--only=first-steps"):
+	if OS.get_cmdline_user_args().has("--only=wind-steps"):
+		await load("res://scripts/tests/wind_steps_checks.gd").new().run(self)
+	elif OS.get_cmdline_user_args().has("--only=first-steps"):
 		load("res://scripts/tests/first_steps_checks.gd").new().run(self)
 	elif OS.get_cmdline_user_args().has("--only=cropland"):
 		await load("res://scripts/tests/cropland_checks.gd").new().exercise(self)
@@ -343,6 +345,7 @@ func _ready() -> void:
 		await load("res://scripts/tests/foliage_library_checks.gd").new(self).run()
 		await load("res://scripts/tests/harvest_checks.gd").new().run(self)
 		load("res://scripts/tests/first_steps_checks.gd").new().run(self)
+		await load("res://scripts/tests/wind_steps_checks.gd").new().run(self)
 		await load("res://scripts/tests/fields_checks.gd").new().run(self)
 		await load("res://scripts/tests/country_checks.gd").new().exercise(self)
 		await load("res://scripts/tests/handwork_checks.gd").new().exercise(self)
@@ -773,6 +776,11 @@ func run_all() -> void:
 	await use("room_door")
 	await frames(5)
 	check("Q00", "leaving the room returns to the lane", not main.in_room and main.player.global_position.x > 15.0)
+	check("Q00", "front door camera looks in from the street", main.rig.cam.global_position.x < main.player.global_position.x)
+	await main.enter_room(true)
+	await use("room_door")
+	await frames(10)
+	check("Q00", "entering upstairs returns to the wooden deck on exit", not main.in_room and main.player.is_on_floor() and main.player.ground_sound() == "wood" and absf(main.player.global_position.y - 2.415) < .05 and main.rig.cam.global_position.x < main.player.global_position.x)
 	await courtyard_minigames()
 
 	# ---------- Q01
@@ -983,7 +991,7 @@ func run_all() -> void:
 		(Audio.stream("amb/evening.ogg") as AudioStreamOggVorbis).loop and not (Audio.stream("music/day.ogg") as AudioStreamOggVorbis).loop
 		and not (Audio.stream("music/ending.ogg") as AudioStreamOggVorbis).loop)
 	var mi0: int = Audio._mi
-	var mlen: float = Audio.stream("music/%s.ogg" % Audio.music_name).get_length()
+	var mlen: float = Audio._music[mi0].stream.get_length()
 	var early: bool = Audio._maybe_loop(mlen * 0.5)
 	var looped: bool = Audio._maybe_loop(mlen - 1.0)
 	check("AUD", "music restarts with a crossfade near its end", not early and looped and Audio._mi != mi0 and Audio.music_name == "day",

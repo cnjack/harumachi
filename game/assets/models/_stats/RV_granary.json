@@ -3,14 +3,14 @@
   "src": "raw/rongwan_village/exports/RV_granary.glb",
   "provider": "Hyper3D Rodin + Rongwan Blender workshop",
   "tris": 82000,
-  "bytes": 9956364,
-  "sha256": "41c62236d7ddb3ef0594f5e1c90431a1e2afb9d552ca96c459e7480de70ca0ae",
+  "bytes": 9956380,
+  "sha256": "5d50022dcf0faca7de30a04a909ea0719ca955f54efed659c5c35ef0b9f941f5",
   "preserve_parts": true,
   "origin_preserved": true,
   "tex": 2048,
   "godot_size_m_xyz": [
-    3.17,
-    4.47,
-    3.28
+    3.64,
+    5.5,
+    3.54
   ]
 }

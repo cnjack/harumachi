@@ -5,6 +5,8 @@ extends Node
 ## instead of a hard loop each one restarts under a LOOP_XF-second crossfade near its end.
 ## Gameplay stingers only play while `game_on` is true, so booting, tests and loading stay quiet.
 
+signal silenced
+
 const DIR := "res://assets/audio/"
 const FADE := 1.8
 const OFF_DB := -60.0
@@ -12,9 +14,9 @@ const LOOP_XF := 3.0
 ## A stinger is skipped while a stronger one is still ringing.
 const STING_RANK := {"step": 0, "item": 1, "coin": 1, "save": 1, "sparkle": 1, "quest_accept": 2, "quest_done": 3, "fanfare": 4}
 const STING_DB := {"step": -8.0, "item": -5.0, "coin": -6.0, "save": -6.0, "sparkle": -7.0, "quest_accept": -4.0, "quest_done": -3.0, "fanfare": -2.0}
-const MUSIC_DB := {"title": -3.0, "day": -4.0, "market": -4.0, "ending": -2.0, "shop": -6.0, "night": -5.0, "rain": -1.0,
-	"farm": -4.5, "memory": -4.0, "prologue": -2.0, "obon": -3.0, "tsukimi": -3.5}
-const AMB_DB := {"day": 0.0, "evening": 0.0, "room": 0.0, "farm": 0.0, "night": -1.0, "rain": -1.0}
+const MUSIC_DB := {"title": -3.0, "day": -10.0, "market": -4.0, "ending": -2.0, "shop": -6.0, "night": -9.0, "rain": -6.0,
+	"farm": -9.5, "memory": -4.0, "prologue": -2.0, "obon": -3.0, "tsukimi": -3.5}
+const AMB_DB := {"day": -8.0, "evening": -5.0, "room": 0.0, "farm": -7.0, "night": -1.0, "rain": -1.0}
 const SURFACES := ["stone", "gravel", "grass", "wood", "tatami"]
 
 var game_on := false
@@ -22,6 +24,7 @@ var music_name := ""
 var amb_name := ""
 var indoor := false
 
+var _last_step: Dictionary={}
 var _music: Array[AudioStreamPlayer] = []
 var _mi := 0
 var _amb: Array[AudioStreamPlayer] = []
@@ -215,15 +218,25 @@ func _maybe_loop(pos: float) -> bool:
 	var ln := p.stream.get_length()
 	if ln <= LOOP_XF * 3.0 or pos < ln - LOOP_XF:
 		return false
-	_mi = _cross(_music, _mi, "music/%s.ogg" % music_name, MUSIC_DB.get(music_name, -4.0), LOOP_XF)
+	# Leave air between repeats of the quiet daytime theme. Follow it
+	# with the location's original arrangement, then return to the breeze.
+	var song:=_next_song(music_name,p.stream==stream("music/village_breeze.ogg"))
+	_mi = _cross(_music, _mi, song, MUSIC_DB.get(music_name, -4.0), LOOP_XF)
 	return true
+
+
+func _next_song(location: String,played_breeze:=false) -> String:
+	if location in ["day","farm"] and not played_breeze:return "music/village_breeze.ogg"
+	return "music/%s.ogg"%location
 
 
 func play_music(name: String, t: float = FADE) -> void:
 	if name == music_name:
 		return
 	music_name = name
-	_mi = _cross(_music, _mi, "music/%s.ogg" % name, MUSIC_DB.get(name, -4.0), t)
+	var file:=_next_song(name)
+	if name in ["day","farm"] and _music[_mi].playing and _music[_mi].stream==stream(file) and not _hold:return
+	_mi = _cross(_music, _mi, file, MUSIC_DB.get(name, -4.0), t)
 
 
 func stop_music(t: float = FADE) -> void:
@@ -354,14 +367,21 @@ func _set_duck(v: float) -> void:
 	apply_volumes(GameState.settings)
 
 
+func _step_cue(surface: String) -> String:
+	var kind:="step" if surface=="tatami" else "walk"
+	var index: int=(int(_last_step.get(surface,-1))+randi_range(1,3))%4 if _last_step.has(surface) else randi_range(0,3)
+	_last_step[surface]=index
+	return "%s_%s_%d"%[kind,surface,index]
+
+
 func step_stream(surface: String) -> AudioStream:
 	var s := surface if surface in SURFACES else "stone"
-	return stream("sfx/step_%s_%d.wav" % [s, randi() % 4])
+	return stream("sfx/%s.wav" % _step_cue(s))
 
 
 func footstep(surface: String, vol_db: float = -13.0) -> void:
 	var s := surface if surface in SURFACES else "stone"
-	sfx("step_%s_%d" % [s, randi() % 4], vol_db + {"wood": 1.0, "grass": -1.0, "tatami": -1.5}.get(s, 0.0), randf_range(0.93, 1.07))
+	sfx(_step_cue(s), vol_db + {"wood": 1.0, "grass": -1.0, "tatami": -1.5}.get(s, 0.0), randf_range(0.93, 1.07))
 
 
 # ------------------------------------------------------------------ automatic button sounds
@@ -379,6 +399,7 @@ func _on_node_added(n: Node) -> void:
 
 ## Stop everything at once (before quitting, so no playback outlives the audio server).
 func silence() -> void:
+	silenced.emit()
 	for source: AudioStreamPlayer3D in _world_pool:source.stop();source.stream=null
 	for t in _tw.values():
 		if (t as Tween).is_valid():

@@ -1142,7 +1142,7 @@
     },
     "RV_rental": {
       "file": "game/assets/models/RV_rental.glb",
-      "sha256": "a7f0895c64602e41338e811d89a6803db2d07c8b188d0e987a804dd6de94838a",
+      "sha256": "06b6e074c87436d4e9296774685971816825a89f5b811e74ef920fb21dc209bc",
       "triangles": 102178,
       "dimensions_m": [
         12.18,
@@ -1152,7 +1152,8 @@
       "tool": "street.py",
       "sources": [
         "teahouse"
-      ]
+      ],
+      "fit_tool": "veranda_fit.py"
     },
     "RV_library": {
       "file": "game/assets/models/RV_library.glb",
@@ -1212,31 +1213,33 @@
     },
     "RV_stilt": {
       "file": "game/assets/models/RV_stilt.glb",
-      "sha256": "404251ab2a08974cbc35c6d1b04b4ad0346637da81707747c385ee46de76f685",
+      "sha256": "6b14a2c27503930d17d029d257406b28b2cd0e8668dbcfad434974f56108f9fd",
       "triangles": 266754,
       "dimensions_m": [
         4.7,
-        5.74,
-        4.8
+        6.42,
+        5.61
       ],
       "tool": "rodin_parts.py",
       "sources": [
         "teahouse"
-      ]
+      ],
+      "fit_tool": "veranda_fit.py"
     },
     "RV_granary": {
       "file": "game/assets/models/RV_granary.glb",
-      "sha256": "41c62236d7ddb3ef0594f5e1c90431a1e2afb9d552ca96c459e7480de70ca0ae",
+      "sha256": "5d50022dcf0faca7de30a04a909ea0719ca955f54efed659c5c35ef0b9f941f5",
       "triangles": 82000,
       "dimensions_m": [
-        3.17,
-        4.47,
-        3.28
+        3.64,
+        5.5,
+        3.54
       ],
       "tool": "rodin_parts.py",
       "sources": [
         "granary-sculpt"
-      ]
+      ],
+      "fit_tool": "veranda_fit.py"
     },
     "RV_bowl": {
       "file": "game/assets/models/RV_bowl.glb",

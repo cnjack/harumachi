@@ -29,8 +29,9 @@ void vertex() {
  float t=animation_time>=0.0?animation_time:TIME;
  float h=clamp((VERTEX.y-anchored_height)/max(height-anchored_height,.05),0.0,1.0);float weight=h*h*h;
  vec3 world=NODE_POSITION_WORLD;float phase=world.x*.37+world.z*.23;
- float gust=.65+.35*sin(t*.31+world.x*.05);
- float slow=sin(t*.65+phase)*.7+sin(t*1.07+phase*1.4)*.3;
+ float band=dot(world.xz,wind_direction)*.21-t*1.55;
+ float gust=.65+.55*pow(.5+.5*sin(band),2.);
+ float slow=sin(t*.65*speed+phase)*.7+sin(t*1.07*speed+phase*1.4)*.3;
  float amount=(part_role==0?.002:(part_role==1?.008:amp))*wind_strength*gust*weight*max(height,.3);
  vec3 bend=vec3(wind_direction.x,0,wind_direction.y)*slow*amount;
  if(part_role==2 && anchored_height<.01){

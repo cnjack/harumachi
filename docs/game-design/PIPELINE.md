@@ -16,6 +16,12 @@ Godot 的 `--only=village` 共 56 项，检查场景、相册、回礼、六拍�
 
 `python3 tools/check_rongwan.py` 扫描游戏台词、界面和序章引用。带 `--assets` 还会解码配音、检查图像及模型摘要。Godot 的 `--only=rongwan` 运行 38 项，其中六项使用旧模型复查早期裙摆动作。树干和镜头另用 `--only=tree-locomotion`。两组都使用独立存档。
 
+## 竹楼、跳跃与环境声（2026-12-30）
+
+- `art/tools/rongwan/veranda_fit.py` 的参数是改造前的三件 Hyper3D 建筑所在目录。用 `14cb8a81` 版本已还原 LFS 的 RV_rental、RV_stilt 和 RV_granary。只改顶点和法线，不要对已经改过的建筑再运行一次。重新导入后，用 level_check.py 检查水平，用 `--only=wind-steps` 跑梯段、平台、镜头、跳跃和声音，另用 `--only=dialogue-ui` 检查邻居旁的按键分工。
+- `art/tools/rongwan/jump.py` 把 RV_ren 的 jump 按休息姿势转到 RV_sora，写入 `game/assets/motion/sora_jump.tres`。去掉源动作的腾空位移，保留下蹲和收腿。角色落地时转入缓冲帧。校对台阶时让角色沿实物走，检查支撑脚、头顶和平台转角。
+- `art/tools/rongwan/soundscape.py` 读取本轮 Sound 原始录音目录里的 9 条立体声 WAV，导出 3 条 Ogg 和 23 条短音效。原音在本机 `evidence/wind_steps_20261230/`。新曲长 82 秒，交给音乐播放器交叉淡化，风和水各自在片段内部接缝。录屏直接取引擎的画面和声音，用 Dummy 驱动让录制进程静音，保持玩家存档和音量设置原样。
+
 ## 进村、起跑和田地（2026-12-29）
 
 - 用独立存档跑 `--only=first-steps`，检查开局两畦、锁地拒绝播种、签工单后的稻田、旧档和采摘接触。改过地面探测后复跑 `--only=props`、`--only=public-art` 和 `--only=furniture-hyper3d`。短线段会漏掉小三角面，长线段会损失货架层间精度，现在仅在短线段未命中时重试。
@@ -445,9 +451,9 @@ Godot 这边是 `Audio` 自动加载（`game/scripts/autoload/audio.gd`）：
 - 田园扩展见[从荷塘菜园到三鲜摊](COUNTRY_LIFE.md)。`--only=country` 跑 222 项。原生窗口加 `--fixed-fps 30 --resolution 1600x900`，在 `--` 后加 `--graphics-benchmark --graphics-profile=quality --country-shots=<绝对路径>`，此时共查 247 项，包括相册真实渲染、取景和落盘。游戏内相册 JPEG 在隔离存档的 `field_photos/`。
 - [15 个动物及配套物件](../../art/manifests/models_field_animals.json)由 Hyper3D Rodin Gen-2.5 Medium 生成。原始 GLB 及回执在本机 `art/models/raw/fourways/`。用 `python3 art/tools/field_animals.py` 验证成品。有原件时加 `--pack` 将颜色贴图转为底色，保持顶点、索引、法线与 UV。足底和游动方向另在游戏内测。四段鸡叫从 Sound 生成的两段音效中分切。
 - 田园手记可以通过 `--only=fields` 单独检查。用原生窗口再加 `--field-shots=<绝对路径>` 记录西岸抛竿、稻田、菜畦、网箱、鸡舍、菜篮和备菜流程。单独检查不要和完整回归同时运行，先给 `HARUMACHI_SAVE_DIR` 指定空目录并在进程内使用 `--audio-driver Dummy`。
-- 自动测试：`res://scenes/tests.tscn`，当前 3741 项独占完整功能回归通过、退出 0，见[本机验收记录](../../evidence/first_steps_20261229/delivery.json)。独立 `HARUMACHI_SAVE_DIR`、超时和 SCRIPT/SHADER ERROR 检查必须同时使用，全量不与其他 Godot 并发。原 5mm 衣面、12cm 模板及 8ms 求解门槛不变。dummy renderer 与主动制造的保存失败日志已分类，不能称为严格零 ERROR；最终数量以 JSON 报告为准。
+- 自动测试：`res://scenes/tests.tscn`，当前 3756 项独占完整功能回归通过、退出 0，见[本机验收记录](../../evidence/wind_steps_20261230/delivery.json)。独立 `HARUMACHI_SAVE_DIR`、超时和 SCRIPT/SHADER ERROR 检查必须同时使用，全量不与其他 Godot 并发。原 5mm 衣面、12cm 模板及 8ms 求解门槛不变。dummy renderer 与主动制造的保存失败日志已分类，不能称为严格零 ERROR；最终数量以 JSON 报告为准。
 - 卡顿检查要让时钟实际推进，记录逐帧耗时，不能只看平均FPS。工具`evidence/desktop_stutter_20261007/perf_probe.gd`的`--fixed`模式在真实起床卧室和商店街记录480帧，截图回读放在计时之后；使用固定引擎、置顶原生窗口和独立存档。运动清晰度检查在固定镜头距离下核对人物与镜头的渲染插值位置，镜头避障另跑`--only=camera-body`。桌面缓存用晚会专项检查移动、旋转后的实际食物支撑；方法与结果见[卡顿修复](DESKTOP_STUTTER_20261008.md)。
-- 自动演示：普通标题入口`--autoplay`沿实际碰撞路径、Story交互、摆放控制器、料理面板、灯笼输入、日历赴约和拍照完成新夏季至Q15，检查控制与保存恢复。本轮解压包 211 项通过，见[新档演示报告](../../evidence/first_steps_20261229/summer.json)。自动对白与阶段暂停明确记录，不作为自然四小时；`--showcase`是节日展示夹具。打印的AP mark/frame用于录像剪辑。
+- 自动演示：普通标题入口`--autoplay`沿实际碰撞路径、Story交互、摆放控制器、料理面板、灯笼输入、日历赴约和拍照完成新夏季至Q15，检查控制与保存恢复。本轮解压包 211 项通过，见[新档演示报告](../../evidence/wind_steps_20261230/summer.json)。自动对白与阶段暂停明确记录，不作为自然四小时；`--showcase`是节日展示夹具。打印的AP mark/frame用于录像剪辑。
 - 录制时游戏窗口不能被别的窗口完全挡住：macOS 会停止给被挡住的窗口画帧，演示就停在原地。本会话按用户要求只使用现有显示器，不创建或启动虚拟屏幕；实测屏幕编号与 Godot 像素坐标后设置 `--screen`、`-t --position`，并在测试进程使用 `--audio-driver Dummy`。以下历史命令中的机位须按当前可见屏幕调整。
 
   ```bash

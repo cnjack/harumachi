@@ -20763,8 +20763,8 @@
     },
     "RV_granary": {
       "id": "RV_granary",
-      "sha256": "41c62236d7ddb3ef0594f5e1c90431a1e2afb9d552ca96c459e7480de70ca0ae",
-      "source_mtime": 1798338039.0766554,
+      "sha256": "5d50022dcf0faca7de30a04a909ea0719ca955f54efed659c5c35ef0b9f941f5",
+      "source_mtime": 1798595791.5001261,
       "triangles": 82000,
       "bounds_godot": {
         "min": [
@@ -20773,17 +20773,17 @@
           -1.970000147819519
         ],
         "max": [
-          1.5850000381469727,
-          4.470000267028809,
-          1.3100000619888306
+          2.055000066757202,
+          5.5,
+          1.5700000524520874
         ]
       },
       "size_m": [
-        3.1700000762939453,
-        4.470000267028809,
-        3.2800002098083496
+        3.640000104904175,
+        5.5,
+        3.5400002002716064
       ],
-      "surface_area_m2": 134.129,
+      "surface_area_m2": 179.941,
       "albedo_image_sizes": [
         [
           2048,
@@ -20792,21 +20792,21 @@
       ],
       "topology": {
         "components": 6,
-        "largest_component_area_fraction": 0.9778,
+        "largest_component_area_fraction": 0.979,
         "boundary_edge_fraction": 0.0
       },
       "uv_density_px_m": {
-        "p10": 100.46,
-        "median": 109.17
+        "p10": 66.06,
+        "median": 96.2
       },
       "material_density_px_m": {
         "Hyper3D_Winnowing_loft": {
-          "p10": 100.46,
-          "median": 109.17
+          "p10": 66.06,
+          "median": 96.2
         }
       },
       "node_density_px_m": {
-        "Winnowing_loft": 109.17
+        "Winnowing_loft": 96.2
       },
       "untextured_area_fraction": 0.0,
       "inherited_pbr_maps": 0,
@@ -21722,8 +21722,8 @@
     },
     "RV_rental": {
       "id": "RV_rental",
-      "sha256": "a7f0895c64602e41338e811d89a6803db2d07c8b188d0e987a804dd6de94838a",
-      "source_mtime": 1798338043.9788315,
+      "sha256": "06b6e074c87436d4e9296774685971816825a89f5b811e74ef920fb21dc209bc",
+      "source_mtime": 1798595791.475126,
       "triangles": 102178,
       "bounds_godot": {
         "min": [
@@ -21742,7 +21742,7 @@
         7.830197628587484,
         6.46999979019165
       ],
-      "surface_area_m2": 1643.528,
+      "surface_area_m2": 1645.361,
       "albedo_image_sizes": [
         [
           1254,
@@ -21751,7 +21751,7 @@
       ],
       "topology": {
         "components": 2671,
-        "largest_component_area_fraction": 0.0743,
+        "largest_component_area_fraction": 0.0742,
         "boundary_edge_fraction": 0.0866
       },
       "uv_density_px_m": {
@@ -22033,8 +22033,8 @@
     },
     "RV_stilt": {
       "id": "RV_stilt",
-      "sha256": "404251ab2a08974cbc35c6d1b04b4ad0346637da81707747c385ee46de76f685",
-      "source_mtime": 1798337663.8407733,
+      "sha256": "6b14a2c27503930d17d029d257406b28b2cd0e8668dbcfad434974f56108f9fd",
+      "source_mtime": 1798595791.4931996,
       "triangles": 266754,
       "bounds_godot": {
         "min": [
@@ -22044,16 +22044,16 @@
         ],
         "max": [
           2.3500001430511475,
-          5.739999771118164,
-          1.149999976158142
+          6.419999599456787,
+          1.9600000381469727
         ]
       },
       "size_m": [
         4.700000047683716,
-        5.739999771118164,
-        4.800000071525574
+        6.419999599456787,
+        5.610000133514404
       ],
-      "surface_area_m2": 435.881,
+      "surface_area_m2": 513.36,
       "albedo_image_sizes": [
         [
           1254,
@@ -22061,70 +22061,70 @@
         ]
       ],
       "topology": {
-        "components": 3783,
-        "largest_component_area_fraction": 0.0282,
+        "components": 3784,
+        "largest_component_area_fraction": 0.0335,
         "boundary_edge_fraction": 0.0001
       },
       "uv_density_px_m": {
-        "p10": 797.34,
-        "median": 927.96
+        "p10": 657.24,
+        "median": 802.63
       },
       "material_density_px_m": {
         "Agentic_Rosewood": {
-          "p10": 833.92,
-          "median": 927.96
+          "p10": 659.22,
+          "median": 874.09
         },
         "Agentic_Gold": {
-          "p10": 858.37,
-          "median": 927.96
+          "p10": 649.18,
+          "median": 767.14
         },
         "Agentic_Bamboo": {
-          "p10": 858.37,
-          "median": 927.96
+          "p10": 653.73,
+          "median": 772.25
         },
         "Agentic_Walnut": {
-          "p10": 927.96,
-          "median": 927.96
+          "p10": 663.13,
+          "median": 663.13
         },
         "Agentic_Smoke": {
-          "p10": 782.96,
-          "median": 827.99
+          "p10": 705.8,
+          "median": 803.42
         },
         "Agentic_Reed": {
-          "p10": 927.96,
-          "median": 927.96
+          "p10": 740.92,
+          "median": 781.65
         },
         "Agentic_Jade": {
-          "p10": 902.19,
-          "median": 926.61
+          "p10": 710.75,
+          "median": 767.69
         },
         "Agentic_Madder": {
-          "p10": 863.81,
-          "median": 914.86
+          "p10": 754.0,
+          "median": 874.33
         },
         "Agentic_Saffron": {
-          "p10": 902.14,
-          "median": 924.5
+          "p10": 767.68,
+          "median": 874.43
         },
         "Agentic_Teak": {
-          "p10": 791.22,
-          "median": 927.96
+          "p10": 710.19,
+          "median": 810.49
         },
         "Agentic_Sandstone": {
-          "p10": 925.77,
-          "median": 926.12
+          "p10": 690.14,
+          "median": 924.55
         },
         "Agentic_Slate": {
-          "p10": 785.92,
-          "median": 833.06
+          "p10": 707.72,
+          "median": 810.6
         },
         "Agentic_Ash": {
-          "p10": 783.94,
-          "median": 832.81
+          "p10": 705.27,
+          "median": 807.41
         }
       },
       "node_density_px_m": {
-        "Raised_gallery": 927.96
+        "Raised_gallery": 802.63
       },
       "untextured_area_fraction": 0.0,
       "inherited_pbr_maps": 0,
@@ -22670,9 +22670,9 @@
       "node_density_px_m": {
         "cedar__display": 1087.18,
         "cedar_dark__display": 4519.11,
-        "Lettering_\u5f53\u65e5\u9c9c\u852c__display": 46445.82,
-        "Lettering_\u5f53\u65e5\u9c9c\u852c__display.001": 46445.3,
-        "Lettering_\u5f53\u65e5\u9c9c\u852c__display.002": 46445.82,
+        "Lettering_当日鲜蔬__display": 46445.82,
+        "Lettering_当日鲜蔬__display.001": 46445.3,
+        "Lettering_当日鲜蔬__display.002": 46445.82,
         "paper__display": 895.71,
         "Pixal_whole_cucumbers_0__display": 759.71,
         "Pixal_whole_cucumbers_1__display": 759.71,

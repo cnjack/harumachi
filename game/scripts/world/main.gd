@@ -12,6 +12,7 @@ var placement: PlacementSystem
 var npcs := {}
 var marker: Sprite3D
 var in_room := false
+var _loft_entry := false
 var _transition := false
 var loading_ready := false
 var _marker_t := 0.0
@@ -54,6 +55,9 @@ func _ready() -> void:
 		MaterialChoiceProfile.apply(world)
 	for p in Layout.POINTS:
 		_add_point(p[0], Vector3(p[1], p[3], p[2]), p[4])
+	# Upstairs door opens the same room and goes through the normal house-key check.
+	var home:=world.get_node("Y03_stilt_home") as Node3D
+	_add_point("loft_door",home.to_global(Vector3(-.07,3.43,2.48)),1.10)
 	for p in HouseBuilder.POINTS:
 		_add_point(p[0], HouseBuilder.ORIGIN + Vector3(p[1], p[2], p[3]), p[4])
 	for p in Layout.MG_POINTS:
@@ -707,6 +711,7 @@ func _add_point(id: String, pos: Vector3, radius: float, body: CollisionObject3D
 
 
 func _restore() -> void:
+	_loft_entry = false
 	_clear_rest_seat()
 	var G := GameState
 	if ResidentVisits.state().phase=="quiet" and G.qstate("Q05")=="done":ResidentVisits.invite_after_market(false)
@@ -894,7 +899,7 @@ func enter_interior(k: String) -> void:
 	_transition = true
 	GameState.lock_input("transition")
 	await _loading_region("走进" + str(InteriorBuilder.spec_for(k).name))
-	Audio.fx_at("door",player.global_position,-8)
+	Audio.fx("door_open",-9.)
 	await ui.fade_out(0.35)
 	in_room = true
 	room_kind = k
@@ -931,7 +936,7 @@ func exit_interior() -> void:
 	_transition = true
 	GameState.lock_input("transition")
 	await _loading_region("回到榕湾街道")
-	Audio.fx_at("door",player.global_position,-8)
+	Audio.fx("door_close",-9.)
 	await ui.fade_out(0.35)
 	var sp := InteriorBuilder.spec_for(room_kind)
 	var return_room: String=str(sp.get("return_room",""))
@@ -968,15 +973,16 @@ func exit_interior() -> void:
 	_transition = false
 
 
-func enter_room() -> void:
+func enter_room(from_loft := false) -> void:
 	if _transition:
 		return
 	_transition = true
 	GameState.lock_input("transition")
 	await _loading_region("走进奶奶的家")
-	Audio.fx_at("door",player.global_position,-8)
+	Audio.fx("door_open",-9.)
 	await ui.fade_out(0.35)
 	_put_in_room()
+	_loft_entry = from_loft
 	Audio.set_indoor(true)
 	await ui.fade_in(0.35)
 	Loading.finish()
@@ -991,7 +997,7 @@ func exit_room() -> void:
 	_transition = true
 	GameState.lock_input("transition")
 	await _loading_region("回到榕湾街道")
-	Audio.fx_at("door",player.global_position,-8)
+	Audio.fx("door_close",-9.)
 	await ui.fade_out(0.35)
 	Audio.set_indoor(false, outdoor_amb())
 	in_room = false
@@ -1001,14 +1007,20 @@ func exit_room() -> void:
 	_sync_location_props()
 	rig.collide = true
 	ui.refresh_hud()
-	player.global_position = Layout.HOME_EXIT
+	if _loft_entry:
+		var home := world.get_node("Y03_stilt_home") as Node3D
+		player.global_position = home.to_global(Vector3(-.07, 2.46, 2.80))
+	else:
+		player.global_position = Layout.HOME_EXIT
 	player.velocity = Vector3.ZERO
 	_sync_weather()
 	player.set_facing(-PI / 2.0)
 	rig.fixed = false
-	rig.yaw = 90.0
-	rig.pitch = 35.0
-	rig.dist = 6.5
+	# Both landings face west. Keep the camera on the street side of the railing.
+	rig.yaw = -90.0
+	rig.pitch = 6.0 if _loft_entry else 28.0
+	rig.dist = 5.2 if _loft_entry else 6.5
+	_loft_entry = false
 	rig.snap()
 	await ui.fade_in(0.35)
 	Loading.finish()

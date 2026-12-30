@@ -26,7 +26,9 @@ float cloud_noise(vec2 p) {
 }
 
 void sky() {
-	vec2 uv = SKY_COORDS;
+	// Panorama longitude collapses above the viewer. Fade out its pinched
+	// polar texels into a continuous overhead projection of the painted clouds.
+	vec2 uv = vec2(SKY_COORDS.x,clamp(SKY_COORDS.y,.004,.996));
 	vec3 c = texture(sky_day, vec2(uv.x + drift, uv.y)).rgb;
 	if (dusk_w > 0.001) {
 		c = mix(c, texture(sky_dusk, vec2(uv.x + dusk_offset + drift * 0.5, uv.y)).rgb, dusk_w);
@@ -34,6 +36,15 @@ void sky() {
 	if (night_w > 0.001) {
 		c = mix(c, texture(sky_night, vec2(uv.x + night_offset + drift * 0.25, uv.y)).rgb, night_w);
 	}
+	float overhead=smoothstep(.68,.966,EYEDIR.y);
+	vec3 zenith=mix(vec3(.099,.325,.70),vec3(.33,.245,.43),dusk_w);
+	zenith=mix(zenith,vec3(.012,.024,.075),night_w);
+	vec2 cap=EYEDIR.xz*.81+vec2(.42,.51)+cloud_offset*.25;
+	vec4 cirrus=texture(cloud_tex,cap);
+	vec4 high=texture(cloud_tex_second,cap*1.48+vec2(.59,.22));
+	float vapor=cirrus.a*.42+high.a*.35;
+	zenith=mix(zenith,mix(vec3(.82,.89,1.),vec3(.98,.62,.49),dusk_w),vapor*(1.-night_w));
+	c=mix(c,zenith,overhead);
 	// Move the existing painted cumulus cutouts at different speeds, without rotating stars.
 	vec4 layer=texture(cloud_tex,vec2(uv.x*5.0+cloud_offset.x*.3,uv.y*3.3-.13));
 	vec4 layer_second=texture(cloud_tex_second,vec2(uv.x*6.0-cloud_offset.x*.18+.4,uv.y*3.8+.25));
@@ -46,9 +57,9 @@ void sky() {
 	vec3 cloud_tint=mix(vec3(1.0),vec3(1.0,.81,.66),dusk_w*.55);
 	cloud_tint=mix(cloud_tint,vec3(.19,.25,.41),night_w*.9);
 	cloud_tint*=mix(1.0,.69,overcast);
-	float clouds=layer.a*horizon*mix(.08,.42,cloud_cover);
+	float clouds=layer.a*(1.-overhead)*horizon*mix(.08,.42,cloud_cover);
 	c=mix(c,layer.rgb*cloud_tint,clouds);
-	c=mix(c,layer_second.rgb*cloud_tint,layer_second.a*horizon*cloud_cover*.22);
+	c=mix(c,layer_second.rgb*cloud_tint,layer_second.a*(1.-overhead)*horizon*cloud_cover*.22);
 	float sun_dot=dot(normalize(EYEDIR),normalize(sun_direction));
 	float disk=smoothstep(cos(.018),cos(.014),sun_dot);
 	float halo=pow(max(sun_dot,0.0),120.0)*.16;

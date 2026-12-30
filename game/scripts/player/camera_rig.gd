@@ -3,7 +3,7 @@ extends Node3D
 ## Third-person high camera: limited pitch, free yaw (mouse drag / , .), wheel zoom,
 ## spring-arm collision so walls never come between camera and player.
 
-const PITCH_MIN := 18.0
+const PITCH_MIN := -64.0
 const PITCH_MAX := 58.0
 const DIST_MIN := 3.5
 const DIST_MAX := 10.0
@@ -18,6 +18,7 @@ var collide := true:        # the spring arm is off indoors (cut-away walls must
 		collide = v
 		arm.collision_mask = (WorldBuilder.L_SOLID | WorldBuilder.L_CAMERA) if v else 0
 var _drag := false
+var _eave_limit:=INF
 var yaw_node := Node3D.new()
 var pitch_node := Node3D.new()
 var arm := SpringArm3D.new()
@@ -52,6 +53,7 @@ func exclude(body: CollisionObject3D) -> void:
 func snap() -> void:
 	if target:
 		global_position = target.global_position + Vector3(0, 1.25, 0)
+	_eave_limit=target.eave_height if target is Player else INF
 	_apply()
 	if target: target.reset_physics_interpolation()
 	reset_physics_interpolation()
@@ -66,8 +68,22 @@ func _apply() -> void:
 		var p:=target.global_position
 		if p.y>25. and p.z<203.:
 			shelter=smoothstep(187.9,193.8,p.z)*(1.-smoothstep(4.45,6.,absf(p.x-15.)))
-	pitch_node.rotation.x=deg_to_rad(-lerpf(pitch,minf(pitch,10.),shelter))
-	arm.spring_length=lerpf(dist,minf(dist,3.17),shelter)
+	# Tilt the lens independently once the boom nears ankle height.
+	# Dolly towards the shoulder in a continuous arc, preserving the user's zoom.
+	var angle:=deg_to_rad(lerpf(pitch,minf(pitch,10.),shelter))
+	var sky:=smoothstep(0.,48.,-pitch)
+	var length:=lerpf(dist,minf(dist,3.17),shelter)
+	arm.spring_length=lerpf(length,minf(length,1.92),sky)
+	# Below a raised roof bring the boom level, rather than retracting it
+	# all the way into the player's back. Keep yaw and movement aligned.
+	if is_finite(_eave_limit) and not fixed:
+		var rise:=clampf(_eave_limit-global_position.y-.78,.10,arm.spring_length)
+		angle=minf(angle,asin(rise/arm.spring_length))
+	var boom:=maxf(angle,-asin(.73/arm.spring_length))
+	pitch_node.rotation.x=-boom
+	cam.rotation.x=boom-angle
+	if collide:
+		arm.collision_mask=WorldBuilder.L_SOLID | WorldBuilder.L_CAMERA | (WorldBuilder.L_GROUND if pitch<0. else 0)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -100,6 +116,11 @@ func _physics_process(delta: float) -> void:
 	if not fixed and not GameState.input_locked():
 		var k := Input.get_axis("cam_left", "cam_right")
 		yaw -= k * 90.0 * delta
+	if target is Player and not fixed and is_finite(target.eave_height):
+		_eave_limit=target.eave_height
+	elif is_finite(_eave_limit):
+		_eave_limit+=delta*7.
+		if _eave_limit>global_position.y+dist:_eave_limit=INF
 	_apply()
 
 

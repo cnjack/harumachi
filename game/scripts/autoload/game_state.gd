@@ -200,7 +200,7 @@ func _setup_input() -> void:
 	var keys := {
 		"move_forward": [KEY_W, KEY_UP], "move_back": [KEY_S, KEY_DOWN],
 		"move_left": [KEY_A, KEY_LEFT], "move_right": [KEY_D, KEY_RIGHT],
-		"sprint": [KEY_SHIFT], "interact": [KEY_E, KEY_SPACE], "inventory": [KEY_TAB, KEY_I],
+		"sprint": [KEY_SHIFT], "interact": [KEY_E], "jump": [KEY_SPACE], "inventory": [KEY_TAB, KEY_I],
 		"quests": [KEY_J], "pause": [KEY_ESCAPE], "rotate_ccw": [KEY_Q], "rotate_cw": [KEY_E],
 		"undo": [KEY_Z], "pickup": [KEY_F], "cam_left": [KEY_COMMA], "cam_right": [KEY_PERIOD],
 		"build": [KEY_B], "calendar": [KEY_C], "book": [KEY_K],

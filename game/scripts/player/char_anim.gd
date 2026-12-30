@@ -125,6 +125,26 @@ func _start_oneshot(clip: String, scale: float) -> void:
 	ap.speed_scale = scale
 
 
+# Only installed on the controllable rig. Keep the source library shared by NPCs intact.
+func enable_jump() -> void:
+	if not valid() or has("movement/jump"):return
+	var clips:=AnimationLibrary.new()
+	clips.add_animation("jump",preload("res://assets/motion/sora_jump.tres"))
+	ap.add_animation_library("movement",clips)
+
+
+func jump() -> void:
+	if _foot_support!=null:_foot_support.call("release_gesture_pose")
+	_pending_gesture=""
+	_pending_gesture_loop=false
+	_oneshot=""
+	_prev_ph=-1.
+	_state="movement/jump"
+	if _natural_pose!=null:_natural_pose.call("begin_transition",_state,.095)
+	ap.play(_state,.095)
+	ap.speed_scale=1.
+
+
 func busy() -> bool:
 	return _oneshot != "" or _pending_gesture != ""
 

@@ -28,7 +28,7 @@ func _place(key: String,foot: Vector3,size: Vector3,yaw: float,solid:=true) -> M
 func build(yard: VillageOrchard) -> void:
 	name="NorthFarm"
 	owner_yard=yard
-	yard._model("RV_granary",12.31,-28.78,180.,.785,1)
+	yard._model("RV_granary",12.31,-28.78,180.,1.,1)
 	_place("desk",Vector3(12.4,.003,-31.48),Vector3(2.04,1.21,1.082),PI)
 	yard._avoid.append([10.3,-32.49,13.95,-30.16])
 	yard.trail_sign("村队办事处",Vector3(10.27,.004,-31.62),144.,1.48)

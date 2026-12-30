@@ -7,7 +7,7 @@ const SHOP_IDS := {"S01": "store", "S02": "bakery", "S03": "florist", "S08": "za
 static func add(building: Node3D, id: String) -> Dictionary:
 	var lamps: Array[StandardMaterial3D] = []
 	var displays: Array[Node3D] = []
-	var cloth_count := 0
+	var cloth_count := int(building.get_meta("summer_cloth_surfaces",0))
 	for mesh_instance in WorldBuilder.find_meshes(building):
 		if "__display" in mesh_instance.name:
 			displays.append(mesh_instance)
@@ -18,14 +18,18 @@ static func add(building: Node3D, id: String) -> Dictionary:
 			if source == null:
 				continue
 			var material_name: String = source.resource_name
-			if material_name.begins_with("cloth_noren") or material_name.begins_with("cloth_laundry") or material_name.begins_with("cloth_towel"):
+			var pennant:=mesh_instance.name=="Hyper3D_pennant"
+			if pennant or material_name.begins_with("cloth_noren") or material_name.begins_with("cloth_laundry") or material_name.begins_with("cloth_towel"):
 				var cloth := ShaderMaterial.new()
 				cloth.shader = load("res://shaders/house_cloth.gdshader")
 				cloth.set_shader_parameter("albedo_tex", source.albedo_texture)
 				cloth.set_shader_parameter("albedo_color", source.albedo_color)
 				cloth.set_shader_parameter("textured", source.albedo_texture != null)
 				# Provider atlas UVs are unrelated to the physical sewn edge.
-				if id == "Y03_stilt_home":
+				if pennant:
+					cloth.set_shader_parameter("pennant",true)
+					cloth.set_shader_parameter("amplitude",.105)
+				elif id == "Y03_stilt_home":
 					cloth.set_shader_parameter("physical_anchor", true)
 					cloth.set_shader_parameter("cloth_top", 3.33)
 					cloth.set_shader_parameter("cloth_height", .98)

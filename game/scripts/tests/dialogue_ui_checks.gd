@@ -78,17 +78,28 @@ func input_lifecycle() -> void:
 	# A real NPC uses the same input route; it must not begin another session
 	# after its two introductory lines have been dismissed.
 	var npc_point: Interactable = t.stand_at("mio")
-	await t.frames(6)
+	# stand_at places the player 10 cm above ground. Allow the previous
+	# stand-up animation to finish and the capsule to settle before jumping.
+	await t.frames(10)
+	deadline = Time.get_ticks_msec() + 2000
+	while (not main.player.is_on_floor() or main.player.anim.busy()) and Time.get_ticks_msec() < deadline:
+		await t.frames(1)
 	main.player._update_target()
 	check("approaching a neighbour only selects the interaction target",main.player.target == npc_point and not ui.dlg.visible and not main.story.busy and _interaction_count == 1)
 	await key(KEY_SPACE)
-	check("one Space press starts exactly one neighbour conversation",_interaction_count == 2 and ui.dlg.visible and main.story.busy)
+	check("Space near a neighbour starts a jump without opening dialogue",main.player._jump_time >= 0. and not ui.dlg.visible and _interaction_count == 1)
+	deadline = Time.get_ticks_msec() + 2500
+	while main.player._jump_time >= 0. and Time.get_ticks_msec() < deadline: await t.frames(1)
+	main.player._update_target()
+	await key(KEY_E)
+	await wait_for_dialogue()
+	check("one E press starts exactly one neighbour conversation",_interaction_count == 2 and ui.dlg.visible and main.story.busy)
 	deadline = Time.get_ticks_msec() + 6000
 	while main.story.busy and Time.get_ticks_msec() < deadline:
 		await main.get_tree().create_timer(.17).timeout
-		await key(KEY_E)
+		await key(KEY_SPACE)
 	await t.frames(30)
-	check("finishing a neighbour conversation stays closed without further input",not main.story.busy and not ui.dlg.visible and not main.player.frozen and not GameState.input_locked() and _interaction_count == 2)
+	check("advancing a neighbour conversation with Space closes it without jumping or reopening it",main.player._jump_time < 0. and not main.story.busy and not ui.dlg.visible and not main.player.frozen and not GameState.input_locked() and _interaction_count == 2)
 	main.player.interact_requested.disconnect(interaction_requested)
 	main.story.public_life.stand(true)
 	ui.dialogue_end()

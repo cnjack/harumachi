@@ -124,7 +124,7 @@ func prompt_for(id: String) -> String:
 			return "和%s说话" % npc_name(id)
 		"mailbox":
 			return "打开信箱" if G.at_step("Q00", "mailbox") else "看看信箱"
-		"home_door":
+		"home_door","loft_door":
 			return "用钥匙开门" if G.at_step("Q00", "enter_home") else "回家"
 		"room_door":
 			return "出门"
@@ -927,13 +927,17 @@ func _i_mailbox() -> void:
 		await say("narrator", "", "信箱空空的。门牌上写着：榕湾寨三组 2 号。")
 
 
-func _i_home_door() -> void:
+func _i_loft_door() -> void:
+	await _i_home_door(true)
+
+
+func _i_home_door(from_loft := false) -> void:
 	var G := GameState
 	if not G.has("house_key"):
 		await say("narrator", "", "门锁着。钥匙也许在信箱里。")
 		return
 	ui.dialogue_end()
-	await main.enter_room()
+	await main.enter_room(from_loft)
 	if G.at_step("Q00", "enter_home"):
 		G.advance("Q00", "enter_home")
 		ui.dialogue_begin()

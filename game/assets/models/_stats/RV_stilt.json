@@ -3,14 +3,14 @@
   "src": "raw/rongwan_village/exports/RV_stilt.glb",
   "provider": "Hyper3D Rodin + Rongwan Blender workshop",
   "tris": 266754,
-  "bytes": 16089756,
-  "sha256": "404251ab2a08974cbc35c6d1b04b4ad0346637da81707747c385ee46de76f685",
+  "bytes": 16089764,
+  "sha256": "6b14a2c27503930d17d029d257406b28b2cd0e8668dbcfad434974f56108f9fd",
   "preserve_parts": true,
   "origin_preserved": true,
   "tex": 1254,
   "godot_size_m_xyz": [
     4.7,
-    5.74,
-    4.8
+    6.42,
+    5.61
   ]
 }

@@ -525,7 +525,7 @@ func _close_button(text: String = "关闭") -> Button:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if dlg.visible:
-		if event.is_action_pressed("interact") and not event.is_echo():
+		if (event.is_action_pressed("interact") or event.is_action_pressed("jump")) and not event.is_echo():
 			get_viewport().set_input_as_handled()
 			if dlg_choices.visible:
 				var f := get_viewport().gui_get_focus_owner()

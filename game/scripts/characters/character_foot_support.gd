@@ -355,7 +355,7 @@ func aim(sk: Skeleton3D, joint: int, end: int, toward: Vector3) -> void:
 	pose.basis = Basis(Quaternion(current.normalized(), toward.normalized())) * pose.basis
 	sk.set_bone_global_pose(joint, pose)
 
-func lift_ankle(sk: Skeleton3D, side: String, rise: float) -> void:
+func lift_ankle(sk: Skeleton3D, side: String, rise: float, landing:=Vector3.INF) -> void:
 	var thigh: int = LivingPose.bone(sk, "thigh." + side)
 	var shin: int = LivingPose.bone(sk, "shin." + side)
 	var foot: int = LivingPose.bone(sk, "foot." + side)
@@ -368,11 +368,14 @@ func lift_ankle(sk: Skeleton3D, side: String, rise: float) -> void:
 	var lower: float = knee.distance_to(ankle)
 	if upper < .001 or lower < .001: return
 	var target: Vector3 = ankle + Vector3.UP * minf(rise, .22)
+	if landing.is_finite():
+		target=landing
+		foot_basis=sk.get_bone_global_rest(foot).basis
 	var direction: Vector3 = (target - hip).normalized()
 	var distance: float = clampf(target.distance_to(hip), absf(upper - lower) + .0001, upper + lower - .0001)
 	var along: float = (upper * upper - lower * lower + distance * distance) / (2.0 * distance)
 	var bend: float = sqrt(maxf(0.0, upper * upper - along * along))
-	var toward: Vector3 = knee - hip
+	var toward: Vector3 = model.global_basis.z if landing.is_finite() else knee - hip
 	toward -= direction * toward.dot(direction)
 	if toward.length_squared() < .000001:
 		toward = model.global_basis.z
@@ -412,6 +415,49 @@ func _qa_snapshot(sk: Skeleton3D, side: String, floor: Dictionary) -> Dictionary
 			gap = minf(gap, plane_gap)
 	return {"ankle_world": _qa_vector(sk.to_global(sk.get_bone_global_pose(foot).origin)), "shoe_min_y": lowest if is_finite(lowest) else null, "shoe_surface_gap": gap if is_finite(gap) else null, "cached_point_count": shoe_points.size()}
 
+# Keep a stance shoe on the actual flat tread while the capsule glides
+# up its continuous support. Driving this from distance lets the player
+# stop or reverse halfway without changing which foot is bearing weight.
+func _stairs(sk: Skeleton3D, player: Player) -> bool:
+	var stair:=player.stair
+	if not is_instance_valid(stair) or not player.is_on_floor():return false
+	var profile: Vector4=stair.get_meta("treads")
+	var axis: Vector3=stair.get_meta("uphill")
+	var heading: Vector3=(stair.global_basis*axis).normalized()
+	var forward:=model.global_basis.z
+	forward.y=0.
+	forward=forward.normalized()
+	if absf(heading.dot(forward))<.68:return false
+	var along:=player.stair_phase()
+	var blend:=smoothstep(-1.,.2,along)*(1.-smoothstep(profile.w-1.35,profile.w-.15,along))
+	if blend<.01:return false
+	var pivot:=stair.to_local(player.global_position)
+	var landings: Array[Vector3]=[]
+	for side in 2:
+		var cycle:=fposmod(along+.55-float(side),2.)
+		var index:=roundi(along+.55-cycle)
+		var swing:=smoothstep(.91,1.96,cycle)
+		var centre:=float(index)+2.*swing
+		var y0:=clampf(index+1.,0.,profile.w)*profile.z
+		var y1:=clampf(index+3.,0.,profile.w)*profile.z
+		var point:=pivot+axis*(profile.x+centre*profile.y-pivot.dot(axis))
+		point.y=lerpf(y0,y1,smoothstep(.92,1.57,cycle))+.081*sin(swing*PI)
+		var lateral:=Vector3.UP.cross(forward)*(.108 if side==0 else -.108)
+		landings.append(stair.to_global(point)+lateral-forward*.043+Vector3.UP*.114)
+	var hips:=LivingPose.bone(sk,"hips")
+	var pose:=sk.get_bone_global_pose(hips)
+	var hip_world:=sk.to_global(pose.origin)
+	var max_height:=minf(landings[0].y,landings[1].y)+.741
+	pose.origin+=sk.global_basis.inverse()*Vector3.UP*clampf(max_height-hip_world.y,-.28,.02)*blend
+	sk.set_bone_global_pose(hips,pose)
+	for i in 2:
+		var side: String="L" if i==0 else "R"
+		var foot:=LivingPose.bone(sk,"foot."+side)
+		var source:=sk.to_global(sk.get_bone_global_pose(foot).origin)
+		lift_ankle(sk,side,0.,source.lerp(landings[i],blend))
+	return true
+
+
 func _process_modification() -> void:
 	correction.clear()
 	if qa_trace_enabled:
@@ -432,6 +478,8 @@ func _process_modification() -> void:
 	var began: int = Time.get_ticks_usec()
 	var sk: Skeleton3D = get_skeleton()
 	_gesture_before_floor(sk)
+	if actor is Player and animation.current_animation in ["walk","idle","run"] and _stairs(sk,actor):
+		return
 	# An authored upright pose already owns its knee slack. A raised flat
 	# surface needs a common vertical root offset, not two ankles driven up
 	# under the unchanged pelvis (which made Aoi crouch again on town paving).

@@ -34,6 +34,7 @@ var _leaf_material: StandardMaterial3D
 
 func setup(w: WorldBuilder,p: Node3D) -> void:
 	world=w;player=p;rng.seed=606106
+	Audio.silenced.connect(stop_loops)
 	plants=MeadowDetails.new();plants.build(world)
 	_leaf_mesh=_make_leaf()
 	_leaf_material=_matte(Color(.56,.69,.27));_leaf_material.vertex_color_use_as_albedo=true
@@ -46,10 +47,10 @@ func setup(w: WorldBuilder,p: Node3D) -> void:
 		leaf_sources.append({"center":Vector3(box.get_center().x,box.end.y-box.size.y*.22,box.get_center().z),
 			"radius":minf(box.size.x,box.size.z)*.30,"floor":box.position.y,"region":"farm" if tree.global_position.x>500 else "town"})
 	for index: int in 3:
-		var at: Vector3=[Vector3(-1.25,2.65,-15.7),Vector3(-12.6,2.6,-15.5),Vector3(22.9,2.55,5.4)][index]
+		var at: Vector3=[Vector3(-1.25,2.65,-15.7),Vector3(-12.6,2.6,-15.5),Vector3(22.46,4.56,4.46)][index]
 		_build_chime(at,index)
-	river_audio=_loop("amb/river_close.ogg","RiverNearWater")
-	wind_audio=_loop("amb/leaves_wind.ogg","BreezeInLeaves")
+	river_audio=_loop("amb/stone_brook.ogg","RiverNearWater")
+	wind_audio=_loop("amb/bamboo_air.ogg","BreezeInLeaves")
 	tick(0.0)
 
 static func wind_at(time_value: float,weather: String) -> float:
@@ -145,13 +146,28 @@ func _update_sound(delta: float) -> void:
 	var local: Vector3=player.global_position-FarmBuilder.ORIGIN
 	var distance: float=maxf(0.0,LakesideLayout.water_distance(Vector2(local.x,local.z)))
 	river_gain=(1.0-smoothstep(2.0,22.0,distance))*(1.0 if local.x<74.0 else .42) if outdoors and world.region=="farm" else 0.0
-	wind_gain=clampf(wind_power*.16,0,.42) if outdoors else 0.0
+	if outdoors and world.region=="town":
+		var pond:=(Vector2(player.global_position.x,player.global_position.z)-VillageFood.POND)/VillageFood.RADII
+		river_gain=.32*(1.-smoothstep(1.04,1.86,pond.length()))
+	wind_gain=clampf(.084+wind_power*.155,0,.44) if outdoors else 0.0
 	for pair: Array in [[river_audio,river_gain],[wind_audio,wind_gain]]:
 		var audio: AudioStreamPlayer=pair[0]
 		var gain: float=pair[1] if Audio.game_on else 0.0
-		if gain<=0.0:audio.stop();audio.volume_db=-60.0;continue
-		if not audio.playing:audio.play()
-		audio.volume_db=linear_to_db(maxf(lerpf(db_to_linear(audio.volume_db),gain*.5,1.0-exp(-delta*2.5)),.001))
+		var level:=lerpf(db_to_linear(audio.volume_db),gain*.5,1.-exp(-delta*(6. if world.indoor else 2.5)))
+		if not Audio.game_on or (gain<=0. and level<.002):
+			if audio.playing:audio.stop()
+			audio.volume_db=-60.
+			continue
+		if not audio.playing:audio.play(fmod(elapsed,audio.stream.get_length()))
+		audio.volume_db=linear_to_db(maxf(level,.001))
+
+func stop_loops() -> void:
+	for source in [wind_audio,river_audio]:
+		if is_instance_valid(source):source.stop()
+	for item in chimes:item.sound.stop()
+
+func _exit_tree() -> void:
+	stop_loops()
 
 func _loop(path: String,node_name: String) -> AudioStreamPlayer:
 	var audio:=AudioStreamPlayer.new();audio.name=node_name;audio.bus="Ambience"

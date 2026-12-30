@@ -152,6 +152,7 @@ func _river() -> void:
 				mi.visible = false
 				var body := StaticBody3D.new()
 				body.collision_layer = WorldBuilder.L_GROUND
+				body.set_meta("surface","wood")
 				var shape := CollisionShape3D.new()
 				shape.shape = mi.mesh.create_trimesh_shape()
 				body.add_child(shape)

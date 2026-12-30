@@ -142,6 +142,8 @@ func spawn(id: String, pos: Vector3, yaw_deg: float, collide: int = 1, parent: N
 		preload("res://scripts/world/old_tree_lower_foliage.gd").attach(n)
 	if id.begins_with("RV_") or id.begins_with("MT_") or id.begins_with("CC_") or id.begins_with("RS_") or id in ["P_farm_gate", "P_signpost", "P_bridge", "P_yagura", "Y06_market_stage", "Y03_stilt_home", "Y04_postbox", "Y05_shelter", "H01", "H02", "H03", "S06", "S01", "S02", "S03", "S05", "S08", "M01_timber_machiya", "M03_gable_house", "M05_residential"]:
 		HouseBuilder.toonify(n)
+	if id=="RV_pennant" or (parent!=null and id in ["Y03_stilt_home","RV_garden","RV_rental","RV_photo"]):
+		BuildingLife.add(n,id)
 	if id.begins_with("T0"):
 		n.set_meta("tree_geometry_version",2)
 	if id in LandscapeCoverage.PLANTS:
@@ -156,7 +158,7 @@ func spawn(id: String, pos: Vector3, yaw_deg: float, collide: int = 1, parent: N
 	preload("res://scripts/world/farm_timber.gd").apply(n, id)
 	if id in ["RV_lamppost","RV_recycle","RV_tea"]:
 		preload("res://scripts/world/rongwan.gd").street_prop(self,n,id)
-	if collide > 0:
+	if collide > 0 and not preload("res://scripts/world/veranda.gd").install(n,id):
 		add_box_collider(n, 0.9 if collide == 1 else 0.6, L_SOLID)
 	return n
 
@@ -469,7 +471,7 @@ func _build_environment() -> void:
 	env.fog_aerial_perspective = 0.35
 	env.adjustment_enabled = true
 	env.adjustment_saturation = 1.08
-	env.adjustment_contrast = 1.03
+	env.adjustment_contrast = .99
 	world_env = WorldEnvironment.new()
 	world_env.environment = env
 	add_child(world_env)
@@ -479,7 +481,8 @@ func _build_environment() -> void:
 	sun.light_color = Color(1.0, 0.95, 0.86)
 	sun.light_energy = 1.55
 	sun.shadow_enabled = true
-	sun.shadow_blur = 1.2
+	sun.shadow_blur = 1.55
+	sun.shadow_opacity = .91
 	sun.directional_shadow_max_distance = 125.0
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
 	sun.rotation_degrees = Vector3(-48, -35, 0)
@@ -1607,9 +1610,13 @@ func _apply_look(minute: float, weather: String, force: bool = false) -> void:
 	var L := look_at_hour(minute / 60.0)
 	var W: Array = WEATHER_MOD.get(weather, WEATHER_MOD.sunny)
 	var market := GameState.phase == "market"
-	L.sun *= W[0] * 1.08
-	L.amb *= W[1] * .84
-	L.sat += W[2]
+	# Keep a soft bounce under eaves even as the sky darkens at dusk.
+	var night:=clampf(L.night,0.,1.)
+	L.sun *= W[0] * lerpf(.89,1.06,night)
+	L.amb *= W[1] * lerpf(.96,1.18,night)
+	L.sat += W[2] - lerpf(.105,.03,night)
+	env.ambient_light_color = Color(.94,.91,.86).lerp(Color(.46,.54,.72),night)
+	env.ambient_light_sky_contribution = lerpf(.83,.62,night)
 	L.fog_d *= W[3] * .52
 	if weather == "rain":
 		L.fog = L.fog.lerp(Color(0.6, 0.64, 0.7) * (0.4 + 0.6 * (1.0 - L.night)), 0.55)
@@ -1638,9 +1645,9 @@ func _apply_look(minute: float, weather: String, force: bool = false) -> void:
 		var night_in := clampf(L.night, 0.0, 1.0)
 		sun.light_color = (Color(1.0, 0.64, 0.42) if evening else Color(1.0, 0.92, 0.78)).lerp(Color(0.55, 0.62, 0.95), night_in)
 		var direct_window_light: float = 0.0 if weather == "rain" else (.30 if weather == "cloudy" else 1.0)
-		sun.light_energy = (1.4 if evening else 1.62) * lerpf(1.0, 0.05, night_in) * direct_window_light
-		env.ambient_light_energy = (0.42 if evening else 0.58) * lerpf(1.0, 0.6, night_in)
-		env.adjustment_saturation = (1.14 if evening else 1.1) + W[2] * 0.5
+		sun.light_energy = (1.24 if evening else 1.39) * lerpf(1.0, 0.05, night_in) * direct_window_light
+		env.ambient_light_energy = (.48 if evening else .64) * lerpf(1., .78, night_in)
+		env.adjustment_saturation = (1.06 if evening else 1.01) + W[2] * 0.5
 		for l in lamp_lights:
 			l.light_energy = 0.0
 	else:

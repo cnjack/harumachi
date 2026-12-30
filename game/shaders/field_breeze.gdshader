@@ -16,10 +16,12 @@ void vertex() {
 	float h=length(MODEL_MATRIX[1].xyz)*height;
 	float gust=dot(anchor.xz,vec2(1.04,.67))-TIME*2.36;
 	float ripple=sin(gust)+.35*sin(gust*1.75+dot(p.xz,vec2(3.,-1.4))+TIME);
-	vec2 wind=wind_direction*wind_strength*(.038*ripple+.021);
+	float band=dot(anchor.xz,wind_direction)*.21-TIME*1.55;
+	float swell=.66+.63*pow(.5+.5*sin(band),2.);
+	vec2 wind=wind_direction*wind_strength*(.038*ripple+.021)*swell;
 	vec2 away=anchor.xz-grass_push.xz;
 	float reach=length(away);
-	float push=(1.-smoothstep(.08,max(.1,grass_push.w),reach))*(1.-smoothstep(1.3,2.6,h));
+	float push=(1.-smoothstep(.08,max(.1,grass_push.w),reach))*(1.-smoothstep(1.3,2.6,h))*(1.-smoothstep(.4,1.4,abs(grass_push.y-anchor.y)));
 	// A shared pivot keeps the blades of a hill together as the walker passes.
 	vec2 bend=wind+away/max(reach,.14)*.47*push;
 	float flex=tip*tip*min(h,2.7);

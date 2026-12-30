@@ -10,7 +10,7 @@
 - 设计文档：`docs/game-design/`，入口 [README.md](docs/game-design/README.md)，当前事实集中在 [CURRENT_STATUS.md](docs/game-design/CURRENT_STATUS.md)
 - 素材源文件和工具：`art/`
 - 录像、截图、测试结果：`evidence/`
-- 桌面包 `builds/HareMachi.zip` 使用 Godot 4.8-dev7，进村、跑步与田间交互的验收记录见 `evidence/first_steps_20261229/delivery.json`。
+- 桌面包 `builds/HareMachi.zip` 使用 Godot 4.8-dev7，光照、楼梯、跳跃和环境声的验收记录见 `evidence/wind_steps_20261230/delivery.json`。
 - 官方网站与网页试玩：`site/`，说明在 `site/README.md`
 
 ## builds 只保留最新交付（2026-10-05）
@@ -45,7 +45,7 @@ PY=/Users/jack/.copilot/session-state/ca10e179-b441-4d77-b938-250cea2ee4c6/files
 BLENDER=/Applications/Blender.app/Contents/MacOS/Blender
 
 $GODOT --headless --path game --import                               # 加了素材或 class_name 之后必须先跑
-$GODOT --headless --path game res://scenes/tests.tscn -- --out=/tmp/t.json   # 全部测试（当前3741项，单独运行，套timeout）
+$GODOT --headless --path game res://scenes/tests.tscn -- --out=/tmp/t.json   # 全部测试（当前3756项，单独运行，套timeout）
 HARUMACHI_SAVE_DIR="$(mktemp -d)" timeout 1200 ./tools/godot --headless --audio-driver Dummy --path game res://scenes/tests.tscn -- --only=fields  # 162 项菜园、稻田、养殖、巡水与备菜检查
 HARUMACHI_SAVE_DIR="$(mktemp -d)" timeout 1200 ./tools/godot --headless --audio-driver Dummy --path game res://scenes/tests.tscn -- --only=cropland  # 118 项村队、解锁、农具、家禽和采收接触检查
 HARUMACHI_SAVE_DIR="$(mktemp -d)" timeout 1200 ./tools/godot --headless --audio-driver Dummy --path game res://scenes/tests.tscn -- --only=country  # 222 项排种、引蜂、三竿赛、放养、巡游、三鲜摊与相册检查
